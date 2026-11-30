@@ -1,92 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056324;
-	b=XEreRV1V/F0NkA2+UlsG7CnM4OYEff7n22A2C+iiKY7gGxOwsCpDIST6SESrvLPzYk0G
-	 YHlH7pRGZ/rEUzFrfF8DECOxvt9Dwp0gvR9tltLig+iWMKuvW2r69XprI/8C1r8m3uYBC
-	 Qto7WSrj5x5rV7jra6zog2A+WD0Y/V286ukpY3mD4K2B/JHcyW3ile+iL3jRei3qkeJ/H
-	 kUiiwx61yr7aEglll+z7qK/mlVYiwu6ViC3anMpsPcmU7EyAOVPUl9OX15cHsjt3JsRub
-	 i8JvUGw8oqCFB3CgEz7Is1epHV+7myGfeyBUZ2ELM0l28bP4EePlGEnMdIzYYj7HkXQ==
+	t=1796068754;
+	b=rhw6ojZI/ipic2e+dtYkYfojOxhd+O31bxGjxHx5+SYZcPbOiwJ0mAqX15a2ofiWa0am
+	 foBbpwlGwrwHgmkbHA+/1EWrUgwbLl58Hg0eEAQNnHXibxcnIbk1sWP3EVrEkqiaoM0QY
+	 +3E4nZGztNQ3O6aOCjrtPxKR1v7AB0OioU3x4OoGiN2JUQqvwcmjXLIV0HGi2Wu1JHVVA
+	 saCccUHr4EYpVUfYAX70211udjy2spHzijF9peO0eFv+bDiwSGePOQ87yTRNrMZ1Q0Jd8
+	 agAbtxbB11Cz/lZIIQC2D89WQEUj7/PeDB5FnIaTpRvOsFiW55dvc3yPrVkdRq2yghQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056324;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=cFKU1y1OWe+LNLr+YaRB0AV498oXIR99K/+LSMoaJbc=;
-	b=vMKTSTyQ/nSgmH9npryXSergJkLWgzgaWisthopwWKXuLhf5Oa8aWLxrpbQv+7DIHEBu
-	 f0IlWWDH8lv6YgQnEKhk/7jXKCmnzAlOUXgWhz1eTVxrd5c9YWEk3D5howHetDOOJvOoZ
-	 Bj/pMiZmXV6IZZA0SFzaCeVXMflSUusdott0DW/bzjvTYOQw6/dEjBT9XTZ90AyKCPjGU
-	 hYXhVi5/6TZnPeCi2Khg6vGb0rglCiVnzXlMkOeLQPQJRCAAV4Jhmnpq1ZDdW51nDZtRY
-	 CIzyeWu8fOv78F0jYAE9rt/7BBEsKWXVUqOsK64184LLXeHe8xC+3vArGb2NL0BzCHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796068754;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=t2Ql2PqMLV0ms2ReRobTZouwp2hnWTX/9ZkgrMseJaM=;
+	b=1iJkeKRMpi+CzvJ3LCnxiqkOZRzu0a+10G72OWllbHMR1UgS+U4YbfKU/PEPfbCQB4e1
+	 JJGs7QNnBKa8aMi5sMnMWlF9q/eY2eKF+Yr488qoLiyj1DMOGfYDvvSI7oxLh7l1Xm1kM
+	 Yig4KWUCPfukiX0VYfGUFTaL5i1CiV6mTs3ZXUPccmqFcti/jcak85AZ+vYWZ+8HSNyO5
+	 f+tcVXcRi60zVkL1mMbQ+g1a2emjGnvbi1WodujLu44hOqmedNdi4K/l8Z/6D6pqRF9se
+	 fK/V4TIsu+OJlz3vN0mz0sJityBAuJu2LRwmCrnBcZT7AixlqQuCgW9IB6hgE6LPzgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=IBewGlDL;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VIn7Xm6a;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EFF9606A330
-	for <linux-omap@vger.kernel.org>; Mon, 30 Nov 2026 16:32:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EFF9606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0394C606A320;
+	Mon, 30 Nov 2026 19:59:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=IBewGlDL
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f0458cc9easo83317395ad.3
-        for <linux-omap@vger.kernel.org>; Mon, 30 Nov 2026 08:32:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796056323; x=1796661123; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cFKU1y1OWe+LNLr+YaRB0AV498oXIR99K/+LSMoaJbc=;
-        b=IBewGlDL8n4jbHRB9YjiGh7QxcaINi+ZpUihQUCQe5WYhRB3Z6BnV6MkP63d0Y2m9y
-         jCiw6jWMRlYpVnvhc+a8XKsik16iLRtKb3vaJFeA8D05giZ9J8crtFsRhObhsiI9iHHd
-         8DRJXmH9CuiLbnR/EmhQq3dhFxnbuu6EteToVzquuZkyxFyNtgMOC2MiRfyQGtJzm9sg
-         XCkKcgWhJv+kFpp5+QxxIoyUC82EL/hJy3hZV5cAXuvk8H38si4yvRGc3iBTZrElKorY
-         I1+Az3cJ7k+EqdFVsWnw97LsikDQaxWIbs+Rokx3nda3nWdu1cWkN5yGp3Cq1l0/qdFD
-         gGdg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796056323; x=1796661123;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cFKU1y1OWe+LNLr+YaRB0AV498oXIR99K/+LSMoaJbc=;
-        b=JjepV3cBqEpzMptxxyN0IaYTRxMVY197Kaw6LCPuRAasc35Ywp215yiBicCYpLMvNV
-         8RXBoFKnRI+sGL+aRZrKW3qpMXjaFZqiInboOOUrDZzlsw1pnVy2qne4u4gGbLg5STTX
-         VFl5nPxyX6wclkP1xZWr8hpK0Put8luEiDsoGNn7eZN8oIqQRD5Ok6ObfoC8XBcQqrTS
-         6jq8X+cTSHT0bB6HHs8f+NOg7ZTqSAsI79n66YnwPJnEUYM2m6DTs9jEGSAr7EddLvvW
-         U5IDs/wui754HYoAiSnMiVnsGYFD4tTuVDVWK1fvXrmfX7kRCeSvq+W/oE8ObF4ohUtW
-         EsDg==
-X-Forwarded-Encrypted: i=1; AL+hErGGlXwctpTCC1jWvBnqff51cm9nMkVA4hfHcVUFfkeiB/ZlbujkqKzhzrenYu0N7zyFsRGacFJeTbjo@vger.kernel.org
-X-Gm-Message-State: APuU4Z+XsaGsaDc13BPdi8NppM8Vf2HsIXOk1fJVvsL9viQUV9Jylzvm
-	0aZNDljhE0Dw1GvJmACVi+yokhuTbvEEUL4tARUnEVBzgHYh/KyhNDbX/DSy3kg7c6w=
-X-Gm-Gg: AZFdTZfOiFsPq4+5RgzqqQ2NyBN7zI80lUYAGAu1TQ8306Mlwv067Rzxi0H9tChZIn6
-	TZqkdL2PrEZH0r6Z7PbAIc3kOzSO3AKZFHSeEdsVNjl12u/if3rjeUUMbGeX+e0rLozH0ex5sXN
-	/3G3YP5Ud6qpwb4o92E1AthOB7ISxo/E56xCZZV0+v3A/bsQHRQY/u1rKFUrx0snAC8wd35pIC2
-	mmoO90HbtW6CrO9lOPLnD29rKSgIepKr+FHf82Gb8FZhHRmSMJgcfJ4iSY1iU2p+STAgxUCPIyC
-	KNINatJhktuVlLYUxjYBvhg5JUbUnbRnC7IaZBy51BT/+8A0q359lKBvWKH4snzPGAzKOsa5yzh
-	8MDZj7JjoksI5dZtooUNbAUptmalHEePdpCRIUYffvKyPKyNIBBiQfQLOynSQgKTh3nW4uPhgcn
-	1EjVPtrQZmnf+fQud0KIQya22uGo3NXvQ/N77VBhbnfwr+oK9dvD+feMcFENAWXdZGxedDsirxC
-	AWlMX7WsqvKUWKuaXBVvS8I+mVokAaIAuX0RA4mX5kSYf4mj9JF5Rt+HH2/Sqb779jfgFzPp2+i
-	OshchQFGpAD167DNw13OCLc0iwUJNIgd
-X-Received: by 2002:a17:902:e5c1:b0:2f0:44b2:645c with SMTP id d9443c01a7336-2f044b26739mr350467835ad.2.1796056322543;
-        Mon, 30 Nov 2026 08:32:02 -0800 (PST)
-Received: from p14s ([2604:3d09:148c:c800:c67b:8f68:1819:dc4b])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03ee84425sm171171885ad.6.2026.11.30.08.32.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 08:32:02 -0800 (PST)
-Date: Mon, 30 Nov 2026 10:32:00 -0600
-From: Mathieu Poirier <mathieu.poirier@linaro.org>
-To: shyckless@gmail.com
-Cc: andersson@kernel.org, linux-remoteproc@vger.kernel.org,
-	linux-omap@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] remoteproc: omap: Fix cleanup after timer start failure
-Message-ID: <aw2lANZrMmYdyh6q@p14s>
-References: <20261118-omap-rproc-v1-1-c2824060fd10@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VIn7Xm6a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7BFE1F000C1;
+	Mon, 30 Nov 2026 19:59:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796068753;
+	bh=t2Ql2PqMLV0ms2ReRobTZouwp2hnWTX/9ZkgrMseJaM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=VIn7Xm6anJNxcjzt8pqbvmgA6jEPF+lLqkv2oBTE4OU6UvmWo3sXxi0h/ja6rIes3
+	 d+994YramwtHtKR93pNOqMIq611bwKB7NxrVQvLaYjjryGL7iVhUGLYdT48KvPh20+
+	 Rs43fRnPPUuFca7E8jyNbRmaANYZoVBRkoDsIE6I0mtpZcvIx26toIkqgHJrIhyAUY
+	 4YJm5UciBfAUlCDKTSeJi3OiDB1WHNd4XSLd1LbQ9U5KaLpOSv580NO1jrdp8yXETM
+	 FUoClQwVjmVeNzI32ISXf2M1wR+N2cW904HhN7fjs1ALg2KcpPkDhEWkzfavpHec0W
+	 vz6R9C/XeeEzA==
+Date: Mon, 30 Nov 2026 13:59:11 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Anton Protopopov <a.s.protopopov@gmail.com>
+Cc: Vignesh Raghavendra <vigneshr@ti.com>,
+	Siddharth Vadapalli <s-vadapalli@ti.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
+	Aksh Garg <a-garg7@ti.com>, linux-pci@vger.kernel.org,
+	linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, Simon Glass <sjg@chromium.org>,
+	Ye Zhang <ye.zhang@rock-chips.com>
+Subject: Re: [PATCH] PCI: j721e: Properly check the error of a syscon lookup
+Message-ID: <20261130195911.GA249424@bhelgaas>
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -98,89 +65,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261118-omap-rproc-v1-1-c2824060fd10@gmail.com>
+In-Reply-To: <20261127101915.1348807-1-a.s.protopopov@gmail.com>
 
-On Wed, Nov 18, 2026 at 03:38:25PM +0000, Suyuan Wang via B4 Relay wrote:
-> From: Suyuan Wang <stevewong@hust.edu.cn>
-> 
-> When omap_rproc_start_timer() fails in omap_rproc_enable_timers(), the
-> error handling has three problems.
-> 
-> First, the stop loop also stops the timer that failed to start:
-> 
-> 	while (i >= 0) {
-> 		omap_rproc_stop_timer(&timers[i]);
-> 		i--;
-> 	}
-> 
-> omap_dm_timer_start() drops its runtime PM reference when
-> pm_runtime_resume_and_get() fails, so stopping that timer calls
-> pm_runtime_put_sync() once more than it should.
-> 
-> Second, the loop leaves i at -1 and then jumps to put_node, which falls
-> through to free_timers:
-> 
-> 	while (i--) {
-> 		...
-> 		omap_rproc_release_timer(&timers[i]);
-> 
-> With i == -1 the condition is true and the first iteration uses
-> timers[-2]. The loop then keeps going through negative indexes.
-> 
-> Third, when configure is true, put_node puts np again. The parse loop
-> already put every node it got, and np still points at the last one, so
-> that reference is dropped twice.
-> 
-> Only stop the timers that were started. On resume (configure == false)
-> return the error and keep the timers: they still belong to the driver
-> and are released later by omap_rproc_disable_timers(rproc, true). On the
-> first start (configure == true) release all the timers that were set up
-> and skip put_node, since no node reference is held at this point.
-> 
-> Found with a static analysis tool and checked by hand.
-> 
-> Fixes: e28edc571925 ("remoteproc/omap: Request a timer(s) for remoteproc usage")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+[+cc Simon, Ye for possible similar problems in pinctrl-rockchip.c]
+
+On Fri, Nov 27, 2026 at 10:19:13AM +0000, Anton Protopopov wrote:
+> The syscon_regmap_lookup_by_phandle_optional() function returns NULL
+> only when the property is missing (-ENODEV). On other errors it returns
+> an error pointer. The j721e_pcie_ctrl_init() function checks only for
+> NULL and passes an error pointer to j721e_enable_acspcie_refclk(),
+> which uses it as a regmap. Propagate the error instead.
+
+"Properly" in the subject is a noise word that takes up space without
+adding much value.
+
+IIUC this avoids issues like a kernel oops when using an error pointer
+(-EINVAL, etc) as a regmap pointer.
+
+There are only five callers of syscon_regmap_lookup_by_phandle_optional()
+in the tree.  wpcm_fiu_probe() looks right, and you're fixing this one.
+
+The other three are in drivers/pinctrl/pinctrl-rockchip.c, which looks
+kind of suspicious, or at least too complicated to verify at a glance.
+These were added by:
+
+  63113d4fce6c ("pinctrl: rockchip: Add RV1106 pinctrl support")
+  dbd2317d7b9f ("pinctrl: rockchip: Add rk3506 pinctrl support")
+
+> Fixes: 82c4be4168e2 ("PCI: j721e: Enable ACSPCIE Refclk if "ti,syscon-acspcie-proxy-ctrl" exists")
+> Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
 > ---
-> Compile tested on arm with clang (W=1, no new warnings). I don't have
-> the hardware, so the failure path hasn't been run.
-> ---
->  drivers/remoteproc/omap_remoteproc.c | 11 +++++++----
->  1 file changed, 7 insertions(+), 4 deletions(-)
->
-
-Applied.
-
-Thanks,
-Mathieu
- 
-> diff --git a/drivers/remoteproc/omap_remoteproc.c b/drivers/remoteproc/omap_remoteproc.c
-> index f52a531877ae..d50f2e993c4e 100644
-> --- a/drivers/remoteproc/omap_remoteproc.c
-> +++ b/drivers/remoteproc/omap_remoteproc.c
-> @@ -418,11 +418,14 @@ static int omap_rproc_enable_timers(struct rproc *rproc, bool configure)
->  		}
->  	}
->  	if (ret) {
-> -		while (i >= 0) {
-> +		while (i--)
->  			omap_rproc_stop_timer(&timers[i]);
-> -			i--;
-> -		}
-> -		goto put_node;
-> +
-> +		if (!configure)
-> +			return ret;
-> +
-> +		i = num_timers;
-> +		goto free_timers;
->  	}
->  	return 0;
+> 
+> (Accidentally bumped into this while working on BPF stuff.)
+> 
+>  drivers/pci/controller/cadence/pci-j721e.c | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/drivers/pci/controller/cadence/pci-j721e.c b/drivers/pci/controller/cadence/pci-j721e.c
+> index 822602836b12..fdae51e368e0 100644
+> --- a/drivers/pci/controller/cadence/pci-j721e.c
+> +++ b/drivers/pci/controller/cadence/pci-j721e.c
+> @@ -334,6 +334,8 @@ static int j721e_pcie_ctrl_init(struct j721e_pcie *pcie)
+>  						"ti,syscon-acspcie-proxy-ctrl");
+>  	if (!syscon)
+>  		return 0;
+> +	if (IS_ERR(syscon))
+> +		return PTR_ERR(syscon);
 >  
-> 
-> 
-> 
-> 
+>  	return j721e_enable_acspcie_refclk(pcie, syscon);
+>  }
