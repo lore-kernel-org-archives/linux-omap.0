@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796070894;
-	b=0g3aXGV3SBAHx7OVTBX6en7jU6E7bdSPjRhSvIhk0ff4h5O7PF/RGE5b+Jr33fJolKSi
-	 istQQGkkwBCG6s0IgDrK0bYg75fvtSCd2Wdx/LqFM1jcSM2K7iGe8nvPBQNBbQthchgN5
-	 W8wmEJzx3J0/XIsraZpVrUWChLyGVMaiTdMhOQ9ja4b9iK3Ls0ZTHZ2KDhPn0mfgqkcY0
-	 pqvHn+XBZ3XJQTdMUpFCJ9duPD0MwTlKKkl80ZocHfxksDxQUT+VQXdN/eh5KLaUXPb9o
-	 EIrtZCNBUreYzUq1w6w47389U0/sPDIreTZu/EaoubiP8zk/zEkzgXOzFlx0mYSNdhA==
+	t=1796070899;
+	b=rAp9tP2Wx9Re8UAXNrRU8JahRDGDOnAbkJumeVl7ggJezXKEaEH3jpCYdbjYPLeds2vF
+	 MNCcIlzTfebZN3/rHmriMHlQ7t7R8KqGVvGTIB/gb6CsxBFWnZK4GGe7wEFOpHkmwHggN
+	 Q0XZDe0a5C+0ud31EYG9lIZn5x7SohWSPcFNS92JybUuS5pdegxFlEd1Kh3KUlsoZUc5Q
+	 1oZeeHXfHTtdFhQ9UF5Cq6f0Ige3fAY7CBWJXNm4tdguTPJ34d5XflzyVcWgPzncPn7GV
+	 gCoBPU67JSzeLh2NzxQFJhZ48moZreWe3y8GT1nOrx2jDC6AGPaKybhPyeByx8VBO1A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796070894;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=ZAwVbk66DtaDtoBZxGbT/v6ygXGYmM6kWH1NOZk/w44=;
-	b=IkW/9iioSKvsM8COeA5GK9LO4okEE6H72h2pkAuNulTHNNvfGdhfMNHfOFW1eA3eOn6v
-	 MSBukwZdzdokTyc+6oL3QLab20jFke9MifPrRTJvFX8grMmGvaqK1uwDDaSEnt3gW2jpU
-	 vC8SIKAel/JHAhO2jmLFxKqgHLmGSo2rouHfUsH6oYQp3wvrVHvsFL+7B0nIFR0mkZrvx
-	 LVVovHRpA1w9qFRScwRBXemV1L7W8gIOfUaKiPQS1NsZnixHcR7fltuDSrdLeei/vEOzv
-	 NcTU4UGMLX5kRUkmvS3vs4i8396F6v9IWBKIrikEgH2GpJAWMzWU70bEMRwmyUmlTbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796070899;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=JTc7U53sG6NN7A8lquxDHkY1ftoq2vpiKPer12LMGyg=;
+	b=sUEi9A6KrKM4uffCip7r9XfgWIuycvsyHPpBc8A5PUOTHs6Y75SqtmriyS+In3y2CYnw
+	 V98KH8ATZsxAxmnfm+BBcMh1xtyQFBUWoBt3+JEqjKXAyks0TaIP4E9HkTPVH5pKIvyeQ
+	 2XNKqADljyosMBOWe1l4M0ajU7iT8P0G4KY2ChMZFfXejLOAyDbWNWUVorfi9ibjtybKO
+	 vlVGqrwMGCJk0HZ56Dk3kx6PAPE0+mWnLkzRmrXPIYR9GDH0oNjZlWS8bFrj9w4NREl0j
+	 092LFtv7wxvIudlyu2ustvWV+WJg2BTQF3hl8fY0n7TWkcPZCExX4VJ4TKsMbRm0AEw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FA5WZBuq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UZMtGDKm;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD850606A31A;
-	Mon, 30 Nov 2026 20:34:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E533606A330;
+	Mon, 30 Nov 2026 20:34:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FA5WZBuq
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UZMtGDKm
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796070894;
-	b=bvfcRE+AaXlLAkaL2IXkwhLsgQCg7twqTFf+qZ31Nen5FmHtcjEPO2kJnDbCigy1gVLo
-	 iiT68UwyjUqIayqOb0biDAkAj6bnPiOjdtm0hePvZUzdozTHqTsJVGALFJIcJHQ+HBEqu
-	 qqajGJ35tKJl6aynFRKFUUlz/eFLv9tobkMHTKmilPx8OdAnVP1yGkasUwN4b45+TGhux
-	 w7r3y0bKMWCrWjhirsrhc1qaYGBUJfBGpX77yoBYzHfNlljuARmBHyIMueRKfcpG4k58c
-	 2uj1JY5jvYInJuA3yWCiQPLSsrGSZqefHzVz36ph7J65HL5CK/JuczP1cMfQQeHWW9g==
+	t=1796070898;
+	b=iYuc0COBkQo08Mk+e3VMjTXw/JeWPUGF+EE0V/OA+WoIQ2Odxh07oFfIXOO2IisI5g45
+	 l8K8Cug5Cs0nprHzVPi885axsCBvBzBKuneDWOBzdWHedgRBfaZ8l/Lodr2UPakCrxbnX
+	 xQWuevNRooXr79/hn8d5n3lpM5rQ1/DwnX23pesZTpkyt577En5Ww6+5Xd1ClB8PB3+n9
+	 xePLpcQxyOvhNdsyHelHiscdYwrktKrY5u8JVlPYdIiOzPde2hhWl16bUKE2wBFR1JRof
+	 D64Ds3WpvFh4mxki4DdepINjAYEzVdjY6L4zijuNPn0c+u3P3sdmhbcCnK77FiuqeGQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796070894;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=ZAwVbk66DtaDtoBZxGbT/v6ygXGYmM6kWH1NOZk/w44=;
-	b=e8Iz7vFnrJD6a0J2mLqfgtdlG2Qu8sux75eL8lcaQQOZqiqcX+EjMiKI+KzLkKt/gxmh
-	 vP4xjAzLqFIgb2GuT2UW+LmsibyESdwQTS6t2fzv98KOsdOnLgI5106YVJ9F8O1D22evv
-	 2qOQKnIiZy52Y1IV3g300axErn6teihRbbK2ldKpKZxyDAx5JV/j6ALkv4/4xRhjieV+W
-	 Z4dFknCh115YioMZJOPV9ckzhw7Vu2gDZHcTzOE89MGGWzerSm0cdUmnwCOHx2c1KvZDV
-	 9Mtd0hHH/5fH/7jWI5vJo/u8y0PBqUkXKwn98pIyeVB9eAZbJwXhKqD8u2homcfoZww==
+	c=relaxed/relaxed; t=1796070898;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=JTc7U53sG6NN7A8lquxDHkY1ftoq2vpiKPer12LMGyg=;
+	b=R+lE5wyJuvcvqbVBK8xIlM9b3ra3I6Pa8ojOZ+DfAP29N5bK8uEvOBb78tHuskc6Rp0d
+	 sza4Duj/BC+khM1O32h9s5lrW1eyAORXPRdeQBupJWtwEgo0JMhn0tphGhATwThSujHI2
+	 FvjF2M6RIIO5WKanXjQ3r2LaVHttKwC+INmekOMfLNXnbUytHAZtvfaErDUBNSz+ndIuo
+	 v4qaMzNx9weJhLoxXfYmRqgULxy82Y7SsEvPbO9vwq9vr0ScRh/42TgwRujAcIG6ouwuJ
+	 U+Sqejr3RYjQ2SH7z+9bqK/nZL9H2TV9IJJ0WSFpMb3zISAiTPg7fLjk/mB6D8s7Yzg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C16BA1F0089A;
-	Mon, 30 Nov 2026 20:34:47 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 20F7D1F0089C;
+	Mon, 30 Nov 2026 20:34:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796070894;
-	bh=ZAwVbk66DtaDtoBZxGbT/v6ygXGYmM6kWH1NOZk/w44=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=FA5WZBuqNhz2JZCDhGsxmcff1v3rrffPqFNrh50beREM36QzvpJy4mOT5iQre946U
-	 bomJIbn/92Tu3sh2NZkl3FiYtnSLa8qIzV/tAouO8GJK7gpNgcm5rLK36mzBZWoHCl
-	 8ba8vNxqRssMx841w3so/nJWIfX+nOXEKcLvPfu169oJcPE3Nu2M7wAwiYZvul7BE3
-	 5NXEJL5+a2s5UY/iyJPN11Uxa54/PA0m1J4j4cDcvTchQfUckTudR3kzGbYMxe5Tz9
-	 JFZPf+mNPEtxxX7q4oQ9KLngue1PWFbgiPDbKHRWLEXYTA86crw+UAcp2EA0kQ5oox
-	 3uLS4ECfQmJ4Q==
+	s=k20260515; t=1796070898;
+	bh=JTc7U53sG6NN7A8lquxDHkY1ftoq2vpiKPer12LMGyg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=UZMtGDKmHb3SE0L/kWvI76kXQMO8OeQOkJgK2QeIraKJf6QwbaG0Wl7Uzd15PUuUr
+	 bc0VY5/j/SuLS3e6RW9n+mcTXRTgrjwcNoaf5FBkFKGCZrtE4dvyX/sTww8Bzes3rH
+	 pUxmNEzN8n+/wBRZehSiLEGV7+Uh/lSHBL13MBaOY4jS7YO3SIDGWDiy5PE6E/h4e4
+	 hFgxlJ3qVJaSMoSx2Dp+rpGKFFHcMMv6DvP5tFdlg1Gl8J5qIZcNPRxWK3rANDqKD9
+	 YYpXpYBQZK6YQVKYK91rozWezVukffLz4EGKrhQEX+lNW0ShXMn38HMezSsWvGXhnv
+	 MPBvPgJKsZz1g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 56C244E9D1;
+	by lkml.kernel.org (Postfix) with ESMTP id AB2784E9D9;
 	Mon, 30 Nov 2026 20:34:47 +0000 (UTC)
 From: Manuel Janocha via B4 Relay <devnull+manuel.janocha.amperfied.com@kernel.org>
-Subject: [PATCH net v2 0/2] net: ethernet: ti: cpsw_ale: fix lost ALE
- entries
-Date: Mon, 30 Nov 2026 20:34:45 +0000
-Message-Id: <20261130-cpsw-ale-lock-v2-0-c7a59d2178bb@amperfied.com>
+Date: Mon, 30 Nov 2026 20:34:47 +0000
+Subject: [PATCH net v2 2/2] net: ethernet: ti: cpsw_ale: verify ALE table
+ reads
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -85,108 +84,129 @@ List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAOXdDWsC/12NwQ6CMBBEf4Xs2RraBBo9+R+Gw7JdZBUoaQE1h
- H8X0JPHN5mZN0PkIBzhnMwQeJIovlvBHBKgGrsbK3Erg0lNrrXJFfXxqbBh1Xh6KKI0c1nJaDG
- FddMHruS1/12h4wGKbxjH8s40bE9brZY4+PDerZPeyz+B/RNMWmmF1lhr3Akz5Au2PYdK2B3Jt
- 1Asy/IBF6+J3cUAAAA=
-X-Change-ID: 20261126-cpsw-ale-lock-cc05d5bea7a0
+Message-Id: <20261130-cpsw-ale-lock-v2-2-c7a59d2178bb@amperfied.com>
+References: <20261130-cpsw-ale-lock-v2-0-c7a59d2178bb@amperfied.com>
+In-Reply-To: <20261130-cpsw-ale-lock-v2-0-c7a59d2178bb@amperfied.com>
 To: Siddharth Vadapalli <s-vadapalli@ti.com>, 
  Roger Quadros <rogerq@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
 Cc: linux-omap@vger.kernel.org, netdev@vger.kernel.org, 
  Kuniyuki Iwashima <kuniyu@google.com>, 
- Manuel Janocha <manuel.janocha@amperfied.com>, stable@vger.kernel.org
+ Manuel Janocha <manuel.janocha@amperfied.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796070886; l=3714;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796070886; l=4054;
  i=manuel.janocha@amperfied.com; s=20261127; h=from:subject:message-id;
- bh=02+etwf5ssEshoYeUPnrZojCi4Xn0zQmTps0zbJ2a7Y=;
- b=XcHUbUw5leQ3U7GCvTKRbu6iUHWjg/z4oTNGHsjyxCda1hO/xGoIYDXFfCv9hydrtA6RhTDHN
- uIq7z6+UlrIAmHI+b/wCQrD9U1DPp2A0VtD3ITvlCNaJexqsHDk4MEv
+ bh=7RW9eWWgCBKAnYltMR2+shV6F9Kok/Ap48Yu2E521FQ=;
+ b=wImxsovYrqtBjVIz0/pt6iEMJP0eP6P08Fv2WfzeB6GcpJUEpY+xyfcsRiyUAON00Kip02QMF
+ DFuR3t0YLo6C0IQFlg/Jqu8XZQgbH0/uGRgNZTMmeWwurfVWK/2e/1J
 X-Developer-Key: i=manuel.janocha@amperfied.com; a=ed25519;
  pk=DEqXiAa78UfHuuvMWJsylc0F41gl8N+i7WtqrDb4xCQ=
 X-Endpoint-Received: by B4 Relay for manuel.janocha@amperfied.com/20261127
  with auth_id=1666
 X-Original-From: Manuel Janocha <manuel.janocha@amperfied.com>
 Reply-To: manuel.janocha@amperfied.com
+Content-Transfer-Encoding: 7bit
 
-On AM62x/AM625 with both CPSW3G ports in dual EMAC mode and VLAN
-interfaces on top, reception of untagged frames on a port can stop. The
-port VLAN entry at ALE index 0 had been overwritten by an IPv6
-multicast entry (33:33:...). Only link down/up recovers the port.
+From: Manuel Janocha <manuel.janocha@amperfied.com>
 
-Two independent causes were found, one patch each:
+On AM62x (CPSW3G) a read of an ALE table entry occasionally returns the
+contents of a different table index, or all zeros, although the access
+sequence is the documented one and is serialized by the ALE lock.
+Reading the data words again does not help, the wrong value is latched;
+writing the index to ALE_TBLCTL again and then reading returns the
+right entry.
 
-1. The ALE table is accessed through an index register and three data
-   registers. The read-modify-write sequences in cpsw_ale.c run
-   concurrently from different contexts, for example ndo_set_rx_mode()
-   of one port against VLAN add/kill on the other, without any lock.
-   Entries get lost or mixed. Patch 1 adds a lock to struct cpsw_ale.
+The TRM states that after a write to ALE_TBLCTL any access to an ALE
+register is stalled until the table operation completes, so software is
+not expected to wait or poll. TI tracks the same symptom for the J7
+CPSW as EXT_EP-12856, unresolved, with the workaround to trigger the
+read twice.
 
-2. Even with the lock held, a table read occasionally returns the
-   content of another index or all zeros. Reading the data words again
-   without rewriting the index stays wrong, rewriting the index and
-   reading again returns the right entry. Either of two consecutive
-   reads can be the bad one. If the VLAN entry reads as free, its
-   index is handed out as a free slot and overwritten. Patch 2 reads
-   every entry twice, rewriting the index each time, and retries until
-   both reads match.
+A wrong read is not harmless: when the entry at the index of the
+untagged VLAN reads as free, cpsw_ale_match_free() hands that index out
+and the next multicast address overwrites the VLAN entry. Untagged
+receive on the port is then dead until the link goes down and up again.
 
-The AM62x TRM (SPRUIV7) says that after a write to ALE_TBLCTL any ALE
-register access is stalled until the table operation completes, so the
-access sequence in the driver is as documented. TI lists a matching
-unresolved issue for the J7 CPSW in its public tracker as EXT_EP-12856
-(workaround: trigger the read twice); AM62x is not listed there.
+In testing, either the first or the second of two consecutive reads was
+the wrong one, so taking the second read is not sufficient. Read every
+entry twice, each time after writing the index, and retry until both
+reads match. After four unsuccessful tries warn (ratelimited) and
+return the last read. Every table read now costs two index writes and
+six data reads instead of one and three, and the loops over the table
+hold the ALE lock correspondingly longer.
 
-Measured on a PHYTEC phyCORE-AM62x (CPSW3G, two ports in dual EMAC
-mode, VLAN sub-interfaces). Stress: multicast joins and leaves on both
-ports plus VLAN add/remove, 120 seconds per run.
+Testing: AM625 board (PHYTEC phyCORE-AM62x, two CPSW ports in dual EMAC
+mode with VLAN interfaces), reproducer as in the previous patch
+(multicast joins and leaves on both ports plus VLAN add and delete,
+120 seconds per run). On the TI vendor kernel 6.18, which has the same
+table access code, the previous patch alone failed in 1 of 29 runs and
+this patch alone, without the lock, failed in the first run with torn
+entries. With both patches 400 runs passed, and the retry corrected
+mismatching reads at index 0 and index 64. On net v7.4-rc3 with both
+patches 60 runs passed.
 
- - net v7.4-rc3, patch 1 only: 2 of 19 runs failed
- - net v7.4-rc3, both patches: 60 runs passed, lockdep enabled, no
-   warnings
- - TI/PHYTEC 6.18 vendor kernel, patch 1 only: 1 of 29 runs failed
- - same kernel, patch 2 only (no lock): failed in the first run, with
-   torn entries
- - same kernel, both patches: 400 runs passed; mismatching reads were
-   caught and corrected by the retry (seen at index 0 and index 64)
- - a 6.6 based kernel without the patches also fails (run 8); it does
-   not have the commit named in patch 1, which points to cause 2
+Tooling: this patch and its changelog were prepared with an AI coding
+assistant (Claude).
 
-Test coverage: both patches together were run-tested on net v7.4-rc3
-and on the 6.18 vendor kernel, which has the same cpsw_ale.c table
-access code. The legacy cpsw, cpsw_new and netcp users of the ALE are
-compile-tested only.
-
+Fixes: db82173f23c5 ("netdev: driver: ethernet: add cpsw address lookup engine support")
 Signed-off-by: Manuel Janocha <manuel.janocha@amperfied.com>
 ---
-Changes in v2:
-- Patch 1: use spin_lock_irqsave() instead of spin_lock_bh(): netcp
-  calls cpsw_ale_add_vlan()/cpsw_ale_del_vlan() with interrupts
-  disabled
-- Patch 1: also lock the read-modify-write in cpsw_ale_control_set()
-- Patch 1: correct the changelog: affected drivers (cpsw/cpsw_new are
-  already serialized by their rx_mode work item), accessors are the
-  _relaxed variants; test results updated
-- New patch 2: verify ALE table reads (hardware read glitch seen with
-  the lock in place)
-- Link to v1: https://patch.msgid.link/20261127-cpsw-ale-lock-v1-1-a72772d9a5ae@amperfied.com
+ drivers/net/ethernet/ti/cpsw_ale.c | 31 ++++++++++++++++++++++++++++---
+ 1 file changed, 28 insertions(+), 3 deletions(-)
 
----
-Manuel Janocha (2):
-      net: ethernet: ti: cpsw_ale: serialize ALE table accesses
-      net: ethernet: ti: cpsw_ale: verify ALE table reads
+diff --git a/drivers/net/ethernet/ti/cpsw_ale.c b/drivers/net/ethernet/ti/cpsw_ale.c
+index 8434803335d5..bef324bc171e 100644
+--- a/drivers/net/ethernet/ti/cpsw_ale.c
++++ b/drivers/net/ethernet/ti/cpsw_ale.c
+@@ -339,17 +339,42 @@ static inline void cpsw_ale_set_addr(u32 *ale_entry, const u8 *addr)
+ 		cpsw_ale_set_field(ale_entry, 40 - 8*i, 8, addr[i]);
+ }
+ 
+-static int cpsw_ale_read(struct cpsw_ale *ale, int idx, u32 *ale_entry)
++/*
++ * A table read occasionally returns the entry of another index or all
++ * zeros. Reading the data words again does not help, but writing the
++ * index again and reading returns the right entry. Either of two
++ * consecutive reads can be the wrong one, so read twice and compare.
++ */
++#define ALE_TABLE_READ_RETRIES	4
++
++static void cpsw_ale_read_entry(struct cpsw_ale *ale, int idx, u32 *ale_entry)
+ {
+ 	int i;
+ 
+-	WARN_ON(idx > ale->params.ale_entries);
+-
+ 	writel_relaxed(idx, ale->params.ale_regs + ALE_TABLE_CONTROL);
+ 
+ 	for (i = 0; i < ALE_ENTRY_WORDS; i++)
+ 		ale_entry[i] = readl_relaxed(ale->params.ale_regs +
+ 					     ALE_TABLE + 4 * i);
++}
++
++static int cpsw_ale_read(struct cpsw_ale *ale, int idx, u32 *ale_entry)
++{
++	u32 prev[ALE_ENTRY_WORDS];
++	int tries;
++
++	WARN_ON(idx > ale->params.ale_entries);
++
++	for (tries = 0; tries < ALE_TABLE_READ_RETRIES; tries++) {
++		cpsw_ale_read_entry(ale, idx, prev);
++		cpsw_ale_read_entry(ale, idx, ale_entry);
++		if (!memcmp(prev, ale_entry, sizeof(prev)))
++			return idx;
++	}
++
++	dev_warn_ratelimited(ale->params.dev,
++			     "ALE table read of entry %d did not stabilize\n",
++			     idx);
+ 
+ 	return idx;
+ }
 
- drivers/net/ethernet/ti/cpsw_ale.c | 117 ++++++++++++++++++++++++++++++++-----
- drivers/net/ethernet/ti/cpsw_ale.h |   2 +
- 2 files changed, 106 insertions(+), 13 deletions(-)
----
-base-commit: ef3e21c61baa74e39a49b75318bd4541562ec43f
-change-id: 20261126-cpsw-ale-lock-cc05d5bea7a0
-
-Best regards,
---  
-Manuel Janocha <manuel.janocha@amperfied.com>
+-- 
+2.34.1
 
 
