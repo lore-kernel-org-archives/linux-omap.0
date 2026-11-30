@@ -1,77 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795989542;
-	b=hWeYoEqUd+VOfbEX2PWA6HG4Gw1gSK+2UtD95QDxpdJyQxSv4f80GBiWXvWfzHQPCbGI
-	 +7PyPb8MwdegEQd7HdoAgRgfK3ASF4ipv2WwzbCa1obZ5BunjLHo3Sr0g7RmvnyN4FQ1R
-	 CPeVwP/Hkj9aF2Ay6PrGdt1YyxAgqpp2LUDkEYyfw1iAXFUDNeqYD686Ci2++RQwW1C/p
-	 2eRTWPfZQ00l/wqCcFvnv+qgSAtrDSs24pPfSeY2x/FH2UCluYwxVmy85Aq+CXjpZx2bA
-	 W0jSjhnipOW9ekFi6el0ur4XHhJWwKF7Pg2oDetG5PolNxao9syfENdEH4U8kU5r3RA==
+	t=1796026113;
+	b=L4yPzFp31XvOR3eR4Oj6kedZMg9RMFoj7De4wp+DquJkuBfBf/H746UaMT9OSxr9/8UP
+	 uXPbpe1igWvFwnrLwTgPgtTFZo6m6XgYmawLojI4D0mxvnMbVoakf5ShE/z6rLgQxRSo5
+	 KZSOa8/OGFdsSLbwtOxB4SdJ3SuEMEHNOaX+b+kLaNKn0XnxmdwDFq5mpogilD+42YMLD
+	 Im7KdVN35/4+4FnD67YrE/iPdPw/kpNRBCfVg1mbOtiNZsFBKhgHjJqcN7tXfU+2Fum58
+	 1VWNC3iWQ/luUXUfbak2rE7r0cnCVOdZkytkqBL+2dEbQvA/tgPwDwl/WFV1SF2sfng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795989542;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=f7Oi2VU29VEOxVu5vVtP0yO9atW8ypM08g5NucaU90g=;
-	b=UTP27I35ziquPV6gkn/gg1A5LXcQZTNRFKj8a6O2eq+AE96hyQ5y0HYhP7i3TLQSvLzB
-	 uMWGxY9xYSnufwEmYCfJDGgHAZIDO43zLQ/ANER7e2rIRQrpjmj0EO3izorPYnj/y2HN6
-	 CZBJkcn9p92j0wPHMY2kbIBwY/en9fZ6VwzPY/ho9A9TpQLaK8tGKrTme2ei23FeYS1bk
-	 R+0Vjfhp1ICWik/1kiqe7mK7U5Gd9vseH8reAjgKRdhsIv+Mm2GZeIel8Nh3NBoH/AWYZ
-	 Ysy3Nbmp6+2zeVti3KpLjGbQbNzZ9FW0bClSAMkDTtpBDI3MkJDvmRsAxb/sFX4uV1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796026113;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=t+jL2kZNi1HBhbdXn2PTg+TJ0FDqMXHdz4SBFPt5KDk=;
+	b=4JNaGH2rb5YDXKZbhZ8z/l1Deb68OtUvcOFYjLYS7JexflTpYLxD57dtcm9BQ7FixiGd
+	 sj2w9cwUwhWh9HxzcTfIqnSUlENOGQ5pyA1Edq2XpS08FV0lz4iszsRQTEk2ypYp4BgYr
+	 FxQ82bkE9z2g8QAHN9Zr+XYyixYa36WtBoNMRYDvM4kHhOYcr+sgWF+JCU7Qw54iI03fQ
+	 2JJjHslhsqGjbB4DzeiRG7HFkiqE+gIzltcFp7lzLXkIZ+aTfCt12tqEPgvxefGMn2M1N
+	 0uYQK2LR+PB4TOzxlx5mzwWLO94obmsj+S0cNMyCyb9FifIMmx9hniPFz4lP71z1zEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=telaak.dev;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.215.179
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="TM/UHuPF";
+	arc=none smtp.remote-ip=91.218.175.148
+Received: from mta0.migadu.com (out-148.mta0.migadu.com [91.218.175.148])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15BC1606A32D
-	for <linux-omap@vger.kernel.org>; Sun, 29 Nov 2026 21:59:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15BC1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cded697ba49so834635a12.1
-        for <linux-omap@vger.kernel.org>; Sun, 29 Nov 2026 13:59:01 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795989541; x=1796594341;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=f7Oi2VU29VEOxVu5vVtP0yO9atW8ypM08g5NucaU90g=;
-        b=Wc5dnkUdImBdI6//BnhQGUC+PuBK3ifvV3iU6aO+qcJvw2SO5Ce9BQE1A3M++q1hdd
-         PwtmQJQVEDe/0LZ24ai7l9gAI102IxYop5BLZ7NgPNpWASPk9nZKX8YCmSU5TCCCC9mE
-         YY8dMRjGcAvRu/6Kel6KyKsFbSuKDJJn1yK6CnWqTR0UA7v+0QWJZmlH928gCx63xNP2
-         1S5NFbnNO8PeiwwNiSBmtkzfX1MUhmQSjnA4lEPR1JLyNGIVNPcPMyyN5bvs3RitLFjM
-         OfI+G7GhYTApzzry3T7xJe5sIx/uomZqvJ6Z+cl1QjXAbNIUZ13vJnwM78/e53nm0P7T
-         b6sQ==
-X-Forwarded-Encrypted: i=1; AL+hErEYiK2/qarAq/iTm9qQf6Qo7AxaMvWahyFxg71ipWeXZPRw+u2uJTrM42+Cjwz/8GQd7xmiOCLtCsN3@vger.kernel.org
-X-Gm-Message-State: APuU4Z/W0jAt/5nxwjw3yi/zTGQATQHpphptIejN/GUEltO6XrGMo69E
-	v0vH0tDXyiXW3PVA3NaiO8mGUrC9hKvGWtB3OttUHTwH/afPzK/VMnwQRjclX13p
-X-Gm-Gg: AZFdTZdXjG5YSlexmBx6a9L0aadzhU/MFh1RYfqKjleSzYYgL0NH40wqWkV1IEl80fp
-	lHdkfK0t5PJ8RGfXV6mY9cP8ak9n08BZJBSkYL99NCPzg+rdiIS/Xx+XOh4RmSVstesmQ63zWHA
-	NVB+G1PYvQxadFSyLZGK+Tj0jvu0yhKSLMYzXAKSe3BKH/i20ySK/8xbb1LSVGDHrbHHywpdRL9
-	w5fdeWd75PxEz8GyoYRxAAkO1TdyNgS9cabgECSfopWpiqQXQYbrQ3cWTMnlZ+sYwZpn5Foyhv6
-	hSStg7yDWibcjk6+kBqy4o/TWNmFYkJrUjh9cA5bpOJ+WDc88bqJAMrZ/ItnNnsuRvDjOeZeBrF
-	A4sGEsF3yCs60rbLr346pk1iwBma5IASLoBtkoH1+ibJGCEh5IeVZcecLRpgWt3qc+aAq50EJd3
-	EUdCCyXAuA6SNAnvjxV8vLqNezrm42M6bfLjHCYmG0gzOdOITnlKZRuz5oK+H8rnw8DBDuJcyQK
-	1L+O7C7LFXPX6k3pGFCugyW/Kj9SgDq82E8dTFzXrm/sAHOnfzfQKr65d8t62KFlTImG1E9cA4s
-	B1J3izwmzAtsm/sB4CJj7C09I7PaSi0b6yTHCtx6jhCf1mYcdWu7qWwXapEkj4fceayHtrbdN2X
-	1h8FwvbZ38yhhEqmMIk1BmBREUuUJ1mdpCVH4erFpVThA
-X-Received: by 2002:a17:90b:4a4f:b0:3ac:8af9:4a6a with SMTP id 98e67ed59e1d1-3b41c93c3b7mr33013993a91.42.1795989541402;
-        Sun, 29 Nov 2026 13:59:01 -0800 (PST)
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com. [74.125.82.181])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d639fdsm52303067a91.10.2026.11.29.13.58.59
-        for <linux-omap@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 13:59:00 -0800 (PST)
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-386ab9ab619so14380856eec.1
-        for <linux-omap@vger.kernel.org>; Sun, 29 Nov 2026 13:58:59 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGPaZ4u9lVcDW9DuSJDQPiCAL+9QXniU7KE2NcvOsATu9UV6A+DhWBQWBfT5Je3XACYjPZZpVjgJHRp@vger.kernel.org
-X-Received: by 2002:a05:7301:391c:b0:384:df31:69fd with SMTP id
- 5a478bee46e88-3856fb6a672mr35426187eec.14.1795989539346; Sun, 29 Nov 2026
- 13:58:59 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62B98606A320
+	for <linux-omap@vger.kernel.org>; Mon, 30 Nov 2026 08:08:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62B98606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TM/UHuPF
+X-Envelope-To: linux-omap@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=4Gf3t7XPlLhXXCXgG64vGJm4P5gOQaLG4kJHCFDALAA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796026110; v=1; x=1796630910;
+ b=TM/UHuPFTvzJHE1uhL7KW653afChvO5kT9+yrBy6O0DYwa+wL2MOY2DgewaGk4b/xCsbJyae
+ xHiBA+oVhD80r6w9qfopqtUDn5USsN4/2BRz2TY3I53WzaA1+3sNm9ciwqixxRoZvABP/DLe3Jd
+ iqI/lWoXjbGGSAFZZuGNyZPM=
+X-Envelope-To: linux-omap@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 5cb544f505593894;
+	Mon, 30 Nov 2026 08:08:30 +0000
+X-Mizu-Trace-ID: 5cb544f505593894
+X-Migadu-Flow: FLOW_OUT
+From: Peng Fan <peng.fan@linux.dev>
+Date: Mon, 30 Nov 2026 16:08:08 +0800
+Subject: [PATCH v2] i2c: Convert to subsys_platform_driver()
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -81,58 +59,354 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261123-omap-mcbsp-tdm-slot-v2-0-3e3aae215952@telaak.dev>
- <20261123-omap-mcbsp-tdm-slot-v2-2-3e3aae215952@telaak.dev> <ca701bc3-7651-4cde-9694-5d48d540e27b@bitmer.com>
-In-Reply-To: <ca701bc3-7651-4cde-9694-5d48d540e27b@bitmer.com>
-From: Joseph Telaak <joseph@telaak.dev>
-Date: Sun, 29 Nov 2026 16:58:48 -0500
-X-Gmail-Original-Message-ID: <CAPY4CJ7X8nnLmQgBN91a05kd6aTZXAxC63pAf2DULemwfGjYrA@mail.gmail.com>
-X-Gm-Features: Aa3M54oviliFwPbzX0s9q7PkushjzBH1u-DJ63XdA-LUkFx6BIsdbKQtMtoDgRQ
-Message-ID: <CAPY4CJ7X8nnLmQgBN91a05kd6aTZXAxC63pAf2DULemwfGjYrA@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] ASoC: ti: omap-mcbsp: Implement set_tdm_slot
-To: Jarkko Nikula <jarkko.nikula@bitmer.com>
-Cc: Sen Wang <sen@ti.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, 
-	linux-omap@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-i2c-subsys-v2-1-54bc7dcd0bee@nxp.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyjHQUlJIzE
+ vPSU3UzU4B8JSMDIzNDQ2MD3UyjZN3i0qTiymJdS0OLJANTo0RTi2RjJaCGgqLUtMwKsGHRsbW
+ 1AABgGgBcAAAA
+X-Change-ID: 20261130-i2c-subsys-918b052a58c3
+To: Codrin Ciubotariu <codrin.ciubotariu@microchip.com>, 
+ Andi Shyti <andi.shyti@kernel.org>, 
+ Nicolas Ferre <nicolas.ferre@microchip.com>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
+ Bartosz Golaszewski <brgl@kernel.org>, Mika Westerberg <westeri@kernel.org>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Oleksij Rempel <o.rempel@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Aaro Koskinen <aaro.koskinen@iki.fi>, 
+ Janusz Krzysztofik <jmkrzyszt@gmail.com>, Tony Lindgren <tony@atomide.com>, 
+ Vignesh R <vigneshr@ti.com>, Andreas Kemnade <andreas@kemnade.info>, 
+ Kevin Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, 
+ Vladimir Zapolskiy <vz@mleia.com>, 
+ Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, 
+ Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+ Linus Walleij <linusw@kernel.org>
+Cc: linux-i2c@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ imx@lists.linux.dev, linux-omap@vger.kernel.org, 
+ linux-samsung-soc@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+ Peng Fan <peng.fan@nxp.com>, 
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+X-Mailer: b4 0.14.3
 
-Hi Jarkko,
+From: Peng Fan <peng.fan@nxp.com>
 
-On 11/29/26 3:04 PM, Jarkko Nikula wrote:
->> + /* Rate and sysclk the slots were configured for */
->> + unsigned int slot_rate;
->> + unsigned int slot_sysclk;
-> Is there need for slot_sysclk tracking if omap_mcbsp_dai_set_dai_sysclk()
-> would reject changed frequency whenever mcbsp->configured? Now it checks
-> the mcbsp->active case.
+Replace the open-coded subsys_initcall()/module_exit() platform driver
+registration with subsys_platform_driver().
 
-Good point. I added it because set_dai_sysclk() only refuses a change
-while McBSP is running, so the sysclk could still change between the two
-directions' hw_params(). Refusing it while configured covers that, so v3
-will return -EBUSY there and drop slot_sysclk.
+No functional change.
 
->> +static unsigned int omap_mcbsp_slot_sysclk(struct omap_mcbsp *mcbsp)
->> +{
->> + if (mcbsp->sysclk_fclk && mcbsp->in_freq != clk_get_rate(mcbsp->fclk))
->> + return 0;
->> +
->> + return mcbsp->in_freq;
->> +}
-> What is the case when mcbsp->in_freq != clk_get_rate(mcbsp->fclk)? Does
-> it mean below omap_mcbsp_dai_set_dai_sysclk() is called with incorrect
-> FCLK frequency what SoC is not using? Maybe mcbsp->in_freq !=
-> clk_get_rate(mcbsp->fclk) can be validated already there and return
-> with -EINVAL?
+Reviewed-by: Krzysztof Kozlowski <krzk@kernel.org>
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Reviewed-by: Vladimir Zapolskiy <vz@mleia.com> # I2C PNX
+Signed-off-by: Peng Fan <peng.fan@nxp.com>
+---
+Changes in v2:
+- Collects R-b
+- Drop empty line, add back some comments, move subsys_platform_driver
+  above "MODULE_X" macros for some drivers. (Wolfram Sang)
+- Link to v1: https://lore.kernel.org/all/20261104113316.1634141-1-peng.fan@oss.nxp.com/
+---
+ drivers/i2c/busses/i2c-at91-core.c          | 14 +-------------
+ drivers/i2c/busses/i2c-davinci.c            | 13 +------------
+ drivers/i2c/busses/i2c-designware-platdrv.c | 13 +------------
+ drivers/i2c/busses/i2c-imx.c                | 13 +------------
+ drivers/i2c/busses/i2c-mxs.c                | 13 +------------
+ drivers/i2c/busses/i2c-omap.c               | 14 +-------------
+ drivers/i2c/busses/i2c-pnx.c                | 16 ++--------------
+ drivers/i2c/busses/i2c-pxa.c                | 14 +-------------
+ drivers/i2c/busses/i2c-s3c2410.c            | 13 +------------
+ drivers/i2c/busses/i2c-sh_mobile.c          | 13 +------------
+ drivers/i2c/busses/i2c-versatile.c          | 14 +-------------
+ 11 files changed, 12 insertions(+), 138 deletions(-)
 
-Yes, that's the case: simple-card's mclk-fs calls set_sysclk(cpu, 0,
-rate * mclk-fs) in hw_params, and clk_id 0 is
-OMAP_MCBSP_SYSCLK_CLKS_FCLK. McBSP has no MCLK output, so that value is
-wrong for it.
+diff --git a/drivers/i2c/busses/i2c-at91-core.c b/drivers/i2c/busses/i2c-at91-core.c
+index 2a515a2e4ef5..0846321a9912 100644
+--- a/drivers/i2c/busses/i2c-at91-core.c
++++ b/drivers/i2c/busses/i2c-at91-core.c
+@@ -340,19 +340,7 @@ static struct platform_driver at91_twi_driver = {
+ 		.pm	= pm_ptr(&at91_twi_pm),
+ 	},
+ };
+-
+-static int __init at91_twi_init(void)
+-{
+-	return platform_driver_register(&at91_twi_driver);
+-}
+-
+-static void __exit at91_twi_exit(void)
+-{
+-	platform_driver_unregister(&at91_twi_driver);
+-}
+-
+-subsys_initcall(at91_twi_init);
+-module_exit(at91_twi_exit);
++subsys_platform_driver(at91_twi_driver);
+ 
+ MODULE_AUTHOR("Nikolaus Voss <n.voss@weinmann.de>");
+ MODULE_DESCRIPTION("I2C (TWI) driver for Atmel AT91");
+diff --git a/drivers/i2c/busses/i2c-davinci.c b/drivers/i2c/busses/i2c-davinci.c
+index 34f5f99dfd62..b49f3fddbddb 100644
+--- a/drivers/i2c/busses/i2c-davinci.c
++++ b/drivers/i2c/busses/i2c-davinci.c
+@@ -896,19 +896,8 @@ static struct platform_driver davinci_i2c_driver = {
+ 		.of_match_table = davinci_i2c_of_match,
+ 	},
+ };
+-
+ /* I2C may be needed to bring up other drivers */
+-static int __init davinci_i2c_init_driver(void)
+-{
+-	return platform_driver_register(&davinci_i2c_driver);
+-}
+-subsys_initcall(davinci_i2c_init_driver);
+-
+-static void __exit davinci_i2c_exit_driver(void)
+-{
+-	platform_driver_unregister(&davinci_i2c_driver);
+-}
+-module_exit(davinci_i2c_exit_driver);
++subsys_platform_driver(davinci_i2c_driver);
+ 
+ MODULE_AUTHOR("Texas Instruments India");
+ MODULE_DESCRIPTION("TI DaVinci I2C bus adapter");
+diff --git a/drivers/i2c/busses/i2c-designware-platdrv.c b/drivers/i2c/busses/i2c-designware-platdrv.c
+index 13dd7c50486a..ea83b0b329b1 100644
+--- a/drivers/i2c/busses/i2c-designware-platdrv.c
++++ b/drivers/i2c/busses/i2c-designware-platdrv.c
+@@ -315,18 +315,7 @@ static struct platform_driver dw_i2c_driver = {
+ 	},
+ 	.id_table = dw_i2c_platform_ids,
+ };
+-
+-static int __init dw_i2c_init_driver(void)
+-{
+-	return platform_driver_register(&dw_i2c_driver);
+-}
+-subsys_initcall(dw_i2c_init_driver);
+-
+-static void __exit dw_i2c_exit_driver(void)
+-{
+-	platform_driver_unregister(&dw_i2c_driver);
+-}
+-module_exit(dw_i2c_exit_driver);
++subsys_platform_driver(dw_i2c_driver);
+ 
+ MODULE_AUTHOR("Baruch Siach <baruch@tkos.co.il>");
+ MODULE_DESCRIPTION("Synopsys DesignWare I2C bus adapter");
+diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
+index 89f2b764bbc4..14885a3ab924 100644
+--- a/drivers/i2c/busses/i2c-imx.c
++++ b/drivers/i2c/busses/i2c-imx.c
+@@ -2126,18 +2126,7 @@ static struct platform_driver i2c_imx_driver = {
+ 	},
+ 	.id_table = imx_i2c_devtype,
+ };
+-
+-static int __init i2c_adap_imx_init(void)
+-{
+-	return platform_driver_register(&i2c_imx_driver);
+-}
+-subsys_initcall(i2c_adap_imx_init);
+-
+-static void __exit i2c_adap_imx_exit(void)
+-{
+-	platform_driver_unregister(&i2c_imx_driver);
+-}
+-module_exit(i2c_adap_imx_exit);
++subsys_platform_driver(i2c_imx_driver);
+ 
+ MODULE_LICENSE("GPL");
+ MODULE_AUTHOR("Darius Augulis");
+diff --git a/drivers/i2c/busses/i2c-mxs.c b/drivers/i2c/busses/i2c-mxs.c
+index 0e634c23919b..7a4c2d0e29a0 100644
+--- a/drivers/i2c/busses/i2c-mxs.c
++++ b/drivers/i2c/busses/i2c-mxs.c
+@@ -888,18 +888,7 @@ static struct platform_driver mxs_i2c_driver = {
+ 	.probe = mxs_i2c_probe,
+ 	.remove = mxs_i2c_remove,
+ };
+-
+-static int __init mxs_i2c_init(void)
+-{
+-	return platform_driver_register(&mxs_i2c_driver);
+-}
+-subsys_initcall(mxs_i2c_init);
+-
+-static void __exit mxs_i2c_exit(void)
+-{
+-	platform_driver_unregister(&mxs_i2c_driver);
+-}
+-module_exit(mxs_i2c_exit);
++subsys_platform_driver(mxs_i2c_driver);
+ 
+ MODULE_AUTHOR("Marek Vasut <marex@denx.de>");
+ MODULE_AUTHOR("Wolfram Sang <kernel@pengutronix.de>");
+diff --git a/drivers/i2c/busses/i2c-omap.c b/drivers/i2c/busses/i2c-omap.c
+index 6a577db3cb64..5a1e43f47e71 100644
+--- a/drivers/i2c/busses/i2c-omap.c
++++ b/drivers/i2c/busses/i2c-omap.c
+@@ -1608,20 +1608,8 @@ static struct platform_driver omap_i2c_driver = {
+ 		.of_match_table = of_match_ptr(omap_i2c_of_match),
+ 	},
+ };
+-
+ /* I2C may be needed to bring up other drivers */
+-static int __init
+-omap_i2c_init_driver(void)
+-{
+-	return platform_driver_register(&omap_i2c_driver);
+-}
+-subsys_initcall(omap_i2c_init_driver);
+-
+-static void __exit omap_i2c_exit_driver(void)
+-{
+-	platform_driver_unregister(&omap_i2c_driver);
+-}
+-module_exit(omap_i2c_exit_driver);
++subsys_platform_driver(omap_i2c_driver);
+ 
+ MODULE_AUTHOR("MontaVista Software, Inc. (and others)");
+ MODULE_DESCRIPTION("TI OMAP I2C bus adapter");
+diff --git a/drivers/i2c/busses/i2c-pnx.c b/drivers/i2c/busses/i2c-pnx.c
+index 9df76f4b15b7..1222fdfd4d76 100644
+--- a/drivers/i2c/busses/i2c-pnx.c
++++ b/drivers/i2c/busses/i2c-pnx.c
+@@ -734,23 +734,11 @@ static struct platform_driver i2c_pnx_driver = {
+ 	.probe = i2c_pnx_probe,
+ 	.remove = i2c_pnx_remove,
+ };
+-
+-static int __init i2c_adap_pnx_init(void)
+-{
+-	return platform_driver_register(&i2c_pnx_driver);
+-}
+-
+-static void __exit i2c_adap_pnx_exit(void)
+-{
+-	platform_driver_unregister(&i2c_pnx_driver);
+-}
++/* We need to make sure I2C is initialized before USB */
++subsys_platform_driver(i2c_pnx_driver);
+ 
+ MODULE_AUTHOR("Vitaly Wool");
+ MODULE_AUTHOR("Dennis Kovalev <source@mvista.com>");
+ MODULE_DESCRIPTION("I2C driver for Philips IP3204-based I2C busses");
+ MODULE_LICENSE("GPL");
+ MODULE_ALIAS("platform:pnx-i2c");
+-
+-/* We need to make sure I2C is initialized before USB */
+-subsys_initcall(i2c_adap_pnx_init);
+-module_exit(i2c_adap_pnx_exit);
+diff --git a/drivers/i2c/busses/i2c-pxa.c b/drivers/i2c/busses/i2c-pxa.c
+index bbc5a6141b0b..c981532fb127 100644
+--- a/drivers/i2c/busses/i2c-pxa.c
++++ b/drivers/i2c/busses/i2c-pxa.c
+@@ -1606,19 +1606,7 @@ static struct platform_driver i2c_pxa_driver = {
+ 	},
+ 	.id_table	= i2c_pxa_id_table,
+ };
+-
+-static int __init i2c_adap_pxa_init(void)
+-{
+-	return platform_driver_register(&i2c_pxa_driver);
+-}
+-
+-static void __exit i2c_adap_pxa_exit(void)
+-{
+-	platform_driver_unregister(&i2c_pxa_driver);
+-}
++subsys_platform_driver(i2c_pxa_driver);
+ 
+ MODULE_DESCRIPTION("Intel PXA2XX I2C adapter");
+ MODULE_LICENSE("GPL");
+-
+-subsys_initcall(i2c_adap_pxa_init);
+-module_exit(i2c_adap_pxa_exit);
+diff --git a/drivers/i2c/busses/i2c-s3c2410.c b/drivers/i2c/busses/i2c-s3c2410.c
+index 35583d7f34a7..e38b654ade3d 100644
+--- a/drivers/i2c/busses/i2c-s3c2410.c
++++ b/drivers/i2c/busses/i2c-s3c2410.c
+@@ -1188,18 +1188,7 @@ static struct platform_driver s3c24xx_i2c_driver = {
+ 		.of_match_table = of_match_ptr(s3c24xx_i2c_match),
+ 	},
+ };
+-
+-static int __init i2c_adap_s3c_init(void)
+-{
+-	return platform_driver_register(&s3c24xx_i2c_driver);
+-}
+-subsys_initcall(i2c_adap_s3c_init);
+-
+-static void __exit i2c_adap_s3c_exit(void)
+-{
+-	platform_driver_unregister(&s3c24xx_i2c_driver);
+-}
+-module_exit(i2c_adap_s3c_exit);
++subsys_platform_driver(s3c24xx_i2c_driver);
+ 
+ MODULE_DESCRIPTION("S3C24XX I2C Bus driver");
+ MODULE_AUTHOR("Ben Dooks <ben@simtec.co.uk>");
+diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-sh_mobile.c
+index 1aefa1bb54ce..0a9964c76d05 100644
+--- a/drivers/i2c/busses/i2c-sh_mobile.c
++++ b/drivers/i2c/busses/i2c-sh_mobile.c
+@@ -986,18 +986,7 @@ static struct platform_driver sh_mobile_i2c_driver = {
+ 	.probe		= sh_mobile_i2c_probe,
+ 	.remove		= sh_mobile_i2c_remove,
+ };
+-
+-static int __init sh_mobile_i2c_adap_init(void)
+-{
+-	return platform_driver_register(&sh_mobile_i2c_driver);
+-}
+-subsys_initcall(sh_mobile_i2c_adap_init);
+-
+-static void __exit sh_mobile_i2c_adap_exit(void)
+-{
+-	platform_driver_unregister(&sh_mobile_i2c_driver);
+-}
+-module_exit(sh_mobile_i2c_adap_exit);
++subsys_platform_driver(sh_mobile_i2c_driver);
+ 
+ MODULE_DESCRIPTION("SuperH Mobile I2C Bus Controller driver");
+ MODULE_AUTHOR("Magnus Damm");
+diff --git a/drivers/i2c/busses/i2c-versatile.c b/drivers/i2c/busses/i2c-versatile.c
+index ad2fc895bb8d..7c482de2e609 100644
+--- a/drivers/i2c/busses/i2c-versatile.c
++++ b/drivers/i2c/busses/i2c-versatile.c
+@@ -115,19 +115,7 @@ static struct platform_driver i2c_versatile_driver = {
+ 		.of_match_table = i2c_versatile_match,
+ 	},
+ };
+-
+-static int __init i2c_versatile_init(void)
+-{
+-	return platform_driver_register(&i2c_versatile_driver);
+-}
+-
+-static void __exit i2c_versatile_exit(void)
+-{
+-	platform_driver_unregister(&i2c_versatile_driver);
+-}
+-
+-subsys_initcall(i2c_versatile_init);
+-module_exit(i2c_versatile_exit);
++subsys_platform_driver(i2c_versatile_driver);
+ 
+ MODULE_DESCRIPTION("ARM Versatile I2C bus driver");
+ MODULE_LICENSE("GPL");
 
-v3 will check it in set_dai_sysclk() and drop sysclk_fclk, along with
-omap_mcbsp_slot_sysclk(). I'll refuse it only when slots are set: as
-clock consumer McBSP ignores the sysclk, and a board using mclk-fs for
-its codec would otherwise start failing hw_params.
+---
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+change-id: 20261130-i2c-subsys-918b052a58c3
 
-Thanks for the review,
-Joseph
+Best regards,
+-- 
+Peng Fan <peng.fan@nxp.com>
+
