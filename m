@@ -1,100 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796070857;
-	b=mwllsKnzmd9KnYX2gDOqOG4sGnNknXAsG+TFipfVX60iiEMV1rvVeeLTf0U/h3hgkHmc
-	 6Vre0bbg/cGaeOykxGz9f9pKILgpjUbS0OdO3ExZCaj4/rN3w3VsqImjJwztPezjDkAce
-	 eunGdWpDaERxcBywSIzQ6rjzRcAjDeqA4qywUezVZ8/iMY6WDhn+f3yBiSu4Udb6zrh+n
-	 uzZn8fs/hiZ1zPGOBQh3XPiEWPHnOTRjHUMUjVuN2W0XMMztmpRyH6ePWj3bkD8juxOz3
-	 s7Hd/SpM3nzE9DNDPL0ggKGQZqevCyZ2bt83yS6MlTK6yzjYGGMvsCSd5WT85FdDEJw==
+	t=1796070894;
+	b=0g3aXGV3SBAHx7OVTBX6en7jU6E7bdSPjRhSvIhk0ff4h5O7PF/RGE5b+Jr33fJolKSi
+	 istQQGkkwBCG6s0IgDrK0bYg75fvtSCd2Wdx/LqFM1jcSM2K7iGe8nvPBQNBbQthchgN5
+	 W8wmEJzx3J0/XIsraZpVrUWChLyGVMaiTdMhOQ9ja4b9iK3Ls0ZTHZ2KDhPn0mfgqkcY0
+	 pqvHn+XBZ3XJQTdMUpFCJ9duPD0MwTlKKkl80ZocHfxksDxQUT+VQXdN/eh5KLaUXPb9o
+	 EIrtZCNBUreYzUq1w6w47389U0/sPDIreTZu/EaoubiP8zk/zEkzgXOzFlx0mYSNdhA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796070857;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Npdb+awPj/E7wopvo/A2y7wvWzGDpA479SeOyg+yUeU=;
-	b=NvCiVLJVFzYOXhOORW4Z0a0xfiVDYyoC1kdjob8F72YL3oUq72TRNBJdX/gDygTpDFj+
-	 ivpCQ9Iha9XFOnyq6qULy7a//6KHuA9g68SQB6O7tu71GoaKWZX+0nFRtcf9HaOOyW+rS
-	 ZGSQJRJsFztitqort5j/PJcCCA4DwvNnD+25lXb2uRD9F2hK4hKzTFFLM5Nss3a3Mdtsh
-	 VffweApczTeF9sf76I0fAdt3PHRVFvtqSd534XmTlbWU8mjJqvbI5YuKGS9sjanj52Crb
-	 a0i2CUYK2vj8FwlTo5MWeIBkn0CxMxb/STDICysqbjNHIEJGtehHCR1LPeFTtDmz1sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796070894;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=ZAwVbk66DtaDtoBZxGbT/v6ygXGYmM6kWH1NOZk/w44=;
+	b=IkW/9iioSKvsM8COeA5GK9LO4okEE6H72h2pkAuNulTHNNvfGdhfMNHfOFW1eA3eOn6v
+	 MSBukwZdzdokTyc+6oL3QLab20jFke9MifPrRTJvFX8grMmGvaqK1uwDDaSEnt3gW2jpU
+	 vC8SIKAel/JHAhO2jmLFxKqgHLmGSo2rouHfUsH6oYQp3wvrVHvsFL+7B0nIFR0mkZrvx
+	 LVVovHRpA1w9qFRScwRBXemV1L7W8gIOfUaKiPQS1NsZnixHcR7fltuDSrdLeei/vEOzv
+	 NcTU4UGMLX5kRUkmvS3vs4i8396F6v9IWBKIrikEgH2GpJAWMzWU70bEMRwmyUmlTbg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VHqx4m9+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
-Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FA5WZBuq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD850606A31A;
+	Mon, 30 Nov 2026 20:34:54 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FA5WZBuq
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796070894;
+	b=bvfcRE+AaXlLAkaL2IXkwhLsgQCg7twqTFf+qZ31Nen5FmHtcjEPO2kJnDbCigy1gVLo
+	 iiT68UwyjUqIayqOb0biDAkAj6bnPiOjdtm0hePvZUzdozTHqTsJVGALFJIcJHQ+HBEqu
+	 qqajGJ35tKJl6aynFRKFUUlz/eFLv9tobkMHTKmilPx8OdAnVP1yGkasUwN4b45+TGhux
+	 w7r3y0bKMWCrWjhirsrhc1qaYGBUJfBGpX77yoBYzHfNlljuARmBHyIMueRKfcpG4k58c
+	 2uj1JY5jvYInJuA3yWCiQPLSsrGSZqefHzVz36ph7J65HL5CK/JuczP1cMfQQeHWW9g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796070894;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=ZAwVbk66DtaDtoBZxGbT/v6ygXGYmM6kWH1NOZk/w44=;
+	b=e8Iz7vFnrJD6a0J2mLqfgtdlG2Qu8sux75eL8lcaQQOZqiqcX+EjMiKI+KzLkKt/gxmh
+	 vP4xjAzLqFIgb2GuT2UW+LmsibyESdwQTS6t2fzv98KOsdOnLgI5106YVJ9F8O1D22evv
+	 2qOQKnIiZy52Y1IV3g300axErn6teihRbbK2ldKpKZxyDAx5JV/j6ALkv4/4xRhjieV+W
+	 Z4dFknCh115YioMZJOPV9ckzhw7Vu2gDZHcTzOE89MGGWzerSm0cdUmnwCOHx2c1KvZDV
+	 9Mtd0hHH/5fH/7jWI5vJo/u8y0PBqUkXKwn98pIyeVB9eAZbJwXhKqD8u2homcfoZww==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8B49606A320
-	for <linux-omap@vger.kernel.org>; Mon, 30 Nov 2026 20:34:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8B49606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VHqx4m9+
-Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-67c0bd676eeso7613045d50.3
-        for <linux-omap@vger.kernel.org>; Mon, 30 Nov 2026 12:34:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796070856; cv=none;
-        d=google.com; s=arc-20260327;
-        b=OnhWBOY/ikg/r342CLlir3RcGNC1dc2E95fHg8wTMPJov10zEysIDlgI65a6y2WPmd
-         5q63q652IL7jWtL0koHtQhlIG/lbMV5oJx1OMmf8fh5sPUXCkHCvLoFSOGOuV7lBWKEj
-         JegbthcqjdIUrrsfdVmjTKxqkXDYwhxT2ODD/Fzvog/JcpTU8BcCiEcOYoeruWnHePLa
-         xcP3RbsLgQMzu8n6wX0sYatyvIcO8rpUzrsUUh43uouC3BeJPUBKafyikBzinUEz66Xb
-         wv5KKjBEqsTJWMW0NdoxMv/WuxG5vcoOL8T9lnH1ohdSQxzMldULU/p98Ur3iNGajMvB
-         4uvA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Npdb+awPj/E7wopvo/A2y7wvWzGDpA479SeOyg+yUeU=;
-        fh=xqwdm+4bEDS9Gsb3JlEYljLRsoruRO7wsB69fDKx9cY=;
-        b=mtCq6DNF4k9m0UwBu2JHiTAtye4FwxlopEuKOxKLPxACN4i7iiYnAzC/xDL+wAX72+
-         fReVIVUUZa43mlKWisbs2m59bA4GKxqg4QyyXxogAmfnFNYAHd5eUqHG7LYwLLb2Q/fY
-         3RR1f69UUCfvVKrsfgvfJtxrlKLadAER3CJOjmUp0/U5mOoXB5OKFWQaK581wPkJs5DW
-         VKtEuNHfP++5ZnY94buTW/eiei8nXP+PZYeqGpdN0h4HDJg6z6JB9YvVNW8me1ZSQkmO
-         lgLL7s3EWS+7J9FDZwmepua8FMRf52gGv0Tex45QBEg823M00ZHYI6aaHXUyO+EPc9YN
-         4meQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796070856; x=1796675656; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Npdb+awPj/E7wopvo/A2y7wvWzGDpA479SeOyg+yUeU=;
-        b=VHqx4m9+mu63L/gNFhJ3XqykZ84rdjH9nJR8npwSz7MbnanxU553mtZYQl/xkXYFld
-         kF5h/z3YAUtjQP9Q/H2vRU6c/Gb62vaXEzAv6F0U6GY8qxffYDxRY3py1Z2xhUYCAYsC
-         eEwd7cTJkT7iYQUjX8SNSg5PjuvCwRtYxQNMp/NthqqpRcuPbaozr7vxYHWD7DbWqSis
-         rigieELGRruzviJMuumPDkPcmMO7jqNUuqLFV74u9W/i73IBSQFKNZk3o6gvK38oje9/
-         i0gHg8SFQMDZl6ri0yXPa5y+31TKzNir9IsaKppM2Ysky+ADuoWUAj9oFVgHpu2pgixx
-         AZXQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796070856; x=1796675656;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Npdb+awPj/E7wopvo/A2y7wvWzGDpA479SeOyg+yUeU=;
-        b=mPJQHIlwdrip9UwYzDcT31CdqIxcpyKhVVpB0w5QzFl5LBUWzknl+BU5BuL97kJKTc
-         Wgkd2SJL/CxYCg35UMVFquAvsw7EsadmZJH05UvDi37b+FAeVGRB9xreVEv8UJKKvEub
-         iX+9T22MCkaff56dvpaOAu/xul+4L02a8DDWzG09Xii3G+s9rdY2h7sPIwiVo9CKI8sp
-         fVCaoW/QKaz3f1769vrCg0xjDDr2YLXAs0d7pGYrZ5j0BB7l1WPuksh42UxOKMnKhsuS
-         ijsRBKkWBHubt63AAoVnWF8lAhLPtSkgmfLkh786auv8q3wWmniVSdE0oqFpLhUKs7jC
-         YtWg==
-X-Forwarded-Encrypted: i=1; AL+hErFQMkkNSyrtBHsfYnqqXTH9NxRIJGWKPzo+ddhb4XCuQUsP1iVniQL8+SuMqrCQNyfpMwdUx7qu690q@vger.kernel.org
-X-Gm-Message-State: APuU4Z/5qkVQ9EJVTHk5TkYrjktbXoeKe0/zjGAqKAkwAZ0iMnEbNrWV
-	QkBm/SPhUusAIpHPyCObSQdgr9NlV8BYiLPUd3iQkf+JJS9SRuu2W4ZxBKDNR+FhuZjrg3x6Cmj
-	0ETekhGFvurN9m/4mYnWWi0KT3l4mrUk=
-X-Gm-Gg: AZFdTZd/EuLUrRkJVr9Os8BvOre35yuc7/AugblZsE8L/y0g6qABr2gat5wP8pYwYad
-	fGbMCo2YHRATgdtDwuU0qlgyn1vYyrxfkEtGbk8fucf6fD7YM4Fc8Fwe9Vhtq223tYXO3YNvTDL
-	GYSqtcmq7c+Mv/WeoZV85hdofH4gsVjoxOlPjnUqToVQ22IwLv8k6x5FZ82cI+rlPIoFk/LTVoU
-	2axOi28YgbYmp5fo1VMC61XoH3BE7X9JRAbNZ+AjdIdxUcq9j9f50TLDcXMp5l+Za5NXAy5aMYv
-	pI5QeaQ5jM97LYjrHcpXh0oM8fueyNzaJRDbg0cKPLiMU0viEbLPoZHTgNLx+wAWYQY8b0kL0T1
-	zoj+cbh7PIx7FJPsw7hxMAF/Gm8UlXktgQE+G5lwUNUSGuQvMKu+q5HYKI+XrxUp7GDw=
-X-Received: by 2002:a05:690e:4511:20b0:671:26c4:3ac6 with SMTP id
- 956f58d0204a3-67df43fbb7fmr10043610d50.37.1796070855473; Mon, 30 Nov 2026
- 12:34:15 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id C16BA1F0089A;
+	Mon, 30 Nov 2026 20:34:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796070894;
+	bh=ZAwVbk66DtaDtoBZxGbT/v6ygXGYmM6kWH1NOZk/w44=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=FA5WZBuqNhz2JZCDhGsxmcff1v3rrffPqFNrh50beREM36QzvpJy4mOT5iQre946U
+	 bomJIbn/92Tu3sh2NZkl3FiYtnSLa8qIzV/tAouO8GJK7gpNgcm5rLK36mzBZWoHCl
+	 8ba8vNxqRssMx841w3so/nJWIfX+nOXEKcLvPfu169oJcPE3Nu2M7wAwiYZvul7BE3
+	 5NXEJL5+a2s5UY/iyJPN11Uxa54/PA0m1J4j4cDcvTchQfUckTudR3kzGbYMxe5Tz9
+	 JFZPf+mNPEtxxX7q4oQ9KLngue1PWFbgiPDbKHRWLEXYTA86crw+UAcp2EA0kQ5oox
+	 3uLS4ECfQmJ4Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 56C244E9D1;
+	Mon, 30 Nov 2026 20:34:47 +0000 (UTC)
+From: Manuel Janocha via B4 Relay <devnull+manuel.janocha.amperfied.com@kernel.org>
+Subject: [PATCH net v2 0/2] net: ethernet: ti: cpsw_ale: fix lost ALE
+ entries
+Date: Mon, 30 Nov 2026 20:34:45 +0000
+Message-Id: <20261130-cpsw-ale-lock-v2-0-c7a59d2178bb@amperfied.com>
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -104,94 +84,109 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127101915.1348807-1-a.s.protopopov@gmail.com> <20261130195911.GA249424@bhelgaas>
-In-Reply-To: <20261130195911.GA249424@bhelgaas>
-From: Anton Protopopov <a.s.protopopov@gmail.com>
-Date: Mon, 30 Nov 2026 21:34:00 +0100
-X-Gm-Features: Aa3M54oRN6C0kjcWE1hHFLcYho2QDWANRvgyKxHbUdUEY51_KpbVLyyjtURDuAY
-Message-ID: <CAGn_itz0tqcGeSwLE_4QnH1WcgPwXACzjucSG774j9p+tpZ0mA@mail.gmail.com>
-Subject: Re: [PATCH] PCI: j721e: Properly check the error of a syscon lookup
-To: Bjorn Helgaas <helgaas@kernel.org>
-Cc: Vignesh Raghavendra <vigneshr@ti.com>, Siddharth Vadapalli <s-vadapalli@ti.com>, 
-	Manivannan Sadhasivam <mani@kernel.org>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
-	Rob Herring <robh@kernel.org>, Aksh Garg <a-garg7@ti.com>, linux-pci@vger.kernel.org, 
-	linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, Simon Glass <sjg@chromium.org>, 
-	Ye Zhang <ye.zhang@rock-chips.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAOXdDWsC/12NwQ6CMBBEf4Xs2RraBBo9+R+Gw7JdZBUoaQE1h
+ H8X0JPHN5mZN0PkIBzhnMwQeJIovlvBHBKgGrsbK3Erg0lNrrXJFfXxqbBh1Xh6KKI0c1nJaDG
+ FddMHruS1/12h4wGKbxjH8s40bE9brZY4+PDerZPeyz+B/RNMWmmF1lhr3Akz5Au2PYdK2B3Jt
+ 1Asy/IBF6+J3cUAAAA=
+X-Change-ID: 20261126-cpsw-ale-lock-cc05d5bea7a0
+To: Siddharth Vadapalli <s-vadapalli@ti.com>, 
+ Roger Quadros <rogerq@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: linux-omap@vger.kernel.org, netdev@vger.kernel.org, 
+ Kuniyuki Iwashima <kuniyu@google.com>, 
+ Manuel Janocha <manuel.janocha@amperfied.com>, stable@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796070886; l=3714;
+ i=manuel.janocha@amperfied.com; s=20261127; h=from:subject:message-id;
+ bh=02+etwf5ssEshoYeUPnrZojCi4Xn0zQmTps0zbJ2a7Y=;
+ b=XcHUbUw5leQ3U7GCvTKRbu6iUHWjg/z4oTNGHsjyxCda1hO/xGoIYDXFfCv9hydrtA6RhTDHN
+ uIq7z6+UlrIAmHI+b/wCQrD9U1DPp2A0VtD3ITvlCNaJexqsHDk4MEv
+X-Developer-Key: i=manuel.janocha@amperfied.com; a=ed25519;
+ pk=DEqXiAa78UfHuuvMWJsylc0F41gl8N+i7WtqrDb4xCQ=
+X-Endpoint-Received: by B4 Relay for manuel.janocha@amperfied.com/20261127
+ with auth_id=1666
+X-Original-From: Manuel Janocha <manuel.janocha@amperfied.com>
+Reply-To: manuel.janocha@amperfied.com
 
-On Mon, Nov 30, 2026 at 8:59=E2=80=AFPM Bjorn Helgaas <helgaas@kernel.org> =
-wrote:
->
-> [+cc Simon, Ye for possible similar problems in pinctrl-rockchip.c]
->
-> On Fri, Nov 27, 2026 at 10:19:13AM +0000, Anton Protopopov wrote:
-> > The syscon_regmap_lookup_by_phandle_optional() function returns NULL
-> > only when the property is missing (-ENODEV). On other errors it returns
-> > an error pointer. The j721e_pcie_ctrl_init() function checks only for
-> > NULL and passes an error pointer to j721e_enable_acspcie_refclk(),
-> > which uses it as a regmap. Propagate the error instead.
->
-> "Properly" in the subject is a noise word that takes up space without
-> adding much value.
+On AM62x/AM625 with both CPSW3G ports in dual EMAC mode and VLAN
+interfaces on top, reception of untagged frames on a port can stop. The
+port VLAN entry at ALE index 0 had been overwritten by an IPv6
+multicast entry (33:33:...). Only link down/up recovers the port.
 
-Yes, thanks, not needed.
+Two independent causes were found, one patch each:
 
-> IIUC this avoids issues like a kernel oops when using an error pointer
-> (-EINVAL, etc) as a regmap pointer.
+1. The ALE table is accessed through an index register and three data
+   registers. The read-modify-write sequences in cpsw_ale.c run
+   concurrently from different contexts, for example ndo_set_rx_mode()
+   of one port against VLAN add/kill on the other, without any lock.
+   Entries get lost or mixed. Patch 1 adds a lock to struct cpsw_ale.
 
-I will add this to the commit description.
+2. Even with the lock held, a table read occasionally returns the
+   content of another index or all zeros. Reading the data words again
+   without rewriting the index stays wrong, rewriting the index and
+   reading again returns the right entry. Either of two consecutive
+   reads can be the bad one. If the VLAN entry reads as free, its
+   index is handed out as a free slot and overwritten. Patch 2 reads
+   every entry twice, rewriting the index each time, and retries until
+   both reads match.
 
-> There are only five callers of syscon_regmap_lookup_by_phandle_optional()
-> in the tree.  wpcm_fiu_probe() looks right
+The AM62x TRM (SPRUIV7) says that after a write to ALE_TBLCTL any ALE
+register access is stalled until the table operation completes, so the
+access sequence in the driver is as documented. TI lists a matching
+unresolved issue for the J7 CPSW in its public tracker as EXT_EP-12856
+(workaround: trigger the read twice); AM62x is not listed there.
 
-Actually, I think it also stores an error and later dereferences it in
-similar way. Probably should be something like
+Measured on a PHYTEC phyCORE-AM62x (CPSW3G, two ports in dual EMAC
+mode, VLAN sub-interfaces). Stress: multicast joins and leaves on both
+ports plus VLAN add/remove, 120 seconds per run.
 
-fiu->shm_regmap =3D
-syscon_regmap_lookup_by_phandle_optional(dev->of_node, "nuvoton,shm");
-+          if (IS_ERR(fiu->shm_regmap))
-+                  return dev_err_probe(dev, PTR_ERR(fiu->shm_regmap),
-+                                       "Failed to look up the SHM syscon\n=
-");
+ - net v7.4-rc3, patch 1 only: 2 of 19 runs failed
+ - net v7.4-rc3, both patches: 60 runs passed, lockdep enabled, no
+   warnings
+ - TI/PHYTEC 6.18 vendor kernel, patch 1 only: 1 of 29 runs failed
+ - same kernel, patch 2 only (no lock): failed in the first run, with
+   torn entries
+ - same kernel, both patches: 400 runs passed; mismatching reads were
+   caught and corrected by the retry (seen at index 0 and index 64)
+ - a 6.6 based kernel without the patches also fails (run 8); it does
+   not have the commit named in patch 1, which points to cause 2
 
-> and you're fixing this one.
->
-> The other three are in drivers/pinctrl/pinctrl-rockchip.c, which looks
-> kind of suspicious, or at least too complicated to verify at a glance.
+Test coverage: both patches together were run-tested on net v7.4-rc3
+and on the 6.18 vendor kernel, which has the same cpsw_ale.c table
+access code. The legacy cpsw, cpsw_new and netcp users of the ALE are
+compile-tested only.
 
-Yes, 2 of 3 look buggy. Should I send fixes for all of them?
+Signed-off-by: Manuel Janocha <manuel.janocha@amperfied.com>
+---
+Changes in v2:
+- Patch 1: use spin_lock_irqsave() instead of spin_lock_bh(): netcp
+  calls cpsw_ale_add_vlan()/cpsw_ale_del_vlan() with interrupts
+  disabled
+- Patch 1: also lock the read-modify-write in cpsw_ale_control_set()
+- Patch 1: correct the changelog: affected drivers (cpsw/cpsw_new are
+  already serialized by their rx_mode work item), accessors are the
+  _relaxed variants; test results updated
+- New patch 2: verify ALE table reads (hardware read glitch seen with
+  the lock in place)
+- Link to v1: https://patch.msgid.link/20261127-cpsw-ale-lock-v1-1-a72772d9a5ae@amperfied.com
 
-> These were added by:
->
->   63113d4fce6c ("pinctrl: rockchip: Add RV1106 pinctrl support")
->   dbd2317d7b9f ("pinctrl: rockchip: Add rk3506 pinctrl support")
->
-> > Fixes: 82c4be4168e2 ("PCI: j721e: Enable ACSPCIE Refclk if "ti,syscon-a=
-cspcie-proxy-ctrl" exists")
-> > Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
-> > ---
-> >
-> > (Accidentally bumped into this while working on BPF stuff.)
-> >
-> >  drivers/pci/controller/cadence/pci-j721e.c | 2 ++
-> >  1 file changed, 2 insertions(+)
-> >
-> > diff --git a/drivers/pci/controller/cadence/pci-j721e.c b/drivers/pci/c=
-ontroller/cadence/pci-j721e.c
-> > index 822602836b12..fdae51e368e0 100644
-> > --- a/drivers/pci/controller/cadence/pci-j721e.c
-> > +++ b/drivers/pci/controller/cadence/pci-j721e.c
-> > @@ -334,6 +334,8 @@ static int j721e_pcie_ctrl_init(struct j721e_pcie *=
-pcie)
-> >                                               "ti,syscon-acspcie-proxy-=
-ctrl");
-> >       if (!syscon)
-> >               return 0;
-> > +     if (IS_ERR(syscon))
-> > +             return PTR_ERR(syscon);
-> >
-> >       return j721e_enable_acspcie_refclk(pcie, syscon);
-> >  }
+---
+Manuel Janocha (2):
+      net: ethernet: ti: cpsw_ale: serialize ALE table accesses
+      net: ethernet: ti: cpsw_ale: verify ALE table reads
+
+ drivers/net/ethernet/ti/cpsw_ale.c | 117 ++++++++++++++++++++++++++++++++-----
+ drivers/net/ethernet/ti/cpsw_ale.h |   2 +
+ 2 files changed, 106 insertions(+), 13 deletions(-)
+---
+base-commit: ef3e21c61baa74e39a49b75318bd4541562ec43f
+change-id: 20261126-cpsw-ale-lock-cc05d5bea7a0
+
+Best regards,
+--  
+Manuel Janocha <manuel.janocha@amperfied.com>
+
+
