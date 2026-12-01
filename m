@@ -1,77 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796164439;
-	b=mVskEOvowDPqS/wnnab9s9wMshZw3/0TP+D+unewFOBiJ7F2gfJYCQ/r9dwUuaTZC0+L
-	 MA9HPDYbhdJ4riEZQxSsgl0GTLTy99shehBScTozOUT2VRVUdo6/S4y3X6CJ9feZ/35PR
-	 qOdH2uZsU6GKuh3rS3u5pFTjh42gZ4IiLo76+UoLiYRIQRWDlUaclyCYPX8430KVnvak6
-	 f3QyClMmu7TPGBA+NacY7MFCw24yBHsGKIJDQxfAHdRsj3dd8NAMkKAX3vCCO+6WfBm/i
-	 NEfw3rITYOehzUS9pApoNxQa+zgZj3RT6H/zCeox+tVB+g0PVooHm09ppd3x133uQtQ==
+	t=1796165079;
+	b=IBbLGBDplN4zJQMxgHDayEVSD/e//Wwx7zxfmAvmEkGwB8ECX6kGoRBOHwb32HLKP/dY
+	 +RC/pX49tBLnl2tptZk67VUjkAZGH6y2ApCYXy+v+/H2SnPL3XEYsJrLYsgK4BdPkQYlu
+	 Ls999cwfslSUeB6w3O+/qpq+ut+ObSXLUgvO4Z4Bimb6SgfW4JQWMPCqeNALwgthnzJ80
+	 eMQOr9VFo8u7ya+fHB9LKLG+AepOQpSQbrNdedR+MMDnzjmZRtN9ywbo8Ybbjy2g3dCtE
+	 1CCxeFYtTOEgeZcGH1+M/FO91dDooZtL6/iVeGm6njr+GQCOjSoNP1zIA8CjdstxrEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796164439;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=FqmEN0VZlMMf4QrdGrgfGYnIomg6lfH9KR9BopXN9sE=;
-	b=1b4/w8PCYUlIMXE/fs1Rtv9FubmDDSar0mFLU4SOAYhPZmKTyRrLxDGp+eG2gxv/GT3m
-	 UTI1oLW2bsLtT+Pe2DlnirWLa67PmIpuFLeH3Q8lHK1iVQi309S4k3qw6lxtL6HReaf1s
-	 mDk8kfMtgA7qg/J5I7vhKuWW28BLPgtFxIUyutQn8UfbxI3DrAJBN56MfaARXxzfz5fCS
-	 oXu8CyLZGADxKWk8hZYybMJq4cELfK3ULBIelmnOiUwu3qfdUfnZyLnFTggHZGixzm+BP
-	 2VJejDBS83QWvryFo6i5G4IOa1Ut9bUc+30OD61TIwM1Sbl2wNd/hfDhgRiyLQ1A0hQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796165079;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=rXMOIRkvLF1p+9S48GOnpsmZw5zePAAtPERKjzz+37o=;
+	b=myUMwCjipdVOPy1ZYixB982s4VjkDIfouZ4yDQTdg65faB97LjlumbUR3NMfizK2Yb74
+	 pFNaIW/I99D2dHuzDtl3Oq7NJqUiKzwfZKko+fRZbKTEnLBN7cumHx7kwOHQfUAbtagnQ
+	 GNmeMQyXqT4doDSDLB0FL87S8UZozz2JcmyMg1laG8un6fWhC+RhST0zIZ1bV4hWRcypr
+	 gAbYKj5l/i/0R1bwUn7yewZ07P069Oynm2e9VpER4V+gAHKm6VAI0ukfIJqNjQGiqmXsw
+	 AKDYqa46L34p7X5kz9axUXwUuGrzwBzrw2RbrUhWrH8t+/Udcl6LyDy3LENpwqAzKQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=telaak.dev;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=BdKDPhVl;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 215AE606A323
-	for <linux-omap@vger.kernel.org>; Tue,  1 Dec 2026 22:33:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 215AE606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f11330e550so27128425ad.0
-        for <linux-omap@vger.kernel.org>; Tue, 01 Dec 2026 14:33:58 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796164438; x=1796769238;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=FqmEN0VZlMMf4QrdGrgfGYnIomg6lfH9KR9BopXN9sE=;
-        b=xWxXU+DBPsz/J4ybQosvIQQaWYw1l0TxiGYd+hZGuash+d3ehiAG6Gz9tyMahqsgeG
-         i/zeOKxzEad8qoBCl4z7Y/MHTA88FmlzLVo2MVcHFTJF2gjQNqc85T5GkEyPwsAMTJ9/
-         L533jBHKpSgQN9QyXOvhiLiYEiVvi1wx5RoFhG2+keT4DA4JASFI3xHuJp9+QXYoR/ts
-         obiHOIlV6BKIvkjYZZuEP3DadF1sYv7qbXH+5KwIyKZ67amEWgBhZOBeunaKIHSeCosy
-         mKAI5kpjmJrKaHCLzU/oqusSbYAet4PYi/bEV6uLLP/HrmlZKmLi07oI68o93ImpY1qJ
-         uTQg==
-X-Forwarded-Encrypted: i=1; AL+hErFWqGreY6/5T3w93KXKhg51nI5I3/GirxZzQ2d1EyotO0y2USU5nUzVHgU8KldEGzdoUhRXlo3B9i3t@vger.kernel.org
-X-Gm-Message-State: APuU4Z/DEO/hn6G+7FozK8tKXN1kKZMUffd7GLX0HFyAHg56I+ltQ4WW
-	klPuiH2Qq5Z45DPOwp0LDGjt6fxgmvX4C2Z3zDnf0BY4u3z9xjdyRntMsTznU3aU
-X-Gm-Gg: AZFdTZfzx/KdaPHP0lYoV/biMrmQREUfOsu0XFDtKkJdHb39+oEylW0X6dgpNti2un8
-	HDU+dh417xZDE8y77syvrKoVS34DqwesZqZaJQv42o72W+SuJjzENqaRSXvDIvN5oXdau9cCA7b
-	fsVuLAg8J0u03C3Sbtf2t8NAazGY4wqqY5IMoNgrcowBGU5jd7J/UrFDpBc7adP4vVaTiXjy3rq
-	K+STvlSjVsjIkw103YqJOWnUo/hiY3JJrsyos12jbz4vssQjbl7cDo6dXqZDflbaoaFgkaM3d+t
-	t13fa3nlRyN8THsTWTkBcJZS51nMzj9e2r7Y+ahq97epogTm0k3pmqBOtHWt1UgDkR5dRd7M/zJ
-	KwUiZ2Hgy+GTB4Pp82ATTGXKFLmbMUv+kkTIqOksnMglLBLaNkHpUleOrETVponRXlhUVO35C2R
-	9akQdGXro2tjCeEJoVKkKnqRLht0+JJ7NDMsiHH8vtdP9i/+ir1LbjEEXcc7eBMqtDdU8yz4d0o
-	gnwEpL/HV334JteBbEFOchZWS/b+UlQ7g+O4rKPrJkcYVSH1jsq48eq3NIEImVtk+laFNbh0PFQ
-	W3KY5XBbPIgGd8aWlKgBtHC543M8LcH59maxJs+IkqshWNtFOZ0h+W7Ltt6rfqGBM57bmfH7Rox
-	Ed6gHlNJB3ehgchVgrHN90o6gipBahs+NqXRxFq9PetQ=
-X-Received: by 2002:a17:903:1746:b0:2ef:f074:c90 with SMTP id d9443c01a7336-2f03f1c24ebmr397911985ad.44.1796164438287;
-        Tue, 01 Dec 2026 14:33:58 -0800 (PST)
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com. [74.125.82.171])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f15beedb08sm23658885ad.51.2026.12.01.14.33.57
-        for <linux-omap@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 14:33:57 -0800 (PST)
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-3866a784546so17207635eec.0
-        for <linux-omap@vger.kernel.org>; Tue, 01 Dec 2026 14:33:57 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH/Wz+0Y2myB6KD5MWtRNYAXyo7IsvpmiQu60eMZZoF/TR9fSQELSN1AaDXVme7wrpLfwNWzLGmNZwc@vger.kernel.org
-X-Received: by 2002:a05:7300:ce11:b0:385:4608:5679 with SMTP id
- 5a478bee46e88-3857141ad51mr39594745eec.40.1796164436883; Tue, 01 Dec 2026
- 14:33:56 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4FAD606A322
+	for <linux-omap@vger.kernel.org>; Tue,  1 Dec 2026 22:44:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4FAD606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=BdKDPhVl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=rXMO
+	IRkvLF1p+9S48GOnpsmZw5zePAAtPERKjzz+37o=; b=BdKDPhVlWJur9BabN3dK
+	tZjL1FxjWq9F3Mz83R04qBbZCfu6rvM+lLe4sldvLCpxgeJjFKH3fLbcIZklfHly
+	rubZw6u5GgANhNtXGpSGgLP2k1blIWcnPE3oC/Az+9fIVS63whk0TXTBZgQmnEF7
+	ggOgGpktkWO9f4vWmVTEzA1yCC9FEYyiwWSeil9U4CV36bafyherLeilwjdzUe21
+	NpG2vfj6KxCZSCXj+/YccZAkae4g1yRMQJzvLau1L3aVE6xjO/F1xVLSZ1PydTob
+	hHw6rzH3YqXqCYAwworbOu7dLTdsxYI2tqcwTjIFdtpnfHVz3F0v1h0/yrNdAq+4
+	5g==
+Received: (qmail 481736 invoked from network); 1 Dec 2026 23:44:31 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 1 Dec 2026 23:44:31 +0100
+X-UD-Smtp-Session: l3s3148p1@RX8CRZphuK0ujnuD
+Date: Tue, 1 Dec 2026 23:44:30 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Peng Fan <peng.fan@linux.dev>
+Cc: Codrin Ciubotariu <codrin.ciubotariu@microchip.com>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Mika Westerberg <westeri@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
+	Tony Lindgren <tony@atomide.com>, Vignesh R <vigneshr@ti.com>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Roger Quadros <rogerq@kernel.org>,
+	Vladimir Zapolskiy <vz@mleia.com>,
+	Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Linus Walleij <linusw@kernel.org>, linux-i2c@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev,
+	linux-omap@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org, Peng Fan <peng.fan@nxp.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: Re: [PATCH v2] i2c: Convert to subsys_platform_driver()
+Message-ID: <aw9NztSKBUzQPvvW@shikoro>
+References: <20261130-i2c-subsys-v2-1-54bc7dcd0bee@nxp.com>
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -81,40 +89,24 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130-omap-mcbsp-tdm-slot-v3-0-f2ab4752fb03@telaak.dev>
- <20261130-omap-mcbsp-tdm-slot-v3-2-f2ab4752fb03@telaak.dev> <abcd4b07-d108-4c9f-ac63-42a5d2b4a544@bitmer.com>
-In-Reply-To: <abcd4b07-d108-4c9f-ac63-42a5d2b4a544@bitmer.com>
-From: Joseph Telaak <joseph@telaak.dev>
-Date: Tue, 1 Dec 2026 17:33:45 -0500
-X-Gmail-Original-Message-ID: <CAPY4CJ5X9eMj-BwVW52VQRkCY8-KgfVk+mKF03YHC2AHUdUEaw@mail.gmail.com>
-X-Gm-Features: Aa3M54o5M8Vg1TovGF5dR42R-VsSMgQ6IUFQQ6JYjxk5ffmqloACNR1sob8wMI4
-Message-ID: <CAPY4CJ5X9eMj-BwVW52VQRkCY8-KgfVk+mKF03YHC2AHUdUEaw@mail.gmail.com>
-Subject: Re: [PATCH v3 2/2] ASoC: ti: omap-mcbsp: Implement set_tdm_slot
-To: Jarkko Nikula <jarkko.nikula@bitmer.com>
-Cc: Sen Wang <sen@ti.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, 
-	linux-omap@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-i2c-subsys-v2-1-54bc7dcd0bee@nxp.com>
 
-Hi Jarkko,
+On Mon, Nov 30, 2026 at 04:08:08PM +0800, Peng Fan wrote:
+> From: Peng Fan <peng.fan@nxp.com>
+> 
+> Replace the open-coded subsys_initcall()/module_exit() platform driver
+> registration with subsys_platform_driver().
+> 
+> No functional change.
+> 
+> Reviewed-by: Krzysztof Kozlowski <krzk@kernel.org>
+> Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> Reviewed-by: Vladimir Zapolskiy <vz@mleia.com> # I2C PNX
+> Signed-off-by: Peng Fan <peng.fan@nxp.com>
 
-On 12/1/26, Jarkko Nikula wrote:
-> I think more cleaner would be to store clk_id in
-> omap_mcbsp_dai_set_dai_sysclk() as omap1 is already validated there and
-> no need to check these register bits here.
+Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 
-OK, in v4 I will store clk_id and check the fclk rate only for
-OMAP_MCBSP_SYSCLK_CLKS_FCLK, which drops the OMAP1 test too.
+Applied to my for-andi branch, thanks!
 
-> Is CLKXM | CLKRM test needed? Those should be set when the mcbsp->fmt
-> has SND_SOC_DAIFMT_BP_FP?
-
-set_dai_fmt() sets them, but set_dai_sysclk() with
-OMAP_MCBSP_SYSCLK_CLKX_EXT or OMAP_MCBSP_SYSCLK_CLKR_EXT clears CLKXM or
-CLKRM again to take the reference clock in on that pin. That direction's
-bit clock is then the pin's clock rather than the divided SRG output, so
-the slots can't size its frame. With clk_id stored, v4 will check for
-those two IDs instead of the bits.
-
-Thanks,
-Joseph
