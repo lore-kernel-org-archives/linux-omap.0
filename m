@@ -1,100 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796124311;
-	b=b0m/XJ2qelTSUdXCGHACvlQ6bEKZeXDug2nbpAVbSzZDrEtTkMZjogK4hk2vAxSXbbr7
-	 DX7mgwTDryB3CCtlx1boRqhcjYcL39DFVZubP0AyqpkMdyocn2uKaNI9HxZmZxQIGS90X
-	 BEup/bx+qRQSL4cXkjNd13TQnzF0aVDaz6EdftWgQ0zWpeXABq4G5NpS0J0l+fXPcGZ3A
-	 rYAql+sis2fnxmgQ3UhUt3LZhCbmRp0PeiY/617pHPY0J4i+x5GW0nbZRrFGg9AXZRLQ2
-	 al/tKIJtKeBlXih6BHDAuOxwo6kb6jwNs1EK4KSXZ9ixUil4u0SaE7NjOQlQHwoV+ig==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124311;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=INmvP/zcfJmj5hsLZ/0Rwk+18fvRRlTNGyJAbGMavCs=;
-	b=tNLWLPE7o1sxM0ymOUTI56zNe6A+VHcbZ+jEFIsNuUi+hwJ8BntNKqVXWW+xrbyTKTRO
-	 lyh74JaZJHHqlO9ViY3sWB/zrArXjTH1Qi/RcqEf3oFaGI7tdZTMjInZUFmouyY3GuJe2
-	 YXHJu5P/f3BgaqP4UVApH1vG3wucsLx5zPNkXFRbNihR3nKnCrp4YXXuCulptVsIbREbK
-	 fgPG3zv1a0TAJIQ0p+vhzPdSNFj8wTufCnxqGDNyLTDBhpcGDeBBGTFDEek3+gsU/BHE8
-	 JLIsZDGXK4zx9EFoRzspL6aaKsRRlBuaIE1Q/htZjNCWdCfhB+4iHUbF2Tk9tf2c71w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NWyj50Ls;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
-Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.247
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796134995;
+	b=EtMg07V467wfknHkqsut3ncyEyJW+T+VskUx/4AmjOf4iTnMG8ByEBSR8Jj7hjcitp2k
+	 VZ/hTr6uI9RAlhmRKisBckPNr5GF+rnorkmqLoENb0ItQ6DfbjWn5MSISs4KA3YoiLRgb
+	 /oo3kt3oNLzT45DImDbu5f0mPvSzdEre7WvUF9bk80WRws8nx9xwbXfKtnfdVPwKnrPV/
+	 B+N0libUzafD1JHK9ySqaEhCU8FvPoCjo/g2GpvhzSI8lUO6XCvsVx0IQ4TXU11jZXUuU
+	 SBZi4Kf4Yh+Pnk2tgmsqBmeFw9zzoSi5OOsM7Ks4k7cqddZVLbZSqJffoADHaWv5+pw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134995;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-USESPAMBG:From:To:Cc:Subject:Date:
+	 X-OQ-MSGID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=9f+a97VU+e0dWjet20Z6Odwc+OhpeRc+ESLLsnQm4dQ=;
+	b=h+Y+vVkGOvPZxHqipe8H0AqSnwDfxxscLxWMKkQI8550RkVBM0E3FzM6i3ZnwtW8t3Fb
+	 jpbVwBE2JE5xPEs44Q9rlDYvkeueSchF4tf9wEP+xUIVQQnL15S4rFf19KIUUl49+M89U
+	 R+M81Eq8AH4lFBiep3aLg5C743hFtEaxt8qUU4wXq1h52uKe4ewVDYW6O9DEzDy2RjciW
+	 QeNXrdwsX2MS+59Wmf2OdV3ctN2i+Q1rpGzm0DMhVEzSkszYODtTUGRN25xdi+ECDlXfJ
+	 ++sz6Mc7dfvDtjMR59ify4S48PIvGfKp9A6JomITZ5FTTbylJuE7GEoIOxbnKTNJsoA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=hVPU5JUa;
+	arc=none smtp.remote-ip=203.205.221.247
+Received: from out203-205-221-247.mail.qq.com (out203-205-221-247.mail.qq.com [203.205.221.247])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9291E606A320
-	for <linux-omap@vger.kernel.org>; Tue,  1 Dec 2026 11:25:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9291E606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18B3D606A33B;
+	Tue,  1 Dec 2026 14:23:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18B3D606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NWyj50Ls
-Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-67583c777abso12250613d50.1
-        for <linux-omap@vger.kernel.org>; Tue, 01 Dec 2026 03:25:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796124310; cv=none;
-        d=google.com; s=arc-20260327;
-        b=qbT0VOkKYkwsINOdECMWWqcBQrjnb6AyJiKkO42kLXbEZcQFuDBJnB6pYhs4v9RylP
-         1DAL8MX4lu4tmbGvSh3+0iO+y0AkjnoVKeUVfQi2H8VhD9Fq0vphHjM6BO9Vr2DMGsnO
-         Jo7yA8r10y3RWDPbULkJB/OEUY1rRqq9GdnNX+yd2VIIek5g7sauhnhlfKrujszwgGr+
-         jW/9VwCIKuyA5ZZT3PfkC9o2h7LL2k/LnYv76ZBffyoNS55jWexHZBuTRXovKLh0KKMd
-         GjgJQB7xCnb9qp4x/mwx7/4jZVcV2Y7oM5/Pt8SNJChifWVIzTTOYCRcv4zQePPyGbmj
-         XO5Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=INmvP/zcfJmj5hsLZ/0Rwk+18fvRRlTNGyJAbGMavCs=;
-        fh=7Csgq4hotOrcTX/N9L9mzGiCw4Op7Tg3pn1ObZ5lc8w=;
-        b=eIlIFJ+jgYPpYd6DQZ1OyGmnU/MRxg0DkwHHzPE6PnhxWx9WvfTE86e4LSMGz8m/IM
-         HK+NalROyViUZGH34CArneo464qlgP753Ro8H8Vn4MDH6C7pOPWK4WsmwRaeMLQTx8oq
-         nJYEhlfNnRd36uEJSni3XEDhY8XBHBYfZ9FYocNO9BPIGeOdvcdlb077BAtz0RZAnTWI
-         Kai9c1aTEnbWuVHMj64ybSvKqt1c02Lo2IKICxN6+0rqWDDJJ4kB9eQll+6o3FwBuMBS
-         I+4v2VX9H7v1nXoyGofSIXSbpX7O31gi1IOUANR271uQSp2/oXEiqiAhxl+JCfTl2vhX
-         5Dgg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796124310; x=1796729110; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=INmvP/zcfJmj5hsLZ/0Rwk+18fvRRlTNGyJAbGMavCs=;
-        b=NWyj50LspuDosWdz/ye18nzcGR6TKqV0NlOTZ4zvPCFuv2btzUizPgGcy0oTIPsWHm
-         t1MMOhK8bu5++61Y/3W9v7bv0/WfkBrBOhxQMJPgudGGJCjlrfkyH+zABl9cxMTsCdNZ
-         p34oGmwuJiKvN3vmv5ydaoah7ZWcfJl08GmpxWaS4qLjID4HD417/8vJfJcP55+PFh0U
-         WG2UAsDVolqzTgZw8CJ/yl6KmjdyWnsVmMTc4Z3ML1hdbVB0eqa8E/eS5AqPzwr37Zch
-         yNaIl9dUqAK7zSasqPZZuQgI6LIaEyzJyU9z1s7OvU5igfGdCgLylT5V9YMOZoCLlxN8
-         bC8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796124310; x=1796729110;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=INmvP/zcfJmj5hsLZ/0Rwk+18fvRRlTNGyJAbGMavCs=;
-        b=TyooN1IO03VKVyxewW9pN0l8Gp98h0RZ1ATr6zvlH7FIjfxYSp4NNBUYahtXvbIsOx
-         kLwnFQNx4cg4suy4iudGKjqUtjY8ue74tOl8s9eY8kRfep+VRS6gOdTtYN4lClNDiypR
-         hdNjf8+7R4dlHEeIfd8u2GJmcKuxHLAv1NqDfC+a+rBI8GBEh4PDKhP7hIjhZyaSjjE6
-         AThVc9Q13HTCicNNNg8U0I7XVuwwHi7tpL3OaiC7YGO7YY6XE9eQysWyTfF12ZgnaB77
-         yXtqkuckJHJVfDAqtR2KEmrg1GZet9PGmpuP6mceibLDkwi5P+PsRxmnk8u5UhPmqznM
-         P63Q==
-X-Forwarded-Encrypted: i=1; AL+hErGYEU9BpjFyK+0o3VE4fQm2Aiu7XPD2Xg1PzebxwFQ2cxL5HMD8sKjFotcl/fIm6pRjSSxk4pXx43uT@vger.kernel.org
-X-Gm-Message-State: APuU4Z/lTiOid0VHuTD0hRE9UcHVhANafLX9lgboBhVFZ3041V3pWwZZ
-	vTuMoJSfOPWC4H1DLaKvYqj+Z1D0TMY87hLPN7VKtyi/3hK9daJhpumhpqw8LrniFqRWvjmsUwH
-	tR5A8HSzuCqIzdcK665U6BrurfAB+/B8=
-X-Gm-Gg: AZFdTZcQVzoxjXrnnHqZZPp0tVCYVuF7ic4uoDhcuPq6gpox7iguuQHeosARBOZVaMP
-	r2Oe18fq79d5W45aXLKUv83lWRZDFZAhSMLrtONK5yTA+RzhwrVtmd4FM01r/scJ38uwq1mGzzR
-	AwVdDMQb5CMLH3Xa9o9h9xJMEBD7NM3qAwN6HYqua9uW8oJ9Wez1Hv6rphzjtEWAtB8wfAckRYM
-	y6rApTeHJt38MufHy94pVWIFet+3bbUMRst3jc7pQV4OQwyI4sVR5vYGndUIjDDiYuSVIejcw0j
-	8bjWcMiCrSsVQvCGyPykshNjoNkyzVNCZzneI9hwYewhyaXX8lKe4QsOOCD3X300EZucEx28A/0
-	P2DkMu3ZuloWEdsJaXlEAJBz0JPPQl9PlvpN3YvSNycqRgnRlV345XcMDk3aI5rK9ot7F
-X-Received: by 2002:a05:690e:d86:b0:67d:a565:a57f with SMTP id
- 956f58d0204a3-67dec2bc8b0mr14227070d50.6.1796124309668; Tue, 01 Dec 2026
- 03:25:09 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=hVPU5JUa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796134984; bh=9f+a97VU+e0dWjet20Z6Odwc+OhpeRc+ESLLsnQm4dQ=;
+	h=From:To:Cc:Subject:Date;
+	b=hVPU5JUa8Ls2ocby95T0ShKDM0AXnlRRsOx/csRPuYUYKwa4r/+ovASBYIdsWi2hP
+	 KG4cVgwTXcBYudl+XOq+6s0bkyyqlEZBgSImc5qO1p5Meba7y2cW8ChO9bC+GRZMpR
+	 dloFTzfDBDym7AXoah/TZc6Y+K4sks6o0jDe0df0=
+Received: from LAPTOP-A8STVENV ([117.147.100.214])
+	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
+	id 5C137697; Tue, 01 Dec 2026 22:23:01 +0800
+X-QQ-mid: xmsmtpt1796134981t4c5s9z8b
+Message-ID: <tencent_1757DD1E485ECDDE2BF777AD450553E8AB0A@qq.com>
+X-QQ-XMAILINFO: NxKoLLhE22aT9qC6WtrsKcnGVRpEqz6DMFDjxpybQI9NA3VoXiZi7aoKXehzuW
+	 /Z/PpW0fXE0aI+G2YbuJni3aG/atT3zaJmBB0YfohS3A979YR8UnSaEyeJMO9MuIFuzbsE7Fpmwk
+	 w01xGOhmneoq8tPBpLn9pDteRVYALNqSlRVIt28X8Mc/oVIdUOxK8bbIK79/EaLJK+tWy5YGc9qx
+	 QQXqpyFJDtobBRLt6o7QJiBTev8AUk8lseXzVsv7NYBc0Mz7SCaHnUmBmuNaRW7unoylJyM5DMxG
+	 zVMXxoomoJMLqQImx8f+eUYYxwcsyO3x7SOtRKiJjg1+yINsyjWem8ru9ffgIPCRHRl05GrxowAD
+	 p3GVxJL3OWCBu8It0vuwHuZMXAc5NHS5KlKPeuQK4ZsLf8V6C5AWspuKC05AeQpNtde6AZfcfOZC
+	 8jmoEKmqb/99Zgu1N2IKa8A9B1vTkyVXiI0VkJZW8BiC22Gy22XQeQGSiQYqKSCB7sZPGzrZ1rdH
+	 RgcvFe2IY4SO5vkbTQLuG7eOsJBC9bB9mXmyyZVjK3z1fs6VVV54zEzNwdKgnwxAz507I6Ghmo3J
+	 vPj0NV7FAnyJtt8Z0wkGXx6ku09jmouglhAx5HjngiV3nuPO4XofZ2rmxpFf7y/S5xGCuqn3Zn80
+	 wm5CY3xTdrjQYqSPApCss3V/fIdZrD7YV6OxX/3iX0n7uc6O5BwW4QxSq1Q12QTz4xxvIpRRm+oo
+	 RNu6U3bCVWQmFPMT07aGoiGw+8A5RlTzckeFLBMd0f1d0Z/N430QOQjMLoZVXZ9lZeUaXvOCyTOR
+	 CvkIO7SuCKXBsQ3GhWux2Hv4bESAsAmOusNSC7Oe2adqPm68az+BbIva1Ob7r+0JNHHACiba1942
+	 taiEOYXTxtwZeYa/jWgXhZ16M2mqKvU7FXaQ8y28xRSL3+ERn6uNllSFbOtfR1nDuot8qmMOXWN4
+	 V9dq4XS6epQ6eL2HZe4ChrfLyKKi+/qIip/MEw1dFcqeysQPQevmYfaZ3KzM1/CnkXQlnYq9Y3w3
+	 /see1lbInvl37JSGlk
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+X-QQ-USESPAMBG: true
+From: Yuwei Chen <2522445001@qq.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Jarkko Nikula <jarkko.nikula@bitmer.com>,
+	Sen Wang <sen@ti.com>,
+	linux-sound@vger.kernel.org,
+	linux-omap@vger.kernel.org
+Subject: [PATCH] ASoC: ti: omap-abe-twl6040: fix device node leak in probe
+Date: Tue,  1 Dec 2026 22:23:01 +0800
+X-OQ-MSGID: <20261201142301.944-1-2522445001@qq.com>
+X-Mailer: git-send-email 2.53.0.windows.2
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -104,98 +80,66 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAGn_itz0tqcGeSwLE_4QnH1WcgPwXACzjucSG774j9p+tpZ0mA@mail.gmail.com>
- <20261130204048.GA368348@bhelgaas> <CAGn_itwO87x6L-eQ_9v-1PvXmf9ncQTOB1BJApNqdD1SMJ08pQ@mail.gmail.com>
-In-Reply-To: <CAGn_itwO87x6L-eQ_9v-1PvXmf9ncQTOB1BJApNqdD1SMJ08pQ@mail.gmail.com>
-From: Anton Protopopov <a.s.protopopov@gmail.com>
-Date: Tue, 1 Dec 2026 12:24:58 +0100
-X-Gm-Features: Aa3M54r3IRX50FyYHpMyYJTcqSR14EzI3w4tzhP3ENPqaqgoBuW9a12fR17XuIs
-Message-ID: <CAGn_itwuYHvbM3WsrEnams8jpkHwnPveBbrDLYguKA1MKSi68A@mail.gmail.com>
-Subject: Re: [PATCH] PCI: j721e: Properly check the error of a syscon lookup
-To: Bjorn Helgaas <helgaas@kernel.org>
-Cc: Vignesh Raghavendra <vigneshr@ti.com>, Siddharth Vadapalli <s-vadapalli@ti.com>, 
-	Manivannan Sadhasivam <mani@kernel.org>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
-	Rob Herring <robh@kernel.org>, Aksh Garg <a-garg7@ti.com>, linux-pci@vger.kernel.org, 
-	linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, Simon Glass <sjg@chromium.org>, 
-	Ye Zhang <ye.zhang@rock-chips.com>, =?UTF-8?Q?Jonathan_Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 9:46=E2=80=AFPM Anton Protopopov
-<a.s.protopopov@gmail.com> wrote:
->
-> On Mon, Nov 30, 2026 at 9:40=E2=80=AFPM Bjorn Helgaas <helgaas@kernel.org=
-> wrote:
-> >
-> > [+cc Jonathan for wpcm_fiu_probe()]
-> >
-> > On Mon, Nov 30, 2026 at 09:34:00PM +0100, Anton Protopopov wrote:
-> > > On Mon, Nov 30, 2026 at 8:59=E2=80=AFPM Bjorn Helgaas <helgaas@kernel=
-.org> wrote:
-> > > >
-> > > > [+cc Simon, Ye for possible similar problems in pinctrl-rockchip.c]
-> > > >
-> > > > On Fri, Nov 27, 2026 at 10:19:13AM +0000, Anton Protopopov wrote:
-> > > > > The syscon_regmap_lookup_by_phandle_optional() function returns N=
-ULL
-> > > > > only when the property is missing (-ENODEV). On other errors it r=
-eturns
-> > > > > an error pointer. The j721e_pcie_ctrl_init() function checks only=
- for
-> > > > > NULL and passes an error pointer to j721e_enable_acspcie_refclk()=
-,
-> > > > > which uses it as a regmap. Propagate the error instead.
-> > > >
-> > > > "Properly" in the subject is a noise word that takes up space witho=
-ut
-> > > > adding much value.
-> > >
-> > > Yes, thanks, not needed.
-> > >
-> > > > IIUC this avoids issues like a kernel oops when using an error poin=
-ter
-> > > > (-EINVAL, etc) as a regmap pointer.
-> > >
-> > > I will add this to the commit description.
-> > >
-> > > > There are only five callers of syscon_regmap_lookup_by_phandle_opti=
-onal()
-> > > > in the tree.  wpcm_fiu_probe() looks right
-> > >
-> > > Actually, I think it also stores an error and later dereferences it i=
-n
-> > > similar way. Probably should be something like
-> > >
-> > > fiu->shm_regmap =3D
-> > > syscon_regmap_lookup_by_phandle_optional(dev->of_node, "nuvoton,shm")=
-;
-> > > +          if (IS_ERR(fiu->shm_regmap))
-> > > +                  return dev_err_probe(dev, PTR_ERR(fiu->shm_regmap)=
-,
-> > > +                                       "Failed to look up the SHM sy=
-scon\n");
-> >
-> > Yeah, you're right.  wpcm_fiu at least checks fiu->shm_regmap for NULL
-> > before using it, but obviously the error pointers are non-NULL, so
-> > checking for NULL isn't enough.
-> >
-> > > > and you're fixing this one.
-> > > >
-> > > > The other three are in drivers/pinctrl/pinctrl-rockchip.c, which lo=
-oks
-> > > > kind of suspicious, or at least too complicated to verify at a glan=
-ce.
-> > >
-> > > Yes, 2 of 3 look buggy. Should I send fixes for all of them?
-> >
-> > Somebody should :)
->
-> Ok, I will send (tomorrow). Thanks for brief replies!
+omap_abe_probe() always takes a reference on "ti,mcpdm" and, when
+the property exists, another on "ti,dmic". Each pointer is stored in
+both the CPU and platform components of its link, which is still one
+reference per property. A missing mclk frequency returns -EINVAL with
+those references held, and the success path never puts them.
 
-Sent. This patch grew into two patches (the second is not related, but
-fixes the same functions and sashiko was blaming my patch on this
-pre-existing bug).
+Release each node with the device. An absent "ti,dmic" still means one
+link and takes no reference.
 
-> [...]
+Fixes: 5ef75e710b49 ("ASoC: omap-abe-twl6040: Add device tree support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuwei Chen <2522445001@qq.com>
+---
+ sound/soc/ti/omap-abe-twl6040.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/sound/soc/ti/omap-abe-twl6040.c b/sound/soc/ti/omap-abe-twl6040.c
+index 8004dd428b08..e5ec7ac69df6 100644
+--- a/sound/soc/ti/omap-abe-twl6040.c
++++ b/sound/soc/ti/omap-abe-twl6040.c
+@@ -208,6 +208,11 @@ static int omap_abe_dmic_init(struct snd_soc_pcm_runtime *rtd)
+ 				ARRAY_SIZE(dmic_audio_map));
+ }
+ 
++static void omap_abe_of_node_put(void *np)
++{
++	of_node_put(np);
++}
++
+ static int omap_abe_probe(struct platform_device *pdev)
+ {
+ 	struct device_node *node = pdev->dev.of_node;
+@@ -248,6 +253,11 @@ static int omap_abe_probe(struct platform_device *pdev)
+ 		return -EINVAL;
+ 	}
+ 
++	ret = devm_add_action_or_reset(&pdev->dev, omap_abe_of_node_put,
++				       dai_node);
++	if (ret)
++		return ret;
++
+ 	priv->dai_links[0].name = "DMIC";
+ 	priv->dai_links[0].stream_name = "TWL6040";
+ 	priv->dai_links[0].cpus = link0_cpus;
+@@ -263,6 +273,11 @@ static int omap_abe_probe(struct platform_device *pdev)
+ 
+ 	dai_node = of_parse_phandle(node, "ti,dmic", 0);
+ 	if (dai_node) {
++		ret = devm_add_action_or_reset(&pdev->dev, omap_abe_of_node_put,
++					       dai_node);
++		if (ret)
++			return ret;
++
+ 		num_links = 2;
+ 		priv->dai_links[1].name = "TWL6040";
+ 		priv->dai_links[1].stream_name = "DMIC Capture";
+
+base-commit: 3dbdc13bd4b313b3d94c0f719378a4641a39db46
+-- 
+2.53.0.windows.2
+
