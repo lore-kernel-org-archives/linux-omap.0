@@ -1,99 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225962;
-	b=tgvcJyfiaG2EFU8MbGX7AE16jsu9RSjoHHux1X7yoNzeBcwjUb/WculUrbEVK8dBWJ73
-	 XpRebsPPdwGyy4FTRdTh3VNVYsENOBHw0nL5HOIUk4JUQgY4CC8/nakdqv7eWDBajqQ77
-	 A7ECwheFiJq316R/Zn9Qc6v2pwIKUzbR3a/otb27/5ciPIvhsK2UPUgaKm7IXV9xr3RVY
-	 Qzm5izKit8r2Tt+JYJcprDYA38RtwkHUDoHpYgUB3XfexvPoNoC1UX6ftykENxJSt706O
-	 Mnjw5PzhxEqcy9k/EFGkbCeGoMIKfDbJIIgUT37koVRql5QBFHCVxVEwo9owdRptT6g==
+	t=1796228767;
+	b=SuptqL6LRZbq79Yw0uJSYbiG0jzbBouKsMkv83IA4sU8RPdozZcOk4e2GR3rfbf3h5zC
+	 XKxdQMVzAxRYnHkaoTZNerJq0xckQ04JlH2Ah41TSDXzdo2C4TxQdHhX+1xaywVwOCmQ/
+	 0pCEprvZ9QLzOAndVW24FY/lYtSKEpCq3kkdipepF7n5l5QJKCbz0UuFS9336/oWusVja
+	 aJeXxVPa66e7U9H/ChVZVPFiISOzHnW83Zl0IpTSnbBc/AHhcXcKalGrANOv7z1feRy7u
+	 hrUzfEMPFWvhwRSESx5fTLjnQsYz2p/bbVQ2WhaKT52/tNRLA5nMJYvg0mmbPasMM6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225962;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=VejugpyDqxrzxPXA7gwWHlsvaeD3f2j6gtnT0B4JSAI=;
-	b=DDXQ1EvFRnhhez1yR6GBTtRq8Qqa8nGNJLZWyjX8vqvm5BelUQrns2DKLjFioR3CcME0
-	 9PyO0wNIVqavZtMkeOE8k9oPPjb4/GktPyQZEAoF3vc2ThDextoaTNSGXsqsLfAarOQgX
-	 mRj8LkJJIDkPpmDizWAx8eQ7ZlXykbODJAZt9+3AeOoYP47IXZRVTDYRGDMrDc//uwobp
-	 OAEe1vZ5aH8EYURDxm+6RmH5T0PXDiZGzV8ilFg6gDKDCK5gmbVR2JSby4mQYS8t7U/ls
-	 lB5jBI4sVxawPyUUm7l1OvXqgWFL8vDN9+z9lKwnBZ79nDMWc575t2c1FJ104+8gMoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228767;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=nLca/84HOt3A2d83qGJQs7yCJ9uu08jmk9f3Mn+i58I=;
+	b=4hyMOip3PItihBTdZfw5+Yg2CL5+dzjf5/+F9tEE0A48WGqC73MrhvTsofqSu6wIrioV
+	 ih+OXyD06zAa+DJ5PvOTcOy/0jS1cwlUNOyoY903Sej0aT2sCJQYK/DtoUc3Cp6l2GeL7
+	 PqES3ntoPTNRm/EOVTj7TKA+EI+LDh5bRSgtWgZWSSMFzPwAzpS/vjKvyF8VMOzjY+9Bz
+	 IKT3Uxu+obdzBEr6sOizax6J+YcyyFghJP4cBofNEYQZQNc1iHzc/9S96hfYWExlhduxv
+	 C1inEro2BSHG+qJYOOuKkMBosLenk3xjLfxqynZXtvD1w/1y37LEfQbosmkxhydIUnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="pdfOac/M";
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dz5AsCnd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB4D6606A322
-	for <linux-omap@vger.kernel.org>; Wed,  2 Dec 2026 15:39:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB4D6606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3E27606A323;
+	Wed,  2 Dec 2026 16:26:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=pdfOac/M
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8d1aec63541so2680469b3a.3
-        for <linux-omap@vger.kernel.org>; Wed, 02 Dec 2026 07:39:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796225961; x=1796830761; darn=vger.kernel.org;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VejugpyDqxrzxPXA7gwWHlsvaeD3f2j6gtnT0B4JSAI=;
-        b=pdfOac/MOjA9hCO/Uqx7gRZq02/IB9jJXCqFKv1dmzU2Mum3fbN9g7Ia3ntFzpDe0k
-         CYgJFSax6j89NX/2h6mm+0kNrQFPNyhw1M9cIPJkbJMdTFa9Dm+GI3Qe6vL4r7QZc8le
-         rXoIO+w/3Q7jHTszjblMljZYst54Gd8iAid1ShO1+NjCLVI2rkLmDdUx5y4aGuZX9Ofm
-         PMjBC/wfp8pVA9GQNHpdGNLPvSeAYNiGOhH/pah6wKBzNMA87YYVjWIe5adhKXfUInAe
-         Y7QUVo1I2nhV46MBb9TaA+SL/Vgwr2i42zfi7Nh5HIzSEgV6Mh1mo84MUUV5XNInhAs4
-         kieg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796225961; x=1796830761;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VejugpyDqxrzxPXA7gwWHlsvaeD3f2j6gtnT0B4JSAI=;
-        b=XAnVgwtKnBE5eM9oFhW6jMDE7qsPAE3VLO6YWLM5vGklFtuRJN+NTstF0ttR+9qrGk
-         NJ9mNQquLDx1bo95Vnj2SlpNQdNmTP8YV4gO3V5hj8UH3pdz5l6b/KmjcRqP22AxFQ2j
-         YirQZVKJWfDUc3EPOSlrIEi6dQpDzEFwLocz+Zbq2/3V+Pxl392sAodIu9bQEEUsmNB4
-         OkmSeDWTI7vCUvnkct+fyU+NMSSfsg0VrXtifsia7BqwLcJgZk8HPI0Zk0fMjeKAK41x
-         9QRRiuzlbHlcg2IdCbBr27KLFbUyF5gMzw38//VWiL9uDPIm2lG0NZU1BlYCtOlcMLy/
-         mOnw==
-X-Forwarded-Encrypted: i=1; AL+hErF+jYbdFT8rjyFRWQqzLbo1lIDO4Su9CDMWqvsv9QOcvver8euip6ongDOP8HzKwSOABoApC4EcIUwj@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Wiq27L0k4fTZkx/ERSEMd1L4URAaGjY4OJ0ebp8D2MehoJShO
-	BDUDSPxTxPVJ3DqlrV639/5nAN4/myqrIgqJDWIOZULMw5+mEMf7y1AhBNLvYLgk1A5eK8t+LXt
-	dJ0Au
-X-Gm-Gg: AZFdTZdmbtgS8et5KqvK8PMwAVOMejXly6I5WZAVfI6cSpwkZUgBLwOmiokfIbGtcEl
-	2nMcoZ+l+GG1ohsp3W94QMpjWMRV/3k07PljLDVDCa1blfc/Il5bNhlZvx55d3GfBEJy0MAKlW5
-	eAj5PK5ocmqCrOMRHVmHAzFNiLWwcn/q2aSkC3gnIxxBtmC3FmyU7Jo0KfceNz4WXKVqmM9urOB
-	KWLSB9XSPeeDx5byDiPV/DjjdgvvSX4HBPGJP8LvIPg/iaLu6f4rlT3rCzXpxW0R/xAxsP+3hqE
-	m68YiW2L+BOULWYY2DE4/ZsIPKEdIUbLi82EO/YihKY+fnxSU4Cl+8eH7Me3KzWEJW48LsJ3fxW
-	oPQpVy9/61SV+Y2U44zGdDBAT1rd8fdB/oGthDUvxWdM+VY6iMOi9TTLDPvOp0t6GqmJxQZnXzB
-	f16ZF6kXkXudSfpCy6k+iuauW6S3gx9yLjscbErfFVwul63s1d5uBjY3zrh/VeBdbj1BGpf7ZDx
-	mexRKOivBkJLatg5hjhsiUzz0Rt2K3f75Po2SZux3HJNKY7UWYk18GNh49NuSpJSvThvTsDrmTx
-	cT3jG+2Eg146uaJZ5RjRppENHes=
-X-Received: by 2002:a05:6a20:244f:b0:3e0:c102:33d8 with SMTP id adf61e73a8af0-4014c253b58mr46364770637.56.1796225961088;
-        Wed, 02 Dec 2026 07:39:21 -0800 (PST)
-Received: from localhost ([71.212.200.170])
-        by smtp.gmail.com with UTF8SMTPSA id d2e1a72fcca58-8c87343fe6csm22501802b3a.37.2026.12.02.07.39.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 07:39:20 -0800 (PST)
-From: Kevin Hilman <khilman@baylibre.com>
-To: Andrew Goodbody <andrew.goodbody@linaro.org>, Ettore Chimenti
- <ettore.chimenti@linaro.org>
-Cc: Andreas Kemnade <andreas@kemnade.info>, Christopher Obbard
- <chris.obbard@oss.qualcomm.com>, Roger Quadros <rogerq@kernel.org>, Aaro
- Koskinen <aaro.koskinen@iki.fi>, linux-omap@vger.kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v3 8/9] ARM: dts: omap: dm8168-evm: Correct SD card pinmux
-In-Reply-To: <662dd13c-1e75-4b2a-b80d-bb112560078f@linaro.org>
-References: <20261102-patch-ektor5-dm8168-dts-v3-0-9bd6d1d128f2@linaro.org>
- <20261102-patch-ektor5-dm8168-dts-v3-8-9bd6d1d128f2@linaro.org>
- <20261201171619.4193809.khilman-81486b70ebc0@baylibre.com>
- <662dd13c-1e75-4b2a-b80d-bb112560078f@linaro.org>
-Date: Wed, 02 Dec 2026 07:39:19 -0800
-Message-ID: <7hpkvjofo8.fsf@baylibre.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dz5AsCnd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE4C71F00899;
+	Wed,  2 Dec 2026 16:26:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796228767;
+	bh=nLca/84HOt3A2d83qGJQs7yCJ9uu08jmk9f3Mn+i58I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Dz5AsCndMQ5qiXA3wLhGSxrLpiVRhVnCWYUp93+PnL6maq97q4tut4nD/3l9KNJUv
+	 p4n6Ra/aU8md9XYltEGLPzMjWRlxi3rN+G+JmOgu+u2NUH08mgvUbUg5w/KXaksNA0
+	 nKVXpKLzIFeg8S8yRmMshtmutdpgncWjDaVMQnOfh5MhvFOb0xwoNVBFpJGog+X+GG
+	 VXc4lin943ZrnLUS9B/VMiGE5f3EpXzJGL9fF8OAbEj6T8cm73cPpCPANkkjqr0mkH
+	 zL5oyNw1/meSSWYdlN9JV92gPDXfjHZNdfRt+SNGq1nTyW22ApH5lamxBeFeBrTqjW
+	 J5sJgK+KkMwTw==
+Date: Wed, 2 Dec 2026 16:26:02 +0000
+From: Lee Jones <lee@kernel.org>
+To: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Cc: aaro.koskinen@iki.fi, andreas@kemnade.info, khilman@baylibre.com,
+	rogerq@kernel.org, tony@atomide.com, j-keerthy@ti.com,
+	mfd@lists.linux.dev, linux-omap@vger.kernel.org,
+	liguangshuo@mail.sdu.edu.cn
+Subject: Re: [PATCH 2/2] mfd: tps65218: Fix potential use-after-free by child
+ devices
+Message-ID: <20261202162602.GK43081@kernel.org>
+References: <20261126132803.4091137-1-202300460064@mail.sdu.edu.cn>
+ <20261126132803.4091137-3-202300460064@mail.sdu.edu.cn>
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -103,38 +60,52 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126132803.4091137-3-202300460064@mail.sdu.edu.cn>
 
-Andrew Goodbody <andrew.goodbody@linaro.org> writes:
+On Thu, 26 Nov 2026, Tian Xuechen wrote:
 
-> On 02/12/2026 01:16, Kevin Hilman (TI) wrote:
->> Ettore Chimenti <ettore.chimenti@linaro.org> writes:
->> 
->>> From: Andrew Goodbody <andrew.goodbody@linaro.org>
->>>
->>> The SD card lines use external pullups and so the internal pullups need
->>> to be disabled so that they do not cause contention on the lines.
->>> This bug was revealed by correcting the effective bit mask of
->>> the pinctrl device. Use the correct macro for DM8168.
->>>
->>> Also fix typo in comment SD_DAT2->SD_DAT3.
->>>
->>> Fixes: 86800ffe84055 ("ARM: dts: omap: dm816x: Correct pinctrl register")
->> 
->> This commit id doesn't exist upstream; it was probably from a local
->> tree. The commit with this title is:
->> 
->>    158ecce9c32a ("ARM: dts: omap: dm816x: Correct pinctrl register")
->> 
->> which was merged for v7.1. I've applied the series with the Fixes: tag
->> updated to point there. Could you confirm that's the commit you meant?
->> 
->> Kevin
->
-> Yes, that is correct. My apologies, I must have taken the the hash from 
-> my working tree.
+> From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+> 
+> The MFD children are not removed on unbind, although the parent context
+> and IRQ chip are device-managed. The children can retain access to
+> released resources.
+> 
+> Use managed MFD registration to remove the children before the IRQ chip
+> and parent context are released.
+> 
+> This issue was found by our static analysis tool under development.
+> 
+> Fixes: 44b4dc616365 ("mfd: tps65218: Add driver for the TPS65218 PMIC")
 
-Thanks for confirming.  This series now queued up with that minor fixup.
+This is not correct.  It should be:
 
-Kevin
+4531156db726 ("mfd: tps65218: Use mfd_add_devices instead of of_platform_populate")
 
+> Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+> ---
+>  drivers/mfd/tps65218.c | 6 +++---
+>  1 file changed, 3 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/mfd/tps65218.c b/drivers/mfd/tps65218.c
+> index 491c379a1a0f..12bef7a11471 100644
+> --- a/drivers/mfd/tps65218.c
+> +++ b/drivers/mfd/tps65218.c
+> @@ -328,9 +328,9 @@ static int tps65218_probe(struct i2c_client *client)
+>  	if (ret)
+>  		return ret;
+>  
+> -	ret = mfd_add_devices(tps->dev, PLATFORM_DEVID_AUTO, tps65218_cells,
+> -			      ARRAY_SIZE(tps65218_cells), NULL, 0,
+> -			      regmap_irq_get_domain(tps->irq_data));
+> +	ret = devm_mfd_add_devices(tps->dev, PLATFORM_DEVID_AUTO, tps65218_cells,
+> +				   ARRAY_SIZE(tps65218_cells), NULL, 0,
+> +				   regmap_irq_get_domain(tps->irq_data));
+>  
+>  	return ret;
+
+Why not return directly whilst you're at it?
+
+-- 
+Lee Jones
