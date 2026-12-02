@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201432;
-	b=Yv/vQmEgja2jOeSm2Gefr2L3t501TPL8kvuxmkpFAq9CNhvR8wQUGhHruIbeJEslpNbL
-	 Gv1InJ25UJFsnSI4yxZv4kRSF7O4lOSRQiuBjfvCnhZgZ8IgNI/9u8mlAPcAxAxl9uQAb
-	 V0aAov4g0BrDm0T9fGkwp1OU2fZSWTu34ds+BKnGtNn3jdWkEb+qtQuLhM+/bcs6zThss
-	 5pMsJGXx+XeKOJmkqKDib/OV3/X+JgSjeooVE6B6hr4RlUdSj9Bog4yVPsepEjLRnUiil
-	 WhKoGhx29LAPYPrOIe5WerEYWwah/EFJZ58Z2TJsEdfkmXwF6X9pKjfXK0DuysXJo2g==
+	t=1796201438;
+	b=DStoZldZOdxCFGzEUqp0FSqbiGYSZEAvv7leS5E2ekQ/qqw4F8MzgZ6lPv6kOpKCViEK
+	 s/1ch4VYUSfeg5Mhg+wpG+4pBbUBpy4ID564Q+yHYm5KMXxENkmp5uNhtAgTtjKoxCGPe
+	 GBy4TbkxuQumaLNzFG1x3JuA1Y9d4mHbAO6Gyf9CQy6d1X3+w8YHaUhHansrZCE2fomjM
+	 BS2vLLVvSy9xiC4Trm5WAhEW05rY+bOxRh64wBuA254/FZSk9c/z6f/P2K1dIoqtM8NOU
+	 W2uG14sLW4TdqyHMWJzRu42bpIV2IJ4M0sCJFyhNr2y6G+4gWkDXhiizZ/fpHVNmASQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201432;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201438;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=JFutTJgoRMkKBUuvJHsnylJYLxHouBB1aIwRxMdkBpo=;
-	b=GyMgvxCDZmdF969WI9cszce+ubvBuOU6c3T6xN/YSE8PEkgIXfzEnT8oKrJNzo0jByf0
-	 n7R8FURiF+tXLAZGWAht53UkF0X+jp2ClBGoq7IBiLnvFHThl3WSvR/pavH+zSe2Z3nrW
-	 rHP7eOCVhB4EJS0aje4NAkHrQ0XsEC3O3Ksofne7bbMunR+se/2fcmer8mr6TiK8xXhXU
-	 yYX6r8hWriAN/LZZiUd359pdk1vTLoMvQi9RgatLuw1kZaaTsZ/DbUzLVPx/Y4H7h67RR
-	 ihQMlv2PN+xdYzwPx55D9ScDLnLckwOr1V3nE11aWiTTcxuRzNwhO0tTPI2ae3CDYCg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=YhVSX1EOgyKGrVK7ecb05pz0N152mhawKiQo5WsXcBM=;
+	b=uqe10HGoiwRR7pd6aNuCfcTuJRs6LLqmkI3HlDvwtvzPlKsMySHknB6wXQjtji/LWJuy
+	 CkqGW8/N8tAMQSguui7Ge03o2w5nO4e8cJc9mhMqpmavKaoRpobm/8gAEGqSkfREAiMAB
+	 WrWM8XMS+JNGenyYM1nLIyR5l5UsHkDliXDsQXxYSKHWJE01yH1+TBtzDMquYJ0vhCRiZ
+	 Nrlusjo/vECMl57dvR7Or7OhLMr0e/INVUqu0VCO8fEHSsN9My5w3iFjApHSS37WHfcO3
+	 ehGWZ/ncUwQSXacfOM4qa6GUr3zMsf+6s4NzuWVouUGMn/B4K/IHSGWMXc7E3RDxCyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oF2UlzqN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cQ1deFPx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB83F606A337;
-	Wed,  2 Dec 2026 08:50:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D3C606A69F;
+	Wed,  2 Dec 2026 08:50:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oF2UlzqN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD7781F0089F;
-	Wed,  2 Dec 2026 08:50:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cQ1deFPx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEF4D1F00893;
+	Wed,  2 Dec 2026 08:50:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796201431;
-	bh=JFutTJgoRMkKBUuvJHsnylJYLxHouBB1aIwRxMdkBpo=;
-	h=From:To:Cc:Subject:Date;
-	b=oF2UlzqNQXzZ8UMTD31wHT89+OTdkXlhQPF01CxkEqr1JSzI1A2TNzfpycw/kFp2I
-	 skF+UcAXT0BMyFMjMPeZmddu7FfZu7b35tNXEB/7wiDpmIhYzzrZBrqrsW00BziuIb
-	 cLuM1mXFf4NYIgkNSMmumYcGSfwCKbzsB6LZfd3UPgHhlmXSGcbDrA0PrNT7RDfv+H
-	 EoZN3jik1UP2kv3AcfybEfsP3Bm7qPlo85j009/5MmOrkLXzOYwZYLELmaWz1EJXL2
-	 uv8Juj+i3USyMimaY17dhg2l+0bHdSiPrgzsocY6Sig3aolO8fdirK0rPM/l5Bra1H
-	 7xP4iBRuHJTQw==
+	s=k20260515; t=1796201438;
+	bh=YhVSX1EOgyKGrVK7ecb05pz0N152mhawKiQo5WsXcBM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=cQ1deFPxElrOVb2cVXGFGCwKWranrTR5PXN5Dv4SRyutVK1h/7+S9Jx8bgmeRlW6S
+	 wIZ01mW7VJ8qUo7KxB8VSCJ2CCRhMo02AOmMTEcVaccwz5zFAUy7cib2a7jx7/I7wJ
+	 w4IBy7N5CCQ3ngHliTITSgR/c011T0prm/69+J8jaPFdLGs+Jx5JiBkLJjBqZzn/8B
+	 mDhZJQtbNSLb+PPDlA2/sXhqsr7FApWVQSAzlgPggirJCBtdjl/ntg+UABh4jODmjF
+	 Q3+ue8iQ5dmZ2Vmp4YVN94z6N8vR3NhAltBAnd0pYefwPww2L9JLkWsvRpg4epMzSs
+	 gOvPybhcMeJ1A==
 From: Geert Uytterhoeven <geert@kernel.org>
 To: Aaro Koskinen <aaro.koskinen@iki.fi>,
 	Andreas Kemnade <andreas@kemnade.info>,
@@ -63,11 +63,16 @@ Cc: linux-clk@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	dri-devel@lists.freedesktop.org,
 	linux-pm@vger.kernel.org,
-	Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: [PATCH v2 0/6] clk: Improve consumer field in debugfs clk_summary
-Date: Wed,  2 Dec 2026 09:50:09 +0100
-Message-ID: <cover.1796200822.git.geert+renesas@glider.be>
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Brian Masney <masneyb@kernel.org>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Jerome Brunet <jbrunet@baylibre.com>
+Subject: [PATCH v2 1/6] clk: Remove unused clk.dev
+Date: Wed,  2 Dec 2026 09:50:10 +0100
+Message-ID: <97601ff01620b62b892ebffacfe66a9b6d43b754.1796200822.git.geert+renesas@glider.be>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1796200822.git.geert+renesas@glider.be>
+References: <cover.1796200822.git.geert+renesas@glider.be>
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -81,82 +86,164 @@ Content-Transfer-Encoding: 8bit
 
 From: Geert Uytterhoeven <geert+renesas@glider.be>
 
-	Hi all,
+This basically reverts commit efa850487a6b6742 ("clk: Inform the core
+about consumer devices").
 
-When a driver uses of_clk_get_from_provider() to obtain clocks, the
-latter show up as "deviceless" in the consumer column of the clk_summary
-file in debugfs.
+This commit added a struct device pointer member to struct clk and a
+parameter to clk_hw_create_clk(), but the new member was never used
+beyond setting.
 
-This patch series aims to improve that, by introducing a new variant
-of_dev_clk_get_from_provider() that also takes a consumer device.
-When callers provide it, the consumer's name will be shown in the
-clk_summary output.
+Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
+Reviewed-by: Brian Masney <masneyb@kernel.org>
+Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Reviewed-by: Jerome Brunet <jbrunet@baylibre.com>
+---
+v2:
+  - Add Reviewed-by, Tested-by.
+---
+ drivers/clk/clk.c    | 14 +++++---------
+ drivers/clk/clk.h    | 11 ++++-------
+ drivers/clk/clkdev.c | 14 ++++----------
+ 3 files changed, 13 insertions(+), 26 deletions(-)
 
-Sample clk_summary change snippet on R-Car H1 Marzen:
-    - sata 1 1 0 62500000 0 0 50000 Y deviceless    of_clk_get_from_provider
-    + sata 1 1 0 62500000 0 0 50000 Y fc600000.sata of_dev_clk_get_from_provider
-
-Overview:
-  - The first patch removes the unused "dev" member from struct clk and
-    the "dev" parameter from clk_hw_create_clk(): it felt wrong to add
-    yet another user of clk_hw_create_clk() passing a useless device
-    pointer,
-  - The second patch introduces the new of_dev_clk_get_from_provider()
-    function,
-  - Patches 3-6 convert users to the new helper:
-      - The Renesas clock patch was tested on a variety of Renesas SoCs,
-      - The Rockchip HDMI patch was only compile-tested, but is probably
-	fine, too,
-      - The OMAP2+ patch definitely needs testing,
-      - The Renesas pmdomain patch depends on submitted patches.
-
-Changes compared to v1:
-  - Add Reviewed-by, Tested-by,
-  - Add "of_"-prefix,
-  - Add missing "the",
-  - Fix R-Car X5H clk_summary change snippet,
-  - Update dependency.
-
-I plan to queue the first tree patches in renesas-clk for v7.5.
-The other patches can be postponed until they have been tested, or
-until their dependencies have landed.
-
-Thanks for your comments!
-
-Geert Uytterhoeven (6):
-  clk: Remove unused clk.dev
-  clk: Add of_dev_clk_get_from_provider()
-  clk: renesas: Convert to of_dev_clk_get_from_provider()
-  [RFT] drm/rockchip: dw_hdmi: Convert to of_dev_clk_get_from_provider()
-  [RFT] ARM: OMAP2+: Convert to of_dev_clk_get_from_provider()
-  [RFC] pmdomain: renesas: r8a78000: Convert to
-    of_dev_clk_get_from_provider()
-
- arch/arm/mach-omap2/omap_device.c           |  2 +-
- arch/arm/mach-omap2/omap_hwmod.c            |  3 ++-
- drivers/clk/clk.c                           | 23 ++++++++++-----------
- drivers/clk/clk.h                           | 11 ++++------
- drivers/clk/clkdev.c                        | 14 ++++---------
- drivers/clk/renesas/clk-mstp.c              |  2 +-
- drivers/clk/renesas/r9a06g032-clocks.c      |  2 +-
- drivers/clk/renesas/renesas-cpg-mssr.c      |  2 +-
- drivers/clk/renesas/rzg2l-cpg.c             |  2 +-
- drivers/clk/renesas/rzv2h-cpg.c             |  2 +-
- drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c |  3 ++-
- drivers/pmdomain/renesas/r8a78000-mdlc.c    |  2 +-
- include/linux/clk.h                         | 10 +++++++--
- 13 files changed, 38 insertions(+), 40 deletions(-)
-
+diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+index 673eac47450b1e1c..858f4d60ed2d97c4 100644
+--- a/drivers/clk/clk.c
++++ b/drivers/clk/clk.c
+@@ -160,7 +160,6 @@ struct clk_core {
+ 
+ struct clk {
+ 	struct clk_core	*core;
+-	struct device *dev;
+ 	const char *dev_id;
+ 	const char *con_id;
+ 	unsigned long min_rate;
+@@ -4249,7 +4248,6 @@ static void free_clk(struct clk *clk)
+ /**
+  * clk_hw_create_clk: Allocate and link a clk consumer to a clk_core given
+  * a clk_hw
+- * @dev: clk consumer device
+  * @hw: clk_hw associated with the clk being consumed
+  * @dev_id: string describing device name
+  * @con_id: connection ID string on device
+@@ -4259,9 +4257,8 @@ static void free_clk(struct clk *clk)
+  * consumers. It connects a consumer to the clk_core and clk_hw structures
+  * used by the framework and clk provider respectively.
+  */
+-struct clk *clk_hw_create_clk(struct device *dev, struct clk_hw *hw,
+-			      const char *dev_id, const char *con_id,
+-			      struct module *owner)
++struct clk *clk_hw_create_clk(struct clk_hw *hw, const char *dev_id,
++			      const char *con_id, struct module *owner)
+ {
+ 	struct clk *clk;
+ 	struct clk_core *core;
+@@ -4274,7 +4271,6 @@ struct clk *clk_hw_create_clk(struct device *dev, struct clk_hw *hw,
+ 	clk = alloc_clk(core, dev_id, con_id);
+ 	if (IS_ERR(clk))
+ 		return clk;
+-	clk->dev = dev;
+ 
+ 	/*
+ 	 * Pin the provider module only when the consumer lives in a different
+@@ -4303,7 +4299,7 @@ struct clk *__clk_hw_get_clk(struct clk_hw *hw, const char *con_id,
+ 	struct device *dev = hw->core->dev;
+ 	const char *name = dev ? dev_name(dev) : NULL;
+ 
+-	return clk_hw_create_clk(dev, hw, name, con_id, owner);
++	return clk_hw_create_clk(hw, name, con_id, owner);
+ }
+ EXPORT_SYMBOL(__clk_hw_get_clk);
+ 
+@@ -5392,7 +5388,7 @@ struct clk *of_clk_get_from_provider(struct of_phandle_args *clkspec)
+ {
+ 	struct clk_hw *hw = of_clk_get_hw_from_clkspec(clkspec);
+ 
+-	return clk_hw_create_clk(NULL, hw, NULL, __func__, NULL);
++	return clk_hw_create_clk(hw, NULL, __func__, NULL);
+ }
+ EXPORT_SYMBOL_GPL(of_clk_get_from_provider);
+ 
+@@ -5420,7 +5416,7 @@ static struct clk *__of_clk_get(struct device_node *np,
+ {
+ 	struct clk_hw *hw = of_clk_get_hw(np, index, con_id);
+ 
+-	return clk_hw_create_clk(NULL, hw, dev_id, con_id, NULL);
++	return clk_hw_create_clk(hw, dev_id, con_id, NULL);
+ }
+ 
+ struct clk *of_clk_get(struct device_node *np, int index)
+diff --git a/drivers/clk/clk.h b/drivers/clk/clk.h
+index 5009380863a9dc6f..ba23700149de0445 100644
+--- a/drivers/clk/clk.h
++++ b/drivers/clk/clk.h
+@@ -5,8 +5,6 @@
+  */
+ 
+ struct clk_hw;
+-struct device;
+-struct of_phandle_args;
+ 
+ #if defined(CONFIG_OF) && defined(CONFIG_COMMON_CLK)
+ struct clk_hw *of_clk_get_hw(struct device_node *np,
+@@ -22,15 +20,14 @@ static inline struct clk_hw *of_clk_get_hw(struct device_node *np,
+ struct clk_hw *clk_find_hw(const char *dev_id, const char *con_id);
+ 
+ #ifdef CONFIG_COMMON_CLK
+-struct clk *clk_hw_create_clk(struct device *dev, struct clk_hw *hw,
+-			      const char *dev_id, const char *con_id,
+-			      struct module *owner);
++struct clk *clk_hw_create_clk(struct clk_hw *hw, const char *dev_id,
++			      const char *con_id, struct module *owner);
+ void __clk_put(struct clk *clk);
+ #else
+ /* All these casts to avoid ifdefs in clkdev... */
+ static inline struct clk *
+-clk_hw_create_clk(struct device *dev, struct clk_hw *hw, const char *dev_id,
+-		  const char *con_id, struct module *owner)
++clk_hw_create_clk(struct clk_hw *hw, const char *dev_id, const char *con_id,
++		  struct module *owner)
+ {
+ 	return (struct clk *)hw;
+ }
+diff --git a/drivers/clk/clkdev.c b/drivers/clk/clkdev.c
+index 919fc680ae4dd6ec..e963f878290564da 100644
+--- a/drivers/clk/clkdev.c
++++ b/drivers/clk/clkdev.c
+@@ -83,17 +83,11 @@ struct clk_hw *clk_find_hw(const char *dev_id, const char *con_id)
+ 	return hw;
+ }
+ 
+-static struct clk *__clk_get_sys(struct device *dev, const char *dev_id,
+-				 const char *con_id)
++struct clk *clk_get_sys(const char *dev_id, const char *con_id)
+ {
+ 	struct clk_hw *hw = clk_find_hw(dev_id, con_id);
+ 
+-	return clk_hw_create_clk(dev, hw, dev_id, con_id, NULL);
+-}
+-
+-struct clk *clk_get_sys(const char *dev_id, const char *con_id)
+-{
+-	return __clk_get_sys(NULL, dev_id, con_id);
++	return clk_hw_create_clk(hw, dev_id, con_id, NULL);
+ }
+ EXPORT_SYMBOL(clk_get_sys);
+ 
+@@ -105,10 +99,10 @@ struct clk *clk_get(struct device *dev, const char *con_id)
+ 	if (dev && dev->of_node) {
+ 		hw = of_clk_get_hw(dev->of_node, 0, con_id);
+ 		if (!IS_ERR(hw) || PTR_ERR(hw) == -EPROBE_DEFER)
+-			return clk_hw_create_clk(dev, hw, dev_id, con_id, NULL);
++			return clk_hw_create_clk(hw, dev_id, con_id, NULL);
+ 	}
+ 
+-	return __clk_get_sys(dev, dev_id, con_id);
++	return clk_get_sys(dev_id, con_id);
+ }
+ EXPORT_SYMBOL(clk_get);
+ 
 -- 
 2.43.0
 
-Gr{oetje,eeting}s,
-
-						Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-							    -- Linus Torvalds
