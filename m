@@ -1,76 +1,105 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201468;
-	b=bKp/gIF8Xsx1f0DCzx18tdGKvSWjCZr06TwryA4XNFOohwLhzFQR9O/qmihDthdF76tb
-	 h+nQb9T++oJIyoKwNxiUO77wqtRNEziiArxpsLP57jeU1j7pm1pAWG6hO+OZmk/9zieOM
-	 m1mU2Btgn1BkTDj/sr3G9RsGmWB0JrGZqJ8L1mUftNd60XZCfmQyGAwZb8vEi0vlpK4fz
-	 GtbpKOqeNRJNm0c4sVH/0BgDCYOtsidnb7JAMYt2O8EdHl1lJVQ4+YZKp5VYwCnACJVKr
-	 ZduuPFnPSPvdnKOjO/uDDsFyio5qPMVOdKHeN8S5Jr8+mVguej0N9zM25T2mEgNi9Tw==
+	t=1796203891;
+	b=bYlwOpJZBbJG3uKDuvtj46OKgt8ef7KJTrCWk+ebN0VBV3E6u+puXxUW6hbkIO8X/+Rj
+	 Ye+9RnSvbzrW3e4Qk/NZL6zd/RpnzsGrO0xY/gcJi4/5GQbq6SWzf0f6DCsC/33qhRZu3
+	 5Gwh4Bi8QnSnWq2a1PrbVhSCDZjHq2kg76k5CkJOoj9LwPFwaKgXN9eDNdiM89k03dOSz
+	 ufoyTQAN4ZazsLAqLOnvQ2MTRjIg9Y+WenX/AuxxEW7STE4OpGAf+Rhbn6P6z/SuJzgKX
+	 pNd0ueZLLJAaSiECouLwMK9JHJqZS/p9SinzZKqC9Fxljzcm8xBTt8RFE9oq8gWOzgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201468;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203891;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=EzyHOVH5bpBLDKEhidLyWwRB6dGjvAWsPFXGpOkPP1Q=;
-	b=spAg2oe8o0aoapFZPRkHWrGfEE+3tcUKP9uTmf/FfegiN+OM3BQl/3KteDv0keU9zm1g
-	 /io34XzWrBDLGMBX3pdW15a9Zqxx9RQ276/KSE4jEHCcpgK6A2gN1kZbsX/of+8aAiS0q
-	 XJjC0yxvevT08fG8Up4jYo6iW5pWbLY6cA7jqz0DlY4d0JEe0S28b+aj/enA9twnJN6c6
-	 qikX2tMyyYbgiYs/HcEiEdnjcfujMi9BEtqqJJLWxXZu9ooakZ4Ov1CeDaqYamxBZr59b
-	 JXJ84ROqgAqg9tkljGIvBRyX+31WiMNR4m8BnA5OhLgAna8fSHwUt9Wuu563tWZrHtQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=0P7uLg323wGAKp322H3fwIB9WRB9f0dRCAqMgVqNQtI=;
+	b=EKdnWQwpxr5Pj52skWb8CDF9CMg7vk2Eay2jqnicr00G9GddfA2cvzaYs5MpZ5Yk4SNw
+	 BfzIi+J+jYWXb9/xELnK2GxuOCDTk7dlpPpy/uXvipphwlHVPPCVuFWmIDxSv4BYeizRe
+	 dEyQgjyxiHNAWzZviRi+kGZ1PPwcmIRqFJI89hd+Y605sM5/y5P8nbTF8CiVTMArR0x8O
+	 kNMbWy0Mfj+gwiO/ngZRuoAxyu69UbrXfFBLraOr8swSDXGSV/f48LncsQI4QGN6BW5YZ
+	 SEJ2mmgM23LACGhR8iDqDqW47rsvML7AEHgm2j9RXqlUJyhrSTWytk073Xo2EsRXTMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6PauUJu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsckZqoA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6C7B606A6BC;
-	Wed,  2 Dec 2026 08:51:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10288606A31A;
+	Wed,  2 Dec 2026 09:31:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6PauUJu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12FE21F00A18;
-	Wed,  2 Dec 2026 08:51:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsckZqoA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F5071F00926;
+	Wed,  2 Dec 2026 09:31:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796201468;
-	bh=EzyHOVH5bpBLDKEhidLyWwRB6dGjvAWsPFXGpOkPP1Q=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P6PauUJuvunsllbCdhSgi1D3ZLZnU60cROVgghN0yZKnrdUfY9nVIbUBWQJwoepUA
-	 6MDiS6L3JR8fBtFxTh5gXxXxfpib7SsdcPGvkOVgu30OeKPD7ltZ1sycuKbe32M8ID
-	 xX6qna8zIfNkjRGsFXX+o64pbBMFxpy4y3IdEWbJ9EZAv/wTD7MiHOgkTzT5AJonFo
-	 3eVUXGxE3+21wQd4/j2PyTFGQ94vaqe6jS24or2OgbDyNhIJime8EF2xGNB3/svYK5
-	 h1ExNxU+xvviw2cSTrAD/TcUxjkom3bSvqaase0PaUGe7q7c1AtVXLoR4QKTcYCp3U
-	 HhfsAD+pj6Lcg==
-From: Geert Uytterhoeven <geert@kernel.org>
-To: Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Roger Quadros <rogerq@kernel.org>,
-	Tony Lindgren <tony@atomide.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Paul Walmsley <paul@pwsan.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Sandy Huang <hjc@rock-chips.com>,
-	=?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
-	Andy Yan <andyshrk@163.com>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Damon Ding <damon.ding@rock-chips.com>,
-	Ulf Hansson <ulfh@kernel.org>
-Cc: linux-clk@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-omap@vger.kernel.org,
+	s=k20260515; t=1796203890;
+	bh=0P7uLg323wGAKp322H3fwIB9WRB9f0dRCAqMgVqNQtI=;
+	h=From:To:Cc:Subject:Date;
+	b=GsckZqoApcx9PrTHsAvW1seG8Z8t7einbmEDE7YUTXaogJRbRejDssjDY8d9Qnt1A
+	 6DZ4zpKxBAuCARXM+Az9GxOO2SlJj93CO41m8ukg0XkUpMFQw7sdq81YxzK48RZ/pm
+	 4wwMwk5sdv7mCPoUks7PTAb1kI764mWLtbdaWds+l9aGwO32V6AJPktGNm5EUbWGpE
+	 UOmLAdwi7QYlMqku3jq8+4a3X4bfoZ6ckw4Y82sNTXgaPzihmWC7kGBTvCYqAghu3V
+	 hMf0rVPrbhy5hakZkIg4gdM26pGciFlbQnYwvdvKPuBjzEftToXPPQbEPQs3ClGMtO
+	 pYaKY0tWn51mQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Andy Shevchenko <andy.shevchenko@gmail.com>,
+	Antonio Borneo <antonio.borneo@foss.st.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Osipenko <digetx@gmail.com>,
+	Dong Aisheng <aisheng.dong@nxp.com>,
+	Fabien Dessenne <fabien.dessenne@foss.st.com>,
+	Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Gary Bisson <gary.bisson@boundarydevices.com>,
+	Gregory Bean <gbean@codeaurora.org>,
+	Haibo Chen <haibo.chen@nxp.com>,
+	Haojian Zhuang <haojian.zhuang@linaro.org>,
+	Husaini Zulkifli <muhammad.husaini.zulkifli@intel.com>,
+	imx@lists.linux.dev,
+	Jacky Bai <ping.bai@nxp.com>,
+	Jacky Huang <ychuang3@nuvoton.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Ju Nan <junan76@163.com>,
+	Linus Walleij <linusw@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
-	dri-devel@lists.freedesktop.org,
-	linux-pm@vger.kernel.org,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>
-Subject: [PATCH v2 6/6] [RFC] pmdomain: renesas: r8a78000: Convert to of_dev_clk_get_from_provider()
-Date: Wed,  2 Dec 2026 09:50:15 +0100
-Message-ID: <189a3a467ed0aaaf8671afc7fddc9a165b49af8d.1796200822.git.geert+renesas@glider.be>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796200822.git.geert+renesas@glider.be>
-References: <cover.1796200822.git.geert+renesas@glider.be>
+	linux-gpio@vger.kernel.org,
+	linux-omap@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-sunxi@lists.linux.dev,
+	linux-tegra@vger.kernel.org,
+	Lokesh Vutla <lokeshvutla@ti.com>,
+	Mark Gross <mgross@linux.intel.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Mehmet Fide <mehmet.fide@screeningeagle.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Nishanth Menon <nm@ti.com>,
+	NXP S32 Linux Team <s32@nxp.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Rosen Penev <rosenp@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Shan-Chun Hung <schung@nuvoton.com>,
+	Shawn Guo <shawn.guo@linaro.org>,
+	Sowjanya D <lakshmi.sowjanya.d@intel.com>,
+	Sowjanya Komatineni <skomatineni@nvidia.com>,
+	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Tony Lindgren <tony@atomide.com>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20=28The=20Capable=20Hub=29?= <u.kleine-koenig@baylibre.com>,
+	Vijayakannan Ayyathurai <vijayakannan.ayyathurai@intel.com>,
+	"Vineetha G. Jaya Kumaran" <vineetha.g.jaya.kumaran@intel.com>
+Subject: [PATCH 00/12] pinctrl: Fix Critical and High issues reported by Sashiko (batch 3)
+Date: Wed,  2 Dec 2026 09:29:54 +0000
+Message-ID: <cover.1796203691.git.lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -80,51 +109,106 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Geert Uytterhoeven <geert+renesas@glider.be>
+These issues were reported by Sashiko.
 
-The R-Car X5H clock domain callback uses of_clk_get_from_provider() to
-obtain clocks used for power management, so the latter show up as
-"deviceless" in the consumer column of the clk_summary file in debugfs.
+This is the third batch of Critical and High severity pinctrl fixes,
+rebased onto pinctrl/for-next.  It addresses out-of-bounds array and
+MMIO accesses, missing locking around generic group/function trees and
+shared hardware registers, a shared pin configuration double-free, DT
+error propagation, a zero-bank dereference, and IRQ registration
+ordering.
 
-Fix this by using of_dev_clk_get_from_provider() instead, letting us
-pass the consumer device, too.
+Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: Andre Przywara <andre.przywara@arm.com>
+Cc: Andy Shevchenko <andy.shevchenko@gmail.com>
+Cc: Antonio Borneo <antonio.borneo@foss.st.com>
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>
+Cc: Chen-Yu Tsai <wens@kernel.org>
+Cc: Danilo Krummrich <dakr@kernel.org>
+Cc: Dmitry Osipenko <digetx@gmail.com>
+Cc: Dong Aisheng <aisheng.dong@nxp.com>
+Cc: Fabien Dessenne <fabien.dessenne@foss.st.com>
+Cc: Fabio Estevam <festevam@gmail.com>
+Cc: Frank Li <Frank.Li@nxp.com>
+Cc: Gary Bisson <gary.bisson@boundarydevices.com>
+Cc: Gregory Bean <gbean@codeaurora.org>
+Cc: Haibo Chen <haibo.chen@nxp.com>
+Cc: Haojian Zhuang <haojian.zhuang@linaro.org>
+Cc: Husaini Zulkifli <muhammad.husaini.zulkifli@intel.com>
+Cc: imx@lists.linux.dev
+Cc: Jacky Bai <ping.bai@nxp.com>
+Cc: Jacky Huang <ychuang3@nuvoton.com>
+Cc: Jernej Skrabec <jernej.skrabec@gmail.com>
+Cc: Jonathan Hunter <jonathanh@nvidia.com>
+Cc: Ju Nan <junan76@163.com>
+Cc: Linus Walleij <linusw@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-gpio@vger.kernel.org
+Cc: linux-omap@vger.kernel.org
+Cc: linux-stm32@st-md-mailman.stormreply.com
+Cc: linux-sunxi@lists.linux.dev
+Cc: linux-tegra@vger.kernel.org
+Cc: Lokesh Vutla <lokeshvutla@ti.com>
+Cc: Mark Gross <mgross@linux.intel.com>
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>
+Cc: Maxime Ripard <mripard@kernel.org>
+Cc: Mehmet Fide <mehmet.fide@screeningeagle.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Nishanth Menon <nm@ti.com>
+Cc: NXP S32 Linux Team <s32@nxp.com>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>
+Cc: Rob Herring <robh@kernel.org>
+Cc: Rosen Penev <rosenp@gmail.com>
+Cc: Samuel Holland <samuel@sholland.org>
+Cc: Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Shan-Chun Hung <schung@nuvoton.com>
+Cc: Shawn Guo <shawn.guo@linaro.org>
+Cc: Sowjanya D <lakshmi.sowjanya.d@intel.com>
+Cc: Sowjanya Komatineni <skomatineni@nvidia.com>
+Cc: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+Cc: Thierry Reding <thierry.reding@kernel.org>
+Cc: Tony Lindgren <tony@atomide.com>
+Cc: "Uwe Kleine-König (The Capable Hub)" <u.kleine-koenig@baylibre.com>
+Cc: Vijayakannan Ayyathurai <vijayakannan.ayyathurai@intel.com>
+Cc: "Vineetha G. Jaya Kumaran" <vineetha.g.jaya.kumaran@intel.com>
 
-Sample clk_summary change snippet on R-Car X5H Ironhide:
-    - hscif0 1 1 0 0 0 0 50000 Y deviceless      of_clk_get_from_provider
-    + hscif0 1 1 0 0 0 0 50000 Y c0710000.serial of_dev_clk_get_from_provider
+Lee Jones (12):
+  pinctrl: stm32: Validate npins against STM32_GPIO_PINS_PER_BANK
+  pinctrl: imx: Validate pin_id in imx_pinctrl_parse_pin_mmio()
+  pinctrl: single: Protect group and function updates with
+    pctldev->mutex
+  pinctrl: imx: Propagate DT parsing errors in imx_pinctrl_probe_dt()
+  pinctrl: tegra: Require at least one register bank in
+    tegra_pinctrl_probe()
+  pinctrl: imx: Serialise MMIO register updates with a spinlock
+  pinctrl: nuvoton: ma35: Avoid double free of shared pin configs
+  pinctrl: keembay: Check src before calling keembay_find_free_slot()
+  pinctrl: ti: iodelay: Protect generic group addition with
+    pctldev->mutex
+  pinctrl: sunxi: Serialise per-bank regulator request and free
+  pinctrl: stm32: Protect irqmux restore with hwspinlock during resume
+  pinctrl: sx150x: Register threaded IRQ after adding GPIO chip
 
-Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
-Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
----
-This depends on "[PATCH v7 13/14] pmdomain: renesas: r8a78000: Add SCMI
-remapping support"
-https://lore.kernel.org/080405b489d4fc780ad319cd09692ca33e039260.1796043912.git.geert+renesas@glider.be/
+ drivers/pinctrl/freescale/pinctrl-imx.c     | 64 +++++++++++++++------
+ drivers/pinctrl/freescale/pinctrl-imx.h     |  2 +
+ drivers/pinctrl/freescale/pinctrl-imx7ulp.c |  3 +
+ drivers/pinctrl/freescale/pinctrl-imx8ulp.c |  3 +
+ drivers/pinctrl/freescale/pinctrl-vf610.c   |  3 +
+ drivers/pinctrl/nuvoton/pinctrl-ma35.c      | 21 ++++++-
+ drivers/pinctrl/pinctrl-keembay.c           |  6 +-
+ drivers/pinctrl/pinctrl-single.c            | 12 ++--
+ drivers/pinctrl/pinctrl-sx150x.c            | 12 ++--
+ drivers/pinctrl/stm32/pinctrl-stm32.c       | 33 ++++++++++-
+ drivers/pinctrl/sunxi/pinctrl-sunxi.c       | 17 +++---
+ drivers/pinctrl/sunxi/pinctrl-sunxi.h       |  3 +
+ drivers/pinctrl/tegra/pinctrl-tegra.c       |  2 +
+ drivers/pinctrl/ti/pinctrl-ti-iodelay.c     |  7 ++-
+ 14 files changed, 149 insertions(+), 39 deletions(-)
 
-v2:
-  - Add Reviewed-by, Tested-by,
-  - Add "of_"-prefix,
-  - Fix clk_summary change snippet,
-  - Update dependency.
----
- drivers/pmdomain/renesas/r8a78000-mdlc.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/pmdomain/renesas/r8a78000-mdlc.c b/drivers/pmdomain/renesas/r8a78000-mdlc.c
-index 66192afb627d4ee0..8f65b9511d4bf044 100644
---- a/drivers/pmdomain/renesas/r8a78000-mdlc.c
-+++ b/drivers/pmdomain/renesas/r8a78000-mdlc.c
-@@ -232,7 +232,7 @@ static struct clk *scmi_get_clk(struct device *dev, struct device_node *np,
- 	if (fw_id < 0)
- 		return NULL;
- 
--	clk = of_clk_get_from_provider(&scmi_spec);
-+	clk = of_dev_clk_get_from_provider(dev, &scmi_spec);
- 	if (IS_ERR(clk))
- 		dev_err(dev, "Cannot get SCMI clock %d: %pe\n", fw_id, clk);
- 	else
 -- 
-2.43.0
+2.56.1.911.g883d8bcb20-goog
 
