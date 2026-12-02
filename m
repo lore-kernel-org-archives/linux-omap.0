@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220489;
-	b=rGgWEUS48pnhqJSJvuQYUwKX+LvghmcQlmvMzA5h+UYqZUYso4f6lMlbBuZ69wx7TgjV
-	 L5cbf3xhE7r9ee54O4je/hO3fhYenHsbS7bxxHankldrXh36ti9eplzaCQwoGZV5nhipE
-	 wtJr7J2mN6TD2hcpq8IO6/iaprcNFIEAP2ucrp8J7oceOfWboGDMs0EbLoinpimaPJtYA
-	 LlRjrjrM7dhR9vznUEUNUqxEuYFDaT0q5SMLhk7BsaNivCPgTEYBMbiWfENvx49KQtAmz
-	 viq6GIZETwF3hOkLvra+nv+mufL/RjJ6t2mSeEuji7izODW9MlPVvIm/oQo9kkwfAMw==
+	t=1796220845;
+	b=ImWjD9xRR/ehB2KMxgM7lLnvhRp+mJgdjiN0f1fDCS1ePAeMpsKxEorUKxvtYDGXmbqo
+	 3r7+x+YE3k5ZXvptjJ4x6HMzSTfUVIYCnEDTam1Uerjn0Ar+qBPMojKfRUFKiBN8yEqhY
+	 LdPIzIHAdVTQiZMjlMRrbsLQAq+TowQeVSAjgcAIrRehor00SJE+FADW7xORJIXpuKVqM
+	 F3uixuvpA5QP8LKVFcaAv/Ir3NBsQzhkMh3E2KWEpCjy7sXLvW9hh+OqPCa14fqjPqJBL
+	 wv/jX9DHbsE0BNa6/rSBvCOdYfGFnq8gzQJKXMyGgUIJwROZ+R0eAYIvROZBjON69Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220489;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WiSrMmQ5ZCgLH9IjY4PRVRQE/uLuRySZoCVRK+1WUGc=;
-	b=bgmZlZvE51CwyN5/y+gVJzoHAm1/eY1jLWIhqsXM748Z1PZkHylEhOquDFW2Ez1o28PC
-	 4/DYAtQftVOo2C1dmCPRimLZfNkDsyaEIjPz3v6EQ1kxxIwcolXYVpM1pmTB10lCT78Dd
-	 RO/uRT/Un2AOT3fMe6PWDwSYT6PD16ens+ip5/9+dwgSo4f1LdVPQ4qnQRfyPujG20tCN
-	 p9oV65nFbM6nbhHwwS/2g216kf9SU+oaI+jvWl3ASf8+esfwsX+G6hKtWYzjTssSu+ZIS
-	 fQWbvPmB5HjLKu/enATyOlE99sdNDuRdTFWAzuqs9AmFkwxbHBfOIMnLMqUoYLYRH9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220845;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=LOmA2GRSHDndYmgluNcofRww5Iyvk1d9Xs0K4gK7h9E=;
+	b=UhaA7mtgq77jEG4ylPbpFoV4j8c0p37sCt4Km44yYuh0xwlxdfy5sW2NnaCv5ie1CNW/
+	 dh/VHVIRk2j63Xe11TwA0WfFRN+U2dQ4uwS2tqMZmrYqTwpolhCaO/E+ynY4cekRIdG3a
+	 QvtNmiNs4cATASpmuFq+NqGF7HDe4WITaYZwxZMAXqjUeMACBE40N7jKqo+7uqNThlM+P
+	 VfHonQ36Kwtg7Dw5BfhfTiZ4Il/w93FdG4aeaG9hb2LI/guDQfnrBmwebWqbcCSQAkFAS
+	 fujscv64f4L+mneDgPkiU5xv6Rvp50tHuC/O89psdLHP0v+kP7/gQ5eAnkljLod60gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e4JSTLuC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URvlpN0+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 36FB6606A31A;
-	Wed,  2 Dec 2026 14:08:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43EFC606A32E;
+	Wed,  2 Dec 2026 14:14:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e4JSTLuC
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id BD1331F00899;
-	Wed,  2 Dec 2026 14:08:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URvlpN0+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F07681F0089A;
+	Wed,  2 Dec 2026 14:14:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796220488;
-	bh=WiSrMmQ5ZCgLH9IjY4PRVRQE/uLuRySZoCVRK+1WUGc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=e4JSTLuCHXUxHisj3iUA/B2Z/vWG1M1injP6nKL/nZSU+DSH1EM+gBMrelLCofETg
-	 zr04SdsVjotI/c2LveQE8NY0IOCcHLoT5EGDDg4VEeWtwajbNt6O3a6tEuub0/EGpg
-	 5ZP0XYJDfI1kyEUBudNfvbRjibEhTw/u3OwKm7rW4nNdjRZwY7R+qm6pMqyNATBavn
-	 pYmH2+oR7Hu+yYBl1jjkqbPcclNnFjOrtDfXT7gkkrc9BVYAT95BVvFcEha8evzh+f
-	 JrP/MdaKHD7eko3EIFpskefc8lGDvo1GgJVb1kLeYMZR4aqNurYD7lfvKhoQ1byHvo
-	 /lDTS8x4mhwxg==
-Date: Wed, 2 Dec 2026 15:08:04 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: Tony Lindgren <tony@atomide.com>, 
-	Haojian Zhuang <haojian.zhuang@linaro.org>, Linus Walleij <linusw@kernel.org>, 
-	Andy Shevchenko <andy.shevchenko@gmail.com>, linux-arm-kernel@lists.infradead.org, linux-omap@vger.kernel.org, 
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 03/12] pinctrl: single: Protect group and function
- updates with pctldev->mutex
-Message-ID: <5hmhxk64ppnshlfwespdt5mrzuylthicuyhoniq6rigoa7bmx5@o5zbryavzzcf>
-References: <cover.1796203691.git.lee@kernel.org>
- <e3661508bf5b5be195e5114af378ea4b7c3d0d4e.1796203691.git.lee@kernel.org>
+	s=k20260515; t=1796220845;
+	bh=LOmA2GRSHDndYmgluNcofRww5Iyvk1d9Xs0K4gK7h9E=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=URvlpN0+6sopbIXGU8VwAYng4fuPUiizvYQTDgGSWKsNy3Haut6h8HzHIPqRxR76H
+	 AFqHe7kKH6rsti+fa/qKc8tgA2DeCeGS3XCGFIi0ZKsgW03K3hy/seMbhwFFUDDb9G
+	 FlHOZwrlCHw/Ymh8EixiPDwyCeDpUaBKxXLFYEJI/gRsyqi+iiBVEYPZQaaY1MKjFb
+	 MDU7iQPJG9Gtb75JS4ZS1x4iFr8lgtJ5n8Sma+LEZnR70JeSaqwe0HXjZpQv7yRshM
+	 cdb1Fa++vBeqkn6dYW8xf+Nqft6CNJiCzgkTd9J8PZALcgdmpUMByvECM2IlFfG0DK
+	 pGnxgCP5Oo5ZA==
+From: Lee Jones <lee@kernel.org>
+To: Lee Jones <lee@kernel.org>, Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Cc: Aaro Koskinen <aaro.koskinen@iki.fi>, 
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
+ Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
+ linux-omap@vger.kernel.org, mfd@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261124135836.2275740-1-liguangshuo@mail.sdu.edu.cn>
+References: <20261124135836.2275740-1-liguangshuo@mail.sdu.edu.cn>
+Subject: Re: (subset) [PATCH v2] mfd: palmas: Fix potential IRQ action
+ leaks on removal
+Message-Id: <179622084103.65094.11926084451278397450.b4-ty@b4>
+Date: Wed, 02 Dec 2026 14:14:01 +0000
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -60,27 +62,26 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <e3661508bf5b5be195e5114af378ea4b7c3d0d4e.1796203691.git.lee@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.17-dev-80538
 
-On Wed, Dec 02, 2026 at 09:29:57AM +0000, Lee Jones wrote:
-> pcs_parse_one_pinctrl_entry() and pcs_parse_bits_in_pinctrl_entry()
-> mutate pcs->pctl->pin_function_tree and pcs->pctl->pin_group_tree via
-> pcs_add_function(), pinctrl_generic_add_group(), and their removal
-> helpers while holding only the driver-private pcs->mutex.  However, the
-> pinctrl core debugfs readers and teardown paths traverse and modify
-> those radix trees under pctldev->mutex, leaving concurrent readers and
-> writers racing without a shared lock.
+On Tue, 24 Nov 2026 21:58:36 +0800, Guangshuo Li wrote:
+> The remove callback deletes the IRQ chip before managed OF children
+> are removed. Their later free_irq() calls cannot find the disposed IRQ
+> descriptors, potentially leaking interrupt actions.
 > 
-> Acquire pcs->pctl->mutex instead of pcs->mutex in both parsing
-> functions so all generic group and function tree operations are
-> serialised against the pinctrl core.
+> Use managed registration for the IRQ chip and auxiliary I2C clients so
+> the children are removed first. Manage the power-off handler cleanup
+> as well and drop the remove callback and explicit error unwinding.
 > 
-> Fixes: a4ab10860723 ("pinctrl: single: Fix group and function selector use")
-> Closes: https://sashiko.dev/#/bug/linux-e32b7426-4575-4354-a2fe-409cde3480ce
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
+> [...]
 
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Applied, thanks!
+
+[1/1] mfd: palmas: Fix potential IRQ action leaks on removal
+      https://git.kernel.org/lee/mfd/c/3fbd092f9da4
+
+--
+Lee Jones [李琼斯]
+
