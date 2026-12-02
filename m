@@ -1,57 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211061;
-	b=Tdl1YeatjLo0ciHyH352q4vRp7zW2X8dfTGsBmQkdEnVv5GSLQsE6pMbEdWFUNR2XcDH
-	 rjsOVcmQGUAkQJ0rHkldcz3rHQxr6StgR4p0DWLp0AmDzh+LfZjv4FQN7SF2QTsXCOX7c
-	 uo2QbVgQLx0d/SfkdmXkqwM8w3Ro8uHWu4DL0jOKcj3jbae3sVRWBhcAOmpq/yBuIPKJS
-	 t1efBm9gRvjLx6BR4uI7xjjH5vUCIEEH6vVYCTX4egV6eyOXukHCqtK08Ia1k0+fd0ZwG
-	 EVwRPjKWbdQ5ADM0gZQCegjOPNFBLma/b04/2OVQvEps84wuYM9iuM3MSYODl0bmUPQ==
+	t=1796213292;
+	b=EcxS0brvHEaiEDW9XlIEh/whbZnSKN0pIExB2i7F87s4Qm2FNidncqvTyOjEM1uudcLS
+	 trRcV+a/zzugBHykxAfBXRk47uDVqDoddB5JPA5RxdjyWFDTu896WGcxIxoufb0blh/25
+	 eG11HK+Z/NposfcP9A82pWdzoW5nOMOV+gvshwQyWJl5l5XX78MBXabf+wBaFU5U90RFf
+	 wR51HpS2tpvBQjSFbNkqvjpk8PQf++LqQP1TWyrJTG6POjS9my9fNQrhq2J0BRMWUxWhN
+	 UCTeoWU5LRkk3y4xX+m6zLkY3qXVt82mXPiuw2mZbDcqfhaIqhOCGYMJk4bssr4gLuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211061;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=Oe7IJock2CNGeaNpjuti+BHwWSVaY7B9vvzLH2kXYAQ=;
-	b=3dv49cww5egCFxc+mS4I51QEyrIgdlsQa64upXsE8U5sTe1IASqw7HsMNrgs4L5ZaPon
-	 1WhMz5AhK64MnUkWJhsCrshcr+fXbVAB701rl46UBfiL2D6alD7HF/MxuFyBpzx186dMM
-	 4nCfEh92c6fVOYSDvyZCmLLl8WWeh85r50XLk4Na3erMKyd+Z74hef6fKnzCHA3ea1RdY
-	 6OAvonrgUbdikqWi9do7NeGtbgI1NuApFf35s6CJItAg+Zm8rWxNpn2zL47CbD7fgCgsA
-	 DBB+3oVy6yyJDH6SbFH0L3n+wiXzKlksSM51GFDK7aiBZkyCL3id2G8GiAO22PUTOMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213292;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-AI-Review-Draft;
+	bh=SLhuPJHwfuSx/viTm+3V3T7m/N40Yn9bemNME0HK3qY=;
+	b=Y2WWWJrvj2PQ8XnmyWvPtb60OT6ScRaMjOryLTzJZViAT70qbnuxC11xtavSFnsorEan
+	 d0/G+xVn0DrNIadb+DvFMG+nEk2milYVCnAuAR0dma2mtgO9/iQo2y3LszbN/frB2+Pdf
+	 ngUrQUGoBY6CfYwTDVAl0dxQEt6+CHE6Bel0II4k8Rz3QbHeygqYnPRO/70NPYD5SCg83
+	 dVMkYyH+D6N2qcpN7l5m9Y1hCmy0jgo912kENcE61/oipOh6LToH8Y9wFtLaSjEhPRm2P
+	 /jYQrjJy9j8UjgUQzkwcMRLQj3S6tTy5O5KMd/VHE90sLEm3ahmKduLmLVXR19h0a3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=dREJtIKC;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5TSy6lR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CF12606A322
-	for <linux-omap@vger.kernel.org>; Wed,  2 Dec 2026 11:30:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CF12606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0B45606A336;
+	Wed,  2 Dec 2026 12:08:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=dREJtIKC
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 56d4c059b;
-	Wed, 2 Dec 2026 19:30:55 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: aaro.koskinen@iki.fi,
-	andreas@kemnade.info,
-	khilman@baylibre.com,
-	rogerq@kernel.org,
-	tony@atomide.com,
-	lee@kernel.org
-Cc: gg@slimlogic.co.uk,
-	sameo@linux.intel.com,
-	grygorii.strashko@ti.com,
-	linux-omap@vger.kernel.org,
-	mfd@lists.linux.dev
-Subject: [PATCH] mfd: twl6030: Fix potential stale IRQ data on removal
-Date: Wed,  2 Dec 2026 19:30:55 +0800
-Message-ID: <20261202-561e10a4ba-mfd-twl6030@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5TSy6lR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F8931F00893;
+	Wed,  2 Dec 2026 12:08:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796213291;
+	bh=SLhuPJHwfuSx/viTm+3V3T7m/N40Yn9bemNME0HK3qY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=N5TSy6lRAVJNEU9M5mCjUS0I9PmrE5XapsLUWr7QNF7/mQS34toWZjIvINDOoffAC
+	 Ca3A6v3oPsBZpgRKuQwJgjF1mGaa5oLWaOf75v/LsU25LPEptfRjdQrggi0HEhzhcf
+	 d61cmytwYD71vHlxVyzcz8qSjwtvU1pHFHwSRMGFnKuuxgfxElO2lcoD9E8Y5qubxn
+	 3WOqo97ia/wk/6cgazsDY/CbxAi/sSB9eUOT4r/+AQCWGlT79z51hjfckxy/cadMnH
+	 RnfQZwSWyGV4G1Zrdr7XAv+oJNH4eWhzOjJ3DXBSUxmFLaRYmbZf6aGeLSlv/2bsfA
+	 3VcE5RcvBaDpQ==
+Date: Wed, 2 Dec 2026 12:08:04 +0000
+From: Lee Jones <lee@kernel.org>
+To: Chrispine Tinega <dev@chrispinetinega.com>
+Cc: lgirdwood@gmail.com, broonie@kernel.org, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, aaro.koskinen@iki.fi,
+	andreas@kemnade.info, khilman@baylibre.com, rogerq@kernel.org,
+	tony@atomide.com, jerome.neanne@baylibre.com,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-omap@vger.kernel.org, mfd@lists.linux.dev
+Subject: Re: [PATCH v2 3/3] mfd: tps65219: Keep running past the warm
+ threshold when asked
+Message-ID: <179510272267.63755.3004065732984227012@kernel.org>
+References: <20261116185811.1907811-1-dev@chrispinetinega.com>
+ <20261116185811.1907811-4-dev@chrispinetinega.com>
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -61,62 +63,79 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa236859cfc03a1kunm353a386a57fc5c
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaT0xDVkMYQ0sfQkpLThpOS1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
-	NDVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=dREJtIKCA3Z8DK6mpLyr7wZToNn9JLEspHuJx+DFUAhqyR2MkmuwFuttwYs5vEyJpX8E1SqgBYWZSZ4OUCKG6q5X5vA7JQkrnhNuIo1hxmxy9k/S2PvivDXJzwYuit/fnglNe54YHdvwhL2oAxt6gwXMHRwIzyc2tsSElJjEulY=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=Oe7IJock2CNGeaNpjuti+BHwWSVaY7B9vvzLH2kXYAQ=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261116185811.1907811-4-dev@chrispinetinega.com>
+X-AI-Review-Draft: <20261116185811.1907811-4-dev@chrispinetinega.com>
 
-The TWL6030 IRQ domain remains registered after its managed data is
-freed. The parent IRQ is also freed with a different dev_id from the one
-used at registration, leaving its handler installed.
+On Mon, 16 Nov 2026, Chrispine Tinega wrote:
 
-Free the parent handler with the matching dev_id, dispose of the child
-IRQ mappings, and remove the domain after the children have been removed.
+> When the devicetree sets ti,no-warm-shutdown on a TPS65219, set the
+> four SENSOR_x_WARM_MASK bits in MASK_CONFIG at probe. The PMIC then
+> reports a warm die instead of powering the board down, and powers off
+> only at its hot threshold.
+>
+> The masks are loaded from the PMIC's NVM at every power-up, so they are
+> set on every probe.
+>
+> Signed-off-by: Chrispine Tinega <dev@chrispinetinega.com>
+> ---
+> Changes in v2:
+> - None.
+>
+>  drivers/mfd/tps65219.c       | 15 +++++++++++++++
+>  include/linux/mfd/tps65219.h |  6 +++++-
+>  2 files changed, 20 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/mfd/tps65219.c b/drivers/mfd/tps65219.c
+> index e52fbf148..d8e352f35 100644
+> --- a/drivers/mfd/tps65219.c
+> +++ b/drivers/mfd/tps65219.c
+> @@ -507,6 +507,21 @@ static int tps65219_probe(struct i2c_client *client)
+>  		}
+>  	}
+>
+> +	/*
+> +	 * The warm masks are loaded from NVM at every power-up, so they are set
+> +	 * again on every probe. With a sensor unmasked, the PMIC powers down at
+> +	 * the warm threshold; with all masked, only at the hot threshold.
+> +	 */
+> +	if (chip_id == TPS65219 &&
+> +	    of_property_read_bool(tps->dev->of_node, "ti,no-warm-shutdown")) {
+> +		ret = regmap_set_bits(tps->regmap, TPS65219_REG_MASK_CONFIG,
+> +				      TPS65219_REG_MASK_SENSOR_WARM_MASK);
+> +		if (ret) {
+> +			dev_err(tps->dev, "Failed to mask warm shutdown: %d\n", ret);
+> +			return ret;
+> +		}
 
-This issue was found by our static analysis tool under development.
+This should be dev_err_probe(), right?
 
-Fixes: 0aa8c6853121 ("mfd: twl6030-irq: Create struct twl6030_irq")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
----
- drivers/mfd/twl6030-irq.c | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+> +	}
+> +
+>  	ret = devm_regmap_add_irq_chip(tps->dev, tps->regmap, client->irq,
+>  				       IRQF_ONESHOT, 0, pmic->irq_chip,
+>  				       &tps->irq_data);
+> diff --git a/include/linux/mfd/tps65219.h b/include/linux/mfd/tps65219.h
+> index 5a6be84e2..688173044 100644
+> --- a/include/linux/mfd/tps65219.h
+> +++ b/include/linux/mfd/tps65219.h
+> @@ -196,7 +196,11 @@ enum pmic_id {
+>  #define TPS65219_REG_MASK_UV_BUCK3_UV_MASK		BIT(6)
+>  #define TPS65219_REG_MASK_UV_RETRY_MASK			BIT(7)
+>  /* MASK Config */
+> -// SENSOR_N_WARM_MASK already defined in Thermal
+> +#define TPS65219_REG_MASK_SENSOR_3_WARM_MASK		BIT(0)
+> +#define TPS65219_REG_MASK_SENSOR_2_WARM_MASK		BIT(1)
+> +#define TPS65219_REG_MASK_SENSOR_1_WARM_MASK		BIT(2)
+> +#define TPS65219_REG_MASK_SENSOR_0_WARM_MASK		BIT(3)
+> +#define TPS65219_REG_MASK_SENSOR_WARM_MASK		GENMASK(3, 0)
+>  #define TPS65219_REG_MASK_INT_FOR_RV_MASK		BIT(4)
+>  #define TPS65219_REG_MASK_EFFECT_MASK			GENMASK(6, 5)
+>  #define TPS65219_REG_MASK_INT_FOR_PB_MASK		BIT(7)
+> -- 
+> 2.53.0
+>
 
-diff --git a/drivers/mfd/twl6030-irq.c b/drivers/mfd/twl6030-irq.c
-index 502b1542186b..ffe1b5d750e9 100644
---- a/drivers/mfd/twl6030-irq.c
-+++ b/drivers/mfd/twl6030-irq.c
-@@ -364,18 +364,15 @@ int twl6030_init_irq(struct device *dev, int irq_num)
- 
- void twl6030_exit_irq(void)
- {
-+	unsigned int i;
-+
- 	if (twl6030_irq && twl6030_irq->twl_irq) {
- 		unregister_pm_notifier(&twl6030_irq->pm_nb);
--		free_irq(twl6030_irq->twl_irq, NULL);
--		/*
--		 * TODO: IRQ domain and allocated nested IRQ descriptors
--		 * should be freed somehow here. Now It can't be done, because
--		 * child devices will not be deleted during removing of
--		 * TWL Core driver and they will still contain allocated
--		 * virt IRQs in their Resources tables.
--		 * The same prevents us from using devm_request_threaded_irq()
--		 * in this module.
--		 */
-+		free_irq(twl6030_irq->twl_irq, twl6030_irq);
-+		for (i = 0; i < TWL6030_NR_IRQS; i++)
-+			irq_dispose_mapping(irq_find_mapping(twl6030_irq->irq_domain, i));
-+		irq_domain_remove(twl6030_irq->irq_domain);
-+		twl6030_irq = NULL;
- 	}
- }
- 
-
-base-commit: c787bea172f881c6589d61671840bafee8738488
+-- 
+Lee Jones
