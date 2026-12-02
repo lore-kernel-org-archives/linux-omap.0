@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796207381;
-	b=u2dPpq8oWfhHBd4kNs70fF2xhKiXhjuSxiWGp8wM+jiVDcZwmDQ1JqB+8o9XkF4kU6c/
-	 l3l7wQC9gBf4NZ3Yzon/MawFKwxyovsXpWJ1xAtqbpaVV/eXxbDMSWTEWqB0wcdWDZdBe
-	 duT/AuVdOIypft2pP+XogBD8hIcNLIuKtudHVXJUDp1ZRS2q8I2cwm9elpP5vk7GAeyC5
-	 EBzGraoxgnk8efmyM8rI8W7uVNBhH3yv/1Cef58OCiZvMK+soZNgTmZcsZ3s5B6RVvrdZ
-	 x0lv4XGEPXX/GEv2xY6f604qFXJ8Ojt8XQz2OUdcvYE0jrxKFPfhb7t7I5PNGGtSJGQ==
+	t=1796207383;
+	b=5Xq7QO7mbtQlbxYuulaOd80U9mLDh+otrHbh+lRxI9c0V8mEDRwNm4pq3EahHQ7BY7x9
+	 OAg+w7wVjiWT0caDBeuZYp5GQWomlHwiEJWo5cpSGKCH8TFglcKJiNQhyi80GG6uy8KKz
+	 ejutDWb32D3OkayP5qrQEV+0Wd4QgH0ZuTImmDlK51b4gn+RyvaBA2hSNYkZ+md5fAjJu
+	 +wXFwC9lEjwVU8jIDTnUAA9Z/LLUPB0pHsLySWh6Xz8sResrVhquLuCCk6GQlEbdJ2V+H
+	 jS4rDnxJ/cT1iS/3Wiuv+aZWmqursAcTMuWb3fK3cXcRrArW6XAgLtiCBoqpksj4yIQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207383;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9phvh7klXxnj9lAylK8EHqdKMzTfRztbmN1Xdz8HSkI=;
-	b=Ef4cpsssetXq4El2mCY/aXogeP/vI6QN7qaIJiDct75aiHG1dGx6JKmPUFZigveRmzvm
-	 Q03j1KnJBGej/1Bfotph21+67Cy25mMfB2PwayzjpMMnn3GtkiDynlyjyccpqpWfG+w/i
-	 OjO4ttl5yx77EBFf7sG42EiJCEXN1/0Y0RVCxhq2d/MgpiBKaGB0y9TJw3twG7ZLYTJmt
-	 m8Cy8ySVvsi5xQyxnlyU29o5mwkaKHpxuGbM/qA4r8RhwMLOp4mwiGDSQUg8JLzwDFoDO
-	 1E1f+C44bu86allIokIZDLKmAbUDKVJIesaAI3uryDw2/apK/LEh8xNL5Wthtt5ccxw==
+	bh=JriDCzM1gLcfN1dIvf9g30QAYS8l5gLxhkGQl9Bwf1k=;
+	b=gYpZVPUsnDuWmie6ySeo4QQ6OeYpLPdX+vcsgpTx5+DfXdvgRamMRFsjlGKI9l31XWaG
+	 jaQNYtIrQtowhw++syyM4h/mYIh5plTyUGc1J7pUrpzwI1r+oUw2op0UTSpJJq6T3yhRb
+	 oatSieYBM7UEQQ5MpzahFjPP4/+lRN/HQ26Ai6EljWud+fxWrBBoQwih7p5dxgKUjjgig
+	 shZEz0859OMCV9tz06lYT9dXyqx9TE4tkwN2qGjcklZFkqNupmnALbFxHsHrmF6V9heE/
+	 50Dh8ph8d4M3gkWCOXNrnq5v9ezZEByRanmte+iwnApzGG3HXadg75e6mj9Q+lZM+1Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WgJH6w6+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cipFFufk;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26A35606A329;
-	Wed,  2 Dec 2026 10:29:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADA48606A322;
+	Wed,  2 Dec 2026 10:29:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WgJH6w6+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cipFFufk
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796207380;
-	b=Gix7wNRVYhcQYYlkUcqNYKyqzD9ACVoOWR9LxuflpRYr57WmlrX2WBBpZfsx+gLgyeZc
-	 MkBxp0fwwmoNF7TfppJMjHxmlt/iSsWXiUwAhsVwqS9su1TaIjpW/iO+cgx3w+60vvv0j
-	 M4o4KZ0aA2dVgL+GPJQY6+C1kGpt4ArcEli+tyEKTCBuvW2mu86OJ+jvIxvSJJixGWaTu
-	 ZjLNd0Vo8G5sRU5a+EFvqbu8NHem+YG/eaKEI3cv9++uh6UNerfDAsKlfZ6dfka5/vCcp
-	 /b8xOotP8+lZ3H4grxvdLqaUOacvgp5HuP+OE7W/Vlpxp+8SKYpuQsyfABvyhIlZ/fA==
+	t=1796207383;
+	b=MHcTUMVrc17EKkgu0Tg088na86xu4MriBEGtDPQgDoO/AqbRrbKICsZ07MK9vPHrE+5Q
+	 lvCLl4HhTBtS07Ls2MpWPZo+66czShLeZ5zew0B1A5iwMydrTKLFV8z1g83iQvGznV2HW
+	 3scwmmAxkJ2TO1KsznWhZ7kRs+YVQiMXXhdu/uzq/UlSg0DuV+AHLyjY1eyGyEJewu5jg
+	 mtwvyr7ZtEuLcGyDUqyFwRsgZwlLeyjDk8zhKJvt+tCLWu47cmCwn24h1HkQpvrYfEC5p
+	 eSJM7YjtBqccHP8Pd35RtbRxY3MT40ZkxcDEjICk19vh9im2iYwD0RTsatq3KrprtAw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796207380;
+	c=relaxed/relaxed; t=1796207383;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9phvh7klXxnj9lAylK8EHqdKMzTfRztbmN1Xdz8HSkI=;
-	b=UJJVN67F9hR601ThLN0kxkfTGOGScxRAvN2aZd489wHia4H9+HwjhzTz9F0N5kJix9vr
-	 uOmCxRCWTCfIWJj/69NHGGgB6oqDVpFqTtZXEf0Z7zpqnrlvU66QsY8enWya1LeCfRvDt
-	 6FyCvTizniLmcgpbnViY38RAzYDuc4x0zlpFYJOSH2xOwDCtv8e7H2WX800AixLPqF7Kb
-	 6+cznr8YPSsoOvcODKQv+aMXesjoO0WqR14CR7aVLa3s6Jn+U5qErGb3nwacBz89GTsau
-	 ZlkJhhjsZfDNozEn3D1TSUUZ4Gp1cKm3SjLUTCs/Fv5XC6x8ruH2DDEa0V/kdLkGjmg==
+	bh=JriDCzM1gLcfN1dIvf9g30QAYS8l5gLxhkGQl9Bwf1k=;
+	b=wm5gb8FKFLutaw/GPAVASMfvSHFOjL+/SFp6r89HvnnJcQ+yOVNcZf4Ktd1yDH56hiyS
+	 8UajjPoTM+TR2cIo3+gS/tTzcXpt4JvqTzPxCkINHZTtzSoe+SI4vf8Uwz5ggZJaD9GDi
+	 HWjgc2f4YZFZwZDkC5Ipos/81PfhB1JB8C12BZtmKAJQivkFBfFvoYPp6hP9BbiAC0HuQ
+	 9n6xAgfUtvCl8O2QX8uzu+KN4WeaPLqwi15gLYM7Hx2hqaF0mP8pxqTKo+dM8/UHqKp1B
+	 miJAH9GrpEr5JBehoJ3WZ/+IcCZVnfyiCeVBbNmNAmQwyI6n5M5hqUTDdPu91xtxmWg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4AC691F0089A;
+	by smtp.kernel.org (Postfix) with ESMTPS id 29EA01F00893;
 	Wed,  2 Dec 2026 10:29:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796207380;
-	bh=9phvh7klXxnj9lAylK8EHqdKMzTfRztbmN1Xdz8HSkI=;
+	s=k20260515; t=1796207383;
+	bh=JriDCzM1gLcfN1dIvf9g30QAYS8l5gLxhkGQl9Bwf1k=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WgJH6w6+nlwUHTYIHiTGz0Mbj+8Jlz5k2gUK+hThi1MdnHkZWxfzqs2OM3eg3OGEE
-	 q0rxaioIngFwN3hZ8zCAHWolxi8AaXHtI1iU39uhs77BViSrKz3DQV+BR6l6hhyjEt
-	 v6JNLDUe6C/ZGxKGUjKpOIjKnBHC5NyfH1X0u88FfwnlZ0Gwvh1jE/ptrdIFFmWiTc
-	 wdVS+TWxnBE5h4drB3paHzKeBxdZoSFCiEaBTLZ3QEUdqochSkiz1v+OJh4av+lYWe
-	 hVG+0V4ADXCeDGukMI8cedX26Bdzo/xQAyQSBs78o4Zkc4Q6E5V7nPJ/ZvtXFuMGU+
-	 QhRLpisxz+XjQ==
+	b=cipFFufkNM0ztYN5op4r5BXaH5yRxEKmtyo5Vcc2FHE12pMV2eIfUmb0vi1uimKzc
+	 oKzfDMuYAIR9Wrwi8JvoX/Gtt41pwlLb+ogjCnxR2IAXEUrwBt5TE0bILFmerZ/o1B
+	 68V1k12MbVACfwELLJRpYdal0Gdn+u/v+P1kdUVA0GbtMPEezt1gnFlwsFKFPivZRY
+	 T6A3egWAf+eyLgXE2FtFM5GAIEUsPpqZrslGgeAHIXbItkKA4F+cr66opRt4Cwqy8B
+	 1xT+ate73Jm35lwGTlaWOW8CA0k7JDG2+A+DjD6qN/MTtBfK0mLp/uiSqutV+uJbyD
+	 mqQWwaM6upXNA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CBEDE4F390;
+	by lkml.kernel.org (Postfix) with ESMTP id AA9714F387;
 	Wed,  2 Dec 2026 10:29:29 +0000 (UTC)
 From: Manuel Janocha via B4 Relay <devnull+manuel.janocha.amperfied.com@kernel.org>
-Date: Wed, 02 Dec 2026 10:29:28 +0000
-Subject: [PATCH net v3 2/4] net: ethernet: ti: cpsw_ale: serialize ALE
- table accesses
+Date: Wed, 02 Dec 2026 10:29:27 +0000
+Subject: [PATCH net v3 1/4] net: netcp: do not disable interrupts in the
+ VLAN callbacks
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-cpsw-ale-lock-v3-2-b40dc361d6b9@amperfied.com>
+Message-Id: <20261202-cpsw-ale-lock-v3-1-b40dc361d6b9@amperfied.com>
 References: <20261202-cpsw-ale-lock-v3-0-b40dc361d6b9@amperfied.com>
 In-Reply-To: <20261202-cpsw-ale-lock-v3-0-b40dc361d6b9@amperfied.com>
 To: Siddharth Vadapalli <s-vadapalli@ti.com>, 
@@ -96,11 +96,11 @@ Cc: linux-omap@vger.kernel.org, netdev@vger.kernel.org,
  Kuniyuki Iwashima <kuniyu@google.com>, 
  Manuel Janocha <manuel.janocha@amperfied.com>, stable@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796207368; l=15283;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796207368; l=3154;
  i=manuel.janocha@amperfied.com; s=20261127; h=from:subject:message-id;
- bh=40/diuDcZ5P2jJjDeKRdP+JVLO8xkN+XPH7qzPb7HEU=;
- b=qALLmd57jAGCjGs9sCDyZVViOhVzcYFJYIzrhOZKerVpaxMLUfCV5IH6JTum2H1K+YuA9wb9z
- yiP3KI+90MZD/XCcHjmKSwSMMSx4vZ4Lq/Md8cndi+DubmoAZtdnFuq
+ bh=We0InfJyE00JG2ueHwBeaRohRfAOwgcrOPZgr8yWPfU=;
+ b=ERxxhNxhTYuAiWX6GkpZiRjZh41se6vp4cSTThVmvMbM4p+MfMA0Xv+JXTDehlDJOrbtiR12M
+ 6djE1yX0NbDBhIEq3gybYjQ+qElt6M16N84i+8MqEVrkpkgTWmWl7B0
 X-Developer-Key: i=manuel.janocha@amperfied.com; a=ed25519;
  pk=DEqXiAa78UfHuuvMWJsylc0F41gl8N+i7WtqrDb4xCQ=
 X-Endpoint-Received: by B4 Relay for manuel.janocha@amperfied.com/20261127
@@ -111,402 +111,87 @@ Content-Transfer-Encoding: 7bit
 
 From: Manuel Janocha <manuel.janocha@amperfied.com>
 
-The ALE table is accessed through a single index register
-(ALE_TABLE_CONTROL) and three data registers (ALE_TABLE). Reading an
-entry writes the index and then reads the data registers; writing an
-entry fills the data registers and then writes the index with
-ALE_TABLE_WRITE. Most operations (add/del ucast/mcast/vlan,
-vlan_add_modify, flush_multicast, set_allmulti, set_unreg_mcast) are
-read-modify-write sequences over several entries. The driver has no
-lock around any of this.
+netcp_rx_add_vid() and netcp_rx_kill_vid() take netcp->lock with
+spin_lock_irqsave(). The lock only protects the module list walk and
+is otherwise taken in netcp_set_rx_mode() with spin_lock() under
+netif_addr_lock_bh(), and with spin_lock_irqsave() in the hook
+registration functions, which run in process context. It is never taken
+from hard interrupt context. Both callbacks are ndo_vlan_rx_add_vid and
+ndo_vlan_rx_kill_vid, which the VLAN core calls in process context.
 
-This did not matter as long as the callers were serialized by someone
-else. Both ports of a CPSW switch share one ALE, but the port VLAN
-and address operations run under RTNL, while ndo_set_rx_mode() of
-am65-cpsw and netcp runs under netif_addr_lock_bh() of one port only
-and does not take RTNL. Since IPV6_ADD_MEMBERSHIP and friends no
-longer hold RTNL, joining an IPv6 multicast group
-(igmp6_group_added() -> dev_mc_add() -> ndo_set_rx_mode()) can run
-concurrently with a VLAN or address operation on the other port, or
-on the same port.
+The callbacks end up in gbe_add_vid() and gbe_del_vid(), which call
+cpsw_ale_add_vlan() and cpsw_ale_del_vlan(). These scan the whole ALE
+table with MMIO accesses and run with interrupts disabled for that
+time.
 
-For example, on two CPUs:
+Use spin_lock_bh() instead. This keeps the exclusion against
+netcp_set_rx_mode() and does not disable hard interrupts. It is also a
+prerequisite for the next patch, which takes a lock in the ALE library
+with spin_lock_bh(), so that no caller holds off interrupts while it
+scans the table.
 
-  CPU0 (eth0 rx_mode, flush)     CPU1 (eth1 add_vid)
-  cpsw_ale_read(A):
-    writel(A, TABLE_CONTROL)
-                                 cpsw_ale_read(B):
-                                   writel(B, TABLE_CONTROL)
-    readl(ALE_TABLE + 0..2)
-      -> returns entry B
-  cpsw_ale_write(A):
-    entry B is written to index A
+Testing: compile-tested only (arm, multi_v7_defconfig with the netcp
+drivers enabled, W=1). No hardware with netcp was available.
 
-Entry A is lost and entry B exists twice. Interleaved writes can
-equally mix the data words of two entries in one table slot. The same
-happens inside the multi-entry loops, so entries are written back with
-foreign data or are dropped.
+Tooling: this patch and its changelog were prepared with an AI coding
+assistant (Claude).
 
-Observed on an AM625 board with two am65-cpsw-nuss ports in dual EMAC
-mode and seven VLANs on the second port: after boot the port VLAN
-entry (VID 0), the unicast entry of the first port and two VLAN
-entries were gone, copies of the unicast and of the broadcast entry
-showed up at two other indexes. The switch then dropped every frame
-received on the first port (p0_ale_vid_ingress_drop kept rising) while
-the port could still transmit, and the board was unreachable.
-
-Add a spinlock to struct cpsw_ale and take it in all exported
-functions that access the table. cpsw and cpsw_new are not affected
-in practice: since commit 0b8c878d1173 ("net: cpsw: Execute
-ndo_set_rx_mode callback in a work queue") they run rx_mode from a
-work item under RTNL and are already serialized. The lock is put into
-the ALE library instead of repeating that approach in the other
-drivers because the table protocol (index plus data registers) is an
-invariant of the library itself, one lock covers all users including
-the ageout timer, and it does not depend on every present and future
-caller holding RTNL.
-
-The lock is taken with spin_lock_bh(). ndo_set_rx_mode() already runs
-with bottom halves disabled, and no caller runs in hard interrupt
-context, so hard interrupts stay enabled while the table is scanned.
-netcp was the only caller that took the lock with interrupts disabled
-(netcp_rx_add_vid() and netcp_rx_kill_vid()); the previous patch
-changed that. A sleeping lock cannot be used because of the atomic
-callers. The register accesses under the lock are
-readl_relaxed()/writel_relaxed() as before; this patch does not change
-the accessors. The regmap of the ALE is only used for the version,
-feature and policer fields and is not touched under the lock.
-
-cpsw_ale_vlan_add_modify() calls cpsw_ale_add_vlan() with the lock
-held, so the body of the latter moves into a static helper that does
-not take the lock. The loops over all entries run with the lock held
-for the number of table entries; that is the same amount of MMIO as
-before, just not preemptible by the other port.
-
-The lock is held longest when a VLAN is added: with the 512 entry
-table of the AM625 a backport of this patch to the TI 6.18.59 vendor
-kernel measured up to 1.1 ms in cpsw_ale_vlan_add_modify() called
-from ndo_vlan_rx_add_vid(). That is the time with bottom halves
-disabled, not with interrupts disabled. It is VLAN configuration, not
-the data path; the multicast add and delete paths hold it for less.
-
-Discovery: observed on a test system and reproduced on the same board.
-The reproducer joins IPv6 multicast groups in parallel on eth0, eth1
-and a VLAN interface of eth1 while adding and deleting a VLAN on eth1.
-It needs no kernel modification and no error injection. Without this
-change eth0 stops receiving after about 30 seconds.
-
-Testing: hardware test on an AM625 board (two CPSW ports,
-am65-cpsw-nuss) with net at v7.4-rc3 (ef3e21c61baa) plus an
-out-of-tree board device tree, built with PROVE_LOCKING,
-DEBUG_SPINLOCK and DEBUG_ATOMIC_SLEEP. Without this patch the
-reproducer kills reception within 120 seconds
-(p0_ale_vid_ingress_drop 0 -> 2366 and rising; link down/up
-recovers). With this patch it ran for 120 and for 300 seconds
-(about 21800 joins and 87 VLAN add/delete cycles of three VLANs in
-the longer run): eth0 and the VLANs kept receiving and lockdep stayed
-silent. p0_ale_vid_ingress_drop rose by 1 and by 3 during the two
-runs. Over all 19 runs on net v7.4-rc3 with this patch alone, 2
-failed with the VID 0 entry overwritten again. A backport to the TI
-vendor kernel 6.18.59 passed 28 of 29 runs of 120 to 300 seconds; one
-120 second run lost the VID 0 entry again. These remaining failures
-are not missing serialization: with the lock held, a table read can
-still return a wrong entry, which patch 4 handles. These numbers are
-from v1 (spin_lock_bh()) and v2 (spin_lock_irqsave()) of this patch.
-This version was run with the whole series on net v7.4-rc3: 60 runs
-of 120 seconds passed and lockdep stayed silent. The legacy cpsw,
-cpsw_new and netcp users of the ALE were only compile-tested (arm64
-and arm, W=1).
-
-Tooling: the port to net, the locking analysis and this changelog were
-prepared with an AI coding assistant (Claude).
-
-Fixes: 1767bb2d47b7 ("ipv6: mcast: Don't hold RTNL for IPV6_ADD_MEMBERSHIP and MCAST_JOIN_GROUP.")
 Cc: stable@vger.kernel.org
 Signed-off-by: Manuel Janocha <manuel.janocha@amperfied.com>
 ---
- drivers/net/ethernet/ti/cpsw_ale.c | 70 ++++++++++++++++++++++++++++++++------
- drivers/net/ethernet/ti/cpsw_ale.h |  4 +++
- 2 files changed, 64 insertions(+), 10 deletions(-)
+ drivers/net/ethernet/ti/netcp_core.c | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/net/ethernet/ti/cpsw_ale.c b/drivers/net/ethernet/ti/cpsw_ale.c
-index 9304405c9581..dc550142ed82 100644
---- a/drivers/net/ethernet/ti/cpsw_ale.c
-+++ b/drivers/net/ethernet/ti/cpsw_ale.c
-@@ -464,6 +464,7 @@ int cpsw_ale_flush_multicast(struct cpsw_ale *ale, int port_mask, int vid)
- 	u32 ale_entry[ALE_ENTRY_WORDS];
- 	int ret, idx;
+diff --git a/drivers/net/ethernet/ti/netcp_core.c b/drivers/net/ethernet/ti/netcp_core.c
+index f5e093dc983b..09fa4c732155 100644
+--- a/drivers/net/ethernet/ti/netcp_core.c
++++ b/drivers/net/ethernet/ti/netcp_core.c
+@@ -1881,12 +1881,11 @@ static int netcp_rx_add_vid(struct net_device *ndev, __be16 proto, u16 vid)
+ 	struct netcp_intf *netcp = netdev_priv(ndev);
+ 	struct netcp_intf_modpriv *intf_modpriv;
+ 	struct netcp_module *module;
+-	unsigned long flags;
+ 	int err = 0;
  
-+	spin_lock_bh(&ale->lock);
- 	for (idx = 0; idx < ale->params.ale_entries; idx++) {
- 		cpsw_ale_read(ale, idx, ale_entry);
- 		ret = cpsw_ale_get_entry_type(ale_entry);
-@@ -491,6 +492,7 @@ int cpsw_ale_flush_multicast(struct cpsw_ale *ale, int port_mask, int vid)
+ 	dev_dbg(netcp->ndev_dev, "adding rx vlan id: %d\n", vid);
  
- 		cpsw_ale_write(ale, idx, ale_entry);
+-	spin_lock_irqsave(&netcp->lock, flags);
++	spin_lock_bh(&netcp->lock);
+ 	for_each_module(netcp, intf_modpriv) {
+ 		module = intf_modpriv->netcp_module;
+ 		if ((module->add_vid) && (vid != 0)) {
+@@ -1898,7 +1897,7 @@ static int netcp_rx_add_vid(struct net_device *ndev, __be16 proto, u16 vid)
+ 			}
+ 		}
  	}
-+	spin_unlock_bh(&ale->lock);
- 	return 0;
+-	spin_unlock_irqrestore(&netcp->lock, flags);
++	spin_unlock_bh(&netcp->lock);
+ 
+ 	return err;
  }
- EXPORT_SYMBOL_GPL(cpsw_ale_flush_multicast);
-@@ -520,15 +522,19 @@ int cpsw_ale_add_ucast(struct cpsw_ale *ale, const u8 *addr, int port,
- 	cpsw_ale_set_blocked(ale_entry, (flags & ALE_BLOCKED) ? 1 : 0);
- 	cpsw_ale_set_port_num(ale_entry, port, ale->port_num_bits);
+@@ -1908,12 +1907,11 @@ static int netcp_rx_kill_vid(struct net_device *ndev, __be16 proto, u16 vid)
+ 	struct netcp_intf *netcp = netdev_priv(ndev);
+ 	struct netcp_intf_modpriv *intf_modpriv;
+ 	struct netcp_module *module;
+-	unsigned long flags;
+ 	int err = 0;
  
-+	spin_lock_bh(&ale->lock);
- 	idx = cpsw_ale_match_addr(ale, addr, (flags & ALE_VLAN) ? vid : 0);
- 	if (idx < 0)
- 		idx = cpsw_ale_match_free(ale);
- 	if (idx < 0)
- 		idx = cpsw_ale_find_ageable(ale);
--	if (idx < 0)
-+	if (idx < 0) {
-+		spin_unlock_bh(&ale->lock);
- 		return -ENOMEM;
-+	}
+ 	dev_dbg(netcp->ndev_dev, "removing rx vlan id: %d\n", vid);
  
- 	cpsw_ale_write(ale, idx, ale_entry);
-+	spin_unlock_bh(&ale->lock);
- 	return 0;
- }
- EXPORT_SYMBOL_GPL(cpsw_ale_add_ucast);
-@@ -539,12 +545,16 @@ int cpsw_ale_del_ucast(struct cpsw_ale *ale, const u8 *addr, int port,
- 	u32 ale_entry[ALE_ENTRY_WORDS] = {0, 0, 0};
- 	int idx;
- 
-+	spin_lock_bh(&ale->lock);
- 	idx = cpsw_ale_match_addr(ale, addr, (flags & ALE_VLAN) ? vid : 0);
--	if (idx < 0)
-+	if (idx < 0) {
-+		spin_unlock_bh(&ale->lock);
- 		return -ENOENT;
-+	}
- 
- 	cpsw_ale_set_entry_type(ale_entry, ALE_TYPE_FREE);
- 	cpsw_ale_write(ale, idx, ale_entry);
-+	spin_unlock_bh(&ale->lock);
- 	return 0;
- }
- EXPORT_SYMBOL_GPL(cpsw_ale_del_ucast);
-@@ -555,6 +565,7 @@ int cpsw_ale_add_mcast(struct cpsw_ale *ale, const u8 *addr, int port_mask,
- 	u32 ale_entry[ALE_ENTRY_WORDS] = {0, 0, 0};
- 	int idx, mask;
- 
-+	spin_lock_bh(&ale->lock);
- 	idx = cpsw_ale_match_addr(ale, addr, (flags & ALE_VLAN) ? vid : 0);
- 	if (idx >= 0)
- 		cpsw_ale_read(ale, idx, ale_entry);
-@@ -575,10 +586,13 @@ int cpsw_ale_add_mcast(struct cpsw_ale *ale, const u8 *addr, int port_mask,
- 		idx = cpsw_ale_match_free(ale);
- 	if (idx < 0)
- 		idx = cpsw_ale_find_ageable(ale);
--	if (idx < 0)
-+	if (idx < 0) {
-+		spin_unlock_bh(&ale->lock);
- 		return -ENOMEM;
-+	}
- 
- 	cpsw_ale_write(ale, idx, ale_entry);
-+	spin_unlock_bh(&ale->lock);
- 	return 0;
- }
- EXPORT_SYMBOL_GPL(cpsw_ale_add_mcast);
-@@ -590,9 +604,12 @@ int cpsw_ale_del_mcast(struct cpsw_ale *ale, const u8 *addr, int port_mask,
- 	int mcast_members = 0;
- 	int idx;
- 
-+	spin_lock_bh(&ale->lock);
- 	idx = cpsw_ale_match_addr(ale, addr, (flags & ALE_VLAN) ? vid : 0);
--	if (idx < 0)
-+	if (idx < 0) {
-+		spin_unlock_bh(&ale->lock);
- 		return -ENOENT;
-+	}
- 
- 	cpsw_ale_read(ale, idx, ale_entry);
- 
-@@ -609,6 +626,7 @@ int cpsw_ale_del_mcast(struct cpsw_ale *ale, const u8 *addr, int port_mask,
- 		cpsw_ale_set_entry_type(ale_entry, ALE_TYPE_FREE);
- 
- 	cpsw_ale_write(ale, idx, ale_entry);
-+	spin_unlock_bh(&ale->lock);
- 	return 0;
- }
- EXPORT_SYMBOL_GPL(cpsw_ale_del_mcast);
-@@ -642,8 +660,8 @@ static void cpsw_ale_set_vlan_untag(struct cpsw_ale *ale, u32 *ale_entry,
- 		bitmap_clear(ale->p0_untag_vid_mask, vid, 1);
- }
- 
--int cpsw_ale_add_vlan(struct cpsw_ale *ale, u16 vid, int port_mask, int untag,
--		      int reg_mcast, int unreg_mcast)
-+static int __cpsw_ale_add_vlan(struct cpsw_ale *ale, u16 vid, int port_mask,
-+			       int untag, int reg_mcast, int unreg_mcast)
- {
- 	u32 ale_entry[ALE_ENTRY_WORDS] = {0, 0, 0};
- 	int idx;
-@@ -681,6 +699,19 @@ int cpsw_ale_add_vlan(struct cpsw_ale *ale, u16 vid, int port_mask, int untag,
- 	cpsw_ale_write(ale, idx, ale_entry);
- 	return 0;
- }
-+
-+int cpsw_ale_add_vlan(struct cpsw_ale *ale, u16 vid, int port_mask, int untag,
-+		      int reg_mcast, int unreg_mcast)
-+{
-+	int ret;
-+
-+	spin_lock_bh(&ale->lock);
-+	ret = __cpsw_ale_add_vlan(ale, vid, port_mask, untag, reg_mcast,
-+				  unreg_mcast);
-+	spin_unlock_bh(&ale->lock);
-+
-+	return ret;
-+}
- EXPORT_SYMBOL_GPL(cpsw_ale_add_vlan);
- 
- static void cpsw_ale_vlan_del_modify_int(struct cpsw_ale *ale,  u32 *ale_entry,
-@@ -728,14 +759,18 @@ int cpsw_ale_vlan_del_modify(struct cpsw_ale *ale, u16 vid, int port_mask)
- 	u32 ale_entry[ALE_ENTRY_WORDS] = {0, 0, 0};
- 	int idx;
- 
-+	spin_lock_bh(&ale->lock);
- 	idx = cpsw_ale_match_vlan(ale, vid);
--	if (idx < 0)
-+	if (idx < 0) {
-+		spin_unlock_bh(&ale->lock);
- 		return -ENOENT;
-+	}
- 
- 	cpsw_ale_read(ale, idx, ale_entry);
- 
- 	cpsw_ale_vlan_del_modify_int(ale, ale_entry, vid, port_mask);
- 	cpsw_ale_write(ale, idx, ale_entry);
-+	spin_unlock_bh(&ale->lock);
- 
- 	return 0;
- }
-@@ -746,9 +781,12 @@ int cpsw_ale_del_vlan(struct cpsw_ale *ale, u16 vid, int port_mask)
- 	u32 ale_entry[ALE_ENTRY_WORDS] = {0, 0, 0};
- 	int members, idx;
- 
-+	spin_lock_bh(&ale->lock);
- 	idx = cpsw_ale_match_vlan(ale, vid);
--	if (idx < 0)
-+	if (idx < 0) {
-+		spin_unlock_bh(&ale->lock);
- 		return -ENOENT;
-+	}
- 
- 	cpsw_ale_read(ale, idx, ale_entry);
- 
-@@ -771,6 +809,7 @@ int cpsw_ale_del_vlan(struct cpsw_ale *ale, u16 vid, int port_mask)
+-	spin_lock_irqsave(&netcp->lock, flags);
++	spin_lock_bh(&netcp->lock);
+ 	for_each_module(netcp, intf_modpriv) {
+ 		module = intf_modpriv->netcp_module;
+ 		if (module->del_vid) {
+@@ -1925,7 +1923,7 @@ static int netcp_rx_kill_vid(struct net_device *ndev, __be16 proto, u16 vid)
+ 			}
+ 		}
  	}
- 
- 	cpsw_ale_write(ale, idx, ale_entry);
-+	spin_unlock_bh(&ale->lock);
- 
- 	return 0;
+-	spin_unlock_irqrestore(&netcp->lock, flags);
++	spin_unlock_bh(&netcp->lock);
+ 	return err;
  }
-@@ -784,6 +823,7 @@ int cpsw_ale_vlan_add_modify(struct cpsw_ale *ale, u16 vid, int port_mask,
- 	int vlan_members, untag_members;
- 	int idx, ret = 0;
  
-+	spin_lock_bh(&ale->lock);
- 	idx = cpsw_ale_match_vlan(ale, vid);
- 	if (idx >= 0)
- 		cpsw_ale_read(ale, idx, ale_entry);
-@@ -803,8 +843,9 @@ int cpsw_ale_vlan_add_modify(struct cpsw_ale *ale, u16 vid, int port_mask,
- 	reg_mcast_members = (reg_mcast_members & ~port_mask) | reg_mask;
- 	unreg_mcast_members = (unreg_mcast_members & ~port_mask) | unreg_mask;
- 
--	ret = cpsw_ale_add_vlan(ale, vid, vlan_members, untag_members,
--				reg_mcast_members, unreg_mcast_members);
-+	ret = __cpsw_ale_add_vlan(ale, vid, vlan_members, untag_members,
-+				  reg_mcast_members, unreg_mcast_members);
-+	spin_unlock_bh(&ale->lock);
- 	if (ret) {
- 		dev_err(ale->params.dev, "Unable to add vlan\n");
- 		return ret;
-@@ -823,6 +864,7 @@ void cpsw_ale_set_unreg_mcast(struct cpsw_ale *ale, int unreg_mcast_mask,
- 	int unreg_members = 0;
- 	int type, idx;
- 
-+	spin_lock_bh(&ale->lock);
- 	for (idx = 0; idx < ale->params.ale_entries; idx++) {
- 		cpsw_ale_read(ale, idx, ale_entry);
- 		type = cpsw_ale_get_entry_type(ale_entry);
-@@ -841,6 +883,7 @@ void cpsw_ale_set_unreg_mcast(struct cpsw_ale *ale, int unreg_mcast_mask,
- 				      unreg_members);
- 		cpsw_ale_write(ale, idx, ale_entry);
- 	}
-+	spin_unlock_bh(&ale->lock);
- }
- EXPORT_SYMBOL_GPL(cpsw_ale_set_unreg_mcast);
- 
-@@ -885,6 +928,7 @@ void cpsw_ale_set_allmulti(struct cpsw_ale *ale, int allmulti, int port)
- 	u32 ale_entry[ALE_ENTRY_WORDS];
- 	int type, idx;
- 
-+	spin_lock_bh(&ale->lock);
- 	for (idx = 0; idx < ale->params.ale_entries; idx++) {
- 		int vlan_members;
- 
-@@ -907,6 +951,7 @@ void cpsw_ale_set_allmulti(struct cpsw_ale *ale, int allmulti, int port)
- 
- 		cpsw_ale_write(ale, idx, ale_entry);
- 	}
-+	spin_unlock_bh(&ale->lock);
- }
- EXPORT_SYMBOL_GPL(cpsw_ale_set_allmulti);
- 
-@@ -1540,6 +1585,7 @@ struct cpsw_ale *cpsw_ale_create(struct cpsw_ale_params *params)
- 	ale = devm_kzalloc_obj(params->dev, *ale);
- 	if (!ale)
- 		return ERR_PTR(-ENOMEM);
-+	spin_lock_init(&ale->lock);
- 	ale->regmap = devm_regmap_init_mmio(params->dev, params->ale_regs,
- 					    &ale_regmap_cfg);
- 	if (IS_ERR(ale->regmap)) {
-@@ -1641,10 +1687,12 @@ void cpsw_ale_dump(struct cpsw_ale *ale, u32 *data)
- {
- 	int i;
- 
-+	spin_lock_bh(&ale->lock);
- 	for (i = 0; i < ale->params.ale_entries; i++) {
- 		cpsw_ale_read(ale, i, data);
- 		data += ALE_ENTRY_WORDS;
- 	}
-+	spin_unlock_bh(&ale->lock);
- }
- EXPORT_SYMBOL_GPL(cpsw_ale_dump);
- 
-@@ -1652,10 +1700,12 @@ void cpsw_ale_restore(struct cpsw_ale *ale, u32 *data)
- {
- 	int i;
- 
-+	spin_lock_bh(&ale->lock);
- 	for (i = 0; i < ale->params.ale_entries; i++) {
- 		cpsw_ale_write(ale, i, data);
- 		data += ALE_ENTRY_WORDS;
- 	}
-+	spin_unlock_bh(&ale->lock);
- }
- EXPORT_SYMBOL_GPL(cpsw_ale_restore);
- 
-diff --git a/drivers/net/ethernet/ti/cpsw_ale.h b/drivers/net/ethernet/ti/cpsw_ale.h
-index 87b7d1b3a34a..f72db771bfa9 100644
---- a/drivers/net/ethernet/ti/cpsw_ale.h
-+++ b/drivers/net/ethernet/ti/cpsw_ale.h
-@@ -96,6 +96,10 @@ struct cpsw_ale {
- 	u32			vlan_field_bits;
- 	unsigned long		*p0_untag_vid_mask;
- 	const struct ale_entry_fld *vlan_entry_tbl;
-+	/* serializes access to the ALE table (index and data registers),
-+	 * the VLAN mask mux registers and p0_untag_vid_mask
-+	 */
-+	spinlock_t		lock;
- };
- 
- enum cpsw_ale_control {
 
 -- 
 2.34.1
