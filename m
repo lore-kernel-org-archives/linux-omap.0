@@ -1,59 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213546;
-	b=34ZBYyocNszIhMV7b2SQFz3ByYOWS58KVAcWSyZGGa2XIWtuSBFC4N9IbxJL+5JFTL7d
-	 WYidOP3gR2n8oVofgCmo4RDz4aKHt3GtOw+4SOKO6h3c8QkOgTdIHa6rnJjC9vwnL9OuQ
-	 NGvxVzLQU6BtHQuyvYXVFubeYb06m9vxBlbn9RQJoNKmUMoV6xas3Fbgfm5FidkszziEv
-	 PdP+L7kkPPJJAd8zjeqxpBq9ardY7XxY3iyLi6QUPr/gtf7xRPyeLLXP9ecXr0CKM9bbg
-	 oy9VAmpaXkr17/OGq/04OQG9IPmqpfiXELFaM+g9ft2EjY0zDB6D5+YOOeZvxTGR7Kw==
+	t=1796219073;
+	b=1EZN9M2vaaaNO3UiYj2r74n4BkEPDmue1Uz6hSVNiX/tZa3CnMSstWuSbaHpvQMz5DWw
+	 pNHBAT/zFbCk544qwy03wzSKERlf2HsJqx5mNgdD2yvS05FUya9ac3dhyoPjbC1tRGv//
+	 Z4yMm5f6iGD1E0UNfvs26a+NE9GuJDrCOpmLDOuws1xr5He5PyPPTQbLA/Vfp5mEgCXhK
+	 UhwUTXMaFe7EoQHi+VW9cDaC34vc9K1qUgccuA6LpFRcJQAKZH5iive6W5TUKmxl0Cxsz
+	 JFMR2tb78+CCqVvkiaPtd1U94aKHgaOAXNctFPgvGPlCi+NsCjoqJYnHqKfnVyBn20w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213546;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=662oEa6RhWnMoPXNKVD4te0pofnw2+XC5B5rVy3E8OU=;
-	b=OMTU1TSsKMerQVvf675s0k7888F3n0yEsGaXrPblHs8ct3OV51LPgrEvZOVpYCs7xYFb
-	 o3sQHahNU49oKhiPZmrS+H2meWMoMRXA9+oQdLziajknnxmaVtUPOJdKnNThWMsnsbpVE
-	 7KG1MiC8w17AZnvxbWmvUVAuzvEbj0UolX11n/MR8txL+Gsw8y+9MoN/7TcsEYYbPzmR9
-	 aogRqx+pm5CScUNjOCMjPyEwfEutjPjQPZO5PBO7p2R6HjRFaIXHkwCfIAVHELumP6aNy
-	 2lmoff4b4EwTnQL5OQhMsxpoI26ONXZ3BjVh8P9VQusY90M6RCzreATJB7kXlpmV4xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219073;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=AVoncKdjcELagHVTEBQFBWATImhfvjD7ekfLkzz6GpE=;
+	b=OWw1K5JFlKO9DvHXYxsVCtIpy22GsFniBGI861FbcjNjSuqe7pO4Hx+dHI49W48uFCdL
+	 HdnWTA7CMij/ptLV7Up2dNKj2MzIrS9kkM23EzGk4xWcIhVhyZRBsaDaa+HXZYXc/vaCs
+	 xQD3GR/kvSa4LPxFV/a2bu3R8CKOtiJh/DOSlIegylsw3l1VK/uoAhb21Spn06pbMQYf+
+	 y/sBeGJLGVcAMsvL4qAoeL1eKMDDqu7P4q4vO30+KR+BY7VlRClxUTmOg8MW0+5Degg5r
+	 Fmk3nVYVTupzNRMSi1vTPnU9mG1UI/fLYUFnkXBoXb6e8Qq7kZD3Npiqz7JDtCJazUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=XNAw+ejF;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AglCz28l;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 373C8606A683
-	for <linux-omap@vger.kernel.org>; Wed,  2 Dec 2026 12:12:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 373C8606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65822606A31A;
+	Wed,  2 Dec 2026 13:44:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=XNAw+ejF
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=662oEa6RhWnMoPXNKVD4te0pofnw2+XC5B5rVy3E8OU=; t=1796213545; x=1797423145; 
-	b=XNAw+ejFOj8MR2jd2KwkBCfQMBGN86u8dDf025hupzrD/AVpfjifZ4mIrZu8UKoObtq4IEhhy0q
-	MBQb2XiJj0S0CEp7GCXjx7e2Aluk6wX5W2RQpgjL1b82Zfmbl0eXNYomCMExq6Pzxovz1u4OSqBNU
-	j4WvBdsHsp7Jm28Y/Baq6TVNn8L5qFfsfMwT9T3QI95LC4sxpme2wdC1X8Fnr5qVcaz6FuPkbHGZM
-	ReyFSuSF6fLdVVNy7oRHXoSopNiERINjeo/EWuCXq+nYz+5y5YjZXIX0wEr5P9TBFX9dzN3DXPTwC
-	18pC/pzzAr0+dehbJiN1P85g4b4qx8igy3mA==;
-Date: Wed, 2 Dec 2026 13:12:02 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: aaro.koskinen@iki.fi, khilman@baylibre.com, rogerq@kernel.org,
- tony@atomide.com, lee@kernel.org, gg@slimlogic.co.uk,
- sameo@linux.intel.com, grygorii.strashko@ti.com,
- linux-omap@vger.kernel.org, mfd@lists.linux.dev
-Subject: Re: [PATCH] mfd: twl6030: Fix potential stale IRQ data on removal
-Message-ID: <20261202131202.529b502c@kemnade.info>
-In-Reply-To: <20261202-561e10a4ba-mfd-twl6030@mail.sdu.edu.cn>
-References: <20261202-561e10a4ba-mfd-twl6030@mail.sdu.edu.cn>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AglCz28l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D21D1F00897;
+	Wed,  2 Dec 2026 13:44:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796219072;
+	bh=AVoncKdjcELagHVTEBQFBWATImhfvjD7ekfLkzz6GpE=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=AglCz28lQGYFTszeucy2Mk+ZLo+OA7GkFCMr4PsSG369JPk6gei93BdSPqhpU8+o9
+	 7+BwhsJiwtk/EP0yrcTUrSvlYRltrfnXOHr5c1zBAbT0emaGJA1SCxnyGkSNwQwe12
+	 2gWk8vfR/9VexQUCP3gwgEOvbHdP9FLxA28QDYN0hCdRcLKM84qaJuAeSW+Pvufqgo
+	 GLabQcMNbmRODadEqV2BXumsDbAvlUQyprC9hFDRed5czXxAYv7OWQw9nJiJ1ubfty
+	 ez/JOOKkrBNqmdSclqyfyeKmqqjladWN2TaWZwVJlj+v3sYs+ojXKrAxWf4tolbFHx
+	 FAHOE/2BzomJw==
+From: Lee Jones <lee@kernel.org>
+To: Lee Jones <lee@kernel.org>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+Cc: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ mfd@lists.linux.dev, linux-rpi-kernel@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ linux-mediatek@lists.infradead.org, Benson Leung <bleung@chromium.org>, 
+ Guenter Roeck <groeck@chromium.org>, chrome-platform@lists.linux.dev, 
+ Xu Yilun <yilun.xu@intel.com>, Tom Rix <trix@redhat.com>, 
+ Michael Hennerich <michael.hennerich@analog.com>, 
+ Chen-Yu Tsai <wens@kernel.org>, Marek Vasut <marek.vasut+renesas@gmail.com>, 
+ James Ogletree <jogletre@opensource.cirrus.com>, 
+ Fred Treven <fred.treven@cirrus.com>, Ben Bright <ben.bright@cirrus.com>, 
+ Support Opensource <support.opensource@diasemi.com>, 
+ Andy Shevchenko <andy@kernel.org>, 
+ Charles Keepax <ckeepax@opensource.cirrus.com>, 
+ Richard Fitzgerald <rf@opensource.cirrus.com>, 
+ Chanwoo Choi <cw00.choi@samsung.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+ Aaro Koskinen <aaro.koskinen@iki.fi>, 
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
+ Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
+ Samuel Kayode <samkay014@gmail.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ patches@opensource.cirrus.com, linux-renesas-soc@vger.kernel.org, 
+ linux-sound@vger.kernel.org, linux-omap@vger.kernel.org, 
+ imx@lists.linux.dev, linux-stm32@st-md-mailman.stormreply.com, 
+ Linus Walleij <linusw@kernel.org>, 
+ Thomas Richard <thomas.richard@bootlin.com>, linux@ew.tq-group.com, 
+ Nicolas Ferre <nicolas.ferre@microchip.com>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
+ David Rhodes <david.rhodes@cirrus.com>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, Tim Harvey <tharvey@gateworks.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Sven Peter <sven@kernel.org>, 
+ Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>, 
+ Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Saravanan Sekar <sravanhome@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, 
+ =?utf-8?q?Jonathan_Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>, 
+ Matti Vaittinen <mazziesaccount@gmail.com>, 
+ Orson Zhai <orsonzhai@gmail.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Chunyan Zhang <zhang.lyra@gmail.com>, 
+ Fabrice Gasnier <fabrice.gasnier@foss.st.com>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, Liviu Dudau <liviu.dudau@arm.com>, 
+ Sudeep Holla <sudeep.holla@kernel.org>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Magnus Damm <magnus.damm@gmail.com>, Heiko Stuebner <heiko@sntech.de>, 
+ linux-samsung-soc@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ asahi@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
+ linux-sunxi@lists.linux.dev, linux-rockchip@lists.infradead.org, 
+ Peter Tyser <ptyser@xes-inc.com>
+In-Reply-To: <cover.1795431460.git.u.kleine-koenig@baylibre.com>
+References: <cover.1795431460.git.u.kleine-koenig@baylibre.com>
+Subject: Re: [PATCH v5 00/17] mfd: Use named initializers for arrays of
+ *_device_data
+Message-Id: <179621905524.59988.15018570618278620920.b4-ty@b4>
+Date: Wed, 02 Dec 2026 13:44:15 +0000
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -63,62 +119,58 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.17-dev-80538
 
-On Wed,  2 Dec 2026 19:30:55 +0800
-Guangshuo Li <liguangshuo@mail.sdu.edu.cn> wrote:
+On Mon, 23 Nov 2026 12:17:58 +0100, Uwe Kleine-König wrote:
+> there were two conflicting patch series with a similar goal:
+> 
+>  - v4 of my series:
+>    https://lore.kernel.org/cover.1794347059.git.u.kleine-koenig@baylibre.com
+> 
+>  - Pawel's "mfd: use designated initializers for acpi_device_id"
+>    https://lore.kernel.org/all/20261104-acpi-mfd-v2-0-64b9dee3baaf@thegoodpenguin.co.uk/
+> 
+> [...]
 
-> The TWL6030 IRQ domain remains registered after its managed data is
-> freed. The parent IRQ is also freed with a different dev_id from the one
-> used at registration, leaving its handler installed.
-> 
-> Free the parent handler with the matching dev_id, dispose of the child
-> IRQ mappings, and remove the domain after the children have been removed.
-> 
-> This issue was found by our static analysis tool under development.
-> 
-> Fixes: 0aa8c6853121 ("mfd: twl6030-irq: Create struct twl6030_irq")
-> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-> ---
->  drivers/mfd/twl6030-irq.c | 17 +++++++----------
->  1 file changed, 7 insertions(+), 10 deletions(-)
-> 
-> diff --git a/drivers/mfd/twl6030-irq.c b/drivers/mfd/twl6030-irq.c
-> index 502b1542186b..ffe1b5d750e9 100644
-> --- a/drivers/mfd/twl6030-irq.c
-> +++ b/drivers/mfd/twl6030-irq.c
-> @@ -364,18 +364,15 @@ int twl6030_init_irq(struct device *dev, int irq_num)
->  
->  void twl6030_exit_irq(void)
->  {
-> +	unsigned int i;
-> +
->  	if (twl6030_irq && twl6030_irq->twl_irq) {
->  		unregister_pm_notifier(&twl6030_irq->pm_nb);
-> -		free_irq(twl6030_irq->twl_irq, NULL);
-> -		/*
-> -		 * TODO: IRQ domain and allocated nested IRQ descriptors
-> -		 * should be freed somehow here. Now It can't be done, because
-Can you point to the commit invalidating that note?
+Applied, thanks!
 
-Regards,
-Andreas
-> -		 * child devices will not be deleted during removing of
-> -		 * TWL Core driver and they will still contain allocated
-> -		 * virt IRQs in their Resources tables.
-> -		 * The same prevents us from using devm_request_threaded_irq()
-> -		 * in this module.
-> -		 */
-> +		free_irq(twl6030_irq->twl_irq, twl6030_irq);
-> +		for (i = 0; i < TWL6030_NR_IRQS; i++)
-> +			irq_dispose_mapping(irq_find_mapping(twl6030_irq->irq_domain, i));
-> +		irq_domain_remove(twl6030_irq->irq_domain);
-> +		twl6030_irq = NULL;
->  	}
->  }
->  
-> 
-> base-commit: c787bea172f881c6589d61671840bafee8738488
-> 
+[01/17] mfd: bcm2835-pm: Remove member of struct bcm2835_pm that is only used locally
+        https://git.kernel.org/lee/mfd/c/7654ec2d88fe
+[02/17] mfd: bcm2835-pm: Drop unused header
+        https://git.kernel.org/lee/mfd/c/4fde71ec5b9d
+[03/17] mfd: kempld: Simplify device abstraction
+        https://git.kernel.org/lee/mfd/c/f7a3792734d9
+[04/17] mfd: lp87565: Explicitly set driver data for the generic dt compatible
+        https://git.kernel.org/lee/mfd/c/4b57d265d7fc
+[05/17] mfd: mt6360: Drop irrelevant __maybe_unused
+        https://git.kernel.org/lee/mfd/c/58fd8eab11c3
+[06/17] mfd: rt4831: Drop irrelevant __maybe_unused
+        https://git.kernel.org/lee/mfd/c/df234b15e6f0
+[07/17] mfd: Drop unused assignment of i2c_device_id driver data
+        https://git.kernel.org/lee/mfd/c/cfe04a2e3580
+[08/17] mfd: Drop unused assignment of platform_device_id driver data
+        https://git.kernel.org/lee/mfd/c/5dfd85940708
+[09/17] mfd: intel-m10-bmc-pmci: Use named initializers for dfl_device_id array
+        https://git.kernel.org/lee/mfd/c/62323dda44be
+[10/17] mfd: Use named initializers for arrays of i2c_device_id
+        https://git.kernel.org/lee/mfd/c/24341678f6b1
+[11/17] mfd: twl6030: Use named initializers for of_device_id
+        https://git.kernel.org/lee/mfd/c/a4888eb36e82
+[12/17] mfd: Use PCI_DEVICE* macros to initialize pci_device_id arrays
+        https://git.kernel.org/lee/mfd/c/966e11d4a361
+[13/17] mfd: Use named initializers for platform_device_id array
+        https://git.kernel.org/lee/mfd/c/70bd8a4e7abe
+[14/17] mfd: Unify style of dmi_system_id arrays
+        https://git.kernel.org/lee/mfd/c/61973ca1c10a
+[15/17] mfd: Unify style of i2c_device_id arrays
+        https://git.kernel.org/lee/mfd/c/9cb6282f94d8
+[16/17] mfd: Unify style of of_device_id arrays
+        https://git.kernel.org/lee/mfd/c/148373786240
+[17/17] mfd: Unify style of pci_device_id arrays
+        https://git.kernel.org/lee/mfd/c/ccb0560566e7
+
+--
+Lee Jones [李琼斯]
 
