@@ -1,148 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.128
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796206681;
-	b=HbSwOzsqcE4r1DmmtYALezleBaMsIwVPeOZaEphhhwI3hP/CU+w2ZSOy/FY5Y1EQzg/w
-	 3wREJQDE/VBO9jeTRAsCSMiSh41m0mSPbTX1W0g8HHC/RcHIju0a5/QLdl+ja+3WVGbUk
-	 ce6muPZ+ezuqNmCjuwigPXEUQR5UWri1awvRmamJrMnJ/xAV+VYJBCSxpu7Y8czH8F7f3
-	 7u7fyw1hk0Q6QkH4oNzaxr67SUvKs5hkX/A3Ib1mpH2sswNeysMjo7N3QEZcR1sphAV6V
-	 iJYJQba7gKDpOpGU5H+tds7cuYfcf6eurwxnqrecTxf2UpgL1bLxwq0zUVim25tn03w==
+	t=1796207381;
+	b=19PHcYkyALMksxbrnEy5DOJSz6IF3Xa7gxXzhlohL8cMgacu4QwCmXuLTx7Jm/KAQML8
+	 O4jQ1B36yPsaZZ4mvyolvbFAuVEkc+1VSGds5Mf2nZA9c00A1BSn0jxDPsMG2BmjoPsx1
+	 yD7CTx6YS0CVASGJ4gX1Lf2QhRLxFG87TqcR2mWQf6Y0appUBdVTDIvugIRCCxFgjH/wW
+	 MUkwsSzTXbG+BJeAiuTQpQ0ZMiPaDN2CHSagTW3VQJsNnQKsflMn7TWFvcqKH83O222/y
+	 EInM9FrjkgEC8PlwLut6zCGxLSRgmID28D3G8UFEU2r4v8WojuRtTNdu2KaWt9gjNEA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206681;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=9yPhE5BTCNeMoRA3Fjrzjew4IakcuASjBIwqgG51awc=;
-	b=SeLqC8kmyxc7AEHfzFSSSF9h2CtNCTXsToYuC55kFMmNAp5OH1z0DhNoDVpvT7o8kesd
-	 LsWp4YcrvA1mfHwXQErDAAJ3mEsy+uCXQnnE1i8meSTDKWLn4+S0Iu6CmeVJGynTyZiiY
-	 hr6ta2ybhnfGiAsMjDcYEeCdyMQ0Op4Y7KFGkiWF1T179K8uMdWyNboN2RlKa4YOxTJA9
-	 dw+YCgT3AoMLUpphG+dMxDfM3QxDRA4+HEP5Mm22r9255XR8l/g4MPy2Dcenqj79S7l/T
-	 Hcx6IpMZ6schgJNxTM7OnlqUKUt11LINsaKfMdYMvuChtQ51bQUSujoNVlF7sqIEONA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207381;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=FnaN5gwUmsAugOy9PvQYZ3aFlm44/XjUqsd/EEX/WU4=;
+	b=m1DsnTyP9ZzIuBvihz7MKxMjwi53G0gx5u3bJmc9LcPklkM4Mm2F+XNqRTrowaRGIMpO
+	 L28CvbHHncmgxLUDX+Cx1BmDr6vWbiicpLZHNApfF16ao9QLXcf/Ol9JZSQcd83PZ/xHC
+	 69zteb18uF34O6ceLByqQfnthLqJHWjdwanjS4It/HSkIhMX3gIufg5b8Vz5wiKxoJxLa
+	 hq/8m8R7oJLSODcGHGFntqg6CCAHksRZERR+uVRYUVtShwuRpXptT+wdhLl65A0PmA/9l
+	 OWxMOkWeDL30GGgEKx+2Ygk/4WWLpDrA3U/ACUEirAyRd7KiGutqRLjnbMuh1Bxjmgw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amperfied.com;
-	spf=pass smtp.mailfrom=amperfied.com;
-	dkim=pass header.d=HDMnet.onmicrosoft.com header.i=@HDMnet.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-HDMnet-onmicrosoft-com header.b=gaKnYc0G;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.128
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11023128.outbound.protection.outlook.com [40.107.159.128])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fORA1vq6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C6D2606A323;
-	Wed,  2 Dec 2026 10:18:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C6D2606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amperfied.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amperfied.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26AD6606A32A;
+	Wed,  2 Dec 2026 10:29:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=HDMnet.onmicrosoft.com header.i=@HDMnet.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-HDMnet-onmicrosoft-com header.b=gaKnYc0G
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tMvWy3bXkfCYVWqkWfEEtYXeDD449DRhxx3ZcooipSKqQAG+apfdQEEbTqn1iQW5PRBzo2TYxSy/a2SPUElFnzD3Zu7o5rSkAkNgdykZb9dqc670EQJkc7B1MzcyFhgIyojPzkL0y0bquzI0RgOzgl8Wqj6oltanDPGFW+SWkC7+z/1Nllz6nU4D1rWP1LSTmTaKASxSmpLim+rWF4j9ZQGNZG5ajll5TtsODHFq1aWYFkdxgTd5JzSdSFwkiQKTz5mXgGElKafqfepIYsp4Tn12kns0Ioh8e5Sy6YMuvxyzLyMKnzrN2kW+CQYltC4kYtvTqx4mKTcrSV3JEnTd6g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9yPhE5BTCNeMoRA3Fjrzjew4IakcuASjBIwqgG51awc=;
- b=jAGfkhFiVQIZk/0+aDI8ej1GhvQM0m4flNVACNh++RKXP9SrIt8G5ARnF9FzL9XvB2p2fxA0qUYTZKqOWawEvpW/ClBvQth8qfjMmQrxnsd2ePFMPGOZeNSu/FmzZBxeG3qZnzMH6VCLrWTj11dWk4hQCPmrGbVn+2HeyL+Ctg+i3opFJQEKB0PEqSuKaCH2zWhsX8hf6K4aSuOIjaZ1bHRYnxiVp3MZK6eemMWsoE9IT9mBYI0WAXiuRYiFaaYMoJjO2JUOi2pctuPSwHkFSQIUobQR0ANz7rzjc4EpphyGIBKpBhVq5E+go0TyV9gTRKFkWCTVhAzE4PBVX+R6rA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amperfied.com; dmarc=pass action=none
- header.from=amperfied.com; dkim=pass header.d=amperfied.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=HDMnet.onmicrosoft.com; s=selector2-HDMnet-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=9yPhE5BTCNeMoRA3Fjrzjew4IakcuASjBIwqgG51awc=;
- b=gaKnYc0GCqJyanFYxDLT2+91JQuEBtzvLIM5zoV0ublW3gObkbdUXFdTmDmiYLw2DMrAgcMiVBevBdMNq6HO8gXNAbCNbekZ0cy9iWHgo/rb/Zgy88HvFIwG8FxdzQZ4Mo0NN8ey9xclvF64D8qm4K9C6kFg/b0vf75kAgCgxD8=
-Received: from AMZPR05MB226513.eurprd05.prod.outlook.com
- (2603:10a6:20b:7c2::22) by DUZPR05MB10923.eurprd05.prod.outlook.com
- (2603:10a6:10:4b1::13) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 10:17:57 +0000
-Received: from AMZPR05MB226513.eurprd05.prod.outlook.com
- ([fe80::fe73:350a:5eb5:8281]) by AMZPR05MB226513.eurprd05.prod.outlook.com
- ([fe80::fe73:350a:5eb5:8281%7]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 10:17:57 +0000
-From: "Janocha, Manuel" <Manuel.Janocha@amperfied.com>
-To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
-CC: "s-vadapalli@ti.com" <s-vadapalli@ti.com>, "rogerq@kernel.org"
-	<rogerq@kernel.org>, "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>,
-	"davem@davemloft.net" <davem@davemloft.net>, "edumazet@kernel.org"
-	<edumazet@kernel.org>, "kuba@kernel.org" <kuba@kernel.org>,
-	"pabeni@redhat.com" <pabeni@redhat.com>, "linux-omap@vger.kernel.org"
-	<linux-omap@vger.kernel.org>, "netdev@vger.kernel.org"
-	<netdev@vger.kernel.org>, "kuniyu@google.com" <kuniyu@google.com>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: Re: [PATCH net v2 2/2] net: ethernet: ti: cpsw_ale: verify ALE table
- reads
-Thread-Topic: [PATCH net v2 2/2] net: ethernet: ti: cpsw_ale: verify ALE table
- reads
-Thread-Index: AQHdgQpL1Ul06EjrfkiV/8v7V6QZmLdIpQoAgADlrZA=
-Date: Wed, 2 Dec 2026 10:17:57 +0000
-Message-ID:
- <AMZPR05MB226513D6394201E707C747553E804C2@AMZPR05MB226513.eurprd05.prod.outlook.com>
-References: <20261130-cpsw-ale-lock-v2-2-c7a59d2178bb@amperfied.com>
- <179615735433.3146.6015574901215340118@kernel.org>
-In-Reply-To: <179615735433.3146.6015574901215340118@kernel.org>
-Accept-Language: de-DE, en-US
-Content-Language: de-DE
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amperfied.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: AMZPR05MB226513:EE_|DUZPR05MB10923:EE_
-x-ms-office365-filtering-correlation-id: f5d900a5-2578-4915-46b1-08df505d8942
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|7416014|366016|23010399003|1800799024|38070700021|10067099003|56012099006|11063799006|261021123027099003|261021121427099003|261102123227099003|261022105027099003|261022075727099003|261022113327099003|261028144727099003|261026121527099003|261026140227099003|22082099003|18002099003|4143699003|6133799003;
-x-microsoft-antispam-message-info:
- u0hUcqpg1a0R0iBMvaFjgTtzpnwa9+KE0Zbjt5tEUcThqejYVzprUEWRKscM38KDz9Ysqum3Yq/ynYTJ8uZLHr34ieRkXdMhborR+zyja55l4rTPTI+Cnh0FxXzw1oCTLIILZKOqjbd4HnfpeYYQpU4vIBrDD2usropIbdUDqCSr77HhjXVJALHzWo6YZkaHEZJUSXjG1xqm0P+Wgcb9+sa0M+G5bxtP2+GQ7n7hf6p+Y2+CY6hTS2Wn2K9N5Mohc00gTJL+6bvXv7fdz86nUqG5Y/HiNyeVp33zi2nMtQlIHLyvMFS0O7IzKqrZXuPAUFmN2KvvZAXuESBzNrEP+u32F2GZqedsK8yKQJKKk8wCPzZ+LApFlLQ7YgckCOyQIujQikG7VKPBO+RO+45wXaCGvppAprHbZZfy/85bRVGopAfZHIHe3027J6C9HPGbv7Y4W79xXCZjDUX5jqPMme7Jcn1EWh6fISeECXQvKpWc7Wyef4F9VYEOrPwSCX/Y4mtL09tyqRa+WPqDa+BExb1x0BeMxEnQhBEblx9F/gI0+5z6TD6Tm762UdSmXYA8XiDSBTMhxfFi808sDlLou2p3GHWlPA03km4WmB9Qs4ZL7q4zA8vHRG6aEYyxGK6pUQoL3qLkgRpXkdR3wJVAREqDHTZ9+obvpJDY82BYpyC+j9tK1hhkw1iQr/XNYSf0HHDKF+H8Zwyvktv+/unLvQ==
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AMZPR05MB226513.eurprd05.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(23010399003)(1800799024)(38070700021)(10067099003)(56012099006)(11063799006)(261021123027099003)(261021121427099003)(261102123227099003)(261022105027099003)(261022075727099003)(261022113327099003)(261028144727099003)(261026121527099003)(261026140227099003)(22082099003)(18002099003)(4143699003)(6133799003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?DGdwCEjdG0GHbNeekPcLKj8xlx+H+9Ck6k5M5rHXGWrUBja0oupJ+fP5hLpH?=
- =?us-ascii?Q?zIbYZE2tHcUl5+cPCzuyV6o+E7cKevu2GsFtZl9XrBqrzr1dLZ+cWTo0Tb5E?=
- =?us-ascii?Q?II58srtST6GwwkfmE5JP7fVvxgSFE34x6n16mg6/1g26bpqfQ61IU+E1/QeG?=
- =?us-ascii?Q?vngwaL/FZgxnheeFd0w7LAKSSARPabmSD02Hge4yVbM1lng6lBTNX11GcaF6?=
- =?us-ascii?Q?+hKVG0XxGUPb/YA+gtSE+haFfVDeLRNK3X3cFrYdEc8N1AuscoiHqkPIq3ez?=
- =?us-ascii?Q?TeCHEzT3IX20fITDkcna0pmcQ4W5i9hm7icjx/Ay9X1CKj86l/1A4K7UJAkY?=
- =?us-ascii?Q?8NB1ii39GnFstlF2yKnrpGK3q7PtVfy88SIaWo5oc6y7MZMDi+4aZRtWebv2?=
- =?us-ascii?Q?8aitblyhmQ7wE02wrnv0nr989SSw1W40jHS81zGpTA3C04HmXxdYiQkxPgWP?=
- =?us-ascii?Q?zihU6O9WkZNUdOAaPtXqk6b23irqQUY+5BBd5+Vd2dAwAb/HStMt76EcJICr?=
- =?us-ascii?Q?8TcADOVwwDAbZHpU7S66sMjeyEQ1Bsn1gYzeR7nSUmBf6jN4DHeBU0w5/Pl7?=
- =?us-ascii?Q?IgcD9G4+MfU9baAamxvVIc7GutZzU202To5SH6Ad0ksCFjHQdqll+b2ZSEtH?=
- =?us-ascii?Q?bHMUOpZI9xmoDoCpGiUPpq/0ohgtnfcATp0e7wz+R1zjX3wi/EzirB+Q7cNX?=
- =?us-ascii?Q?RSS9egm2cQ89F9NBlPfh/NMoVZKZ2p5rGxsPFNV7lDbCi4iGRNpV5twst4i6?=
- =?us-ascii?Q?QsFogYrhjFDkVzs10ew2i2mg/Xx6SLGF1HghCdLZhGc8/vKXi87PIelzciDI?=
- =?us-ascii?Q?1QtZ/iSlOcLzRRSxmn3ZNige53wXo8PuwjrqvFBIqR4/T8QyLwFVSdS+gP/c?=
- =?us-ascii?Q?OZfgNh+/BjtyyJZW/V8UDuCusndHI6gctuK/OvV84egWsReZUCNn/krQnbxj?=
- =?us-ascii?Q?/MURQbluu8YaSJpjQvuYDOw45D6bhS0TwYTvJC/Ustht+uwaSUAAjqFVITRl?=
- =?us-ascii?Q?oy7GDtqMNkmEmPvUZkuEl5Kszz4A9bc6LLPidORHi+iAeMD46BZzHP1KS1qu?=
- =?us-ascii?Q?FisCpoRQhVfSVLMCyICjgIdGVck0W3QfI+TdrSYafpa3T7TRaAl9yl94JqhU?=
- =?us-ascii?Q?IrH1HukIcFehr/8+v0c1sq2i1A47QH9bIr6tSQwtdHeZZh2wr2B4YAWROYZ1?=
- =?us-ascii?Q?mzGum+sa4yG3EWIFZBzX88NrHJoEzEtSbbIBP4O8+/hxJ9KlItR3QWB6kCnX?=
- =?us-ascii?Q?7WmpcrbWxxzhMO1/Al19PTs6t3tQ6Hvq55Vj2zr6vaM+mOqckzmVgJi+VSC1?=
- =?us-ascii?Q?4/eDEhAJUeRNx/WpidJWmqs3YpzJfT/PNEYNLwKN6ev9YyhcYRnBCNdUr4kB?=
- =?us-ascii?Q?pY5oUYHsj0vA4iqVNDOmmgfhEYZq7GR9k4rLwHYWJGxw2i6YL7ngLPrHiPXd?=
- =?us-ascii?Q?yNXczzHMGsP5Z94KMtL2HtqgZOHpsgGHjtN4Ycln+xpJMjffcqcdnLeuvIUf?=
- =?us-ascii?Q?w/UrcUgdYX+E+gm5lZF7XWzby6ZkY0VOcQtxLsUS2sPUTEwM9ouJLDQ12NWr?=
- =?us-ascii?Q?YETypG3h7ZVNPPk+4pEvf2+le1r++DPdaK6Kpc9htEorxro6jI01D1xOlTmF?=
- =?us-ascii?Q?gG8xawhzv5FeaKlJS5jmaWereDFVWDoCj80f67yutRbKrexEKM7Uh0CJreFs?=
- =?us-ascii?Q?d8Irobl9J69+fk1ikEdIIfHtsvIguRVGgIgUg+Hszg8C8AGuM51xbAW4jKoO?=
- =?us-ascii?Q?n9sX9GhKtQ=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fORA1vq6
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796207380;
+	b=Db/S2AjoS693auOpRMIOpDd+/CIdp14RfZIiJxhnc2nDoq4AZuxvU+wHy4roxjBEl6Rg
+	 xF2EJwJC1CZ32bhE2yczvmZBrCMLUA5zYgdFo7X8lQXY6EmCYj7dyNXCyD4BXzC8S2nuR
+	 2QUpTUJERgoA2Z6YASR+lESybTcf1F8kt7hNzcM5eRYP/LrAJd1gRaEjlSlugzwf88XX8
+	 OoO2Lj7dbHqupD1mFxqmCwae5bsijyzh8z0ZtD5OcB6kvHVNiVzzEa/yS5rZuC6ZjdMXs
+	 Ia03g9ybHNt3IDkDm3qwaUzqee8R6jXoo6QvmP6KWUzxLtJpySKaVshKo6pqV0viMSg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796207380;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=FnaN5gwUmsAugOy9PvQYZ3aFlm44/XjUqsd/EEX/WU4=;
+	b=YSWCiOoxFieLbWPEU+uha/fmHqLw35Yo9YTt0f53FQpNaBmsRD4qFWym21R5zyjnI2PH
+	 ejfTTM16HV8RJbUqDbI5Ng+tAxlGjGrKnkUCNyB8v+wtuZlh8VK3H1GCAIPQif3Gfx+xi
+	 r9d4i8IW17e7VeDrILf4oqleQayexiL08fCbZBUgx4Yaz8VP3shtPJo69tKpsU21k94SV
+	 lAXi6e9kYUoTDp5suHPkxSeM5ZaYW+v179IJloaHU97QEB5u5JCKXv4EP3NYCrdRwMUHn
+	 yhfs1nzphvJyiUt3knqxguHHuasalrre4AjBrwGGfD4kAT02duiZgncQlIvPZl7C+5Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 109A61F000C1;
+	Wed,  2 Dec 2026 10:29:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796207380;
+	bh=FnaN5gwUmsAugOy9PvQYZ3aFlm44/XjUqsd/EEX/WU4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=fORA1vq6GG7Ily1+Nbbru8dLeNxRVJJB0Kg/Qrh1EuzBFaT32etDjakJwGb3Br2wl
+	 U3CzrLQH1nL6kIqBn0IDtT7Tn19vRjpieRKbkAsgOwWr4VrdxAZI5an+ddwa0BwEs5
+	 WKHYSVrBn6SBFO++orVFzj7o6btVn54HhhLMPAahMb8wDQ+gjzkGDRchPwzSdGw4F0
+	 VpguF7Fp7C5/3cZBHuwre5FYlQoUwHpMtCNGznZc3k1onmTKIAXfuh29eBRCLeKRMZ
+	 WIWTjnaUQrc4pPJJ/FpOqWYgCUZrVdZh8rF5Ag49K+u2BFE7oR2dphlskP4pezpzQf
+	 meArywkkmlVpA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 82FED4F38C;
+	Wed,  2 Dec 2026 10:29:29 +0000 (UTC)
+From: Manuel Janocha via B4 Relay <devnull+manuel.janocha.amperfied.com@kernel.org>
+Subject: [PATCH net v3 0/4] net: ethernet: ti: cpsw_ale: fix lost ALE
+ entries
+Date: Wed, 02 Dec 2026 10:29:26 +0000
+Message-Id: <20261202-cpsw-ale-lock-v3-0-b40dc361d6b9@amperfied.com>
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -152,59 +84,141 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: amperfied.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AMZPR05MB226513.eurprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f5d900a5-2578-4915-46b1-08df505d8942
-X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Dec 2026 10:17:57.4648
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 1ecae040-8cfa-4ec7-b64e-d74102821989
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: LTI0eWpl6CAwlEFG2QwBI633dNe7gRqPCd55mXhivSF17gxAytmOKx0z+4azp1pEDeAOyNG5I3+wDF3f4R1rYibPmlzJw6akRPLGcEv4Ua0=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DUZPR05MB10923
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAbzD2sC/12NQQ6CMBREr0K6toZ+AhVX3sO4+LQfqQIlLVYN4
+ e5CdWFYzmTmvYl5coY8OyYTcxSMN7ZfQrZLmGqwvxI3eskMUiiEgIKrwT85tsRbq+5cqTTXeUU
+ oMWXLZ3BUm1fknVlPI7t8S/+obqTGlbTOGuNH697RGkQc/wRyIwiCC44SpARdYo50wm4gVxvSe
+ 2W7yA/wR8jSLQH4UknMSw1CHqpqS5jn+QMpAHrEBwEAAA==
+X-Change-ID: 20261126-cpsw-ale-lock-cc05d5bea7a0
+To: Siddharth Vadapalli <s-vadapalli@ti.com>, 
+ Roger Quadros <rogerq@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Vignesh Raghavendra <vigneshr@ti.com>
+Cc: linux-omap@vger.kernel.org, netdev@vger.kernel.org, 
+ Kuniyuki Iwashima <kuniyu@google.com>, 
+ Manuel Janocha <manuel.janocha@amperfied.com>, stable@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796207368; l=5371;
+ i=manuel.janocha@amperfied.com; s=20261127; h=from:subject:message-id;
+ bh=rVB4IaLHqOL/suDNukMC6VNzp9XfUbu5kDZrkCe+hGM=;
+ b=zSLot8WY44hnbQnP8Bg6uNarEyCR55HXs/4C7aYPjvNA9cNPVvX19NMpczBXnp5aT+1G5EILF
+ KQLAWth6AcODW2/iWJjCwIScMenSimNLJfiuLNha0wWUTEKXq/6i2RR
+X-Developer-Key: i=manuel.janocha@amperfied.com; a=ed25519;
+ pk=DEqXiAa78UfHuuvMWJsylc0F41gl8N+i7WtqrDb4xCQ=
+X-Endpoint-Received: by B4 Relay for manuel.janocha@amperfied.com/20261127
+ with auth_id=1666
+X-Original-From: Manuel Janocha <manuel.janocha@amperfied.com>
+Reply-To: manuel.janocha@amperfied.com
 
-> - [Medium] The patch applies an erratum workaround to every ALE variant,
->   but the commit message only gives evidence for some of them.
+On AM62x/AM625 with both CPSW3G ports in dual EMAC mode and VLAN
+interfaces on top, reception of untagged frames on a port can stop. The
+port VLAN entry at ALE index 0 had been overwritten by an IPv6
+multicast entry (33:33:...). Only link down/up recovers the port.
 
-Agreed. I have evidence for one variant only: the am64-cpswxg ALE on
-AM625. v3 adds a feature flag in cpsw_ale_id_match[] and sets it for
-"am64-cpswxg" only; all other variants keep the single read and its
-cost.
+Two independent causes were found:
 
-The TI tracker entry I cited (EXT_EP-12856) is about the J7 CPSW,
-which would be "j721e-cpswxg". I cannot test that one, so v3 leaves it
-alone. If TI can confirm that it is affected, setting the flag there is
-a one-line change.
+1. The ALE table is accessed through an index register and three data
+   registers. The read-modify-write sequences in cpsw_ale.c run
+   concurrently from different contexts, for example ndo_set_rx_mode()
+   of one port against VLAN add/kill on the other, without any lock.
+   Entries get lost or mixed. Patch 2 adds a lock to struct cpsw_ale
+   and patch 3 extends it to the control register updates. Patch 1 is
+   a prerequisite of patch 2: netcp calls into the ALE with interrupts
+   disabled, which does not work with the lock taken by
+   spin_lock_bh().
 
-The Fixes: tag was wrong for the same reason. v3 points it at
-1dd3841033b3 ("net: ti: cpsw_ale: add driver data for AM64 CPSW3g").
+2. Even with the lock held, a table read occasionally returns the
+   content of another index or all zeros. Reading the data words again
+   without rewriting the index stays wrong, rewriting the index and
+   reading again returns the right entry. Either of two consecutive
+   reads can be the bad one. If the VLAN entry reads as free, its
+   index is handed out as a free slot and overwritten. Patch 4 reads
+   every entry twice, rewriting the index each time, and retries until
+   both reads match. It is enabled only for the am64-cpswxg ALE, on
+   which the problem was seen.
 
-> - [Medium] When all ALE_TABLE_READ_RETRIES (4) read pairs disagree,
->   cpsw_ale_read() (cpsw_ale.c:361-380) logs dev_warn_ratelimited() and...
+The AM62x TRM (SPRUIV7) says that after a write to ALE_TBLCTL any ALE
+register access is stalled until the table operation completes, so the
+access sequence in the driver is as documented. TI lists a matching
+unresolved issue for the J7 CPSW in its public tracker as EXT_EP-12856
+(workaround: trigger the read twice); AM62x is not listed there.
 
-Agreed, handing out an unverified entry as if it were good is wrong.
-In v3 cpsw_ale_read() returns -EIO when the reads do not agree, and
-the callers leave the hardware entry alone:
+Measured on a PHYTEC phyCORE-AM62x (CPSW3G, two ports in dual EMAC
+mode, VLAN sub-interfaces). Stress: multicast joins and leaves on
+both ports plus VLAN add/remove, 120 seconds per run.
 
- - the address and VLAN lookups return the error, and the add/del
-   functions return it without writing anything. They do not skip the
-   entry, because skipping the entry that would have matched creates a
-   duplicate;
- - the free and ageable searches skip the index, so it is not handed
-   out;
- - the loops over the table (flush_multicast, set_allmulti,
-   set_unreg_mcast) skip the write-back for that index.
+ - net v7.4-rc3, table lock only: 2 of 19 runs failed
+ - net v7.4-rc3, table lock and read verification: 60 runs passed,
+   lockdep enabled, no warnings
+ - TI/PHYTEC 6.18 vendor kernel, table lock only: 1 of 29 runs failed
+ - same kernel, read verification only (no lock): failed in the first
+   run, with torn entries
+ - same kernel, lock and read verification: 400 runs passed;
+   mismatching reads were caught and corrected by the retry (seen at
+   index 0 and index 64)
+ - a 6.6 based kernel without the patches also fails (run 8); it does
+   not have the commit named in patch 2, which points to cause 2
+ - net v7.4-rc3, v3 of this series (all four patches): 60 runs
+   passed, lockdep enabled, no warnings, the read verification never
+   gave up
 
-cpsw_ale_dump() has no way to report an error and keeps what it read;
-the changelog will say so.
+All results except the last one are from v1 and v2 of the patches
+(table lock taken with spin_lock_bh() in v1 and spin_lock_irqsave() in
+v2, read verification for all ALE variants).
 
-I have not seen the give-up path on hardware: the warning did not
-appear in any of the logged runs (60 on net, 30 on the vendor kernel).
+Test coverage: the table lock and the read verification together were
+run-tested on net v7.4-rc3 and on the 6.18 vendor kernel, which has the
+same cpsw_ale.c table access code. The legacy cpsw, cpsw_new and netcp
+users of the ALE, the netcp change in patch 1 and the control register
+lock in patch 3 are compile-tested only.
 
-On two reads latching the same wrong value: I cannot rule that out. In
-the instrumented runs the two reads of a failing pair always differed,
-one was correct and the other held another index's entry or zeros.
-With the double read no run lost an entry (60 runs on net, 400 on the
-vendor kernel), without it 2 of 19 and 1 of 29 did. I will state this
-limit in the changelog.
+Signed-off-by: Manuel Janocha <manuel.janocha@amperfied.com>
+---
+Changes in v3:
+- New patch 1: netcp VLAN callbacks use spin_lock_bh() instead of
+  spin_lock_irqsave()
+- Patch 2: take the ALE lock with spin_lock_bh() instead of
+  spin_lock_irqsave(), so hard interrupts stay enabled during the table
+  scans; lock comment names what the lock protects
+- New patch 3: the locking of cpsw_ale_control_set() is split out of
+  the table lock patch, with its own Fixes tag
+- Patch 4: verify reads only for am64-cpswxg through a feature flag,
+  Fixes tag changed accordingly
+- Patch 4: return -EIO if a read cannot be verified; the callers leave
+  the entry alone
+- Link to v2: https://patch.msgid.link/20261130-cpsw-ale-lock-v2-0-c7a59d2178bb@amperfied.com
+
+Changes in v2:
+- Patch 1: use spin_lock_irqsave() instead of spin_lock_bh(): netcp
+  calls cpsw_ale_add_vlan()/cpsw_ale_del_vlan() with interrupts
+  disabled
+- Patch 1: also lock the read-modify-write in cpsw_ale_control_set()
+- Patch 1: correct the changelog: affected drivers (cpsw/cpsw_new are
+  already serialized by their rx_mode work item), accessors are the
+  _relaxed variants; test results updated
+- New patch 2: verify ALE table reads (hardware read glitch seen with
+  the lock in place)
+- Link to v1: https://patch.msgid.link/20261127-cpsw-ale-lock-v1-1-a72772d9a5ae@amperfied.com
+
+---
+Manuel Janocha (4):
+      net: netcp: do not disable interrupts in the VLAN callbacks
+      net: ethernet: ti: cpsw_ale: serialize ALE table accesses
+      net: ethernet: ti: cpsw_ale: serialize control register updates
+      net: ethernet: ti: cpsw_ale: verify ALE table reads
+
+ drivers/net/ethernet/ti/cpsw_ale.c   | 189 ++++++++++++++++++++++++++++-------
+ drivers/net/ethernet/ti/cpsw_ale.h   |   5 +
+ drivers/net/ethernet/ti/netcp_core.c |  10 +-
+ 3 files changed, 163 insertions(+), 41 deletions(-)
+---
+base-commit: ef3e21c61baa74e39a49b75318bd4541562ec43f
+change-id: 20261126-cpsw-ale-lock-cc05d5bea7a0
+
+Best regards,
+--  
+Manuel Janocha <manuel.janocha@amperfied.com>
+
+
