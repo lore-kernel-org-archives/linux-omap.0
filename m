@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.65.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.65.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796284978;
-	b=kkVtcreXBZa0DNRiQEtEqqtvE/YBUOQBcdGk1n2NBRJkfam7UA/uaurZ3Sk6mWKh45Iu
-	 9fFr+VEC3rv2BelSK+8KZy33+JHUOl074TIQuD8dKArOQTelUuuxeKtvS+ylb76DPr0Pf
-	 GPNplPHjZcYB9BTyUVHq2rEcDUB7IwfPjgC3ZxVT/PD+uuCaW60qIapMUiHRQPGFlk4iU
-	 ETQFF1GUpgaOdWX03ajA5EKd7FUsc65M7ync+TlfILHGUvb+8ROUlzM40yOacqb44eRYG
-	 72eqdnaP36aqgNrDO5GaSoWNbQPtCoVbhMlF1Z/wfFhPjZaYyLEZfbX8uwMGpbY46ng==
+	t=1796285119;
+	b=JVkVJdQoLcwvxNPOOhzO2+cU12A+2y8xfagLpGHcL8plOv6WzBTfRmdmy0BIFU1F4tUe
+	 rFQgL1X0BO/0CuYhykM44awL9xL9peyhnRsV7rKyIBh8TDzw+VRcHXozFZ6B2pH+F2ri+
+	 lm7VUqi5RPKssKy0iFmWSvQY7Gq3zy/4C5oTyDAklOQt8AI1b0czAS8aP+D4yDXFXeDg3
+	 dMbfvad8/yFG72cBnERNuKCebbQEyQeSmoaEyQ3/jgfVlQIIglSkSGNvGXVJVNJO7EbAJ
+	 WjBKdLZ40G1nJ5ZLVX39eKQxbQl2nMlLbsnbhjvU5p2czqVF0GmY2jSoBR2TlLm/6PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796284978;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796285119;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Flowmailer-Platform:Feedback-ID;
-	bh=b7MQ6ZSd2ur2OXSew84us+yvHPvSZW4QW1I1hLGvxA0=;
-	b=QpJNNKw+im/vTGtphrqfSkqWST483Es4QvoAwAjc1xvb4u8SOHlcuP8U37dU1kK/99yI
-	 0RQDvTbTXUKy8nRpHe4OCEqNtLbzfFxVW3BHUTsNIjFPMRaDgClpKmLjivYoPbttYPISz
-	 iuna7Nz6PDNRoWU2DjqiSy9R7pTv9CWS3dNyAVCaimCSJ0qNeq8qFgVxZAEnUCPxMsEd7
-	 /2kjVBbuY5VA41lDY5rK7oVotdwX65+Ub4Ygmb5KgzJTXI8FN4RxnoQlsDprmjGqTG0QK
-	 yjqnY9uAgWGFi+5B/XRESLjYFxcU4El63t1EsJ5kVMCPEIuyWZBjaByLFaEEEcO6NlQ==
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:
+	 X-Flowmailer-Platform:Feedback-ID;
+	bh=H8F4UDWUbPAfnePfnxq3Hkote/Obrl4KMDriQYTLuVU=;
+	b=5TALArWGAqzoflAw9T4pQSd9iNgiQyih6+SHku1mkwUXMieRNdrnVIfFHEsYGkwjH2mX
+	 29nSx5CVxaPQK5C1vBWnELQi7jSJaE2DxLsXpJ1gY/LKQotVjs02sJjs1xyQhdcCvPSVS
+	 aTsuE0ROHoEYHNv0gS6rniUaRgwO9PulrfksjT2xuetCtpYc2QnQNR4ppwKt4Kia0qkJd
+	 XMfQxwXOUmIkicxLXZGF908kNgROExVbT7CFHA3WChi+DQAXbPjTlrxQnTszaF7TRrlh9
+	 s9xJ+++ff8dsT2hDwU/aZGZEfqc4ysuyRpI/xY4k5sU35+CGq++6Pry+7uGlvvWvE2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=siemens.com;
 	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
-	dkim=pass header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=gvX9YhEq;
-	arc=none smtp.remote-ip=185.136.65.227
-Received: from mta-65-227.siemens.flowmailer.net (mta-65-227.siemens.flowmailer.net [185.136.65.227])
+	dkim=pass header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=KFoymC31;
+	arc=none smtp.remote-ip=185.136.65.225
+Received: from mta-65-225.siemens.flowmailer.net (mta-65-225.siemens.flowmailer.net [185.136.65.225])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFD40606A322
-	for <linux-omap@vger.kernel.org>; Thu,  3 Dec 2026 08:02:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFD40606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 410C9606A32C
+	for <linux-omap@vger.kernel.org>; Thu,  3 Dec 2026 08:05:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 410C9606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=gvX9YhEq
-Received: by mta-65-227.siemens.flowmailer.net with ESMTPSA id 2026120308025091a6bea25200020785
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=KFoymC31
+Received: by mta-65-225.siemens.flowmailer.net with ESMTPSA id 2026120308051738dda0891e00020745
         for <linux-omap@vger.kernel.org>;
-        Thu, 03 Dec 2026 09:02:50 +0100
+        Thu, 03 Dec 2026 09:05:17 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
  d=siemens.com; i=alexander.sverdlin@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=b7MQ6ZSd2ur2OXSew84us+yvHPvSZW4QW1I1hLGvxA0=;
- b=gvX9YhEqNcb8QLT1B+8tD5617LiB0tM39jMD3gQNudC3IGq8UK+w5RnAyRAPFmREpXNnNg
- Cl9oQwnj16vwAfW8hccjOAAL3XBMzRA28qWZmBeU09YCcg/Kffw4YZ3oXErW2nvTCW1yNVSs
- RYimdsmfCF1Oj80sAK9MVyBLvs4f/JAGII6LsnnWGBgdKtZaLNm2hlsYSBkZO9Gol9+nnnp4
- dU6FP86vD1nRmcX7CHUWImWOlfHMPgCh64T3y9FR9FGifD1i2zmfJCyj2Rs0CNwWa7lqsXsc
- QTrzS87TJ+C+kil1anbhR6s/vyVpXg4OhrGNg0VGey+rfDgBbkF7vqbg==;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
+ bh=H8F4UDWUbPAfnePfnxq3Hkote/Obrl4KMDriQYTLuVU=;
+ b=KFoymC31Xs9OMYLOLo3p/PI6jMO3FCuVN+YkzdRP8Nm6wBdmoc6993ukwimYCynMQEW6oX
+ Ebw5DnF8R3F6XgFbROBCBQ0TfQHsuZ4Gd54kz3z9piHIi+x2B1r/9nTJ6wX+hFaGgQuNvDfm
+ 5EnOC7fDm08ZQ1oi1sCcjDK3L7fF9K03+61lFaiSgCFFv+qLiO+ZPvosOH68kzZyFa/5TBYf
+ SLllRb5W+MDHS94JZr2hE7W6kRgPQeTp38FVkRz3QTu4CQptlYaHO5IxIsRQyrIn4BxokHtd
+ E2n7rgOwl26K45tLhWJiCwpEEhrg/CqbvekveIKekYsRft1OeqwnXU+w==;
 From: "A. Sverdlin" <alexander.sverdlin@siemens.com>
-To: linux-i2c@vger.kernel.org
+To: netdev@vger.kernel.org
 Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
-	Vignesh R <vigneshr@ti.com>,
-	Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
-	Tony Lindgren <tony@atomide.com>,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Kevin Hilman <khilman@baylibre.com>,
+	Siddharth Vadapalli <s-vadapalli@ti.com>,
 	Roger Quadros <rogerq@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Shubhrajyoti D <shubhrajyoti@ti.com>,
-	Felipe Balbi <balbi@ti.com>,
-	Wolfram Sang <wsa@kernel.org>,
-	Alexander Kochetkov <al.kochet@gmail.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	Kevin Hao <haokexin@gmail.com>,
+	Guangshuo Li <lgs201920130244@gmail.com>,
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+	Murali Karicheri <m-karicheri2@ti.com>,
+	Grygorii Strashko <grygorii.strashko@ti.com>,
+	Mugunthan V N <mugunthanvnm@ti.com>,
 	linux-omap@vger.kernel.org,
-	Lukas Stockmann <lukas.stockmann@siemens.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 1/4] i2c: omap: Abort the transfer on persistent wrong-direction status
-Date: Thu,  3 Dec 2026 09:02:37 +0100
-Message-ID: <20261203080245.572992-2-alexander.sverdlin@siemens.com>
-In-Reply-To: <20261203080245.572992-1-alexander.sverdlin@siemens.com>
-References: <20261203080245.572992-1-alexander.sverdlin@siemens.com>
+	Lukas Stockmann <lukas.stockmann@siemens.com>
+Subject: [PATCH net-next 0/3] net: ethernet: ti: cpsw: Support cascaded switches
+Date: Thu,  3 Dec 2026 09:05:08 +0100
+Message-ID: <20261203080514.577407-1-alexander.sverdlin@siemens.com>
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -82,159 +82,29 @@ Feedback-ID: 519:519-456497:519-21489:flowmailer
 
 From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 
-omap_i2c_xfer_data() drops enabled XRDY/XDR events while receiving and
-RRDY/RDR events while transmitting without acking them. If such an
-event persists, the interrupt stays asserted and the IRQ thread is
-re-run immediately, finding nothing to do every time.
+A LAN9303 DSA switch connected to one CPSW port doesn't work: its
+tagging protocol encodes the source port in the VLAN tag, but the
+VLAN-aware ALE drops frames with VIDs it doesn't know even on a
+promiscuous interface, and the host port's untagged-egress handling
+strips the tag before DSA can decode it.
 
-This happens on AM335x after the bus has been disturbed during a
-repeated START, e.g. by pulling SCL low while an EEPROM is being read:
+Make promiscuous mode deliver all frames unmodified to the host in
+both cpsw drivers (patches 1 and 2) and keep the VLAN tag intact on a
+DSA conduit (patch 3), so VLAN-tagging DSA switches work behind CPSW.
 
-  CON=8001 (EN, STT; MST and TRX cleared) STAT=0010 (XRDY)
-  receiver=1 buf_len=128 CNT=0080
+Tested on AM335x with a LAN9303 behind one CPSW port in dual-MAC mode.
 
-The controller has left master mode with a START still pending and
-keeps XRDY set, even if acked. The only recovery is the timeout in
-omap_i2c_xfer_msg(), but the task waiting there may never run: with an
-RT task of lower priority than the IRQ thread (FIFO 50) doing the
-transfer on a single core, the storm is endless.
+Alexander Sverdlin (3):
+  net: ethernet: ti: cpsw_new: bypass ALE in promiscuous mode
+  net: ethernet: ti: cpsw: forward unknown VLANs in promiscuous switch
+    mode
+  net: ethernet: ti: cpsw: don't untag frames on DSA conduit
 
-Ack wrong-direction events instead of ignoring them, and read STAT
-back. A stale event is gone then and is tolerated. If it is set again,
-disable the controller interrupts right in the IRQ thread and fail the
-message with -EIO after resetting and reinitializing the controller,
-which also restores the interrupt enables. No arbitration loss is
-reported in this state, so don't claim one with -EAGAIN.
+ drivers/net/ethernet/ti/cpsw.c      | 16 ++++++++++++++++
+ drivers/net/ethernet/ti/cpsw_new.c  | 18 ++++++++++++------
+ drivers/net/ethernet/ti/cpsw_priv.c |  5 +++++
+ 3 files changed, 33 insertions(+), 6 deletions(-)
 
-OMAP_I2C_CMD_ERR_RESET is a driver internal flag in cmd_err, which
-otherwise holds STAT bits; bit 15 is not used by STAT.
-
-Fixes: 079d8af24b94 ("i2c: omap: bus: add a receiver flag")
-Cc: stable@vger.kernel.org
-Reported-by: Lukas Stockmann <lukas.stockmann@siemens.com>
-Tested-by: Lukas Stockmann <lukas.stockmann@siemens.com>
-Co-developed-by: Lukas Stockmann <lukas.stockmann@siemens.com>
-Signed-off-by: Lukas Stockmann <lukas.stockmann@siemens.com>
-Signed-off-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
----
- drivers/i2c/busses/i2c-omap.c | 58 +++++++++++++++++++++++++++--------
- 1 file changed, 46 insertions(+), 12 deletions(-)
-
-diff --git a/drivers/i2c/busses/i2c-omap.c b/drivers/i2c/busses/i2c-omap.c
-index 6a577db3cb640..4488b777a0359 100644
---- a/drivers/i2c/busses/i2c-omap.c
-+++ b/drivers/i2c/busses/i2c-omap.c
-@@ -174,8 +174,14 @@ enum {
- #define I2C_OMAP_ERRATA_I207		(1 << 0)
- #define I2C_OMAP_ERRATA_I462		(1 << 1)
- 
-+/* Driver internal cmd_err flag, not a STAT bit: reset the controller */
-+#define OMAP_I2C_CMD_ERR_RESET		BIT(15)
-+
- #define OMAP_I2C_IP_V2_INTERRUPTS_MASK	0x6FFF
- 
-+#define OMAP_I2C_SCHEME_0		0
-+#define OMAP_I2C_SCHEME_1		1
-+
- struct omap_i2c_dev {
- 	struct device		*dev;
- 	void __iomem		*base;		/* virtual */
-@@ -763,7 +769,8 @@ static int omap_i2c_xfer_msg(struct i2c_adapter *adap,
- 		return 0;
- 
- 	/* We have an error */
--	if (omap->cmd_err & (OMAP_I2C_STAT_ROVR | OMAP_I2C_STAT_XUDF)) {
-+	if (omap->cmd_err & (OMAP_I2C_STAT_ROVR | OMAP_I2C_STAT_XUDF |
-+			     OMAP_I2C_CMD_ERR_RESET)) {
- 		omap_i2c_reset(omap);
- 		__omap_i2c_init(omap);
- 		return -EIO;
-@@ -864,6 +871,15 @@ omap_i2c_ack_stat(struct omap_i2c_dev *omap, u16 stat)
- 	omap_i2c_write_reg(omap, OMAP_I2C_STAT_REG, stat);
- }
- 
-+static void omap_i2c_disable_irqs(struct omap_i2c_dev *omap)
-+{
-+	if (omap->scheme == OMAP_I2C_SCHEME_0)
-+		omap_i2c_write_reg(omap, OMAP_I2C_IE_REG, 0);
-+	else
-+		omap_i2c_write_reg(omap, OMAP_I2C_IP_V2_IRQENABLE_CLR,
-+				   OMAP_I2C_IP_V2_INTERRUPTS_MASK);
-+}
-+
- static inline void i2c_omap_errata_i207(struct omap_i2c_dev *omap, u16 stat)
- {
- 	/*
-@@ -1053,6 +1069,7 @@ static int omap_i2c_xfer_data(struct omap_i2c_dev *omap)
- {
- 	u16 bits;
- 	u16 stat;
-+	u16 unexpected;
- 	int err = 0, count = 0;
- 
- 	do {
-@@ -1060,11 +1077,35 @@ static int omap_i2c_xfer_data(struct omap_i2c_dev *omap)
- 		stat = omap_i2c_read_reg(omap, OMAP_I2C_STAT_REG);
- 		stat &= bits;
- 
--		/* If we're in receiver mode, ignore XDR/XRDY */
-+		/*
-+		 * Data requests of the other direction don't belong to this
-+		 * message. A stale event is cleared by the ack. If the event
-+		 * is set again right away, the controller has left the master
-+		 * role (e.g. CON.MST cleared with a START still pending) and
-+		 * keeps the interrupt asserted. Stop the interrupt here, the
-+		 * IRQ thread may otherwise starve the task which would time
-+		 * out and reset the controller.
-+		 */
- 		if (omap->receiver)
--			stat &= ~(OMAP_I2C_STAT_XDR | OMAP_I2C_STAT_XRDY);
-+			unexpected = stat & (OMAP_I2C_STAT_XDR |
-+					     OMAP_I2C_STAT_XRDY);
- 		else
--			stat &= ~(OMAP_I2C_STAT_RDR | OMAP_I2C_STAT_RRDY);
-+			unexpected = stat & (OMAP_I2C_STAT_RDR |
-+					     OMAP_I2C_STAT_RRDY);
-+		if (unexpected) {
-+			stat &= ~unexpected;
-+			omap_i2c_ack_stat(omap, unexpected);
-+			/* Also flushes the posted write of the ack */
-+			if (omap_i2c_read_reg(omap, OMAP_I2C_STAT_REG) &
-+			    unexpected) {
-+				dev_err(omap->dev,
-+					"Unexpected status 0x%04x, bus lost\n",
-+					unexpected);
-+				omap_i2c_disable_irqs(omap);
-+				err |= OMAP_I2C_CMD_ERR_RESET;
-+				break;
-+			}
-+		}
- 
- 		if (!stat) {
- 			/* my work here is done */
-@@ -1262,8 +1303,6 @@ MODULE_DEVICE_TABLE(of, omap_i2c_of_match);
- 
- #define OMAP_I2C_REV_SCHEME_1_MAJOR(rev) ((rev & 0x0700) >> 7)
- #define OMAP_I2C_REV_SCHEME_1_MINOR(rev) (rev & 0x1f)
--#define OMAP_I2C_SCHEME_0		0
--#define OMAP_I2C_SCHEME_1		1
- 
- static int omap_i2c_get_scl(struct i2c_adapter *adap)
- {
-@@ -1536,12 +1575,7 @@ static int omap_i2c_runtime_suspend(struct device *dev)
- 	struct omap_i2c_dev *omap = dev_get_drvdata(dev);
- 
- 	omap->iestate = omap_i2c_read_reg(omap, OMAP_I2C_IE_REG);
--
--	if (omap->scheme == OMAP_I2C_SCHEME_0)
--		omap_i2c_write_reg(omap, OMAP_I2C_IE_REG, 0);
--	else
--		omap_i2c_write_reg(omap, OMAP_I2C_IP_V2_IRQENABLE_CLR,
--				   OMAP_I2C_IP_V2_INTERRUPTS_MASK);
-+	omap_i2c_disable_irqs(omap);
- 
- 	if (omap->rev < OMAP_I2C_OMAP1_REV_2) {
- 		omap_i2c_read_reg(omap, OMAP_I2C_IV_REG); /* Read clears */
 -- 
 2.56.1
 
