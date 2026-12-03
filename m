@@ -1,99 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796256487;
-	b=EkXR07AC0RviV9LYUqGTysIxDLl2CX9mxK6vSITI6BHur5kvO6Jx+NVmmafizzDOow+O
-	 jfRjWK9oS9qCnoDD7IZA2hA/v7Y/O8ZrhpWMsZ5HZNmXmrqXimzjLp/hitfIqN3EeAqLz
-	 th9GjiB5kr/xK9uC22S467KzXRyPsLsE14LQfjcUyDnMdRhlES5srvb69wUG754UZhTwG
-	 I1rZpFTZeWDFgDfpkKzyOJ80Rn9NIuQzzSN1wOH6MIZI2+xaKKAvFyZnaiIhzkvFjmsNV
-	 v/twASD/qW1p1Rrta3/0oS4wZOf5DKcQSIJyfBAlRriKLiK4FqC4CpYRzP+7pfFafPQ==
+	t=1796256484;
+	b=tb62DE5EgEpPKD55Wb+hh46SvQC0kCRa0nWcFkaafkULq/3tsVDXhVrv864BXsrtx5oo
+	 0Dq9gj2Dkr5AmtB5zf+BFQczctuUVcXHYGVmRW9GXVBqP7Am6vjqN0lQ5+BCuJbZ8pYUx
+	 nHkN9fRRkeZpO+9OzyCkVsO4IrKtn1vwznfK+Z86FA7SoygJfLZWF51h+bxoLPB/s+q8x
+	 7JbFKAO2dNyVYIPLT1FutEZzHP+9X4u+aiMobJ8qTshlCjAiktkSMFNSU2EodQuW8CSfW
+	 b56rotWIHzFzfnxtiFvurMMudcxia/TMhRpr5fav9WQ5TW6n5/cch9WKb+noyjbemFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796256487;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796256484;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=3tBDirwpHaQJNj5+VCjvNrEUoiuvvSv4NNx+ZLJFUnI=;
-	b=YN3DK1Z+Ckm6xwIgGnW3MksroXxSkCW8g997X7ERj/IwLRjzwtY9YCfryxot5kjChD4C
-	 1NBm0J6Q7fjP34GeqYDIFTa110gA4kaXiZ5xOfaTuMsiMrlft2vdx6/VVEw3HI4qd/IS6
-	 /8uzLbyr92pzikPFCdvp6LD6BnjxZ2LUHya7QzcPLHv8j445KUCqjNztySPP7u1CkDz84
-	 t1w0n9QnkeExZWXBfJ9f7wNieLyjDRG0LB3E/4mEVeDk8QCgX4/yNs06y59VBLT2O8zOK
-	 Ux/1Gky7+0/Z36bVVBWZUnoy/7nvjKHg3kMjhUxWD2crGkpkiTyQoxK6C4Qnst9DjUQ==
+	bh=RNsELIjYrV98/8swDu+qMtmmARC6uZxsquVbrVdbgwY=;
+	b=1GNJDWqIzQysabRnen+iO2WggmNaUw0lgKWZDdtpkDWHiJH98UDLq0c1mOFSgROWI8rl
+	 cZGWv8rihc+MNd4h3SRFA3SkSdcsiMNMnHsAnxonx7F4vyDhuFwU2P65n0QlIB8n3uAJE
+	 1Bh9rfYv82CUdm/4+PPjkUVvsBlg5Uz26ow4N0Vo2p38AfM7yHzatch9sN13Jx9dj44ss
+	 LFsd4pSPYh1H7AmA4tc8iBkMNMsoNx2cIOcCjMPVHArNgdA58H1l7QZB0NIRvYQ1w19rS
+	 lU7GmL/ahf37NRQNnv4OXlVix/KHPt46E7HENvOaTlXh3zbCAzxGctwo4GW7nzQMwiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=eaEkq1Ad;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="A/LuapmI";
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1EC1606A33F
-	for <linux-omap@vger.kernel.org>; Thu,  3 Dec 2026 00:08:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1EC1606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA86F606A32C
+	for <linux-omap@vger.kernel.org>; Thu,  3 Dec 2026 00:08:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA86F606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=eaEkq1Ad
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f07a960666so107203515ad.1
-        for <linux-omap@vger.kernel.org>; Wed, 02 Dec 2026 16:08:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=A/LuapmI
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8b600fae14dso5383228b3a.2
+        for <linux-omap@vger.kernel.org>; Wed, 02 Dec 2026 16:08:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796256486; x=1796861286; darn=vger.kernel.org;
+        d=baylibre.com; s=google; t=1796256483; x=1796861283; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3tBDirwpHaQJNj5+VCjvNrEUoiuvvSv4NNx+ZLJFUnI=;
-        b=eaEkq1AdQ3JMLthOl7mMxKCPWN9awt5+e9fGkcO1zsVUBsUNVNAzBINx7/BV3B26tN
-         mcDoqUQt9UlGuSEet6tpbWSkwwfTqfbOR06mRnMYzHRFYL8EmdhdPL0RN7Jd8ydZCe+v
-         7Ay//iuaYL01eTdYgwRF49Ec10uqYITGWXl63kJ/kadIpefZBRjqYTBtP9wIFwmu05Rz
-         kQJfN0CD8nhbF1SenwOrEM/vfBBq9E41shaksL0OgvaCIYcNSo01akd0ak6TkpWhislJ
-         q9d/gGDfHcx/eOXgezK//Ub6aN7fU2vW0W4T6gbIgETnRI45CVGPQOjRcl+W1LpkgFdZ
-         2yxg==
+        bh=RNsELIjYrV98/8swDu+qMtmmARC6uZxsquVbrVdbgwY=;
+        b=A/LuapmIiW+xujxCm9hSuw7bE9LJaecmf1/z2oZwbBvxSLjDyYSKTdde5TbzaWAOvZ
+         5r9/sDh5tKUtlBI4eBqx7+xzagg+Iu8SpQzlmBeyvkth4ZCGfOAHxt8qcDdDCEOJeX5U
+         SveucrnBMaZf8ZndDl/4iaS/C6HeSUOO3xcwx3cAJExRdnfsIsBVQoyM4yfrEI0Wb2v7
+         HPDgxYXSF55h4AD7Oyrnq6aSZgYbnlNEVvHCeEcZ5esBCMioAGeVQn/25K7uOFn6hcl2
+         gejkKElkspyEd9PNkVLU0FiX62YDtdzQndrQkCZuMg6qVxvLw7KTORlfcpIVAv7oYQ6S
+         9dwQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796256486; x=1796861286;
+        d=1e100.net; s=20260707; t=1796256483; x=1796861283;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3tBDirwpHaQJNj5+VCjvNrEUoiuvvSv4NNx+ZLJFUnI=;
-        b=UMbYf8ERVctkBqcLqy1QW46dQwWTjr/oYJqZLFOfBD5LaQmH/gD9ZgWmCMnNpCrTrc
-         jJIkm3MrKkYyMs3m2Y6gfFTQyv9yUtSVErxfOGt4gb5kSNKPEhojBQvRjWnqrNJ9Ju/V
-         MDKgSYJunDKJ7U+0LlzG6mALnYXwnFgi7i4XuGYYpUGseXGf+c26YCfr7LNMALU2SvKt
-         HZaDZLwPNFZjui74vPzVcSeF+gQi1WkNeFlWRuQO4YCn2husxVifBjkwUAyWFbLxX8Aw
-         N9WcqupizRl9l8/ci+cS+bWUhc64MAA537ZhLIQWEJBlW1ob0OLzc9AUWb8MUrs5R881
-         kS+g==
-X-Forwarded-Encrypted: i=1; AL+hErE/tEi0KBKy0IyPDBoyz6RpYRbKPcnpt9i+nK+gIoAs+l5tkUXP2rZMkx9TeTu3t7fAsstGyMzASUCM@vger.kernel.org
-X-Gm-Message-State: APuU4Z+aEsC97d1Uq14LYFb326nBSm2w1oD39oEwrMR2MRdMn3jo6GTQ
-	bNRQsYglyQGCyvBuhrXvQUPCfU6bo+TnqGlZGWrFYwTDEFfA3w6C5fkE+5EB4hmQ3oI=
-X-Gm-Gg: AZFdTZecDis9uhLYFJP0D9RNhI+l4Hz2MZKjAuG6XfgaiRhxCzXTcuBwTfrwTZOAV7e
-	rNSPs54WYAwlS2G+VM7e8arBLH1Kx+RM2x1GOVCxiJZY/PAa5ZfdlAJJ7yKXFc9Z8kzzEkiEEUU
-	/VJUiloUWh4mEkxvu3NP6ulJNHTJ6JTEDUjRqQtLmjowdk0CHhHI9EJ6Ei32JSXniocJZSLM+Kc
-	0or4IvZwOwZXeWp56/rxw1DEivr8OoVvhVQ/1ftmDPir6Cm1FntZ7T0GYNDXkoyO6fPidvFnUxW
-	czRQHilcKWbUS4idEsBY25uKB4JDlLT7H9k8FjXdpki17ChpSG9+XPA95SrI250BBkpfzFxMEhV
-	QfutuKX/DWuefQYA0V/goBFPmeOkEoXxg8DWI9WLkvf8IPVrQ14r8/FwNWqjgDQehZ5cNqp5h60
-	xjuNKMcbsKsV8N5BhccFCwhb1X5hZqjk5gmSpmWY2mW35JKA212VjUXSIzpX+faQOtatqv1sjot
-	fHqacXp48cX70wt4upnSD/tRzrgQ9K1YpTIbA0ll3uuj4vm4pAEXv7p2Adriou3kYHMTet8HbCq
-	q/P+vZ4bcBnRNR8nn4q1rrQGTQ==
-X-Received: by 2002:a17:902:da83:b0:2ef:e5b9:5841 with SMTP id d9443c01a7336-2f050c1d8cemr449303935ad.35.1796256486254;
-        Wed, 02 Dec 2026 16:08:06 -0800 (PST)
+        bh=RNsELIjYrV98/8swDu+qMtmmARC6uZxsquVbrVdbgwY=;
+        b=krRQ5AQtQ5WymxLbvpBrD9zQbuLRGXKUyv/hqq8D2SZP6czhWgIbD+udbyRHOTJjCT
+         frf8yA10dwnKj41pAPE4xea/j8wT7y+m0MV1GaUUkB+gK/KGvqfLDjPZp77rCkg87tWK
+         x4NhjpL43+A0RmbyGFpS0HOiMdNbuc2zpvBsDG81UU5pfWx6d3hJhEc8YQPRrJGGl5l/
+         pG6PDwfn9uLNDrrk9Yi7SyhKr5B9HFFxAMleqWTltD3FXAxs7ZQnsnSD3yEcaWDhGynH
+         1iFDVe/ZkFqVnnVtColV16Jp6cpcNgXmP2AH6zfWLVkB7XvqcEdrmhwm4vIpAWlZOJtW
+         +LLQ==
+X-Forwarded-Encrypted: i=1; AL+hErGgSxohqsAN07oDSYO6gFH4eeJJP4+JvXRs20yKzVPNuSXhSTtKXgHO5HNiQHE36lRlbmEMQiTUQ7Np@vger.kernel.org
+X-Gm-Message-State: APuU4Z8B1xGL8OgHPBR/givNzdDReLJK/LdLdzQpclD0dQ1X+ORQs88r
+	VDDDY4KEZ1XEBU6NOvDEkXpmlxZNcAm8VhIAb1dHqlu9MDAePOyrVx3JUbo3MtJEh40=
+X-Gm-Gg: AZFdTZeATU3FOK9Gu0TDylsXzHUFQ9keiZYvBtT5U3b/VGpR4DADlVO0m5yEEs98vJz
+	QWgSmvdI+vIaF9C17sTiGwMzxpdzIqVgSLG8ajOV/g37aNbDxVK/QcxKKs7y/n1kkxF/sudN+Uv
+	+HNuS38BtF840JssD1icP6aNKjJYFIf+kw/xzphsfhncluaSDDz4Dny+IVclBza70ms2Lp1hhyk
+	FU1ZBzN6Iqj9MoWyldDsorzfHlqlq0foLeuC+SAAoutKvhwPbwhbLJ2NInvykgaMAD/cJXZ8A42
+	zpz9imIyCDYtWoOQlWy3lqpjhNhqkX2KTO4HuPhfK+FlZ1N6BhKyP+cfZ/nM/iVQpDCM5D1y6wW
+	9vV7gs/8C164d9NOWFV5ME0f1KaK6h5Q6vJzEXRYXmMGyPxLyAo8xIpoyoJjj9M9rsuL0HZGQru
+	cUKYMK79dlR0ywgyw9lkX/IWaxdw1n0v7J8C9J/yIj/d4aQ/WseDQq8Q2+ArX1Bw6ZPA7+MC67M
+	gNCHH/qG5m9ZjrDjey7Qjp7/kzrI8xCiGSbSHRdfmesDXIsZydzc/JS+5zcSx+zy1HU0gceGpMh
+	5o9aJV5eOfanO5XjSk7XuPCtyQ==
+X-Received: by 2002:a05:6a00:14cc:b0:8a0:681a:8f4a with SMTP id d2e1a72fcca58-8c87d8070b0mr40151727b3a.56.1796256482924;
+        Wed, 02 Dec 2026 16:08:02 -0800 (PST)
 Received: from localhost ([71.212.200.170])
-        by smtp.gmail.com with UTF8SMTPSA id d9443c01a7336-2f03ee844acsm215110485ad.2.2026.12.02.16.08.05
+        by smtp.gmail.com with UTF8SMTPSA id d2e1a72fcca58-8c872e45756sm22816059b3a.27.2026.12.02.16.08.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 16:08:05 -0800 (PST)
+        Wed, 02 Dec 2026 16:08:02 -0800 (PST)
 From: Kevin Hilman <khilman@baylibre.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Santosh Shilimkar <santosh.shilimkar@ti.com>, 
- Sricharan R <r.sricharan@ti.com>, Aaro Koskinen <aaro.koskinen@iki.fi>, 
- Andreas Kemnade <andreas@kemnade.info>, Roger Quadros <rogerq@kernel.org>, 
- Tony Lindgren <tony@atomide.com>, Bhargav Joshi <j.bhargav.u@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- goledhruva@gmail.com, m-chawdhry@ti.com, daniel.baluta@gmail.com, 
- simona.toaca@nxp.com, linux-omap@vger.kernel.org
-In-Reply-To: <20261113-ti-l3-noc-v4-0-5084dcf4ffb4@gmail.com>
-References: <20261113-ti-l3-noc-v4-0-5084dcf4ffb4@gmail.com>
-Subject: Re: [PATCH v4 0/3] dt-bindings: bus: omap-l3: Convert to DT schema
-Message-Id: <179625648538.815688.5717637829390443719.b4-ty@b4>
-Date: Wed, 02 Dec 2026 16:08:05 -0800
+To: Thomas Fourier <fourier.thomas@gmail.com>
+Cc: Aaro Koskinen <aaro.koskinen@iki.fi>, 
+ Janusz Krzysztofik <jmkrzyszt@gmail.com>, Tony Lindgren <tony@atomide.com>, 
+ Russell King <linux@armlinux.org.uk>, 
+ Kevin Hilman <khilman@deeprootsystems.com>, 
+ "G, Manjunath Kondaiah" <manjugk@ti.com>, linux-omap@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261126101947.28547-2-fourier.thomas@gmail.com>
+References: <20261126101947.28547-2-fourier.thomas@gmail.com>
+Subject: Re: [PATCH] ARM: omap1: Fix request_irq() leak
+Message-Id: <179625648195.815688.11970076953705188740.b4-ty@b4>
+Date: Wed, 02 Dec 2026 16:08:01 -0800
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -108,28 +106,21 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.16.0
 
 
-On Fri, 13 Nov 2026 00:24:01 +0530, Bhargav Joshi wrote:
-> This series converts the TI OMAP L3 binding from text to DT schema.
+On Thu, 26 Nov 2026 11:19:44 +0100, Thomas Fourier wrote:
+> omap_system_dma_probe() requests one IRQ per channel with request_irq().
+> If an error occurs afterwards, probe returns without freeing the
+> requested IRQs. As dma_chan is allocated with devm_kcalloc, it is freed
+> if probe() fails. If one of the allocated IRQ is called, it dereferences
+> dma_chan causing a use after free.
 > 
-> The text binding grouped OMAP3 (SMX IP) and OMAP4+ (Arteris NoC IP)
-> together. split into two schemas because OMAP3 (SMX) and OMAP4+ (Arteris
-> NoC) are different hardware IPs.
-> 
-> - patch 1 adds a missing unit address to the ABB regulator node in the
->   OMAP36xx devicetree to fix a validation warning.
-> - patch 2 converts OMAP3 L3 SMX interconnect.
-> - patch 3 converts the OMAP4+ L3 NoC interconnect.
+> Use devm_request_irq() to make cleanup automatic.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/3] ARM: dts: omap36xx: Add unit address to ABB regulator node
-      commit: 07eccee40ff78350759b809ab2f61116f389398f
-[2/3] dt-bindings: bus: ti,omap3-l3-smx: Convert to DT schema
-      commit: 0115d68cc6bb8d5e2bbb78b298c874c1a2921c69
-[3/3] dt-bindings: bus: ti,omap-l3-noc: Convert to DT schema
-      commit: ab8bfe5aeed8130f0e6e3f63d3456622b9e7e1e1
+[1/1] ARM: omap1: Fix request_irq() leak
+      commit: 7c518e39a057d558f2525b34592445e43ccb711d
 
 Best regards,
 -- 
