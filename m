@@ -1,67 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796317707;
-	b=3uEEYfm3EjNzrQyu+rZ/AY0dK9+0sB7j1VXUuEVqlyn3s44/flj1U0DcB1Fx7WxfcHr1
-	 yh0jqalatiGV7vK6hvi28jjZJZfNigCJHlBRbmtgTyslUHCZLhdLxmD8snErrarcAZbsI
-	 T4U4POS9n5/N3rJIYenCpUlMH6pXgbdqtrGakrg3Uw2Mx7cELJyYcqpaBkzaT+ricwyiE
-	 JIMRUVRVZh0t+WWCThI43TWE5Go8Y1nAEceCKXWJbvnFpkOli0Z3BVzckPuCDL57BROxx
-	 hgRhTnIOYd1Pebg8yTjeChZ0VbT3skdaHNEglYLHikQsdaJMRYHRrJoB+OclSsXJmLQ==
+	t=1796319710;
+	b=5BA2PoFKTLUnr+h9nQHIS/tIXof6NlnVkJseXqkN0ylHD2rOIBgqKe0aP3tEfQf2Ba0O
+	 UijfZ9SDUOx8b7bZkAIWBvLOywAZUHc50DA6cfTVVpXv3krNKFE1gAxylslgucg3IUp/S
+	 5mPRek8HRtkvar9+3zsHZwknFQuGZVV2CiK0pdPVOVBF1sbjYktMd5R4fQZ/kd0g1gEQL
+	 /4H6gQoLLOe/haAFBV/zSLtggXMXLo7oyRV68ZjeHU3/LlrN/eBNo7dNWhY6RYir32DWC
+	 4SV//JXyDetCLSIzlOUnVaHpwagYh1DGTFEvDRoBmn3f/Mines2ZAAlxZzH+qvAdrKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317707;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796319710;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=61z2PYqfeehJKMxM4agBiaDiAYC/85ENVP+3RUE1YCk=;
-	b=EWyNqbifA+rAmaar8E5EvbhuSlQuVQTyd3Q+JmK7aYepVtmoLDtkfiZLM1gO2GHjjLdv
-	 R1moF4nAC/YvzNFaolzEjGqC6WLcbteEAywamfU0BZLsdDeWJaex+CbqYRJrd2uPCMMIK
-	 jCB7Or53xU96UhUxsJwVycAEvxBwMx47x5OSaRShcD9BX1YkOce3g7IlrKRqNfCPSex3L
-	 xRTMu9hMmLE3FDau/45vKIpO2P/FN4FJbvYodgF47HlvZxuAN6AP1HRkdIMoTvTq5mszH
-	 r6vIMM4EGCOYlss9qKYcW+edbZJwwBIbl2m7jZo/G4uR1hNon/PGKIEh6N7NJZKdn9Q==
+	bh=2UXhwZiqZl6HcCmpPon+/G41xuXZplPBjeloRUHKQVs=;
+	b=Cy4/NdfdxLqXwhxVrf2Unta85aUxoA4PitdqH3Z/0Ivpkj7FwIwL6OQkQIqZ0UHxK4+R
+	 GXv3Yaayc+lVS5r1pgGBmx3Gu713jJgMIw8bdgWo3JDPz3O2aibU3N0Aq5GTruXrV/t1L
+	 YmAnkdECHrRieryW2eVDJzEGYfAZVj10sicjTZODEWPA5BfKlaVga+y11gIQOQgDGtGmb
+	 zoCcwbsnilX0qJUO1HzGlucAHm8u5Ilxa3qcLISfntEYMF3ZjiaEHba8hEcjDFshmmG/h
+	 O7PInjZD+QR6Dbt5p3Z2PtF9oVs2In4YHwS4zOdogwkf0Lf3nU8F1+SdYUv4S79j1YA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=gvxBHNDz;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yXKrbxS+;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEC99606A322;
-	Thu,  3 Dec 2026 17:08:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEC99606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A65B606A32C
+	for <linux-omap@vger.kernel.org>; Thu,  3 Dec 2026 17:41:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A65B606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=gvxBHNDz
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=61z2PYqfeehJKMxM4agBiaDiAYC/85ENVP+3RUE1YCk=; t=1796317706; x=1797527306; 
-	b=gvxBHNDzEm3sgB2dZKGnAkYazDk5It67fsdnPQBzpGnnx9st5I8gLJemhNkE9LJBz1WMGgC96Hc
-	4PM6Cziid5V/wrb5QkMkreUEvHowDhwPOOL3gForvyXtDhpX/svCwPQt2Zw5kqTidEr4rJtAZiR8U
-	/edasZL1eTJQPeIK2FN21/IE/O0azDydIljhYn2Ud9jXY3Dv0wX5NbNHKQ8pnsTlikTZqFnMa6YV/
-	Mzvj9NfbH5PPQesgpXzJ5JxlcJPmwLiqN5sITMmfUzTNEuQAErV9QRPzRSrDV/yOC28SUoli84t9o
-	4EaFsMMa7pDGwWQ3rOkwtiqCWkrVp9aj/RYw==;
-Date: Thu, 3 Dec 2026 18:06:59 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Kevin Hilman <khilman@baylibre.com>
-Cc: Aaro Koskinen <aaro.koskinen@iki.fi>, Roger Quadros <rogerq@kernel.org>,
- Tony Lindgren <tony@atomide.com>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Andi
- Shyti <andi.shyti@kernel.org>, Thomas Richard <thomas.richard@bootlin.com>,
- Wolfram Sang <wsa+renesas@sang-engineering.com>, Paul Walmsley
- <paul@pwsan.com>, Russell King <linux@armlinux.org.uk>, Sicelo
- <absicsz@gmail.com>, linux-omap@vger.kernel.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2 2/3] ARM: dts: ti/omap: describe omap3 i2c via
- ti-sysc
-Message-ID: <20261203180659.4f15bff2@kemnade.info>
-In-Reply-To: <7hbj73ntym.fsf@baylibre.com>
-References: <20261110-i2c-sysc-v2-0-490cda69e350@kemnade.info>
-	<20261110-i2c-sysc-v2-2-490cda69e350@kemnade.info>
-	<7hbj73ntym.fsf@baylibre.com>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yXKrbxS+
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f0414c1062so928905ad.2
+        for <linux-omap@vger.kernel.org>; Thu, 03 Dec 2026 09:41:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796319709; x=1796924509; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2UXhwZiqZl6HcCmpPon+/G41xuXZplPBjeloRUHKQVs=;
+        b=yXKrbxS+pYJqS7UuFJj7E+JPS6m6+yGgr8UB1b/SSFG9c3MwyQLdcW6YvpNIE/fAL3
+         Q/osVDpqztAUyHJ/O8y4Hxb0WpTNF6zUzRUoauk+loJb+T0NJEqjcukD4TQAGNv+WVfV
+         W3wTz5FBHTIGux1/QphDtSk/aslfwy7oPqbRQCyRAf9ZlBFW1V4ouH6hM6RWiWD4j+3F
+         mS/IePfa2BzaHBVxj6VeyUUpxyIdGXbV/kUbg40nvp9lmRN70sIVD5P2g05r7UpMqurx
+         FktaXxYvJIMlngIk3IEJisAtvuZUItI4+1T/bJ0Ysjms2yiuD+GKUu2V+ngWiZiO9qKn
+         MgIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796319709; x=1796924509;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2UXhwZiqZl6HcCmpPon+/G41xuXZplPBjeloRUHKQVs=;
+        b=pFoCnAqu2uXt0HFOLDaXIrJL33sydzPZDX4SOmUlqhlh42e+kp3SqoNMrq1xQnc8qW
+         nMokNRmNfT1rLuWn2QNvPlJMSok+A4drc7LQYoL/DvgyeK+LMyrHitocVPTwITtVVRjN
+         xavSK2Xk2Fb6vfecxTte73OUfvFiiYsE6ZFXCyhgyKu+6qGm8PjCBopY4VvRK7h3je5l
+         nUmQFdMw9Mdpk1e7F6EM+EkZszcUB0LlbuZNLoiPm+BOS2CrrrC168CK1HpEl1w+OR1y
+         nrRJYCW3IJ6XUXEUDtJUrFD478tlMgVmtkoreF74MyX1Ecmb1UZ9I9uo71PTgdHCoDzW
+         xIsg==
+X-Forwarded-Encrypted: i=1; AL+hErHAgmKur/DG9hcNZeYO7hXSbbqeFBNHWYNIwAKN+i6f9TqW7RRh0Z9NyUP+WY0POCd8+V47yIKbeXoK@vger.kernel.org
+X-Gm-Message-State: APuU4Z/HeK3C0f3MUJ9Cs9Jn+yVJSA9EcQdWTd2XgqX3Y0ubv+Oa8So1
+	t8Higv7DguXlmJnrexsf+jsUC7X6qsd63cQoB7w1RWqk/1nSRHSBqsbU
+X-Gm-Gg: AZFdTZdCRNWypvaOGd2aLUaYJy5K2ABnme8EiqIYHIq6VBLcQjf4rVg7ApPbtVeSnUS
+	jh5OSsE3y2McGcFbt/JYm64zFi32jjHJ5HLD/tbHY3uWljZMYPWJLGnfWE6yvOxo7a+w1P+4AV/
+	TzqhtSY9WEdRXKCauiY+K+GVsZNfr5ZGVCtZKnnK8LjlsavIgV9ipQ6xE9kpdo1MOJwpUP101cm
+	4lkNE6/O7D9rErMbaZ1xjIFBxmJL9PCt0cWYwEcdhtftzHpLmub1ZaW65m80u+quDZSD68uM5S4
+	tpiX/qZAkAFOcABEy906xXdjNuPMFUWvsW2toesWMmS86MWTI3vwzNJ2A8zLjk3vi6bgsMUmAAH
+	sbEdcfGAG26mbCKKr8iVm44MOGxJ3dII9nzUc/75v02d1y6HxrBII+ow43pmL2+bG4ddG7FZ/hA
+	C1/VKbB+Dxy/UpjZEoPEx/qUp9ZBusDgPJpq1CnB8IuegrAW790ilQ5ptlfi9aWdBVC9OqIoCaY
+	Zcjraq5nnLXXyBf7tiWIsdbv6VYpp9uUGKMRcAny/KFN2p7yqTscnsJACoQD6EC84C9v9ziEStM
+	SiCvlFXC2RV+VkHTv1H7ZHz6aF37L28z3rFPt+x7Riiate/V
+X-Received: by 2002:a17:902:e80b:b0:2e9:9a19:c43 with SMTP id d9443c01a7336-2f03f118277mr465226915ad.15.1796319709313;
+        Thu, 03 Dec 2026 09:41:49 -0800 (PST)
+Received: from localhost.localdomain ([115.73.20.187])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f07877d6afsm195753145ad.42.2026.12.03.09.41.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 09:41:48 -0800 (PST)
+From: Nhat Tran <nhat.tranminhk2@gmail.com>
+To: nm@ti.com,
+	ssantosh@kernel.org
+Cc: afd@ti.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-omap@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Nhat Tran <nhat.tranminhk2@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] soc: ti: wkup_m3_ipc: Fix NULL dereference when the M3 fails to boot
+Date: Fri,  4 Dec 2026 00:41:39 +0700
+Message-Id: <20261203174139.55646-1-nhat.tranminhk2@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -71,47 +99,123 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Wed, 02 Dec 2026 15:28:17 -0800
-Kevin Hilman <khilman@baylibre.com> wrote:
+m3_ipc_state is set by the rproc boot thread only once rproc_boot()
+succeeds, while probe returns success regardless of the boot result.
+The pointer is used both to tell wkup_m3_ipc_get() that the M3 is
+available and as the only way remove() and the resume callback reach
+the driver state. If the wkup_m3 firmware cannot be loaded, for example
+because the driver is built in and probes before the root filesystem
+holding am335x-pm-firmware.elf is mounted, m3_ipc_state stays NULL and
+both resuming from system sleep and unbinding the driver dereference it.
 
-> Andreas Kemnade <andreas@kemnade.info> writes:
-> 
-> > ti,hwmods is deprecated, and the power management there is working a bit
-> > different than the one in the ti-sysc way. So if something is changed
-> > with pm incfluence, it has to be tested on both. To reduce that maintenance
-> > work, convert to ti-sysc. Also fixes an actual crash with OMAP3 and
-> > suspend.  That was caused by a commit enabling i2c access in later phases
-> > of suspend until the noirq phase. But that causes some state expectation
-> > mismatch between omap_device.c code and the i2c code leading to the
-> > following:
-> >
-> > Unhandled fault: external abort on non-linefetch (0x1028) at 0xfa060004
-> > [...]
-> > PC is at omap_i2c_runtime_suspend+0x1c/0xd8
-> > [...]
-> > Call trace:
-> > omap_i2c_runtime_suspend from _od_suspend_noirq+0x44/0xe0
-> > _od_suspend_noirq from dpm_run_callback+0x4c/0x1f0
-> > dpm_run_callback from device_suspend_noirq+0x208/0x594
-> > device_suspend_noirq from dpm_suspend_noirq+0x1c8/0x3a4
-> > dpm_suspend_noirq from suspend_devices_and_enter+0x10c/0x840
-> > suspend_devices_and_enter from pm_suspend+0x25c/0x3fc
-> > pm_suspend from state_store+0x114/0x130
-> >
-> > Fixes: 7da7fd7e66ac9 ("i2c: omap: wakeup the controller during suspend() callback")
-> > Signed-off-by: Andreas Kemnade <andreas@kemnade.info>  
-> 
-> I've queued this for v7.6 (after the driver change is merged), but I've
-> dropped the Fixes: tag locally.  If I keep fixes, it might get
-> auto-backported to stable, but the driver is not tagged so would not get
-> backported.
-> 
-The driver patch has also a fixes, but with the noirq fix in omap_device.c,
-this conversion to ti-sysc is not needed as a fix, so it does not require a fixes
-tag anymore, so definitively the right thing to drop the fixes tag.
+On a BeagleBone Black (AM335x) with the firmware missing:
 
-Regards,
-Andreas
+  wkup_m3_ipc 44e11324.wkup_m3_ipc: rproc_boot failed
+  # echo devices > /sys/power/pm_test
+  # echo freeze > /sys/power/state
+  Unable to handle kernel NULL pointer dereference at virtual address 00000060 when read
+  Internal error: Oops: 5 [#1] SMP ARM
+  PC is at wkup_m3_ipc_resume+0xc/0x44 [wkup_m3_ipc]
+  LR is at dpm_run_callback+0x4c/0x208
+  Call trace:
+   wkup_m3_ipc_resume [wkup_m3_ipc] from dpm_run_callback+0x4c/0x208
+   dpm_run_callback from device_resume+0xf0/0x298
+   device_resume from dpm_resume+0x178/0x2dc
+   dpm_resume from dpm_resume_end+0xc/0x1c
+   dpm_resume_end from suspend_devices_and_enter+0x25c/0x9d4
+   suspend_devices_and_enter from pm_suspend+0x2f8/0x340
+   pm_suspend from state_store+0x68/0xc8
+
+Unbinding the driver, directly or through the mailbox it depends on,
+oopses the same way in wkup_m3_ipc_remove().
+
+Split the two uses. Set m3_ipc_state at the end of probe so it is valid
+for as long as the driver is bound, and add an 'available' flag that the
+boot thread sets once the M3 is running and remove() clears.
+wkup_m3_ipc_get() checks the flag, so pm33xx still defers its probe
+until the M3 has booted. The boot thread sets the flag through its own
+pointer because it is started before probe assigns m3_ipc_state.
+wkup_m3_ipc_put() keeps checking only the pointer, as it has to drop
+the reference taken by wkup_m3_ipc_get() whether or not the M3 is still
+running.
+
+Tested on a BeagleBone Black:
+ - firmware missing: s2idle with pm_test=devices resumes without an
+   oops, and repeated unbind/bind cycles no longer oops
+ - firmware present: the M3 boots, pm33xx probes, and s2idle still
+   suspends and resumes
+
+Fixes: cdd5de500b2c ("soc: ti: Add wkup_m3_ipc driver")
+Cc: stable@vger.kernel.org
+Suggested-by: Andrew Davis <afd@ti.com>
+Signed-off-by: Nhat Tran <nhat.tranminhk2@gmail.com>
+---
+v1 -> v2:
+- Instead of passing the state to remove() as driver data, keep
+  m3_ipc_state set from probe and track whether the M3 is running in a
+  separate flag, as suggested by Andrew Davis. This also fixes
+  the same NULL dereference in the resume callback, which v1 missed.
+- Retitled from "Use the device's own state in remove()".
+v1: https://lore.kernel.org/r/20261120141139.55783-1-nhat.tranminhk2@gmail.com
+---
+ drivers/soc/ti/wkup_m3_ipc.c | 8 ++++++--
+ include/linux/wkup_m3_ipc.h  | 1 +
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/soc/ti/wkup_m3_ipc.c b/drivers/soc/ti/wkup_m3_ipc.c
+index eb6074a67ba3..7f9d67115ebf 100644
+--- a/drivers/soc/ti/wkup_m3_ipc.c
++++ b/drivers/soc/ti/wkup_m3_ipc.c
+@@ -569,7 +569,7 @@ static struct wkup_m3_ipc_ops ipc_ops = {
+  */
+ struct wkup_m3_ipc *wkup_m3_ipc_get(void)
+ {
+-	if (m3_ipc_state)
++	if (m3_ipc_state && m3_ipc_state->available)
+ 		get_device(m3_ipc_state->dev);
+ 	else
+ 		return NULL;
+@@ -601,7 +601,7 @@ static int wkup_m3_rproc_boot_thread(void *arg)
+ 	if (ret)
+ 		dev_err(dev, "rproc_boot failed\n");
+ 	else
+-		m3_ipc_state = m3_ipc;
++		m3_ipc->available = true;
+ 
+ 	return 0;
+ }
+@@ -695,6 +695,8 @@ static int wkup_m3_ipc_probe(struct platform_device *pdev)
+ 		goto err_put_rproc;
+ 	}
+ 
++	m3_ipc_state = m3_ipc;
++
+ 	wkup_m3_ipc_dbg_init(m3_ipc);
+ 
+ 	return 0;
+@@ -708,6 +710,8 @@ static int wkup_m3_ipc_probe(struct platform_device *pdev)
+ 
+ static void wkup_m3_ipc_remove(struct platform_device *pdev)
+ {
++	m3_ipc_state->available = false;
++
+ 	wkup_m3_ipc_dbg_destroy(m3_ipc_state);
+ 
+ 	mbox_free_channel(m3_ipc_state->mbox);
+diff --git a/include/linux/wkup_m3_ipc.h b/include/linux/wkup_m3_ipc.h
+index 5e1b26f988e2..f4a8ab45ee30 100644
+--- a/include/linux/wkup_m3_ipc.h
++++ b/include/linux/wkup_m3_ipc.h
+@@ -29,6 +29,7 @@ struct wkup_m3_ipc {
+ 	int isolation_conf;
+ 	int state;
+ 	u32 halt;
++	bool available;
+ 
+ 	unsigned long volt_scale_offsets;
+ 	const char *sd_fw_name;
+-- 
+2.25.1
+
