@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796325501;
-	b=sdBZXKQExCfiatUm5zqJdPretRR/cfyuk4oCMZHFJAOrbudg1cle0ZN2KNWl3xXvi9mq
-	 Xo2iPrGaGIQrB61U4etFblQYuxL5sXBuBl3znyPZthrOHlE25xzImwBi3o6YwnIMyHliL
-	 bYhzP2H9FwBVq5Z40WGYoPU9lS67bMMaSPN8iffX5umVYMv7kzoo7o+w2A1pbjfMUyHyW
-	 1zwr0RxSTfozcadDP6bAC2DXrHcidLU5NOeo75XNo8gIkuI3cKkX8zTocTM3v6JWEJmys
-	 VCyyqgKlAgTKxGD9DtUur/alNT/yGA4OCf86ir3cxMDtBpQPOveOe8zVyTB3YKXHVjA==
+	t=1796325752;
+	b=DYImsTSMGmsSTQSEQn9NKXA8pS4Nr3cZdtPBD3AkBu9m/ngfFo23NjuUIOl/mmme8B2R
+	 MvafLjTmDMNUjjeib5AzD2lUBOmAgXT3BpcvUEDkth8a+n6Mks5DRZMbiW757v/Dfd/5s
+	 67yfEhZgpU9q9HTkAZGBcTGIj4ZLh4CnQKvorFLTda1URljbuUJ1sjbNJvdS2KQWtdA8+
+	 /3K2mAnXsySZR2a9Ee3bfucrGgE4lmc0rBOfukOqou5fxrxfoULi3u6PMcuIGP3eDanTt
+	 FxIX9JLRiLEe7WWU4Nbo281P+w8BXEKCQs4vdHPIZqQ28f+rpSG1hD5axegkjpxg5Gw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325501;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325752;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
 	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
 	 Received:Received:Received:Received:Received:Message-ID:Date:
@@ -27,103 +27,103 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=mXdjtMO+7KKm0fQIJn/aKBaP0/GZkylenv268tV54XI=;
-	b=VzJzw8UhLStDsmsO1Lbm9MYRjdvfgmrlEW4BjtoeaY+/Vs3qo0quiNjNB7EytP2LYDih
-	 6mrmuxPYvZEbfZVBXHhiXxifkDbN9WGBHK66l4YrG+mXAqYpBOtRt0zpSzrwc4T0uD56x
-	 cvhF3Bgblj/wichFZbJ0AnhGMUUyAbAX+eDVSIyzy7/5Kem4OdB5Me5ZDjfeVBzowxmKo
-	 QGhaQv+nXkFTu/6amcvIP64rZGk/H3zZkh5Y9JAx0eDz/5CBQKTMdf9ZMijOaq3Lqau9+
-	 I0rZZB2fwrHpGNlScL5PFS56N3ymQ1svMgV+BbJcysPOUWld4zcXM6Q/BHzLGGQeU+g==
+	bh=RJk+NJtkx1gY67xgdGZ7ADRj6TyHecRuCAm9stjKajk=;
+	b=VWglFP+87wR2WPOBTxiUdzVTcCOkGcn46It2FbNJWdIDLqt2eVjsqMDIH8zfHvp0BnDt
+	 kFcxg8GMOpo7Bw5+Fx/QgKaV0qx37nFdKwwWRPY5lQV1yYtBz5O+c9Di+UrswSElHjZXK
+	 ibPhuvMC73nE4cbNJJWNwbu7KGytTaMa3WW3woirqCMzuxfkq3OBkzpn98qAPd8k4OD8m
+	 b7Gps4G7wlKbvO5spAUylr7BUObEa2khh/eEgEMG0Wh0AOOcjoNYIO03YdBIA/PXkDKD7
+	 IGiTIFQ0XDB5MPqiPYJ707fKdD57dXzcdjZbIDrJvhEbcvwfsHuo3OKEYzHjoRKuP/w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ti.com;
 	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=KXL17JeM;
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=JZ9GihRQ;
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=K7gTuZkT;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=Ix33l41j;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
 Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B810606A32D;
-	Thu,  3 Dec 2026 19:18:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B810606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D2E9606A682;
+	Thu,  3 Dec 2026 19:22:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D2E9606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=KXL17JeM;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=JZ9GihRQ
-Received: from pps.filterd (m0374956.ppops.net [127.0.0.1])
-	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3IKK7J2027093;
-	Thu, 3 Dec 2026 13:18:13 -0600
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=K7gTuZkT;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=Ix33l41j
+Received: from pps.filterd (m0374955.ppops.net [127.0.0.1])
+	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3JKG8v2917388;
+	Thu, 3 Dec 2026 13:22:03 -0600
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=mXdjtMO+7KKm0fQIJn/aKBaP0/GZkylenv268tV54
-	XI=; b=KXL17JeMDSZI7zT+7NF9AMpJ/+bO3Yqg2wcUVRBFMeZnrhyjIgRzLnPvG
-	fCEqfoaCGYGtl3BxxD7FptVTSEhqQOd8AZgxhPKHCcfbwgCH0SiuBHLk/Dm0m3W+
-	quRZ9NOo+8PYMzOE8AXo0D5gYPwU+O6pfpekRFPPoTF7eBYA340/7rxJgu5HNoCa
-	VmLMebfiVm4p2mHnMhNhnOMYVCMCGrAKOZ3KoPsS9Ox00MOT1tPZu6gZcMQ0E3/V
-	YNvqMJYTEOJzvfUsthSMuQvVBt8eaJy78w3wFn/Z1mz7YiqM1q9D2UcQaPjAlFNv
-	VOGCqeJvC0RHkOmfnc1U1hobP1bjA==
-Received: from dm1pr04cu001.outbound.protection.outlook.com (mail-centralusazon11010004.outbound.protection.outlook.com [52.101.61.4])
-	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jbby9gyvd-1
+	proofpoint-05-2026; bh=RJk+NJtkx1gY67xgdGZ7ADRj6TyHecRuCAm9stjKa
+	jk=; b=K7gTuZkTwR6swfNzDqZmHnaI6VDzxyMS/XvN8ApaCeKWJWNk0giP1/W47
+	hJxhQeGzqVtOwGQxhitZ4m7S6eq3Q6KykRimaxFyiD9WvLM5o6P7wZZpL8R2/N0h
+	Tu+O5N1iM1cM1dpzn0BrbaWgFLunvJ3uPdcz4Ghq5CYP/tci2ko8Rj9nApXktmqo
+	T4zb6gZDFnTPw7ndQ/9CjAVO7Dv3O2L1qFprP6GUVWcc3KwzlQfZPf2C1XDWDzPu
+	4DappBMWpobKJI7sbCEFyYY1mlADCd8HY0B0K5x2hXPB8Bd8H0dzmnBmChaz82Yu
+	Yghc/7Dzi9W1q04oG+Zf/lMC3gdhg==
+Received: from sn4pr2101cu001.outbound.protection.outlook.com (mail-southcentralusazon11012055.outbound.protection.outlook.com [40.93.195.55])
+	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jb6c2311h-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 13:18:13 -0600 (CST)
+	Thu, 03 Dec 2026 13:22:03 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nIgajsoR98Y6pa4mQSdA2i0bCi1v49vQEwj31RyA+2Fg5YSDMiv3bUIeedZHLfVDfmw5wkXjutl9COv8OoxWpP+UrabnTmd4W2zVdCwsvEAkC1XrHUsBeDc5YF0tGJBAx9nJ0L9w3xsCcNhZQoWt4gpvDyzGfI52T+uBrNi85sh8a7jpfTcujwA7KGCoF+RynbhA5MivUQfDa2IOAYaQOA67SX4IZ4ThE/tIVzV41vHaXat5/QyC97L93FdxtBtYR5o0Pg4e5mOSsSHvf7qZUQvDQm1wHmsv2ZrZmXrJt6GVtxnnYagqOuN9zSUzo/wKWyX2bSXRy8TNxLHxJXae9Q==
+ b=Z2sv9rckS989byAkRvTc0jP6pdhG7adImNQHpudbrdmnPFRC1vjdaGdZwYjYVS0+h7Gcp0R9UD3nW+TIPR+3j2P1jTX8EesDezZaSDIAhYoqRtUQP3qXcS+YCeP5Ohd/C7E2UdId8lEgoiDCAqVD/DUxc96RbO64wcSQSx29Dthnen8hPn6sG0DI4mhaSUzUIZnD1rSjleNhW1uD+7e19Eli7bsXM4oG9CigZnMerozFAs29CQ+pOFBMdva2I7CbovP4ujvbaZKSKOmOWGcoCX69ZlAQeq0CqRNeLlnqrb6KOxjvmHTDtrqIaxnJFBBxfai9qkVWKnbXsQwkepK/Mg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mXdjtMO+7KKm0fQIJn/aKBaP0/GZkylenv268tV54XI=;
- b=npS6+l6HfycVRjBJXfvEDIC0FFsvGqNZiYmaqY6DNyDIfsegKyMdzitbLeeB/s1DBLX+l14VkM2V94kCOKLn6tqfFHcFNdZ42gVAwpthf4rb5oU6+3IclMnKKw7NZnBucYnjGQnI6uZC16akp6BG7mZPWuInZvHJSuE3RzsCJvSRmaPgHr8YBj+ZVMKnKli+efraR4rzDZNQK0CpuFZPC2gvbXa9V8htKqMVTiARmH0md77PuM0w5NR1/kYTGt5YsA3K5RLX6Fj0avNNe+1rf7F2GwVhaVp8OUC/DktoDFHqqx6gC2MLoHQFH6hhS5ZV9t4kdlAxlirAoDOcnBpaJw==
+ bh=RJk+NJtkx1gY67xgdGZ7ADRj6TyHecRuCAm9stjKajk=;
+ b=hvI7m9RLBoh218HV73bbU1RgW0YcjBs8PoC4BiJ/EQs75iucF8D4aa6v/cNSuy35v6ZL3da4qZOAvurxW/aEAd/n4TsiHaerJOeRVAY/S5BUGPik8Q+ZVsQfPJ2Qw3BRikdfLNAoy3EXQNNpbXoPuK1BInngN1eXtYUiI0M+UL0g3tawcs2f2iyFgzwoF1NJkeT8Dot+MQykuGo4mhdwe/P87fv+e2YW4plllgpfPNyOD2wCI6HvQlInJSHJW27VU0DbTZ2gfrUQquztzFfmjlcatLWkEcbjK6TFPxTpxtfhTSKtNaqhq084UOIsn4tVIJZzMiRPcJbuNXTym1Bydg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.23.195) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=ti.com;
+ 198.47.21.194) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=ti.com;
  dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=mXdjtMO+7KKm0fQIJn/aKBaP0/GZkylenv268tV54XI=;
- b=JZ9GihRQ5T8aY1XmDIRkJj2D2kz1dqgHas46TGtyTt9gF4IwNt3cfuyQFoplPRYg4lPO+pmoPSxVAvAiXDjje1Nrifca4IC9sLgZBV8hCOC0ZGiBRpFgp+KA91fBrbvMudZr2V7PHDNGD76N8lKIGEz7tNJgoAGKS5Z1a9zplzE=
-Received: from PH8P221CA0019.NAMP221.PROD.OUTLOOK.COM (2603:10b6:510:2d8::8)
- by CH2PR10MB4390.namprd10.prod.outlook.com (2603:10b6:610:af::12) with
+ bh=RJk+NJtkx1gY67xgdGZ7ADRj6TyHecRuCAm9stjKajk=;
+ b=Ix33l41jr2wABbqFof0tvE6eDcXFccqqpayUOZCN+IYqyYPx5NE0atSd3ehRYj0qlB7DbhryAyQpqhpMca60Sb6UgWIGRJZfOfCfxjajD4PPPmPa0ynoaYFdyNqc8mP1IO0wpwXSXsvnNrL5zZ15NCVFgXVt5MEw8Wbh2zwxgQ0=
+Received: from BN0PR04CA0040.namprd04.prod.outlook.com (2603:10b6:408:e8::15)
+ by LY0PR10MB413736.namprd10.prod.outlook.com (2603:10b6:404:207::10) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
- 2026 19:18:08 +0000
-Received: from PH1PEPF00062F2E.namprd03.prod.outlook.com
- (2603:10b6:510:2d8:cafe::a2) by PH8P221CA0019.outlook.office365.com
- (2603:10b6:510:2d8::8) with Microsoft SMTP Server (version=TLS1_3,
+ 2026 19:22:00 +0000
+Received: from BN7PEPF000000A2.namprd04.prod.outlook.com
+ (2603:10b6:408:e8:cafe::24) by BN0PR04CA0040.outlook.office365.com
+ (2603:10b6:408:e8::15) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
- Dec 2026 19:18:08 +0000
+ Dec 2026 19:22:00 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.23.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ is 198.47.21.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=ti.com;
 Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.23.195 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.23.195; helo=lewvzet201.ext.ti.com; pr=C
-Received: from lewvzet201.ext.ti.com (198.47.23.195) by
- PH1PEPF00062F2E.mail.protection.outlook.com (10.167.243.135) with Microsoft
+ 198.47.21.194 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.21.194; helo=flwvzet200.ext.ti.com; pr=C
+Received: from flwvzet200.ext.ti.com (198.47.21.194) by
+ BN7PEPF000000A2.mail.protection.outlook.com (10.167.248.154) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 19:18:08 +0000
-Received: from DLEE203.ent.ti.com (157.170.170.78) by lewvzet201.ext.ti.com
- (10.4.14.104) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 19:21:59 +0000
+Received: from DFLE210.ent.ti.com (10.64.6.68) by flwvzet200.ext.ti.com
+ (10.248.192.31) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
- 2026 13:17:35 -0600
-Received: from DLEE205.ent.ti.com (157.170.170.85) by DLEE203.ent.ti.com
- (157.170.170.78) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 13:21:05 -0600
+Received: from DFLE204.ent.ti.com (10.64.6.62) by DFLE210.ent.ti.com
+ (10.64.6.68) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
- 2026 13:17:35 -0600
-Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DLEE205.ent.ti.com
- (157.170.170.85) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 13:21:05 -0600
+Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE204.ent.ti.com
+ (10.64.6.62) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Thu, 3 Dec 2026 13:17:35 -0600
+ Transport; Thu, 3 Dec 2026 13:21:05 -0600
 Received: from [10.249.32.128] ([10.249.32.128])
-	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B3JHYi13210492;
-	Thu, 3 Dec 2026 13:17:34 -0600
-Message-ID: <80ed8a58-7c48-4374-8dfb-f931406c35c8@ti.com>
-Date: Thu, 3 Dec 2026 13:17:34 -0600
+	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B3JL4mx4170659;
+	Thu, 3 Dec 2026 13:21:04 -0600
+Message-ID: <9cded3ed-64a2-4b7a-afd4-8866fa66d1a2@ti.com>
+Date: Thu, 3 Dec 2026 13:21:04 -0600
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -134,191 +134,135 @@ List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] soc: ti: wkup_m3_ipc: Fix NULL dereference when the M3
- fails to boot
-To: Nhat Tran <nhat.tranminhk2@gmail.com>, <nm@ti.com>, <ssantosh@kernel.org>
-CC: <linux-arm-kernel@lists.infradead.org>, <linux-omap@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-References: <20261203174139.55646-1-nhat.tranminhk2@gmail.com>
+Subject: Re: [PATCH] soc: ti: wkup_m3_ipc: Use the device's own state in
+ remove()
+To: Nhat Tran <nhat.tranminhk2@gmail.com>
+CC: <nm@ti.com>, <ssantosh@kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+        <linux-omap@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+        <stable@vger.kernel.org>
+References: <cb290ad3-b88b-4917-9561-57948f3ee1da@ti.com>
+ <20261203175232.57338-1-nhat.tranminhk2@gmail.com>
 Content-Language: en-US
 From: Andrew Davis <afd@ti.com>
-In-Reply-To: <20261203174139.55646-1-nhat.tranminhk2@gmail.com>
+In-Reply-To: <20261203175232.57338-1-nhat.tranminhk2@gmail.com>
 Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 7bit
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH1PEPF00062F2E:EE_|CH2PR10MB4390:EE_
-X-MS-Office365-Filtering-Correlation-Id: b56b3b2f-4b51-46cd-23ad-08df51722a14
+X-MS-TrafficTypeDiagnostic: BN7PEPF000000A2:EE_|LY0PR10MB413736:EE_
+X-MS-Office365-Filtering-Correlation-Id: d8de7338-3211-4052-e734-08df5172b3c1
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|376014|36860700016|23010399003|1800799024|261009223027099003|13003099007|22082099003|18002099003|56012099006|261102123227099003|261026140227099003|261028144727099003|10067099003|261021123027099003|261022105027099003|261021121427099003;
+	BCL:0;ARA:13230040|1800799024|36860700016|82310400026|376014|23010399003|22082099003|18002099003|10067099003|56012099006|261028144727099003|261102123227099003|261022075727099003|261022105027099003|261021121427099003|261026140227099003|261009223027099003|4143699003|6133799003|13003099007;
 X-Microsoft-Antispam-Message-Info:
-	7Xy9tHZV7UP6aAe50rgZMdfMRju3gE+S0cc4tT/Au2bgDf5ZxLjLjC5B0DA4uYa4JItmAfSAd5inZspA5y262JcB/QdtlWSSjcHEtNJ/0ttr8C9+DsyTtB8LY0xWEjoGYfihpXhutfCg1rd0WCdXcFYPrGijhCi/nPeHd5ffJh1kU0BOUya/lz3izketUybIXxyQy7V4rMmJ2RuM6ppkLJPJEcHkAVCNuVKa3xfPBuLuz82TvLe8o0aQ799Ytld2t8TE1q9MYnIyl+amqrtb12qO7Z7Hk6r6e38EHYpE24c/4Sg0GQbKWQdlfgXtA6C2s1udESkLkfmeZaIjxo/dy3eHkfnq1URKP3bYV44CeSBkJJCd0HoPelSKq3BBeF1HZ9UrBfWsPPSVf/Bo7EDPt7jUdFuBrhXxFPdItvAW+XAhF777G7Y78j7FJfupjq+L0VqYVpln+vqAMzbPjpApBVt5P8txp6h9g4hQbs/tVJeCS+f/a1+c5qSTX61EXN59XyzrAkTNp1iTakjKN5UNIlfKgvZcI+PhHSww5s6wxHtggWXfbzflX7x7O1Uyu+RPMd3DbO7q971aIFApLAl0tZpqFakOfF9BpeuB3zideIqx41T0S20Wiyz+v+j5x5KORyQLZGWf7qxwEsh8e+8nQWGrAJPNza6yT29YuETeF0k=
+	ARNg7AHHiKhviHnJUss0dqBPdVVbq2mhuYp/LTa0evwBmGSmcUPgN9bPiDMvz6fVNMqz4omP4RO/DkXwtJ2+26ng6dHaAKOoS+QNPsL3ilPFFsoTXAU5b8qAIX+0goV3ePi6kHjupV2GDEbFyjUkmS4SUGynnRIsGERpAMx4qTesfXfcWpXi0zKpp24tSMnJEfxjYXGN5az96xqfLoDA7Dq0d0rmatO3UOFnU5ag88iUjC2C1/nU3wXWH2DJghS8Z6v861zV8Dl79aqb/gxTY6SPSWEQ5/nY2iRPklYvnL+aQxtbUltc4P/d47UE2coixTOS+lUh0uEclv2umaxyoJITZp1DgmnTFM7RFa0sNq6+dOI0VImF3ilEKLE3YUC2DKySlp9FM2me1JYnvhIoU0iEA0sN9JsmNSzMqau6GhH4JAZvyJ4hdj116kI7LnQHT0V8uDSmGkJJjkQWjSKEEy1A8l8Vwnct81nBSoITAnX6/Gmo9FQLJkIQQ4uILU6nTWixl5++/ALn8iXyjWiByEXPLgwbIIUpqL1F7ApecNfFh17mM5PwYt/LSw2WB2N4McVta1GeeqREQqzqsePShYg7InpIDXvYtyuyho6dpaKNLcAps2iBok2mKOzKFMI3H6B/3fUDNSfu6dYP1o2X1MA6js7wkE7K4mo5oeHCmh4=
 X-Forefront-Antispam-Report:
-	CIP:198.47.23.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet201.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(376014)(36860700016)(23010399003)(1800799024)(261009223027099003)(13003099007)(22082099003)(18002099003)(56012099006)(261102123227099003)(261026140227099003)(261028144727099003)(10067099003)(261021123027099003)(261022105027099003)(261021121427099003);DIR:OUT;SFP:1101;
+	CIP:198.47.21.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet200.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(82310400026)(376014)(23010399003)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261022075727099003)(261022105027099003)(261021121427099003)(261026140227099003)(261009223027099003)(4143699003)(6133799003)(13003099007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	0OzVaKDyWzRnsnItUsfwhh/m5lx2YT/5sB3lvxtQtTcsS0pUhdDTdhGGCWIn71y3wRsn7vM59J0UKkrKx4WbMoTXZqdDxMOrGe8gglE5W7YKsqqBeBxPWWI5NHVoNV6+QuPtLs89w2ZMi4vXUh4hOq0VyvkT9YhKodNYL/p1Fz2vdv4U0JPWwKtpFY7ca5tD4d6/l3bM4HIj4jHO6Uit8L1bg2zaN4ESgIUoR6u4DcROIEigiJl+YzEJ2onTyo72xiL8eBICyfUtkMbAUtcN5S2ppA9q8loIxVui+r8fpKsmosjKblNN0GVh2etMXBN2kFjUN+MwJkMLUxlg0JrwP7viykCekWL6Pa2wIfAZuVsvdqp2LsJ7NvnenUtsJtU1nB4CSC9TQB2zlp/W2fd29grw2TRoj3Q+QAywcCQyPsOrTwYsmEEHWt1i24uIjBQ5
+	MWGly1sXHzeExdYouz8xh+7MBfmpC903pzxtS4KkFZBj2SAZAsaLnXQfd0nkym3bvnHkb/eCzPkdASovLTsRUhXDMBocGq6H3fL43kkfVF9mcfil18oS7vl6XCNMJlCABmXQ+N7tdT+LnUmyp9I8XYJE8CYYqw9A1CcStB4Z8O/TJ7lvPTqKLZncfwSaa/qN1TXt25kK/nQxmMM5IyJBvAH7iHYfhrdCD87v/0OxKR+5zNcCyJWTsB3MEsQxLsJp69fcvfHlvp2xjsWkMKECPLg5dSUibe9igN53jOzgt0ETUCMegex2AfwXKqUQ/2Q9+3noq4vH3XNLUTDEikAqUOfl92gIhA1idJSj8/2SOrkqAffnGRy5RvNLJuhdHSZXeXh7wQlCjshi0G7kykWKPQI2RphPBP9mfmMAhZ/R5Dr3IzBOhF8n7UOtIWMWT7l+
 X-Exchange-RoutingPolicyChecked:
-	WYElo01L/i1s2J3nR+bAhPvO8PxbytIaBoVRkXtuYKsZPKacUvgjL7+xYS4PCOyZJ9m19VUQ8SyNRapnEdX4tfhcDQoIvzH3lLnl+qnbKryNRNPxjGPomQvesHkczVfSyk73+VqpQHdBB5xLdc2wNsTJG/jAmZwdXzZHpxMX+IIdv9O0f5gZQPww+pnSCGhx8+OSuG56grKbBmsu/r/jbtREt0ZW9yKNYLlJONRVtzzGwP/FIrYZB2Jl/EfAkYUI0yqZSSQRU65g+a/QG0FZUpK09ncb0NNnGROkZ2HM4grSVYPVyqX1EBspn0S/IS2OO69EeVFpEDkdu/lT9cuxJg==
+	l09DwqbLWmpkMT8qxPmTHwy2JKfs8g3l34vH/UktjpaS79tld/t6cxLXjLflsbXntAR2pv8FfL+HQEINQgj9vTPT5YfZZEALufzEouyrYPE2Wxf3NN9yPUa/WDR28/x9NwOFXoKTX+dRa1yQGkvFn80x6r3o8zA2PXs2PslMhcaWrk0LYqoRe2sjSEhDgivTGcN7nLyLzeFP1YsC1SFkIkXISNCrHx1ZVivJjPd1n1rmS/ST4//PaHR3XP//l0KyqWMZRKFeL2U8I6CWnr4ChiVtzpg4QjMLz6b1SWW5YvXRl5G+npwG+IyscudoPlgPO0wPisHtAGLbDImYdoAZVQ==
 X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 19:18:08.2931
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 19:21:59.2536
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: b56b3b2f-4b51-46cd-23ad-08df51722a14
+X-MS-Exchange-CrossTenant-Network-Message-Id: d8de7338-3211-4052-e734-08df5172b3c1
 X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.195];Helo=[lewvzet201.ext.ti.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.194];Helo=[flwvzet200.ext.ti.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	PH1PEPF00062F2E.namprd03.prod.outlook.com
+	BN7PEPF000000A2.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR10MB4390
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA3NiBTYWx0ZWRfX7tk6Rfq9D8Ry
- yAiNdUhuPjwSGDh/v6imyOFGCZwfIY5IBZAften8UGp7XmNYpTk2CQTXcd0m7jfn3Wz3QvOqfut
- mPVZ9A5MlHiCSlpaJROMfly7wOMmOmw=
-X-Proofpoint-GUID: o6q8Sp3J9WPFIN1OYuPIbtDBOFdZ-PxU
-X-Authority-Analysis: v=2.4 cv=OoTaWC/t c=1 sm=1 tr=0 ts=6b11c075 cx=c_pps
- a=R4qMYQySjg0trGpnu7oNJw==:117 a=f+v6EHfkeJbVwR46tk4DMg==:17
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR10MB413736
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA3NyBTYWx0ZWRfX2hCnM7Fzo8Ut
+ O4mIWyg9impbEdRvRC1iwKw8pFYe8D0K82r9t24EFn7HC9uOfE0tlUnoo6wtGunVcMvyJKRIyIR
+ zXPd5Kr88d0TSEGLwNs9VPx9Ze1yBllb+X3ImbIoJF4JdedEOnd23V5mYK2UJQcKMW17jkw4JqU
+ jPm8lkAgvHtzO0UnTNgBlLlzFzh4/FgopnsMSGTxqHH6JzQoaHIkt/GHQU+gDj6PibjTvShi7cR
+ xGdOpzC18m4eAu2RwFSblxQ3TSB00a7obs91i4KW3qDUpjAzS/bFvST5QMlYXrG838zEfW+gIuV
+ SQL0KIF+508Flz/mhZu/U2kw2/fA5fM740uTQ0QlSAQS4kJ1oE7VrfLPfOnUWkkIx88ugMtIxl1
+ b0zhpkyoEr7JnKQdHobVrj7cC1PgHwuA+g0RG0WOqyYrl7G9y6EyKofRMo4PS9kStObBIzrYFG6
+ J5xQ2ow/zFip3HvZ3BQ==
+X-Authority-Analysis: v=2.4 cv=eLOGH3p1 c=1 sm=1 tr=0 ts=6b11c15b cx=c_pps
+ a=QXY2dPTpL+Q+r2h5MCHSUA==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
  a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s63m1ICgrNkA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=Z8NIEmU8O1QQgoT56wFK:22 a=jwouBfj2j3NM8CExmVVE:22 a=VwQbUJbxAAAA:8
- a=pGLkceISAAAA:8 a=sozttTNsAAAA:8 a=K8KnfoipKHI0cPEVpEAA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA3NiBTYWx0ZWRfXyIAf/W8eXSZS
- cHHSy4A5ECPhtYTqcdxh+5ozfknvGeAA4krqWtDSE27hgqvznRWooddfinJSFbBWEHlpZv0fAQH
- OdE25k18JARlvL0qSUjITOadRCVr2hwW1fAKewDQZrFgkvq5z6BvwnVNrYkShHwCZQX92FZBTET
- NKg3mupzUnfaYqXl5DGnVoIRThVMTlOdXRxu7v1q69E/rPsLbhDPwN9ETNb5NskaYnxbvLrgPYf
- VayKrHaZnWsstV88rQwwWlZb7pC/LZAL9bEA2n7f30hDJ4BEGk8yb1E4RWaOap9un5gLdFM1mSH
- GLLAyIvgQpNDz9hFNkiOvbSVmu9ra0MYLVdkST8N+fcYmBm2yhjVTiBznjWgOR4Ve54OCFkGQmL
- xnbREPt5RTV5Vg3ZP0uNKzeFZVaGoG07SYLqcKby6ZfGRwsnwvqoN6tw894xoCzDcrmupJgp11W
- izw7fL1a9v+4jZ/nG6w==
-X-Proofpoint-ORIG-GUID: o6q8Sp3J9WPFIN1OYuPIbtDBOFdZ-PxU
+ a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
+ a=fPAWb5peG099m5CrUpKH:22 a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8
+ a=G_IgGZottqVvb25WiEQA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: jRbZVLLVvk99XhuA1iyqBaR2jxnTdIqj
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA3NyBTYWx0ZWRfX6XtaIvhTY5e3
+ 1e+7Vz/s2s1nLs3X9MvpyavkYNsYz2Gd5aYHG8nFHueUoHrKPnUeI2lsy+q0QzSsOFco8RCcLbB
+ fG//nFZjCZimmBkd3MfhRA9iVSuvxy0=
+X-Proofpoint-ORIG-GUID: jRbZVLLVvk99XhuA1iyqBaR2jxnTdIqj
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-03_05,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 malwarescore=0 bulkscore=0 clxscore=1015 spamscore=0
- lowpriorityscore=0 phishscore=0 suspectscore=0 priorityscore=1501
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030076
+ impostorscore=0 priorityscore=1501 bulkscore=0 malwarescore=0 spamscore=0
+ lowpriorityscore=0 clxscore=1015 adultscore=0 suspectscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030077
 
-On 12/3/26 11:41 AM, Nhat Tran wrote:
-> m3_ipc_state is set by the rproc boot thread only once rproc_boot()
-> succeeds, while probe returns success regardless of the boot result.
-> The pointer is used both to tell wkup_m3_ipc_get() that the M3 is
-> available and as the only way remove() and the resume callback reach
-> the driver state. If the wkup_m3 firmware cannot be loaded, for example
-> because the driver is built in and probes before the root filesystem
-> holding am335x-pm-firmware.elf is mounted, m3_ipc_state stays NULL and
-> both resuming from system sleep and unbinding the driver dereference it.
+On 12/3/26 11:52 AM, Nhat Tran wrote:
+> Dear Andrew,
 > 
-> On a BeagleBone Black (AM335x) with the firmware missing:
+>> Good find, but this fix is incomplete. You'll end up with the same NULL
+>> dereference in `wkup_m3_ipc_resume()` should we go into suspend before
+>> firmware is loaded, same for debugfs access before firmware.
 > 
->    wkup_m3_ipc 44e11324.wkup_m3_ipc: rproc_boot failed
->    # echo devices > /sys/power/pm_test
->    # echo freeze > /sys/power/state
->    Unable to handle kernel NULL pointer dereference at virtual address 00000060 when read
->    Internal error: Oops: 5 [#1] SMP ARM
->    PC is at wkup_m3_ipc_resume+0xc/0x44 [wkup_m3_ipc]
->    LR is at dpm_run_callback+0x4c/0x208
->    Call trace:
->     wkup_m3_ipc_resume [wkup_m3_ipc] from dpm_run_callback+0x4c/0x208
->     dpm_run_callback from device_resume+0xf0/0x298
->     device_resume from dpm_resume+0x178/0x2dc
->     dpm_resume from dpm_resume_end+0xc/0x1c
->     dpm_resume_end from suspend_devices_and_enter+0x25c/0x9d4
->     suspend_devices_and_enter from pm_suspend+0x2f8/0x340
->     pm_suspend from state_store+0x68/0xc8
+> Thanks, you're right. I tested it on v1 and resume crashes too when
+> the firmware is missing.
 > 
-> Unbinding the driver, directly or through the mailbox it depends on,
-> oopses the same way in wkup_m3_ipc_remove().
+>> The core issue is that `m3_ipc_state` being set is used both to signal
+>> the core is available, and access the device structure in functions that
+>> can't get it through other means. It would be betterto split these two
+>> which also solves the issue here.
 > 
-> Split the two uses. Set m3_ipc_state at the end of probe so it is valid
-> for as long as the driver is bound, and add an 'available' flag that the
-> boot thread sets once the M3 is running and remove() clears.
-> wkup_m3_ipc_get() checks the flag, so pm33xx still defers its probe
-> until the M3 has booted. The boot thread sets the flag through its own
-> pointer because it is started before probe assigns m3_ipc_state.
-> wkup_m3_ipc_put() keeps checking only the pointer, as it has to drop
-> the reference taken by wkup_m3_ipc_get() whether or not the M3 is still
-> running.
+> I sent v2 with this approach:
+> https://lore.kernel.org/r/20261203174139.55646-1-nhat.tranminhk2@gmail.com
 > 
-> Tested on a BeagleBone Black:
->   - firmware missing: s2idle with pm_test=devices resumes without an
->     oops, and repeated unbind/bind cycles no longer oops
->   - firmware present: the M3 boots, pm33xx probes, and s2idle still
->     suspends and resumes
+> I changed a few small things from your diff:
 > 
-> Fixes: cdd5de500b2c ("soc: ti: Add wkup_m3_ipc driver")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Andrew Davis <afd@ti.com>
-> Signed-off-by: Nhat Tran <nhat.tranminhk2@gmail.com>
-> ---
+>>>   struct wkup_m3_ipc *wkup_m3_ipc_get(void)
+>>>   {
+>>> -       if (m3_ipc_state)
+>>> +       if (m3_ipc_state->available)
+>>>                  get_device(m3_ipc_state->dev);
+> 
+> m3_ipc_state can still be NULL here, e.g. if pm33xx probes before
+> wkup_m3_ipc. So I kept the NULL check:
+> 
+> 	if (m3_ipc_state && m3_ipc_state->available)
+> 
+>>>   void wkup_m3_ipc_put(struct wkup_m3_ipc *m3_ipc)
+>>>   {
+>>> -       if (m3_ipc_state)
+>>> +       if (m3_ipc_state->available)
+>>>                  put_device(m3_ipc_state->dev);
+>>>   }
+> 
+> I left put() as it was. It should drop the reference even if the M3 is
+> no longer available. Also m3_ipc_state is NULL again after remove(), so
+> this would crash if pm33xx is removed after wkup_m3_ipc.
+> 
+>>> @@ -601,7 +601,7 @@ static int wkup_m3_rproc_boot_thread(void *arg)
+>>>          if (ret)
+>>>                  dev_err(dev, "rproc_boot failed\n");
+>>>          else
+>>> -               m3_ipc_state = m3_ipc;
+>>> +               m3_ipc_state->available = true;
+> 
+> The thread starts before probe sets m3_ipc_state, so I used
+> m3_ipc->available here instead.
+> 
 
-Acked-by: Andrew Davis <afd@ti.com>
+Another option would have been to set m3_ipc_state = m3_ipc;
+earlier in probe() so that it would be available before
+this thread could be scheduled. But your v2 using m3_ipc
+looks fine also.
 
-> v1 -> v2:
-> - Instead of passing the state to remove() as driver data, keep
->    m3_ipc_state set from probe and track whether the M3 is running in a
->    separate flag, as suggested by Andrew Davis. This also fixes
->    the same NULL dereference in the resume callback, which v1 missed.
-> - Retitled from "Use the device's own state in remove()".
-> v1: https://lore.kernel.org/r/20261120141139.55783-1-nhat.tranminhk2@gmail.com
-> ---
->   drivers/soc/ti/wkup_m3_ipc.c | 8 ++++++--
->   include/linux/wkup_m3_ipc.h  | 1 +
->   2 files changed, 7 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/soc/ti/wkup_m3_ipc.c b/drivers/soc/ti/wkup_m3_ipc.c
-> index eb6074a67ba3..7f9d67115ebf 100644
-> --- a/drivers/soc/ti/wkup_m3_ipc.c
-> +++ b/drivers/soc/ti/wkup_m3_ipc.c
-> @@ -569,7 +569,7 @@ static struct wkup_m3_ipc_ops ipc_ops = {
->    */
->   struct wkup_m3_ipc *wkup_m3_ipc_get(void)
->   {
-> -	if (m3_ipc_state)
-> +	if (m3_ipc_state && m3_ipc_state->available)
->   		get_device(m3_ipc_state->dev);
->   	else
->   		return NULL;
-> @@ -601,7 +601,7 @@ static int wkup_m3_rproc_boot_thread(void *arg)
->   	if (ret)
->   		dev_err(dev, "rproc_boot failed\n");
->   	else
-> -		m3_ipc_state = m3_ipc;
-> +		m3_ipc->available = true;
->   
->   	return 0;
->   }
-> @@ -695,6 +695,8 @@ static int wkup_m3_ipc_probe(struct platform_device *pdev)
->   		goto err_put_rproc;
->   	}
->   
-> +	m3_ipc_state = m3_ipc;
-> +
->   	wkup_m3_ipc_dbg_init(m3_ipc);
->   
->   	return 0;
-> @@ -708,6 +710,8 @@ static int wkup_m3_ipc_probe(struct platform_device *pdev)
->   
->   static void wkup_m3_ipc_remove(struct platform_device *pdev)
->   {
-> +	m3_ipc_state->available = false;
-> +
->   	wkup_m3_ipc_dbg_destroy(m3_ipc_state);
->   
->   	mbox_free_channel(m3_ipc_state->mbox);
-> diff --git a/include/linux/wkup_m3_ipc.h b/include/linux/wkup_m3_ipc.h
-> index 5e1b26f988e2..f4a8ab45ee30 100644
-> --- a/include/linux/wkup_m3_ipc.h
-> +++ b/include/linux/wkup_m3_ipc.h
-> @@ -29,6 +29,7 @@ struct wkup_m3_ipc {
->   	int isolation_conf;
->   	int state;
->   	u32 halt;
-> +	bool available;
->   
->   	unsigned long volt_scale_offsets;
->   	const char *sd_fw_name;
+Andrew
+
+> Best Regards,
+> Nhat Tran
 
