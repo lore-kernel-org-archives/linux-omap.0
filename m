@@ -1,97 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796320362;
-	b=d6Q75r2DYvIZKGCl0qE0Oozy0unt9ZjmaC0XHPPpqKqldSxkgz+kWeQXt6bNG9UzcsaV
-	 IvDIzvLAmdzE9vlRUuyAsrxwx/9D+t7MSGy6Y5qwglifH9LfU9OHfuCk7rvwhOAi8oSwr
-	 yAaPeE5NsNuk7hmvHStNG+no5qPDuMQqtgrH0cXGMyXtDbwKN7Kz92Fn8G2HKBF3arbCX
-	 QP/xXBvUXzRJ9OrbDpHAkPkhcYInp9VtZWfJhsQtm/Fw6WXOZlE0Z0wB8VAvgdwcQdh5L
-	 DBN3LARJKN9+4o6LMBiDLvnAasXxiIPdF99FW5AHRHb1vKN4/JbXUUfqp9dmxfepHGA==
+	t=1796322747;
+	b=o/x1KdPFL1nE8wpZ62T+Uu/5OQfTEmPaVhliSzUXBdTX+jsy7Dee9acjgxa5jyg7h5vk
+	 XIxrQ2nzLs+JViPCyNTvKOcrtR8ljjDp0KfxvDDuLViu/avsU7QuJxBsbCuT9qRQQqsOG
+	 IAynmRVFgmHKV8LMJBYG/o5AQsAGqUNg+qoP/1GrnsgoxwcRgcA66QG7pybVZUU2xuMJE
+	 LSiX1dZWpV3yCRYhWdxXWPMy5Ld7ahqn5QVcpvTw8YB7TkcMxU53q8fGO3i7BLENfeOAR
+	 Jv6pr2i6Uv01YY/eHyvXne2lkbyu/csniVhHj4KG/ew8oW6Rr1QR+Aco3ZBxcb6waJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796320362;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=TGM7y2jaSZtwube5QZ2lrvUbkoQteBLda3yScoPGKgs=;
-	b=32489Ys0WuqfGg82977jXiRcyXj8UwseUAaEUA7atdhcaSpePRUKHZzJ+G1Uww7Yp+lG
-	 EyjbCZhZ/1MXb3ULn9zSC7Y7eXHLF1Wx9d5s07GcDBPQBqQ43ciqOgAnA++b+QNIy362P
-	 63kv2rIShc/0JKbplr0BPMWYwWGNGImL4fXnncVSLB6ZRiJhTGfrYCM4xxy6p74nRwzRt
-	 8liE1TUg3jXDzqTvs8wA2RbYyTC8JUdtH3LlwEhn4/iTPYCnV13Y32xYLb3zQ3xB0Cmx6
-	 TPjI3UTDmtoEdYi6FkAUFIEbAPzH3guxxKsK/Mq92q3vdj0zqX8T3AuIdXYXW0rF5Jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796322747;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=BpwJZqBStPincV8oePbcZ4vQwHymI9hEsXoEiuEE+38=;
+	b=HRFxohLZoeCTr8nSptxWFkZ66Wk2b18gkyuVO7ooD7ykB1us4G7zP9O0/XbLwrYpTuar
+	 TFplIIzDo50wXztCLLr3fXHR89+8qTtD2xcIiIdnmQTtQwHWnCs46wvwdKsKX3inAsa+z
+	 39Kk8lImOiIoSHTff9zwQmgnYScjsk2ZJ/Zqx3RGNND1H/fzb2c+/gV23sugDDvkN41xD
+	 H7R41laEh3xNl3V4NCWyoStPy4jtM70ZHZaD1zRPz0yGJ3OysLfGTk5VbTFoIacgCJEpT
+	 4ichvzCwZGh4dTYw8gD2AP2eofEKe9Le8V3WV5ri5C6gn2w0dCBHMaxRNl4T3aDR5WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j3UEfH9J;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIRFE9Lm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCCB2606A32C
-	for <linux-omap@vger.kernel.org>; Thu,  3 Dec 2026 17:52:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCCB2606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAC80606A32D;
+	Thu,  3 Dec 2026 18:32:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j3UEfH9J
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so79000a91.1
-        for <linux-omap@vger.kernel.org>; Thu, 03 Dec 2026 09:52:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796320361; x=1796925161; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TGM7y2jaSZtwube5QZ2lrvUbkoQteBLda3yScoPGKgs=;
-        b=j3UEfH9JIf0r8OW7XsNYPt7GYcXKZMefuWxUXYt9qwkssooX5ZiGPIzYrCt1jQNAln
-         ufjTHr4dYICeiqDH9MW8ynzUr4Cd5Egh2h0xOGMrXsl0BWTrCQZcJ/r36XYdXG1F+3EV
-         y4FymPxpabE4ohzgAj+S7vGUrZKmfCRB6MN5EeFAr2MJAhklAFZpHkBbJOMs2cPiPptH
-         ps8Hex44Brdg9nSzNWCcxX9aBi7Lh2ZvlsEbD0laRD1hxVJEp8qgjutwdZY8Qr2vuQaS
-         tKtlEM+gzXtvlEkmSxpTq7+NuTPrqbPIDIHcVPto+w78BGDpp5AwhLjbyiNRhvyim/Vm
-         9C4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796320361; x=1796925161;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TGM7y2jaSZtwube5QZ2lrvUbkoQteBLda3yScoPGKgs=;
-        b=lF1ayHqOHQMiYEoDyA1dL3vRL2v+gvr6CkVSC7eAXMsE6DVsdY9FRKl+xCMwjzBmj+
-         oTnA7MdtCEY2gvE81QLil8Kq0z0PWxGv1JWElrJfbrJrnomg865D9oPVg9ix1odhq+1o
-         AkFSPWTjQ+8+y5XfqfoLUzJfXg9a7JW7whMCA8CSlRCpQ9Lg5xu4PN2Mu1YO3MxRtO72
-         bSb1VVPbPkpUjeVafQLO8b9k+plvbaQ4GIPcaMITuVPRZ/b8ZXhKP4eK8lirJLzh0SX1
-         6/K71uJZFNb9goI/6uUwzjn9rL9CqqVc8g9IgXzBYklt1A9enhUitGtnicZnGrWf+OVv
-         juEA==
-X-Forwarded-Encrypted: i=1; AL+hErEOBBEZTtiDiYkZmcuny1SZfD/5kVP1tTbtv4f9a6Gk3hTfeFscJR8uwcRKp5yEsm4qiffXvO4O4Y43@vger.kernel.org
-X-Gm-Message-State: APuU4Z9dKkmSFbG9yoev6xEtzi/WniwcOZaisYlA3D54Url/cQNUiUl7
-	pjAlU+sdCM6v8sTO2IUZceS3mcU9tMLeLrtRQo6aRhSPqqVYsNh6xlVOG/rAXczn
-X-Gm-Gg: AZFdTZfqtCXYvJJzjbXodSO+6aykRCd7IHW+tODHuZRZtHnfoSSdw+WG1IUj5Uq3dIe
-	djjpbPQb8/0xLKRov/qJmQT32DMqhPe52DgpbQFF3G5V6YzE84mhhoLaBQC1tCebz527s8+XWmt
-	wj1hXnBHV6+pUlzQJ2iVqbNhA2vizmrJLBZ/yjNpUNfcxPkbgQQk/KPzkH46Zo/QBZTlqOb5HAu
-	4Lkx5ZS5zvSJuYwJhApc2bdR0a5uotDR0vVVvNKUSVel/qabpcvZtLWhz0N+QswT9E5J2iE5Pkv
-	hugzKlqACtsW/ORK1RYw0RqSN2rPH69PbfaLWI4rCe8z8T6PC5AkFHpjaL8DKaeENC443bQh5dd
-	d5tWg/M+lh2EeYSO8/4TeTuzedaYLnHUIiO4sPR3ySGh+ReBAzy0RrTvA8PXXKaIVxlfIjjAlQe
-	+tuGIglIJtwtVkf/KKdnLwte99QMkJygcPXYOyhTdxn324z6fX+RxS31/lRA0l+YvBI5sma5rVi
-	jODOUUXVRSIiH6cjOJYKtJn/fkcLHiOQC2dWpSifGaRLMu9kK2AmrNdltpgEzyeyAj41hMDl8fK
-	a7qOtT+jGOslQGwjvbzTNEf+pIu9TcTwHTgGWt3wksalKhhwJA==
-X-Received: by 2002:a17:90b:4c86:b0:3b0:9bfa:72ac with SMTP id 98e67ed59e1d1-3b5cb6a5761mr1749552a91.21.1796320360784;
-        Thu, 03 Dec 2026 09:52:40 -0800 (PST)
-Received: from localhost.localdomain ([115.73.20.187])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10d06sm5597590a91.3.2026.12.03.09.52.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 09:52:40 -0800 (PST)
-From: Nhat Tran <nhat.tranminhk2@gmail.com>
-To: afd@ti.com
-Cc: nm@ti.com,
-	ssantosh@kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIRFE9Lm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B058C1F000C1;
+	Thu,  3 Dec 2026 18:32:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796322747;
+	bh=BpwJZqBStPincV8oePbcZ4vQwHymI9hEsXoEiuEE+38=;
+	h=From:To:Cc:Subject:Date;
+	b=HIRFE9LmgkoOvc8PKwEYJCQucPbYG3B/ZpLM08fBISG66s5+z6PDwyH/HZ5Zy4tqu
+	 Hb5cpSGVN/2YQo4a0iqrsKcjTADs3z2C3Qhi5pAlT4VHtxLURwnasEOGzE3Y/3s/G9
+	 TGIgTkf0naPUQBvmFKgeE319sZj34E9nJBL32za2jfF5WGswBf9aM3WnzlI1cSqdAc
+	 dS+FyCpLyDeixgpl8ur8L5WtX2wYnSLa5l5/X4cGKQRol8ATOWpx7/8QUzQXqQJmGK
+	 gF0xeqCFCCRwD970jIRvrhJcJ/zUqY8kxu7fza8Dk0gN+S86wSTSPQqSV4uqwL7O17
+	 h7hp851oFl2uw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	linux-media@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linaro-mm-sig@lists.linaro.org
+Cc: linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Cl=C3=A9ment=20Le=20Goffic?= <clement.legoffic@foss.st.com>,
+	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
+	Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Akash Asthana <akashast@codeaurora.org>,
+	Alain Volmat <alain.volmat@foss.st.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Asmaa Mnebhi <asmaa@nvidia.com>,
+	Bakulchandra Shah <Nehal-bakulchandra.shah@amd.com>,
+	Carlos Munoz <carlos@kenati.com>,
+	Carlos Song <carlos.song@nxp.com>,
+	Cedric Madianga <cedric.madianga@gmail.com>,
+	Dong Aisheng <aisheng.dong@nxp.com>,
+	Elie Morisse <syniurge@gmail.com>,
+	Fabio Estevam <festevam@gmail.com>,
+	Felipe Balbi <balbi@ti.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Gao Pan <pandy.gao@nxp.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Hans de Goede <hansg@kernel.org>,
+	Imre Deak <imre.deak@nokia.com>,
+	imx@lists.linux.dev,
+	Israel Cepeda <israel.a.cepeda.lopez@intel.com>,
+	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
+	Juha Yrjola <juha.yrjola@solidboot.com>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Khalil Blaiech <kblaiech@nvidia.com>,
 	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-i2c@vger.kernel.org,
 	linux-omap@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] soc: ti: wkup_m3_ipc: Use the device's own state in remove()
-Date: Fri,  4 Dec 2026 00:52:32 +0700
-Message-Id: <20261203175232.57338-1-nhat.tranminhk2@gmail.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <cb290ad3-b88b-4917-9561-57948f3ee1da@ti.com>
-References: <cb290ad3-b88b-4917-9561-57948f3ee1da@ti.com>
+	linux-renesas-soc@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>,
+	Nishant Menon <nm@ti.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>,
+	Piyush Malgujar <pmalgujar@marvell.com>,
+	Robert Richter <rric@kernel.org>,
+	Roger Quadros <rogerq@kernel.org>,
+	Roja Rani Yarubandi <rojay@codeaurora.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Shubhrajyoti D <shubhrajyoti@ti.com>,
+	Shyam Sundar S K <shyam-sundar.s-k@amd.com>,
+	Siemens Networks <michael.lawnick.ext@nsn.com>,
+	Suneel Garapati <sgarapati@marvell.com>,
+	Syed Khasim <x0khasim@ti.com>,
+	Tony Lindgren <tony@atomide.com>,
+	Vadim Pasternak <vadimp@mellanox.com>,
+	Vignesh R <vigneshr@ti.com>,
+	Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>
+Subject: [PATCH 00/10] i2c: Fix Critical and High issues reported by Sashiko
+Date: Thu,  3 Dec 2026 18:31:04 +0000
+Message-ID: <20261203183214.1939736-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -101,58 +116,98 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dear Andrew,
+These issues were reported by Sashiko.
 
-> Good find, but this fix is incomplete. You'll end up with the same NULL
-> dereference in `wkup_m3_ipc_resume()` should we go into suspend before
-> firmware is loaded, same for debugfs access before firmware.
+Cc: "Clément Le Goffic" <clement.legoffic@foss.st.com>
+Cc: "Niklas Söderlund" <niklas.soderlund+renesas@ragnatech.se>
+Cc: Aaro Koskinen <aaro.koskinen@iki.fi>
+Cc: Akash Asthana <akashast@codeaurora.org>
+Cc: Alain Volmat <alain.volmat@foss.st.com>
+Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: Andi Shyti <andi.shyti@kernel.org>
+Cc: Andreas Kemnade <andreas@kemnade.info>
+Cc: Asmaa Mnebhi <asmaa@nvidia.com>
+Cc: Bakulchandra Shah <Nehal-bakulchandra.shah@amd.com>
+Cc: Carlos Munoz <carlos@kenati.com>
+Cc: Carlos Song <carlos.song@nxp.com>
+Cc: Cedric Madianga <cedric.madianga@gmail.com>
+Cc: Dong Aisheng <aisheng.dong@nxp.com>
+Cc: Elie Morisse <syniurge@gmail.com>
+Cc: Fabio Estevam <festevam@gmail.com>
+Cc: Felipe Balbi <balbi@ti.com>
+Cc: Frank Li <Frank.Li@nxp.com>
+Cc: Gao Pan <pandy.gao@nxp.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Hans de Goede <hansg@kernel.org>
+Cc: Imre Deak <imre.deak@nokia.com>
+Cc: imx@lists.linux.dev
+Cc: Israel Cepeda <israel.a.cepeda.lopez@intel.com>
+Cc: Janusz Krzysztofik <jmkrzyszt@gmail.com>
+Cc: Juha Yrjola <juha.yrjola@solidboot.com>
+Cc: Kevin Hilman <khilman@baylibre.com>
+Cc: Khalil Blaiech <kblaiech@nvidia.com>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-i2c@vger.kernel.org
+Cc: linux-media@vger.kernel.org
+Cc: linux-omap@vger.kernel.org
+Cc: linux-renesas-soc@vger.kernel.org
+Cc: linux-stm32@st-md-mailman.stormreply.com
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>
+Cc: Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>
+Cc: Nishant Menon <nm@ti.com>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>
+Cc: Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>
+Cc: Piyush Malgujar <pmalgujar@marvell.com>
+Cc: Robert Richter <rric@kernel.org>
+Cc: Roger Quadros <rogerq@kernel.org>
+Cc: Roja Rani Yarubandi <rojay@codeaurora.org>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Shubhrajyoti D <shubhrajyoti@ti.com>
+Cc: Shyam Sundar S K <shyam-sundar.s-k@amd.com>
+Cc: Siemens Networks <michael.lawnick.ext@nsn.com>
+Cc: Suneel Garapati <sgarapati@marvell.com>
+Cc: Syed Khasim <x0khasim@ti.com>
+Cc: Tony Lindgren <tony@atomide.com>
+Cc: Vadim Pasternak <vadimp@mellanox.com>
+Cc: Vignesh R <vigneshr@ti.com>
+Cc: Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>
+Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>
 
-Thanks, you're right. I tested it on v1 and resume crashes too when
-the firmware is missing.
+Lee Jones (10):
+  i2c: imx-lpi2c: Clear rx_cmd_buf pointer after freeing in
+    lpi2c_imx_dma_xfer()
+  i2c: qcom-geni: Clear dma_buf pointer after releasing DMA buffer
+  i2c: sh_mobile: Terminate DMA before freeing bounce buffer in
+    sh_mobile_xfer()
+  i2c: omap: Check buf_len before buffer accesses in data transfer
+    helpers
+  i2c: stm32f7: Prevent duplicate execution of
+    stm32f7_i2c_dma_callback()
+  i2c: stm32f7: Allocate smbus_buf separately for DMA safety
+  i2c: usbio: Validate full reply length in split-read loop
+  i2c: amd-mp2: Synchronise IRQ completion with command timeout
+  i2c: mlxbf: Reject zero-length SMBus reads to prevent stack overflow
+  i2c: octeon: Guard to_pci_dev() with dev_is_pci() in
+    octeon_i2c_set_clock()
 
-> The core issue is that `m3_ipc_state` being set is used both to signal
-> the core is available, and access the device structure in functions that
-> can't get it through other means. It would be betterto split these two
-> which also solves the issue here.
+ drivers/i2c/busses/i2c-amd-mp2-pci.c  | 29 ++++++++++++++----
+ drivers/i2c/busses/i2c-amd-mp2-plat.c |  5 ----
+ drivers/i2c/busses/i2c-amd-mp2.h      |  3 ++
+ drivers/i2c/busses/i2c-imx-lpi2c.c    |  4 ++-
+ drivers/i2c/busses/i2c-mlxbf.c        |  8 +++++
+ drivers/i2c/busses/i2c-octeon-core.c  |  3 +-
+ drivers/i2c/busses/i2c-omap.c         | 14 ++++++---
+ drivers/i2c/busses/i2c-qcom-geni.c    |  2 ++
+ drivers/i2c/busses/i2c-sh_mobile.c    | 18 ++++++-----
+ drivers/i2c/busses/i2c-stm32f7.c      | 43 ++++++++++++++++++++++-----
+ drivers/i2c/busses/i2c-usbio.c        |  4 +--
+ 11 files changed, 99 insertions(+), 34 deletions(-)
 
-I sent v2 with this approach:
-https://lore.kernel.org/r/20261203174139.55646-1-nhat.tranminhk2@gmail.com
+-- 
+2.56.1.911.g883d8bcb20-goog
 
-I changed a few small things from your diff:
-
->>  struct wkup_m3_ipc *wkup_m3_ipc_get(void)
->>  {
->> -       if (m3_ipc_state)
->> +       if (m3_ipc_state->available)
->>                 get_device(m3_ipc_state->dev);
-
-m3_ipc_state can still be NULL here, e.g. if pm33xx probes before
-wkup_m3_ipc. So I kept the NULL check:
-
-	if (m3_ipc_state && m3_ipc_state->available)
-
->>  void wkup_m3_ipc_put(struct wkup_m3_ipc *m3_ipc)
->>  {
->> -       if (m3_ipc_state)
->> +       if (m3_ipc_state->available)
->>                 put_device(m3_ipc_state->dev);
->>  }
-
-I left put() as it was. It should drop the reference even if the M3 is
-no longer available. Also m3_ipc_state is NULL again after remove(), so
-this would crash if pm33xx is removed after wkup_m3_ipc.
-
->> @@ -601,7 +601,7 @@ static int wkup_m3_rproc_boot_thread(void *arg)
->>         if (ret)
->>                 dev_err(dev, "rproc_boot failed\n");
->>         else
->> -               m3_ipc_state = m3_ipc;
->> +               m3_ipc_state->available = true;
-
-The thread starts before probe sets m3_ipc_state, so I used
-m3_ipc->available here instead.
-
-Best Regards,
-Nhat Tran
