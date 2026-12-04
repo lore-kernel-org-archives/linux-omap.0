@@ -1,66 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796335285;
-	b=DCJlUOSILzg9zqyGJ9JeZK3TP25/YhpM6WRq3IJ6ZIrsDkQu2sY0VvOIjujyc69+mUNK
-	 EJpoYMI43cY1tZ1grYZzrQ/ZF0FG4CRKJLmsF6/bTXGXH8uo593Pfy5KBE+AxlSi6GwNQ
-	 0WrzPFtEmY2yDkqFHCPYrzui11qL9lSYxeV2QZLJDbhPLrEzq0zIj0IZRr7316RRi8QK/
-	 TqnTZz/06agRRt8iJuUC7jpqKk1S8TLoCK01enRmco9XE/wYledLrkxWIzIMHA9NIACs/
-	 8zjhx91LotE93z4y4doD9zhWAC9+N7CmJKDIDdcsT6PVrF2ngIuD9jOPcqRDcHY5xoQ==
+	t=1796351658;
+	b=cn7k43H22jbI7z6xcTrpJsgVn+n7x5L86SJ1eZf1AP2c+CzzJtdqsns5eo3HSyLo2HDO
+	 xRN/LBEoDXPGvHbv3t+MReGT/e9/uswyP0GlVBZ1UJVXH09gxYqCTU22leTudx3rgPRdu
+	 fVaR7BPwZD8OnHPSBwNASrUyLl/SYicv1CJrR7LRD2bKcHiXHjRZv3uehzvAa9D27/VXb
+	 /inn/zkIlg/JrM0hWfs8o1JB2adZXonAovnigwfOr+Nk8zmpgS7XO/8ERDM+2/XN1Fhcn
+	 pYX1ccHfTsRXe3e3IcCxBXBFVOcyTOGaQ9woC4QwD7oo9r4RiXyDtpzY12KuamEoYnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796335285;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=asOZ3Sv2a2uYMl1tBt1Rqz4bC/5gWiPoEzxCSgWIBgE=;
-	b=mgAWJQWdFFAW63ZWvP3t6Zm6rWoUgP+cwbbNKeKhsSkpvKC7+JY7Vy3fFbRRMvOL2x8y
-	 lMRDXV9x1G/p5HK1ze4o7kH/iKVQ8G7W1h5vSGxcFPUS/6HhzpCLqggnobr5sIq6Qd0n7
-	 ugrdmCqt3V1wGRsnOoceBOnCCrocikACQWL1vNgF8BUVVK/ZdBzbt20v7r8CO/PY4l49X
-	 zBHkzaeq4LTPkUAxBCxKa1AXOdvOuVgWofE5Ku6zXvkMky50aaZ7HuXlVu+gipsWsZXe+
-	 DJHYUs4iyvTy6+ehCdTHMfz8djrMXS70F75My1qpRJVDaInGs1H+HQWEHFltIdseOTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796351658;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=KOWUmya55eyguprcmqSsa/7LQQaqPNvdiCAgzxjzw+Q=;
+	b=VoRgXheva8tXbbzOnd5dbeXHTeiyYdsovBNNBkH1//aLjiHX2f7WOxGM7zlp7NIdMNbz
+	 OmXJaGka9cbk2llLPMgW2ZyE5uFwfcxI24A6/gwoxw6GxN77obkzSca3yHAfDHRQKRzd7
+	 aECCvA2KHgZZjpanhpM7IRkow/hrgxZXWmugxEz0PJsRSuRGuyTbejxKPvKfzMIWGt8bY
+	 huZfRpNnaepyYHVvXcUO6xrquZUpC8no9ugfEn2Bot2VFe8NmpNB71ly6mwpMP1cvyK7M
+	 xtK4PCBejlmWDgINbbf1RR94oMJS4H64dLHalvJDvgDSarCvV/rnqXisxlFZmqjxUXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=ZlzDOtQo;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kt+fQtbK;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 190D6606A33A;
-	Thu,  3 Dec 2026 22:01:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 190D6606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8037606A322
+	for <linux-omap@vger.kernel.org>; Fri,  4 Dec 2026 02:34:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8037606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=ZlzDOtQo
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=asOZ3Sv2a2uYMl1tBt1Rqz4bC/5gWiPoEzxCSgWIBgE=; t=1796335284; x=1797544884; 
-	b=ZlzDOtQojEb4vXMoWEhZipfkS+OQ0hKLFQ3BAkWkPBeyG/AE4/44+7khpNOa5Q7wk/vPG+CeruH
-	ZoBk9d/HJlFLqd8QyG3EhriWJnVhiBSHtocQGxLEIB/WWW6JwsCYXI2J3/vKzwYVQRcSUE//ErI0Q
-	LnN9BQeta6m6Qahb3CjgZKGrrZjKKps/l19pHzaRJk4bw5avE2lqPhLgFF9vvNpR0PEs6WG9nFxnl
-	8qzP0L3KcRBu/2o7kHxcUQrz340bzuSyvZeSQ+iwrHreM8rmu7poVWzjGgMaGRcI71bxQmuB/dnLx
-	dTOJY0O+RTvRxKLPcb8EtYUqNhmnhTvC4kSg==;
-Date: Thu, 3 Dec 2026 23:00:21 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Lee Jones <lee@kernel.org>
-Cc: Vignesh R <vigneshr@ti.com>, Aaro Koskinen <aaro.koskinen@iki.fi>, Kevin
- Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, Tony
- Lindgren <tony@atomide.com>, Janusz Krzysztofik <jmkrzyszt@gmail.com>, Andi
- Shyti <andi.shyti@kernel.org>, Imre Deak <imre.deak@nokia.com>, Juha Yrjola
- <juha.yrjola@solidboot.com>, Syed Khasim <x0khasim@ti.com>, Nishant Menon
- <nm@ti.com>, Wolfram Sang <wsa+renesas@sang-engineering.com>, Shubhrajyoti
- D <shubhrajyoti@ti.com>, Felipe Balbi <balbi@ti.com>,
- linux-omap@vger.kernel.org, linux-i2c@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 04/10] i2c: omap: Check buf_len before buffer accesses
- in data transfer helpers
-Message-ID: <20261203230021.17cbf5a7@kemnade.info>
-In-Reply-To: <20261203183214.1939736-5-lee@kernel.org>
-References: <20261203183214.1939736-1-lee@kernel.org>
-	<20261203183214.1939736-5-lee@kernel.org>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kt+fQtbK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=KO
+	WUmya55eyguprcmqSsa/7LQQaqPNvdiCAgzxjzw+Q=; b=kt+fQtbKvzboSaKtEd
+	Vd4y6DzQC/tHHqUNLAb/+1+bOCIDKMYsQn7/+ZmwAjYSyNWnGfWIv//ykWY+1KpY
+	pIQKbtHGvQMDTDolHmdFtvDvYBCtOp5LcLxgEJMnv6xAtmt8geoGxeXMB7Bj4Kt4
+	Ccm9i4dK7Vu0FIGtjBRbtqoOY=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD318ZrJhJrXby2NA--.21070S2;
+	Fri, 04 Dec 2026 10:33:16 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Roger Quadros <rogerq@kernel.org>,
+	Tony Lindgren <tony@atomide.com>,
+	Russell King <linux@armlinux.org.uk>
+Cc: linux-arm-kernel@lists.infradead.org,
+	linux-omap@vger.kernel.org,
+	Pengpeng Hou <hppiscas@163.com>
+Subject: [PATCH] ARM: OMAP2+: display: use IS_ENABLED(CONFIG_FB_OMAP2)
+Date: Fri,  4 Dec 2026 10:33:13 +0800
+Message-ID: <179635159347.74470.16721954824494760766@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -70,93 +65,49 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD318ZrJhJrXby2NA--.21070S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tFy3Ww17Xw4UZry5trWxXrb_yoW8XrW3pa
+	yktayvkry8WF1xKayDAF1kWrW8C3s5Ww1jvrW5Cw129ayUZrWxZa4rKayDAasrJr93G3Wr
+	ZFWYyw1IvFZ5Ar7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRZYFPUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7g0EzGsSJm351AAA30
 
-On Thu,  3 Dec 2026 18:31:08 +0000
-Lee Jones <lee@kernel.org> wrote:
+OMAP platform setup does not create the display helper devices for a
+modular omapfb driver. The helper registration is built into platform
+code and is needed before the later driver can match.
 
-> omap_i2c_receive_data() and omap_i2c_transmit_data() dereference
-> omap->buf without checking omap->buf_len.  On controllers with
-> OMAP_I2C_FLAG_16BIT_DATA_REG, any odd-length message reads or writes
-> one byte past msg->buf and underflows omap->buf_len; FIFO counts
-> exceeding omap->buf_len also overflow the message buffer.
-> 
-The 16bit argument seems valid. But I do not get why
-FIFO count could exceed buf_len. 
+Use IS_ENABLED while retaining the checks for a supported, available DSS
+device tree node.
 
-I would expect the line 
-omap->threshold = clamp(size, (u8) 1, omap->fifo_size);
+The issue was found by our static-analysis tool and manually reviewed.
 
-to guard against that. At least that seems to be the idea behind
-the offending patch, which removes the checks.
+Fixes: 5ce783025c82 ("ARM: OMAP2+: Don't register omapdss device for omapdrm")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+The original patch was prepared with Gemini. Codex assisted with this
+review and revision (Assisted-by: gpt 5).
+Built the ARM OMAP display.o target with Clang 18 and W=1, FB_OMAP2=m
+and DRM_OMAP disabled. The omap_display_device symbol was absent before
+the change and present afterwards with the same configuration. No panel
+was exercised.
 
-If you can easily find any clear reasoning, it might
-be nice to have that in the commit message. 
+ arch/arm/mach-omap2/display.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-But besides of that:
-Reviewed-by: Andreas Kemnade <andreas@kemnade.info>
+diff --git a/arch/arm/mach-omap2/display.c b/arch/arm/mach-omap2/display.c
+index dbec3bb9fbf469492856cc1e35e472ddc62b0dd2..0b96e7da2eac45548088093264cfef7dc5e8ec90 100644
+--- a/arch/arm/mach-omap2/display.c
++++ b/arch/arm/mach-omap2/display.c
+@@ -57,7 +57,7 @@
+  */
+ #define FRAMEDONE_IRQ_TIMEOUT		100
+ 
+-#if defined(CONFIG_FB_OMAP2)
++#if IS_ENABLED(CONFIG_FB_OMAP2)
+ static struct platform_device omap_display_device = {
+ 	.name          = "omapdss",
+ 	.id            = -1,
 
-> Guard all omap->buf accesses and omap->buf_len decrements against a
-> zero remaining length, matching omap_i2c_omap1_isr().
-> 
-Yes, better err on the side of caution here. At least it is not totally obvious
-that these checks are not needed.
-
-> Fixes: dd74548ddece ("i2c: omap: resize fifos before each message")
-> Closes: https://sashiko.dev/#/bug/linux-288ca65a-55c7-4651-8d27-2629e158106e
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
->  drivers/i2c/busses/i2c-omap.c | 14 ++++++++++----
->  1 file changed, 10 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/i2c/busses/i2c-omap.c b/drivers/i2c/busses/i2c-omap.c
-> index 6a577db3cb64..4684e0d64cff 100644
-> --- a/drivers/i2c/busses/i2c-omap.c
-> +++ b/drivers/i2c/busses/i2c-omap.c
-> @@ -1003,14 +1003,17 @@ static void omap_i2c_receive_data(struct omap_i2c_dev *omap, u8 num_bytes,
->  
->  	while (num_bytes--) {
->  		w = omap_i2c_read_reg(omap, OMAP_I2C_DATA_REG);
-> -		*omap->buf++ = w;
-> -		omap->buf_len--;
-> +		if (omap->buf_len) {
-> +			*omap->buf++ = w;
-> +			omap->buf_len--;
-> +		}
->  
->  		/*
->  		 * Data reg in 2430, omap3 and
->  		 * omap4 is 8 bit wide
->  		 */
-> -		if (omap->flags & OMAP_I2C_FLAG_16BIT_DATA_REG) {
-> +		if ((omap->flags & OMAP_I2C_FLAG_16BIT_DATA_REG) &&
-> +		    omap->buf_len) {
-BTW: Dead code in next, but not in stable, so your fix is of
-course needed. (of course taking the brush now is not needed)
-
->  			*omap->buf++ = w >> 8;
->  			omap->buf_len--;
->  		}
-> @@ -1023,6 +1026,8 @@ static int omap_i2c_transmit_data(struct omap_i2c_dev *omap, u8 num_bytes,
->  	u16		w;
->  
->  	while (num_bytes--) {
-> +		if (!omap->buf_len)
-> +			break;
->  		w = *omap->buf++;
->  		omap->buf_len--;
->  
-> @@ -1030,7 +1035,8 @@ static int omap_i2c_transmit_data(struct omap_i2c_dev *omap, u8 num_bytes,
->  		 * Data reg in 2430, omap3 and
->  		 * omap4 is 8 bit wide
->  		 */
-> -		if (omap->flags & OMAP_I2C_FLAG_16BIT_DATA_REG) {
-> +		if ((omap->flags & OMAP_I2C_FLAG_16BIT_DATA_REG) &&
-> +		    omap->buf_len) {
-Same here.
->  			w |= *omap->buf++ << 8;
->  			omap->buf_len--;
->  		}
+base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 
