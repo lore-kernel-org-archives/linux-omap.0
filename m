@@ -1,79 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796390526;
-	b=0eY72NPTY9IHUV+24iL2/JF/20JXeZpD+UVoCLKFC2R2Nr9tcgtotkLeMBGpq1uCDk2F
-	 LlueRSA7hjwAptIzevO9eWtYIw59U7uMU56Cgy9L0cr9U7zbzEvrz2ogTIA+xgQ1TZtn0
-	 FxCLAJ3EtYsRH/+E2Pk7P6NoIgkTIXEwdnn927JOGt/DJ7ZNhTJMbWSyFuZxoAf85SZHi
-	 vfnC5HKtUkHWVwHovxQXdKfeahE3UQQaVNGJYVf5UkbpVjvIyBnvUjkATjlrjXn04AQfk
-	 Asz755XdoX/Gu/Wj8DtH39WgMhqHz3M8IFk50IVFYWmLOMZYvu+RF1tiWxPRJHBLhQQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390526;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3TcwdsO9bkiUbwPbAriSmvMR7qvVAX5/kKsLJm73QQ8=;
-	b=gS7OBH80Te3i5BzUTrJmMNTWYhX39X4A1UyJtLVdrUoAL1vNMDKGU13ydeHDBigT1SjV
-	 6VokNIf/Nea8Lvo3Y9rGmXrUT9Z0Y1uIGC4GNefyGjyHDlqAwHOyBQdS8mP3aaDB4uCes
-	 y4ok5xhpaOazOkwiZub5dQNFiCn+yLjmOON1zSfIO558geMBV/TvLCsG+hd9jkDHlVBFg
-	 CMP73qiVswKoFPkbbvVAnSdn8Rcidsu9xBE4ioNiUI6f0DxgncRw953qBVpgAlNBn6rE/
-	 m+vPCJ1ZVl0heEBFgnsEMP8tvDT1ISZ0qCNVDKdovlTxkgwp3VfluCniRxwrixrU/7Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hlm54PvN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71AE8606A32C;
-	Fri,  4 Dec 2026 13:22:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hlm54PvN
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796390526;
-	b=sRgpGEJVSTD/IJoCLNXPHtpk82UGta5Fx5AVHGHyYGy/Y0PR97i2zXp+4V8xoTbTMVjl
-	 OvkI+ClqPQO4I1FirPPe77+Yy31LOi/OjbfoG7ECqwEs/FNIUC9E7d1/uH1wdMqcSE3VN
-	 dwsTD1LmxoGUpryrO3E13KD18qfPXASpO70JVUVl4dJy7QxJ8YtpVwRomHWh3+MVistrn
-	 VKsTzOdjtJ2hSr+nAbNdP3vAmVvF6Nyq2Gy88vhQ51uvwxiUzIVaj5xuwB6PI/8Ba/Bb0
-	 vgHwEdGuCAIlT9rlmehv4PWyYg+V/4a8IVXJT9BdsDumM8O/TvjcWXoOhSds07RziKQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796390526;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3TcwdsO9bkiUbwPbAriSmvMR7qvVAX5/kKsLJm73QQ8=;
-	b=xOsNT3CUUprUBf71CqwQIDiawyU1lj68u4nNMkfWUlcCV8jRZku3FvALUUpM90vDLhPv
-	 6gqpzjln2w8DeHTc3bcC8XgjWXBi0jMWCNYfSttaKMf2CBFVPcbeslEi6X3X/SmyMsg4t
-	 efcpNdTnnIwnYrHuJhJxcE61qYV9u+DPbis2I4mzb6zbhoxCLDOTwNBprfvBriAlltAax
-	 JdwkdRRth+AgavLVGQ+z0i+WGRR+SOmFYuJdU+zk6DWwiUK0HAURtODY5aOClGxv+Gane
-	 WUWa7yvExeNScQAs5wsBJV4FLb6/2/VMEcUbYYRSrGMUqKAQnANyTh0vxdOyxUgkkHA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796413153;
+	b=aBd/suszzpJp3exL8W9pcm8ae7da16n9hQKKOJ4SBUWwGXLIefsUtk0SCXhnFLIr+XDf
+	 mxwNR8mxh/8w6BYSnv7UoVsNrD7nf7glkH7PZ0XJUji48a7snylgL8uvduW5CuAtaiFk1
+	 cSLsvr4/dN1wbO+/9vOw+sNK/9V3kQ7SjmH1JUx8tEJXFlogw/w9D/BFcM7xlEsBpxzb1
+	 CmQD09vQIuslFqCXDLu8ggmDxF/MrZ16850luU7HQLJ4vvCgR71HXY0sWlgM2kTFSAMca
+	 2JEagAcXOxQPgoP/0Yj8yuFkFJTXM9YfR7lZc1+Jtka4W0c9AnYoFEFqL2+h68Uo+TA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413153;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=7npkZah22f1685h/o0f1dkD7FYtEBiga7MxrdOY+nOU=;
+	b=FolowXkE7uKvmMDcsQztxwWe8M1n7ffm1LBubfeqwoEAr/pfOEvXOmXhSCy7Dg0kQvwd
+	 oLl8eAZGsrg46PUC/uXunmzpAt95TOriM9T6MBVq749FAfDPMxP+F3gR9xntQDuTr9fuY
+	 3ldxsq4xanWxIteqJrfx08FGyHoyQ0W+vcOofZJslo/AOJc6Al/x7V1oWnqiSs30tlETb
+	 3pvzgdQpNg6+cAup5KKSZ6/7UCYbcIyEiZITI4BQNWJ2mBuQb3thcTL5XqdteVx4s7TF+
+	 lfH+PO84NYnfZ9Gu2UKbjJ28zMpKCccCnnXW/RfMwCcD/bx+IM+/agtPyxO2VnY8sew==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=PXB+J9t1;
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BA0CA1F00931;
-	Fri,  4 Dec 2026 13:21:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796390525;
-	bh=3TcwdsO9bkiUbwPbAriSmvMR7qvVAX5/kKsLJm73QQ8=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Hlm54PvNASipvetqQ8bGJPHCsPCAmb3i0iimFKBq4zBZXU/BxXCDcnY5ZfB6LjmWh
-	 mv1/n8LHyoc0utpisZ3i6IXwvp8EOnLD/LS57b31CK0easpOKhp/xAJPxKKpwWwdYR
-	 JdOkqaQ9NRObFTCvo33fzSc3Biy8r4X8XnmJm5uQ6z5/AXOcmzxIzoGKGJkeWDhfE0
-	 Xx+RdvHEqbAw5axamwLip16wyneoMY1sSHRFaMdy0h6fiI3pPqSavG8u/nwRQ6UPMY
-	 pndcICXq8f+uN32TIhJGCJZzIkyA6vkeK4xXryoTvbX8yp5YSV+rp76P0XhWcIqYLd
-	 JotEpPw0RcbnQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4A1FD4DACF;
-	Fri,  4 Dec 2026 13:21:45 +0000 (UTC)
-From: Manuel Janocha via B4 Relay <devnull+manuel.janocha.amperfied.com@kernel.org>
-Date: Fri, 04 Dec 2026 13:21:43 +0000
-Subject: [PATCH net] net: ethernet: ti: am65-cpsw: check the ALE context
- allocation
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC843606A6A9
+	for <linux-omap@vger.kernel.org>; Fri,  4 Dec 2026 19:39:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC843606A6A9
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=PXB+J9t1
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b564fe29cfso826572a91.3
+        for <linux-omap@vger.kernel.org>; Fri, 04 Dec 2026 11:39:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796413152; x=1797017952; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7npkZah22f1685h/o0f1dkD7FYtEBiga7MxrdOY+nOU=;
+        b=PXB+J9t1xTV1IjLi07f07Q9wEz8/d5uFm0dHzdc4HQxLATPDvYnvDurRQK3l49EfGJ
+         a10o3F/zW8KNIWyU4fQ7kv+1o0yuC9x4PlMUo7RMonXWdGTnzZIDyImOqHgXIJ/uSKKh
+         SkKAMmxGtfvO9xCgE9q+zzq2hc3NbmlcnG9yIMnX7erD7t41sP9raNLVn54KbQVjUgwl
+         Qrdo4I3dTuxJAN/GAMRteykh7yoGb9zFHRYU6SnjogsPIWqCmLSzJ2gIaTo/qumOuaKh
+         70ALTOpgEzdX2gngJAXlzo6KeUp4Vt1foYn21NIBkQoGykEpv/PmNblcKE91ZaQeZxUt
+         aGig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796413152; x=1797017952;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7npkZah22f1685h/o0f1dkD7FYtEBiga7MxrdOY+nOU=;
+        b=LrCNVM3Qlm41q17G49VGKsMpx80QqBNabBIJVW2zmauwF8wucRsCzlNHbbXOpsEqjc
+         LhmHUa9d6ZqPig7AOR5LaJnJPGXxg1sLlr02jA7sTfRsWKbl7aesNokaqAc2lddaS9AF
+         seAcLiXYqhjfBeBxmp3DBjbFJO0mfP0f+5qGRlnNrNwnC8MiMNoSWBo+FB2zkncrJnxq
+         x6VwEJJd++Lm1e8GK2SI9lcWDyXrzP/inqXnvaiXrDHZH6imCe0MZGpQ27r8PIcCcJCy
+         FEOmUKumA8wsC4SOotFM6Y6GLzuDrxAmlMGxI/SJNGHW7KD2XvJM6hzt0bO8lZixDo3K
+         eydg==
+X-Forwarded-Encrypted: i=1; AL+hErH0p/Ez15uWuRQTYsF0hDfT4iQL+U2A0WXIY/BYTrXrssBBlD1sKy38TEvK8igaQPRkylUZ/Z5rT5Ql@vger.kernel.org
+X-Gm-Message-State: AB4q+uEdSjOVGsCLQ6V92Ma4YO4QV5AJ4FP53diK0cp6TRgleZef/5mE
+	Q/Xf2RTXcC56RgLz4SkyWQxbsBBOIsbc3FKqVO15xI1XhUlDJMQyrmXnlEXLvhh8w6izm1UvPev
+	oGra9
+X-Gm-Gg: AZFdTZeItdMMpqyYbDZT1dm0d6m82jC5to+MiT8iXyir9+eBNvujZ8Q7u23z1IMQHyZ
+	fvB+9wuG4Fx9izF/WtHFX2rmUrsKBoCFwBQS2NdUspDXhERzfBMrqBT/dCZtw+M7aMMqVds4AxQ
+	Ko1qo8XIE/mEDkRomZUbAmBoCTbOhf0/1xCq1NV4eCx6MuJFQaZcx+EM/pgV2k/IN12l3yVZpS4
+	Pbip46ZwuVEDrhZ1m3UkY4WxoMrVAd442v7PWje1NZC7e+k9Y0NXuf+EtATHpN9fVyJIg4dz2dy
+	StAxTHowYcHolk+ezhE6pppOeYXYN+/CGlW5bWQZozWoqMLpUnqAPVHZyDJHrkGI276QyatZw8e
+	k9Zc5RpFLPJLNYMEP0aZLM4qzWtAJQywQXOaeumHYLxJG8c8t7JymXlAn5nQXNJ4iCA94rwoTAA
+	zRMz4Pp/jPn913flWf3nlDxFuDS4HmVBed3d7LmBQTZNZGMgZY2QvvHmG0Yngjg5NUKQEAS6rCa
+	u4Y17YMyARL2oPQi5FoU4IsNHCkSLZ8GEVOS7reJcVO33whnEVnXszAH2rGJpIKji6HLCTWK974
+	NTVSNqfhpgqqCvBFlAJ43kSpaw==
+X-Received: by 2002:a17:90b:520e:b0:3b3:ffa8:6bc5 with SMTP id 98e67ed59e1d1-3b5e064ab95mr2516216a91.60.1796413152053;
+        Fri, 04 Dec 2026 11:39:12 -0800 (PST)
+Received: from localhost ([71.212.200.170])
+        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3b5c7d486efsm10860619a91.9.2026.12.04.11.39.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 11:39:11 -0800 (PST)
+From: Kevin Hilman <khilman@baylibre.com>
+To: Aaro Koskinen <aaro.koskinen@iki.fi>, 
+ Andreas Kemnade <andreas@kemnade.info>, Roger Quadros <rogerq@kernel.org>, 
+ Tony Lindgren <tony@atomide.com>, Russell King <linux@armlinux.org.uk>, 
+ Pengpeng Hou <hppiscas@163.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-omap@vger.kernel.org
+In-Reply-To: <179635159347.74470.16721954824494760766@163.com>
+References: <179635159347.74470.16721954824494760766@163.com>
+Subject: Re: [PATCH] ARM: OMAP2+: display: use IS_ENABLED(CONFIG_FB_OMAP2)
+Message-Id: <179641315124.2481230.2831160320368444690.b4-ty@b4>
+Date: Fri, 04 Dec 2026 11:39:11 -0800
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -84,75 +101,26 @@ List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-am65-ale-context-nomem-v1-1-da25799409c5@amperfied.com>
-X-B4-Tracking: v=1; b=H4sIAGa+EmsC/yWMQQrCMBQFr1L+2g9tNFG8inSRpK8aMT+SRCmU3
- t2oyxmYWakgBxQ6dytlvEMJSRoMu478zcoVHKbGpHplBtUf2Eaj2T7APknFUllSROQZ+uSOTk/
- G7qnFz4w5LL/xhQSVxr8sL3eHr98lbdsHnMZbGn8AAAA=
-X-Change-ID: 20261204-am65-ale-context-nomem-fe58b7b5d6a3
-To: Siddharth Vadapalli <s-vadapalli@ti.com>, 
- Roger Quadros <rogerq@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Vignesh Raghavendra <vigneshr@ti.com>
-Cc: linux-omap@vger.kernel.org, netdev@vger.kernel.org, 
- Manuel Janocha <manuel.janocha@amperfied.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796390505; l=1544;
- i=manuel.janocha@amperfied.com; s=20261127; h=from:subject:message-id;
- bh=FnWAFH3D8QfYyFHfkLT5FiBmHObmaUCcsBSm4TrN40U=;
- b=K/B82jpqRARP1FLmMIDxb3ljiOUrdODkzQauKQjgcn9whPyNNalfElnp/vKIoQ3LuajvzWcbO
- kHJXkpbkydJAiZ/RSGMZP6rza7hAIoWVMPWy3l2Qt77DDpFIBHyl5Y4
-X-Developer-Key: i=manuel.janocha@amperfied.com; a=ed25519;
- pk=DEqXiAa78UfHuuvMWJsylc0F41gl8N+i7WtqrDb4xCQ=
-X-Endpoint-Received: by B4 Relay for manuel.janocha@amperfied.com/20261127
- with auth_id=1666
-X-Original-From: Manuel Janocha <manuel.janocha@amperfied.com>
-Reply-To: manuel.janocha@amperfied.com
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
 
-From: Manuel Janocha <manuel.janocha@amperfied.com>
 
-am65_cpsw_nuss_probe() allocates the buffer for the ALE table that
-suspend saves and resume restores, but does not check the result. If
-the allocation fails, probe succeeds and the next system suspend
-writes the ALE table through a NULL pointer in cpsw_ale_dump(), and
-resume reads it back through the same pointer in cpsw_ale_restore().
+On Fri, 04 Dec 2026 10:33:13 +0800, Pengpeng Hou wrote:
+> OMAP platform setup does not create the display helper devices for a
+> modular omapfb driver. The helper registration is built into platform
+> code and is needed before the later driver can match.
+> 
+> Use IS_ENABLED while retaining the checks for a supported, available DSS
+> device tree node.
+> 
+> [...]
 
-Fail the probe with -ENOMEM instead.
+Applied, thanks!
 
-Testing: compile-tested only (arm64, W=1).
-
-Tooling: this patch was prepared with an AI coding assistant (Claude).
-
-Fixes: 020b232f79e9 ("net: ethernet: ti: am65-cpsw: Fix hardware switch mode on suspend/resume")
-Signed-off-by: Manuel Janocha <manuel.janocha@amperfied.com>
----
- drivers/net/ethernet/ti/am65-cpsw-nuss.c | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/drivers/net/ethernet/ti/am65-cpsw-nuss.c b/drivers/net/ethernet/ti/am65-cpsw-nuss.c
-index 0ad614582244..08fa397b10ab 100644
---- a/drivers/net/ethernet/ti/am65-cpsw-nuss.c
-+++ b/drivers/net/ethernet/ti/am65-cpsw-nuss.c
-@@ -3639,6 +3639,11 @@ static int am65_cpsw_nuss_probe(struct platform_device *pdev)
- 	common->ale_context = devm_kzalloc(dev,
- 					   ale_entries * ALE_ENTRY_WORDS * sizeof(u32),
- 					   GFP_KERNEL);
-+	if (!common->ale_context) {
-+		ret = -ENOMEM;
-+		goto err_of_clear;
-+	}
-+
- 	ret = am65_cpsw_init_cpts(common);
- 	if (ret)
- 		goto err_of_clear;
-
----
-base-commit: 3c8881ee98069d3c8a1a0ad1fd6efd726e466297
-change-id: 20261204-am65-ale-context-nomem-fe58b7b5d6a3
+[1/1] ARM: OMAP2+: display: use IS_ENABLED(CONFIG_FB_OMAP2)
+      commit: 7b5fc58bf4305c7d01cfcf559deeba07614f2696
 
 Best regards,
---  
-Manuel Janocha <manuel.janocha@amperfied.com>
-
+-- 
+Kevin Hilman (TI) <khilman@baylibre.com>
 
