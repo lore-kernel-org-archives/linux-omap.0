@@ -1,74 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354001;
-	b=j+8iCPVfmkxEer8KOc/TeQ+7Nxm/YeC7ElxG+qyK1XP6BNmW55VV9aq7/URRv03Q348W
-	 muj/uxDjVDWm8/V/sngDqKGrUi5nWgUf0+FdspW30EujYOf4ewa3jSkyvylFIDGN3TrqT
-	 pCWlSXtq6Af9eQ7RQWWQwyibREwoHvVkCqEaRlG5XDCUY/NgKziyNLZr6I62oJAq6FAKG
-	 7VVNsitkYvowbdMaR/SgFV3dMuP/5segp1GMaHfmhhoZYYIghu11hGigpRC28OsjTEraL
-	 molRgXX48mwcvAb5EAm2kkedrJ8bHRAJyuBMUyN8kjpKWsJVDfE6DmI4gxS5H2e442Q==
+	t=1796374416;
+	b=AXbV90CfK4UOrKWDpTIis2oRMkmf3+Nak9NL3nHbSe+S8xxjwXocV3BaB2timp6VPMYN
+	 wtoNB3qRJmLVolS2XvKvCJ1npxStW951z5NXObuASzdxm+3UndWuOONErhhnnzY8IX+l8
+	 EVPzLYrTY0vc1OfP0xV70p6sGt3kYUEJKQ8CSfFfUFEPUXyyajshiA018aINwT97r6odA
+	 XDZcyuaW/vNTUOkt1JSwZz4EHP0BAxOXaIjkxgAN8wpVKP9IqG3v/cMrbGoTanwHIZbso
+	 ZOxvy6oEqbFWkh8V2M85bzcizk18kanY55krYbpkFbo7Ni9zxgBw7d4OtylUXaNQ2Vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354001;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=97LY6S9Ky8lmPIzSIuRdJUZW5O58a0h5dPkW68AUrhs=;
-	b=EqckmrAIG9Stfz+g5Kcg/mlaC0V+Vn+AN64KuSfNz/5o5bsnRAnyIAQCFCMZSOiwRpYe
-	 vK57vdR3RZJOWm75TwUva8fdGmeSYBS9ZAV9wLEIBmnd9yewKFkj4FwXzf1cPqXhZc6RM
-	 flnUooAUYOmkX1Wrab6P/bmuV9WbXAYxHDfM56xw3Qz/4rIqkYCSA5ialxWqrqTPvO2VD
-	 VaGeFTpfl0ynkPW5c6x0VorWipFJVoYencKNtV/Z9mwaEa2lxxraP5iJQyKyxiXwHPdWm
-	 VnnSdBfqvigUl88FYN7/qT7VrlqJra7DSe8Io3JKXx3PnSBKLikjNj3K8N30OXSMoFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796374416;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=cIWu3a/joKxGoD49JFCxIDTtaTTOI9olxW0glxfhKAQ=;
+	b=mTMNVSaD03JKPx/vJtCDI5jEossJ9TA4C3KztQ7VRIVhH1I0G/zmK4YGHnSyC6zJlFRZ
+	 OcdzNNiH1f46f1fUDLSQ/PhGgSGFRPmlIcIMC/YZ5VMNw4E/z3XbeFSO2g14ydf0MI36x
+	 hRiwR5yNxWJtfTGFREiVcOUgajyXttzT/8w8AfHod2Zow4MOGWZ8bv5UEMMxylf5z1dqV
+	 j4sNo7gz61zs5XQfm20nSwOFvNd0cN/XrLvfCShslxFxmugG6ByJ/vlQGkVGuWvVYckrl
+	 wFmwAzII/81FJBy5D2O+kQrVeBD3lZgrnqmhasHCQd8DkUUkymTdUsjD0hKctpQftOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=telaak.dev;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=74.125.224.44
-Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mH6idouo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2713606A322
-	for <linux-omap@vger.kernel.org>; Fri,  4 Dec 2026 03:13:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2713606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-67da62357acso559367d50.0
-        for <linux-omap@vger.kernel.org>; Thu, 03 Dec 2026 19:13:20 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796354000; x=1796958800;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=97LY6S9Ky8lmPIzSIuRdJUZW5O58a0h5dPkW68AUrhs=;
-        b=ZVtXNNsL1CwWooA6FQWqRUzRrkDfS+KQp83AVfdBMVj4UJ3Ni0U9yJOQCBZ9d99kP5
-         TunLcHwm3d2oCVCmjU7H0BMwcJ1sZGrneu0Ulveawo3rWfbiFqtXjm9+8SrltX8ldKHM
-         fxp8XTAbtEpjzZX3ipEYyavsmd+9rG3/qj/Kxadx7AD2VdpdZTBilrV0EfGOKUp8x6/p
-         VJuoeYYjjxTIJZ9uVNEwXB6682NdRY53WDtAyXmFwoPu+An8x2LOFXhT82k1Ee9DLz97
-         9zBwCZqTdtqPkNeh6vmVkqXYgwsU6jwlvjSmFGg0nhvC9IFJwEp4jH1t74INdB+SRvzU
-         oaFw==
-X-Forwarded-Encrypted: i=1; AL+hErGijnzdL4gcDLG9y1dZNTgbHeup+5vYja5hHgac3hSxV07ke3rxJkjEUZz3G3m83Z9Dz4ms7f0xPZNq@vger.kernel.org
-X-Gm-Message-State: APuU4Z/0Ae0YcYLmR8ZIS2E5xHBUQIpx7uhboxT2jfaS+WNn0IFhtY04
-	9zc3HdTzP31vh0NMk0J57NTofd6Ltr+8U5NmZKB8p6VS01m6gM6XbREn
-X-Gm-Gg: AZFdTZdNvnxRs/TkwpKMOb/KyaJffl2YNP7cfDN9pQGyERCGLZP8yW+cXPOmHhHsZX4
-	VWjyyP/EaL7N17AEzDfZ80b6RGFixW3+/xz33a9ruI6hSVvHG7dT+Wz4DXjgYoIcSdx1QnywRHK
-	kVBEF6D/I9kJyZ01mA32YYmVJlryog7jGpEg7WZHBMM6FggBk7e6ZdyzVtm9RfzT3qg9pgQpaPH
-	0+47/FTjw/RVFEc8dCBiOaiYOfTdBM15Ms5J1lLAaP10mWcM1StTyA6aAJFkTmqk1qUOtUxUwFJ
-	zQrTgD+6p8GUeEqvRu1hGQkZ2JwP8IcPlI4XUTuQm9OLyrFaqTgdkTEVhTCNJgVisHRf6ijW/Ea
-	eN/uePt+aIAvfZBJARBGjVuI5A1IyTi1WjFr1zW4HIUTzC3Y+9zGfTDWm2G/7WF14mHzVqb+UTl
-	/nWK9etaXnMdhS9cgJ0LAM4Fpz67uJ5W7UzK7Au74Q3ar99L8LpnvIiBFBZpmx0o90ykw6lioXy
-	fq90KYzxJgf7BJA+OOd9Skqc3qF7MdDrYAqo357sCiBG+/lHaJYjoc2v0IpYFogyoIMutiaA9EP
-	YggtozxSxA/J9jxIscWrWrzBbpDFEcqfBHXkHh8pneHVJLsnfsLfnnb2n2tOiIEMWhmM3zK3+Hf
-	KJwcT4USKEkaXfHOP0FGU4BZ3Pk8H8JeDSCef28BAqQrK79vtmZBBBvFPNGvZF6E1+9OMBzUK3K
-	7vD2Wt1rBOs9wyaCT8D1VuDhQ=
-X-Received: by 2002:a05:690e:118f:b0:67d:a798:40b9 with SMTP id 956f58d0204a3-67f7242ce80mr419794d50.16.1796354000011;
-        Thu, 03 Dec 2026 19:13:20 -0800 (PST)
-Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([71.68.170.161])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd1ba08sm502685d50.14.2026.12.03.19.13.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 19:13:19 -0800 (PST)
-From: Joseph Telaak <joseph@telaak.dev>
-Subject: [PATCH v4 0/2] ASoC: ti: omap-mcbsp: TDM slots for generic cards
-Date: Thu, 03 Dec 2026 22:13:15 -0500
-Message-Id: <20261203-omap-mcbsp-tdm-slot-v4-0-08985f4284f9@telaak.dev>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A167A606A332;
+	Fri,  4 Dec 2026 08:53:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mH6idouo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 363261F0092C;
+	Fri,  4 Dec 2026 08:53:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796374416;
+	bh=cIWu3a/joKxGoD49JFCxIDTtaTTOI9olxW0glxfhKAQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=mH6idouoQnk2BU4xv2X/G6ecYltvBd9lCRHf1wSs5UN6PHhf57+ReiaUO0c6qAfdC
+	 Bfue+B1oNVmTpp2L8eG7mojjLm7ca7ugy/3HOj+CZg/s2TfphgL4PAs7/UQjGeDM0X
+	 DLbs7N6nfg7Ix86eRZX1STOG441Xz21OM7syrfKEJQWc7ZAnYI0ExpAhRkGGKqwYWy
+	 oo3+8j5hB6A1Tog9ebKmv8Yh8CaxkAOrDtoyVmiJYYLKtUBN6Va9NtCtCYvPpdIxlO
+	 3FBZ6F2Ta5JYV/vVlVs9hVMxjQXPVb/WyX6tJP+yOsMmqifNL1KpMZkmXmWTbFOGMy
+	 JI/3VIlN+Yd5g==
+Subject: Re: [PATCH net-next 1/3] net: ethernet: ti: cpsw_new: bypass ALE in
+ promiscuous mode
+From: netdev-bot+sashiko@kernel.org
+To: alexander.sverdlin@siemens.com
+Cc: netdev@vger.kernel.org, s-vadapalli@ti.com, rogerq@kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, kmehltretter@gmail.com,
+ haokexin@gmail.com, lgs201920130244@gmail.com, aleksandr.loktionov@intel.com,
+ ilias.apalodimas@linaro.org, m-karicheri2@ti.com, grygorii.strashko@ti.com,
+ mugunthanvnm@ti.com, linux-omap@vger.kernel.org, lukas.stockmann@siemens.com
+Date: Fri, 04 Dec 2026 08:53:34 +0000
+Message-ID: <179637441476.3146.34017527871295106@kernel.org>
+In-Reply-To: <20261203080514.577407-2-alexander.sverdlin@siemens.com>
+References: <20261203080514.577407-2-alexander.sverdlin@siemens.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -78,89 +66,254 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/23NTQ6CMBCG4auYrq2hU1rElfcwLqYwaFV+QmujI
- dzdgjHRyPJLZp53YI56S47tVgPrKVhn2yaOdL1ixRmbE3Fbxs0gAS2EULytseN1YVzHfVlzd2s
- 9z4i0kOkWQBsWP7ueKvuY1cPxvd3dXKjwEzVdnK3zbf+cs0FMd5+CXiwEwROui7zKEFOFkO893
- RCvm5ICmxIBvhCQywhERJJEJBAqV/CHyC9EJsuIjEgFaNJMQWUS+YOM4/gCqjct+VMBAAA=
-X-Change-ID: 20261115-omap-mcbsp-tdm-slot-7ee61348226b
-To: Jarkko Nikula <jarkko.nikula@bitmer.com>, Sen Wang <sen@ti.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-omap@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Joseph Telaak <joseph@telaak.dev>
-X-Mailer: b4 0.16.0
 
-With simple-audio-card or audio-graph-card, McBSP as clock provider runs
-its bit clock at the full SRG input, since only a machine driver can set
-its divider. Patch 2 adds set_tdm_slot() so these cards can ask for a
-frame of slots x slot_width bit clocks; patch 1 lets the divider use all
-8 bits of CLKGDV.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issue(s) to consider.
 
-The ADV7513 in the test takes S32_LE only with a companion adv7511
-patch:
-https://lore.kernel.org/r/20261116-adv7511-s32-v1-1-40ae8228db42@telaak.dev
+Critical: 0 · High: 0 · Medium: 4 · Low: 2
 
----
-Changes in v4:
-- 2/2: the SRG source comes from the clk_id set_dai_sysclk() stored,
-  not the register cache (Jarkko). Only OMAP_MCBSP_SYSCLK_CLKS_FCLK is
-  checked against the fclk rate, which set_dai_sysclk() already refuses
-  on OMAP1, and slots are off with a reference clock on CLKX or CLKR.
-- Tested again on the same board, including mclk-fs being refused.
-- Link to v3: https://patch.msgid.link/20261130-omap-mcbsp-tdm-slot-v3-0-f2ab4752fb03@telaak.dev
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Changes in v3:
-- Rebased onto asoc for-next 8cb402ec2c74.
-- 2/2: dropped slot_sysclk: with slots, set_dai_sysclk() refuses a new
-  frequency while a stream is configured, until its hw_free() (Jarkko).
-  Only with slots: McBSP stays configured until the last close, and
-  omap3pandora sets 256 x rate in each hw_params(), so a rate change on
-  one open would fail.
-- 2/2: dropped sysclk_fclk: the SRG source comes from the register
-  cache, and from CLKS the sysclk must be the fclk rate (Jarkko). The
-  check is in hw_params(), not set_dai_sysclk(): simple-audio-card sets
-  the sysclk at init, before the format and the slots.
-- 2/2: slots apply only when McBSP drives both bit clock pins from the
-  SRG, and the fclk check is skipped on OMAP1, where CLKS is the pin.
-- 2/2: the DAI's remove() clears the slots, so they don't outlive the
-  card that set them.
-- Tested again on the same board, including mclk-fs being refused.
-- Link to v2: https://patch.msgid.link/20261123-omap-mcbsp-tdm-slot-v2-0-3e3aae215952@telaak.dev
+- [Medium] The patch leaves two owners of the global ALE_BYPASS bit and
+  only handles one direction of the conflict.
+- [Medium] ALE_BYPASS is a global ALE_CONTROL bit
+  (ale_controls[ALE_BYPASS] has port_offset=0 and port_shift=0, so the…
+- [Medium] Promiscuous-originated ALE_BYPASS can survive a switch-mode
+  transition made while all interfaces are down.
+- [Medium] After this patch, two paths read and write the ALE_BYPASS bit
+  and its shadow cpsw->ale_bypass, and no common lock serializes them.
+- [Low] The commit message's root cause is incomplete.
+- [Low]…
 
-Changes in v2:
-- 2/2: hw_params() checks the stream against the slots and the sysclk
-  (Mark).
-- 2/2: rates are limited at open only for a sysclk set outside a stream,
-  as simple-audio-card does at init; a sysclk a card sets in hw_params()
-  is checked there (Mark).
-- 2/2: both directions share the SRG, so the second is held to the
-  first's rate and sysclk until the first's hw_free().
-- 2/2: channels are pinned to the active slots, non-empty TX and RX masks
-  need the same weight, and unsupported slots are reported.
-- 2/2: a sysclk from the internal fclk must be that clock's rate, so
-  simple-card's mclk-fs (rate x fs) is refused instead of misprogrammed.
-- 2/2: dropped Jarkko's Acked-by since the patch changed.
-- 1/2: commit message wording only; keeps Jarkko's Acked-by.
-- Not supported: dai-tdm-slot-width-map switching.
-- Not tested on hardware: full duplex and a sysclk set in hw_params();
-  the test board has playback only.
-- Link to v1: https://patch.msgid.link/20261116-omap-mcbsp-tdm-slot-v1-0-6c9f7aa45a29@telaak.dev
+--
 
----
-Joseph Telaak (2):
-      ASoC: ti: omap-mcbsp: Use all 8 bits of CLKGDV
-      ASoC: ti: omap-mcbsp: Implement set_tdm_slot
+net: ethernet: ti: cpsw_new: bypass ALE in promiscuous mode
 
- sound/soc/ti/omap-mcbsp-priv.h |  14 +-
- sound/soc/ti/omap-mcbsp.c      | 351 ++++++++++++++++++++++++++++++++++++++++-
- 2 files changed, 360 insertions(+), 5 deletions(-)
----
-base-commit: 92c8b08bb15f44e23aa616700a380293a3eb0c35
-change-id: 20261115-omap-mcbsp-tdm-slot-7ee61348226b
+This commit changes cpsw_set_promiscious() in the cpsw_new driver so that
+a promiscuous dual-MAC port enables ALE_BYPASS instead of
+ALE_P0_UNI_FLOOD. With that, frames tagged with VIDs the ALE doesn't know
+reach the host. On leaving promiscuous mode the devlink-configured bypass
+value is restored, and cpsw_dl_switch_mode_set() re-applies rx mode after
+a switch mode change.
 
-Best regards,
---  
-Joseph Telaak <joseph@telaak.dev>
+> In dual-MAC mode the ALE is VLAN-aware and the Unknown VLAN register is
+> left at its reset value, so frames tagged with a VID the ALE doesn't know
+> are dropped even if the interface is promiscuous. ALE_P0_UNI_FLOOD only
+> helps with unknown unicast in known VLANs.
 
+[Severity: Low]
+Is this root cause description complete? In dual-MAC mode
+cpsw_port_add_dual_emac_def_ale_entries() also sets the per-port
+drop-unknown-VLAN bit explicitly:
+
+drivers/net/ethernet/ti/cpsw_new.c:cpsw_port_add_dual_emac_def_ale_entries() {
+    ...
+	cpsw_ale_control_set(cpsw->ale, priv->emac_port,
+			     ALE_PORT_DROP_UNKNOWN_VLAN, 1);
+    ...
+}
+
+So programming the Unknown VLAN register alone would not be enough in
+dual-MAC mode. In switch mode, cpsw_port_add_switch_def_ale_entries()
+clears this bit.
+
+Could the commit message mention this as well?
+
+> diff --git a/drivers/net/ethernet/ti/cpsw_new.c b/drivers/net/ethernet/ti/cpsw_new.c
+> index 9ea7b6ffc992b..5f0fe96814f0c 100644
+> --- a/drivers/net/ethernet/ti/cpsw_new.c
+> +++ b/drivers/net/ethernet/ti/cpsw_new.c
+> @@ -100,15 +100,13 @@ static void cpsw_set_promiscious(struct net_device *ndev, bool enable)
+>  	}
+>  
+>  	if (enable) {
+> -		/* Enable unknown unicast, reg/unreg mcast */
+> -		cpsw_ale_control_set(cpsw->ale, HOST_PORT_NUM,
+> -				     ALE_P0_UNI_FLOOD, 1);
+> +		/* Bypass also delivers frames of VLANs unknown to the ALE */
+> +		cpsw_ale_control_set(cpsw->ale, HOST_PORT_NUM, ALE_BYPASS, 1);
+
+[Severity: Medium]
+ALE_BYPASS is a global ALE_CONTROL bit, and the port argument is ignored:
+
+drivers/net/ethernet/ti/cpsw_ale.c:
+	[ALE_BYPASS]		= {
+		.name		= "bypass",
+		.offset		= ALE_CONTROL,
+		.port_offset	= 0,
+		.shift		= 4,
+		.port_shift	= 0,
+		.bits		= 1,
+	},
+
+If one dual-MAC port becomes promiscuous, does this also switch off
+hardware filtering for the other, non-promiscuous port? Unicast
+destination, multicast and VLAN membership filtering would all be
+bypassed.
+
+For example, with the DSA conduit on port 1 in promiscuous mode, the port
+2 netdev would receive every frame on its wire and have to drop them in
+software. Before this patch, the only setting shared between the ports
+was P0_UNI_FLOOD.
+
+The commit message says port separation is preserved. That holds for
+forwarding. Should it also say that the sibling port loses its hardware
+filtering?
+
+[Severity: Low]
+The documentation now contradicts this. The Dual mac mode section of
+Documentation/networking/device_drivers/ethernet/ti/cpsw_switchdev.rst
+still says:
+
+ - optimized promiscuous mode: The P0_UNI_FLOOD (both ports) is enabled in
+   addition to ALLMULTI (current port) instead of ALE_BYPASS.
+   So, Ports in promiscuous mode will keep possibility of mcast and vlan
+   filtering, ...
+
+Should that text be updated together with this change?
+
+>  
+>  		dev_dbg(cpsw->dev, "promiscuity enabled\n");
+>  	} else {
+> -		/* Disable unknown unicast */
+> -		cpsw_ale_control_set(cpsw->ale, HOST_PORT_NUM,
+> -				     ALE_P0_UNI_FLOOD, 0);
+> +		cpsw_ale_control_set(cpsw->ale, HOST_PORT_NUM, ALE_BYPASS,
+> +				     cpsw->ale_bypass);
+
+[Severity: Medium]
+This restores the devlink value when leaving promiscuous mode. What about
+the other direction? cpsw_dl_ale_ctrl_set() still writes the register
+directly:
+
+drivers/net/ethernet/ti/cpsw_new.c:cpsw_dl_ale_ctrl_set() {
+    ...
+	case CPSW_DL_PARAM_ALE_BYPASS:
+		ret = cpsw_ale_control_set(cpsw->ale, 0, ALE_BYPASS,
+					   ctx->val.vbool);
+		if (!ret) {
+			cpsw->ale_bypass = ctx->val.vbool;
+			cpsw_port_offload_fwd_mark_update(cpsw);
+		}
+    ...
+}
+
+Suppose ale_bypass is set to false through devlink while a dual-MAC port,
+such as the DSA conduit, is promiscuous. Wouldn't that clear ALE_BYPASS
+while IFF_PROMISC stays set? Frames with unknown VIDs would then be
+dropped again until a later rx_mode event re-runs
+cpsw_set_promiscious().
+
+cpsw_dl_ale_ctrl_get() also reports the hardware bit, not
+cpsw->ale_bypass:
+
+	ctx->val.vbool = cpsw_ale_control_get(cpsw->ale, 0, ALE_BYPASS);
+
+Would devlink param show now report ale_bypass as true whenever a
+dual-MAC port is promiscuous, even though it was never enabled through
+devlink? Documentation/networking/devlink/ti-cpsw-switch.rst describes
+this parameter as a bypass mode that the user enables for debugging.
+
+The patch already re-applies rx mode after the switch_mode writer of
+ALE_BYPASS. Could cpsw_dl_ale_ctrl_set() do the same, or write the
+effective value (cpsw->ale_bypass or any promiscuous dual-MAC slave)?
+The getter could then return cpsw->ale_bypass.
+
+The later patches in this series don't appear to touch cpsw_new.c, so
+this would remain in the final state.
+
+[Severity: Medium]
+Is anything serializing this read of cpsw->ale_bypass with
+cpsw_dl_ale_ctrl_set()?
+
+cpsw_ndo_set_rx_mode_work() holds rtnl_lock and netif_addr_lock_bh.
+devlink_param_set() calls param->set() under the devlink instance lock
+only, and cpsw_dl_ale_ctrl_set() doesn't take rtnl, unlike
+cpsw_dl_switch_mode_set().
+
+One possible interleaving:
+
+rx_mode work (leaving promisc)          devlink set ale_bypass=false
+cpsw_set_promiscious(ndev, false)
+  reads cpsw->ale_bypass == true
+                                        cpsw_dl_ale_ctrl_set()
+                                          ALE_BYPASS = 0
+                                          cpsw->ale_bypass = false
+  cpsw_ale_control_set(..., ALE_BYPASS, 1)
+
+Wouldn't the hardware then stay in bypass while cpsw->ale_bypass is
+false? The getter would also report true right after the parameter was
+set to false.
+
+The unlocked read-modify-write of ALE_CONTROL already existed through
+ALE_P0_UNI_FLOOD. What's new is that both paths now share the same bit
+and the same shadow variable. Taking rtnl_lock in cpsw_dl_ale_ctrl_set()
+and re-applying rx mode there might address both this and the issue
+above.
+
+[ ... ]
+
+> @@ -1769,6 +1767,14 @@ static int cpsw_dl_switch_mode_set(struct devlink *dl, u32 id,
+>  		cpsw_ale_control_set(cpsw->ale, 0, ALE_BYPASS, 0);
+>  		cpsw->data.dual_emac = true;
+>  	}
+> +
+> +	/* ALE_BYPASS has been reset above, re-apply promiscuity */
+> +	for (i = 0; i < cpsw->data.slaves; i++) {
+> +		struct net_device *sl_ndev = cpsw->slaves[i].ndev;
+> +
+> +		if (sl_ndev && netif_running(sl_ndev))
+> +			cpsw_ndo_set_rx_mode(sl_ndev);
+> +	}
+>  exit:
+>  	rtnl_unlock();
+
+[Severity: Medium]
+What happens if the switch mode is changed while all interfaces are
+down? The !if_running path jumps straight to exit:
+
+	if (!if_running) {
+		/* all ndevs are down */
+		cpsw->data.dual_emac = !switch_en;
+		...
+		goto exit;
+	}
+
+That skips both the ALE_BYPASS reset and this new loop.
+
+The sequence would be:
+
+1. A dual-MAC port is promiscuous, so ALE_BYPASS is 1.
+
+2. All ports are brought down. cpsw_ndo_stop()->cpsw_ale_stop() only
+   sets ALE_CLEAR and clears ALE_ENABLE.
+
+3. devlink switch_mode is set to true, which takes the !if_running path.
+
+4. A port is opened. cpsw_ale_start() and cpsw_init_host_port_switch()
+   don't write ALE_BYPASS. cpsw_set_promiscious() returns early because
+   cpsw_is_switch_en() is true.
+
+If ALE_CONTROL survives the soft reset or runtime PM idle, could the
+switch end up running with ALE bypass on while cpsw->ale_bypass is
+false?
+
+Once both ports are bridged, cpsw_port_offload_fwd_mark_update() decides
+from the software flag:
+
+	if (!cpsw->ale_bypass &&
+	    (cpsw->br_members == (ALE_PORT_1 | ALE_PORT_2)))
+		set_val = 1;
+
+With offload_fwd_mark set, the software bridge would not forward, and the
+hardware would not forward either. Before this patch the leftover state
+was only P0_UNI_FLOOD, and cpsw_init_host_port_switch() sets that anyway.
+
+I haven't confirmed whether the hardware resets ALE_CONTROL here.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203080514.577407-1-alexander.sverdlin%40siemens.com
