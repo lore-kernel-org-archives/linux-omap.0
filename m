@@ -1,62 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796374417;
-	b=R26yBg8ad5pYa52jtsHwUxmkrY0cS7nsKOQgkgYg5Qy5IUjWM4/UKuiDqzwxxhgAEutz
-	 1AaQfpqbBt7dljo3WSwLXj8UN+0RCljLiOGigNwTU4yJRovBesZJySKLTH+U/lz0J3tng
-	 LtCzPQ/QRYzMzU5kX8PjBL6i7QG95HyWdZgOmuaooWq1esW6HtZWSYbjMvBfo5lOQrbyJ
-	 iLCPNQVxTzGmF8lY+SGGy9umdwa2pxlft6E/gbdG/5p7Ozz5fMIGTQVms0bg+B2fFrvs0
-	 vqD4n1UmS00z/AJby2pE8ksr2mprMNTYin6dPUfjy+CjvR6rdUfenPpKrGIL7lohfXw==
+	t=1796376250;
+	b=OVW6mJlS+LSwh9XdgIArYRKtY6oo3Zx6ILnjZUzWg6QMbnTSNAjtatefPJJIDJ3DmYTE
+	 vn7AfCMgNIA8VOtQAPCzJ6qKG5OcqV1vSQEEYc0vU2e5zrDCKqlXxDHo5f9ZIKfLhuWLk
+	 f5yBqtvp3xSGLnS/se2wzr048+mJKKsgT/5/DrUaKQfQ32qiuh/mFvRU2JOlIb6w5L+CY
+	 E04NhkpI5WAbC0Fyabj/nETBwae82/AHbC38eAqqiTCeMnOyWn9b6NQYP0ks4h1oP+V/r
+	 Lrqq5vsXoTdTE4RPNzfRqQTe33zqkPjIToHjWgu/1Xg/Tv/JOWS5wBdnHEkd+xeR/lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796374417;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=UF/IgZxEwtImoVRWhODP2cujyUKLLZ5VTjGFH9F+uQk=;
-	b=ijb81JpGh8hhwxI1pORqknIuVVZ6rPMMJ2NhRNDk6segR7paMzpWtgMT2rD3zkUTmq9w
-	 wJ3Nx5YQKdZREWK4hO95Nr2Gw6vzOAbcNAEB9LlgRMrbr0yYS1f9saPVGhPD0G0c0uHh1
-	 XR/UCTbRJIoh3aVgabzgHo/+HMLoJLdV45HEWctihCB4CdVg8dF1dzrWBvdvxELGnE8jS
-	 Y8TK+JQ+Op1QCsMSovF0gxLU5AhSosdPLobo3wDokiOM57axwdzX18atjP3EPwBAIjxpz
-	 eJzMNBMex9ri4piBhOZQor6gTJkZctZuUm9PqAjjlv1sFwERCAXO7u8kPQTwmjCBbrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796376250;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=8Upp+o52B0gjbtFDH7XsuA7JuvOVMPJZo8tmL7c+cmY=;
+	b=nBgJOWpqNaw7q5atu7KpzT2Omk2JxbdAUCYUhgLaQTwXeNvZ/yj9bbUvAT7q+XDgvSZQ
+	 /D6hZ0GLQTg3fwkobA/+O7/WYNfq2wVvMBCgu8iV8qubzzFWOxRoLgufAxJhrRDAgUEuy
+	 0LA4reK7MW0SdWSr2+5MC066IxewQtAQnTBpQVE9TP2I2DaIpZPXUSNvO+AcTAZRNNS4T
+	 IPG7+rRFrS7J4uacflQCaZ+05LrsSfJO4Lj0CIK80snaOAhS2fzidD6e/8k79LuHyTaXq
+	 A4s+fUDKZIP9eKtdwTZiFbXNAD7P7PCvIXy0HfxCZRENhpmDLEjEWW08eKe4mxIxlcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiQb1cos;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ae7qvcDN;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCE43606A33C;
-	Fri,  4 Dec 2026 08:53:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 239B5606A33F
+	for <linux-omap@vger.kernel.org>; Fri,  4 Dec 2026 09:24:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 239B5606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiQb1cos
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5C001F000CE;
-	Fri,  4 Dec 2026 08:53:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796374417;
-	bh=UF/IgZxEwtImoVRWhODP2cujyUKLLZ5VTjGFH9F+uQk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=NiQb1cosZXcsnyQN6lWDPoQAWSsGLf9zgXtlb3QesEExwgbludKOLvzv5igQ5p2Me
-	 FwY6KBqoT1BiMbzcIWJNVKP3Gd5Q+rRm+L4ICFJP2CF8aWLYfWV4U9F7fZSrU6NPvD
-	 By5U5oOdQpcbQvtYfHEzRpKupthSWWad5Fe0M7I0dxA/1ue1bD52QRj6EL4nzl5X0Q
-	 Jiv8JyWgE2XslKruHst0cMvOipLKTINbr/aeYa/iPhgZ9D1gM6VYE9RdDzWK0aEXhr
-	 8NOSIQp9+TL18ai2IzioNJ3NI8A7a/C0hjNn+g0IfaQPgmI0XOMfzaf4z2hikv/cNI
-	 gLEWeuv4zzMSg==
-Subject: Re: [PATCH net-next 2/3] net: ethernet: ti: cpsw: forward unknown
- VLANs in promiscuous switch mode
-From: netdev-bot+sashiko@kernel.org
-To: alexander.sverdlin@siemens.com
-Cc: netdev@vger.kernel.org, s-vadapalli@ti.com, rogerq@kernel.org,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, kmehltretter@gmail.com,
- haokexin@gmail.com, lgs201920130244@gmail.com, aleksandr.loktionov@intel.com,
- ilias.apalodimas@linaro.org, m-karicheri2@ti.com, grygorii.strashko@ti.com,
- mugunthanvnm@ti.com, linux-omap@vger.kernel.org, lukas.stockmann@siemens.com
-Date: Fri, 04 Dec 2026 08:53:36 +0000
-Message-ID: <179637441631.3146.10682708359159776909@kernel.org>
-In-Reply-To: <20261203080514.577407-3-alexander.sverdlin@siemens.com>
-References: <20261203080514.577407-3-alexander.sverdlin@siemens.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ae7qvcDN
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso3703185e9.0
+        for <linux-omap@vger.kernel.org>; Fri, 04 Dec 2026 01:24:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796376248; x=1796981048; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8Upp+o52B0gjbtFDH7XsuA7JuvOVMPJZo8tmL7c+cmY=;
+        b=ae7qvcDN0rpH/o/jm4AnEoHfr0e0laa5PuF8pS/fORCACHuf4mKTvREhFPhAcTw+qe
+         n8HTfQUDk3fn7T3vFfwjX/i9zEwm3zkpDY7LZvU2lWDqfj0ZIyi2FQIp8exn+W6DII5K
+         hMOjM/hVI8DsImuTKFSKUS2sHJoA1mzBLlgbx5waDm0eNSPBj9GLQAMdhss619XUz267
+         VFZoNZriP5xjdxrxq9+nTqgS23lPkVY3q908WUA4HZezoMfqEwpEd49HWNXSwhoMAJV5
+         OEy04nocD3fAQk/IbgVTsR2v1CW5RxI0uoAUv+vYIoonZaay4LWmOmJnTytmkmGY61g1
+         T4nQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796376248; x=1796981048;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8Upp+o52B0gjbtFDH7XsuA7JuvOVMPJZo8tmL7c+cmY=;
+        b=rTa1ZIRZM9hMbSoGEm01zFNlL0dRJo8J0Od4SHHU8Dh47SL+TZROQGuoCHmJW1ehUF
+         i2bq184Y9U7IqJaxCLqY6gWLTg/w3d3ZA6xYTmf186I9MgC8iohwsWehI3JqqAjicDf0
+         2QkBKGU6uMhc5UEGQ4bodJ4o2FVs/AsNMFpUoQOR+SSzUlYtmHeLrGcVRbBNHVk0oiMa
+         qlbHeYYG+Z55scZmlOKzr53FYGGmksIK0ToSlYdlIXG8OFYfDFNpTYor2e4/6hhEShmY
+         jcA9J0RqJ8nd4pq69zhPcdysFmd7DwqFq36fbG2AyE39lSMEL0towOmsgwuDyBKkru0D
+         KKnw==
+X-Forwarded-Encrypted: i=1; AL+hErEmPR4NOP8cdI79JUndmILFasIOwAFcFr1wI/73qI5B4XlNOzmPHlf89mXtlwJXg/RDSYuyh3OhStOC@vger.kernel.org
+X-Gm-Message-State: APuU4Z/2BIW8cXnwnuarOI3CLFykhBVaJ7EKRaWRc8H//GEEp9rYRRGm
+	QkDvXDCeOD78fvEHugKNNlx8adlU7h0pugWYOHAzCVFdZUaUp0WBVo0MMmMg2GMv7Hw=
+X-Gm-Gg: AZFdTZfqnemRzao7wXDw6N0id+LtUcUj3VBGJnYgQdtWnkY5fh1e3CGqvMp6MrBmunS
+	oeuuIfNHZ0ooVTOUE3T2mtAyGolGFDJR2BUA7wXbyl4iDHfM0dlnAZkLSzopLmqWXfwKkA9dGPn
+	lXE4Ct+MaUTHKB5pFCqzr4nbg+gfDRL7KnDRjjTjhGmvS/U8HamSReOs3e6JcHtEsTUEwk5nLMZ
+	iOmH09BSnaUTkOGy/Qer6xxa4qQCQqrPRbV4Emb9cylCGu0EXbFQmTj1P/wIHULG7P8r8LehWQh
+	z57Q99NeFRfROe8IsE4iOOVfMjlOq7+o6hEbrgDh1L+F/H3lh6dp/V7SwGEZBs9/WO2JwyLl2UM
+	QjdH/BZUaNBtdtUuw6JnqeVE+wm0ZZceiJflO+jJp/XqcS7O4CePcviiXbGkCLOYIhW4arBU1g1
+	nxcqnT0aYljQ6oFnKXKj0sYttefz1SKR6pyoiAS5nemF/XXNm7x/FeY0lZ4S1cK6s14bANuKSaE
+	t7Q0bXdp1q5htFby2qwuFoLNcZRhD/kjg79y1oJOHT6obUBhEARmKj5CBETt4/qhM1VVLv3nOgJ
+	0XjNV9zU1AHsaToQV/RA9jnTv9YL9dbKmSPXkFvy4jQYpEYl
+X-Received: by 2002:a05:600c:3114:b0:4bb:665f:7e52 with SMTP id 5b1f17b1804b1-4bbeb8bc05dmr27776635e9.10.1796376248680;
+        Fri, 04 Dec 2026 01:24:08 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea25cd84sm39809655e9.3.2026.12.04.01.24.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 01:24:08 -0800 (PST)
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Heiko Stuebner <heiko@sntech.de>, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, Lee Jones <lee@kernel.org>
+Cc: linux-kernel@vger.kernel.org, 
+ "Thomas Richard (TI)" <thomas.richard@bootlin.com>, 
+ Andrea della Porta <andrea.porta@suse.com>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Conor Dooley <conor.dooley@microchip.com>, 
+ Dominique Belhachemi <db@domibel.de>, Doug Anderson <dianders@chromium.org>, 
+ Emil Renner Berthing <kernel@esmil.dk>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Hal Feng <hal.feng@starfivetech.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, 
+ Joshua Peisach <jpeisach@ubuntu.com>, Linus Walleij <linusw@kernel.org>, 
+ linux-clk@vger.kernel.org, linux-omap@vger.kernel.org, 
+ linux-tegra@vger.kernel.org, Michael Turquette <mturquette@linaro.org>, 
+ Michal Wilczynski <m.wilczynski@samsung.com>, 
+ Naushir Patuck <naush@raspberrypi.com>, Nishanth Menon <nm@ti.com>, 
+ Palmer Dabbelt <palmer@rivosinc.com>, 
+ Prashant Gaikwad <pgaikwad@nvidia.com>, Rob Herring <robh@kernel.org>, 
+ Rosen Penev <rosenp@gmail.com>, Santosh Shilimkar <ssantosh@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Tero Kristo <kristo@kernel.org>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Thomas Abraham <thomas.ab@samsung.com>, Timo Alho <talho@nvidia.com>, 
+ Tony Lindgren <tony@atomide.com>, Wentao Liang <vulab@iscas.ac.cn>, 
+ Xingyu Wu <xingyu.wu@starfivetech.com>
+In-Reply-To: <20261127192620.3443537-1-lee@kernel.org>
+References: <20261127192620.3443537-1-lee@kernel.org>
+Subject: Re: (subset) [PATCH 00/10] clk: Fix OOB writes, UAFs, ERR_PTR
+ dereferences, and rate-calc bugs (batch 2)
+Message-Id: <179637624321.3916230.417624864974852305.b4-ty@b4>
+Date: Fri, 04 Dec 2026 10:24:03 +0100
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -66,136 +122,40 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1275; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=A+cJcaUZmXadE8evZl3wI7siVobWxxlb0DHUApQgbA0=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNlCbduzL+9gffrJ07ZC6dXFwEnXTN4uvXzdNNMpKsCz6
+ Luz1K9zHaUsDGJcDLJiiiw13NXi7yS1vsyarnMbZg4rE8gQBi5OAZhI0QaG/4kf1vnP3CnspRK7
+ jeunllVsXsg0y7PMlnu3CbaW625lmczIsDl725RjdVt8Pc7fbX4VdNGjw2Xm0fdbTe+ckWr6Ipi
+ dxwIA
+X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
+ fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Applied to clk/linux.git (clk-pile), thanks!
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+[01/10] clk: ti: fapll: Fix output clock array allocation and bounds check
+        https://git.kernel.org/clk/linux/c/2a866acf9b7f
+[02/10] clk: tegra: bpmp: Drop manual clock unregister on provider failure
+        https://git.kernel.org/clk/linux/c/b473edca8fe5
+[03/10] clk: starfive: jh7110-sys: Use devres for PLL0 clock and notifier
+        https://git.kernel.org/clk/linux/c/e625469a8c8a
+[04/10] clk: starfive: jh7110: Duplicate top clock bulk arrays per device
+        https://git.kernel.org/clk/linux/c/cd2dd80440c1
+[05/10] clk: rockchip: cpu: Allocate rate_table before registering notifier
+        https://git.kernel.org/clk/linux/c/039aa70776a7
+[06/10] clk: tegra: bpmp: Skip ERR_PTR entries in tegra_bpmp_clk_of_xlate()
+        https://git.kernel.org/clk/linux/c/f7f4c102cfda
+[07/10] clk: rp1: Propagate determine_rate() return value for PLL dividers
+        https://git.kernel.org/clk/linux/c/9d15232e8d44
+[08/10] clk: rp1: Reference secondary PLL divider clk_hw in parent tables
+        https://git.kernel.org/clk/linux/c/f94ba5db0590
+[10/10] clk: versatile: icst: Check kasprintf() and put parent node on error
+        https://git.kernel.org/clk/linux/c/443452dcbcc9
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The patch may not fix what it says it fixes.
-- [Medium] Suppose the Unknown VLAN register does control forwarding of
-  unknown VIDs, as the commit message assumes.
-
+Best regards,
 --
+Jerome
 
-net: ethernet: ti: cpsw: forward unknown VLANs in promiscuous switch mode
-
-In legacy cpsw switch mode, this commit sets the ALE unknown VLAN member
-list and the unknown and registered multicast flood masks to all ports
-while the interface is promiscuous. It clears them again when promiscuity
-is turned off. The goal is to let frames from VLAN-tagging DSA switches
-such as LAN9303 reach the host.
-
-> diff --git a/drivers/net/ethernet/ti/cpsw.c b/drivers/net/ethernet/ti/cpsw.c
-> index 14350ec5b7d0c..1390bf5ecba8c 100644
-> --- a/drivers/net/ethernet/ti/cpsw.c
-> +++ b/drivers/net/ethernet/ti/cpsw.c
-> @@ -150,11 +150,27 @@ static void cpsw_set_promiscious(struct net_device *ndev, bool enable)
->  
->  			/* Flood All Unicast Packets to Host port */
->  			cpsw_ale_control_set(ale, 0, ALE_P0_UNI_FLOOD, 1);
-> +
-> +			/* Forward packets of VLANs unknown to the ALE */
-> +			cpsw_ale_control_set(ale, 0, ALE_PORT_UNKNOWN_VLAN_MEMBER,
-> +					     ALE_ALL_PORTS);
-> +			cpsw_ale_control_set(ale, 0, ALE_PORT_UNKNOWN_MCAST_FLOOD,
-> +					     ALE_ALL_PORTS);
-> +			cpsw_ale_control_set(ale, 0,
-> +					     ALE_PORT_UNKNOWN_REG_MCAST_FLOOD,
-> +					     ALE_ALL_PORTS);
-
-[Severity: Medium]
-
-Are these writes enough on their own while the ALE is still VLAN-aware?
-In switch mode, cpsw_init_host_port() does this:
-
-drivers/net/ethernet/ti/cpsw.c:cpsw_init_host_port() {
-    ...
-	cpsw_ale_control_set(cpsw->ale, HOST_PORT_NUM, ALE_VLAN_AWARE,
-			     CPSW_ALE_VLAN_AWARE);
-    ...
-}
-
-CPSW_ALE_VLAN_AWARE is 1, and this patch does not change ALE_CONTROL
-bit 2.
-
-As I recall, the CPSW TRM describes ALE_VLAN_AWARE as "0 = flood if VLAN
-not found, 1 = drop packet if VLAN not found". I have not been able to
-re-check that against the TRM. If the hardware works that way, the
-unknown VLAN masks only apply in the VLAN-unaware case.
-
-The LAN9303 source port VIDs would then still be dropped while the
-conduit is promiscuous. cpsw.c never sets default_vlan, so the ALE only
-knows VID 0 and the VIDs the host adds.
-
-Two other things point the same way:
-
-- gbe_init_host_port() in netcp_ethss.c is the only other in-tree user of
-  these masks. It sets ALE_PORT_UNKNOWN_VLAN_MEMBER and never sets
-  ALE_VLAN_AWARE.
-
-- The sibling commit "net: ethernet: ti: cpsw_new: bypass ALE in
-  promiscuous mode" fixes the same symptom with ALE_BYPASS, which works
-  whatever VLAN_AWARE is set to. That commit has a Tested-by. This one
-  does not, and the rest of the series seems to have been tested in
-  dual_emac mode, which never reaches this branch.
-
-Has legacy cpsw switch mode with only this patch been shown on hardware
-to receive LAN9303-tagged frames? If not, the fix may need to clear
-ALE_VLAN_AWARE or enable ALE_BYPASS while promiscuous.
-
-If so, this part of the commit message would also need updating:
-
-  "In switch mode the ALE is VLAN-aware and the Unknown VLAN register is
-  left at its reset value, so frames tagged with a VID the ALE doesn't
-  know are dropped even if the interface is promiscuous."
-
-[Severity: Medium]
-
-If these masks do take effect, does writing ALE_ALL_PORTS here also
-forward unknown-VID frames between the two external slave ports, and not
-just to the host?
-
-ALE_ALL_PORTS is 0x7, which covers the host, port 1 and port 2. The
-ALE_UNKNOWNVLAN fields are global (port_offset and port_shift are 0 in
-ale_controls[]), so they apply to every ingress port.
-
-This branch also sets ALE_PORT_NOLEARN and ALE_PORT_NO_SA_UPDATE on all
-ports, so unknown-VID unicast is always flooded to every port in the
-member list.
-
-With LAN9303 on slave port 1, this seems to have three effects:
-
-- Every frame LAN9303 sends to the CPU with a source-port VID is also
-  flooded out slave port 2. DSA keeps the conduit promiscuous, so in
-  practice this happens all the time.
-
-- Host TX in switch mode is non-directed and goes through the ALE
-  lookup, so DSA-tagged frames from the host also go out port 2.
-
-- A device on slave port 2 can send frames with LAN9303 management VIDs.
-  Those now reach the LAN9303 CPU port; before this patch they were
-  dropped.
-
-Some context makes this less of a change. Switch mode already gives known
-VLANs ALE_ALL_PORTS membership through cpsw_add_vlan_ale_entry() and
-cpsw_add_default_vlan(). Promiscuous mode already floods known-VLAN
-unicast to both ports. So this extends an existing design choice.
-
-Is it intended that VLAN filtering between the external ports stops
-whenever the host is promiscuous, for example under tcpdump or DSA? If
-so, could the commit message mention this side effect?
-
->  			dev_dbg(&ndev->dev, "promiscuity enabled\n");
->  		} else {
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203080514.577407-1-alexander.sverdlin%40siemens.com
