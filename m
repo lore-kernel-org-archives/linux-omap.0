@@ -1,60 +1,148 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388454;
-	b=zwEy7RpV9MrVYZ2yWcDfbTFnC1ohzQ/EqS4JVOFncwio8dGdCJS4g2GsY4TVmg+a9d21
-	 mlM1xT4SdnZKkMCcv78ivQGPrzzFpA1iNuVCRRNRCiKVFlhaoJAL7NaCo4DIHW7gsnQPC
-	 RiSQv1eryIX7103Zk/EuAoafmuSamZBQhf9XgGKY4CZZCOqiVo3pAXZ/drkiRe0wUehod
-	 nJrWlYoH3WFudAn+emN2ZCCTeAqc77GplcoAPl3i2UMDHVN4I/b/Y2THfY4FyarO6ly4g
-	 tRQJZElW3sFKxUjUned7/3z8klmHzNBqG/LX0Bd81MwPjkB5I/JD6hP6skPQLUEU9tw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388454;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=rvNgTevriWKbKctKh7odqcIs/12l0Cpdpdssu5zIsSk=;
-	b=OHVuxoQq0uP4353Qlz0ReQcUC5MUGLZd3HcqeFe7iFNMJbzDIvXEndYmzeFP8x/mWEoM
-	 YSpvoy1vq4A7cRz3xY9MocpG8DQV4PvbEa4ignoge8+uTTINT/YaCPxIKF8CxUDzlgsf6
-	 2fafsVVu5Ohp29XZhyaia4TePmMJK4/M8fozYV3evBDSR6y9NpBgEjQMd1ss/C+Ongyap
-	 ETHY/WTG+MAuofISzk0JIHooXMqQhtBi05TqjsOkVxlSC+vx2wZ5ZxGybpN80uZ4C4rYS
-	 TPdikK0x9oI29Af7R+VI4o3NbEazIDvmWxevpvjAJLvK9Pd1k1Ieu4b4idcHB4w8org==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CcJKsxB5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.114
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796390323;
+	b=qKhso9O2UuaKygyjSOvc3J6znWmDUAMCh9p57N27pDgnzqtJLUCsPdhiIR8LZAZZornB
+	 4yxHFE/HdVsUupxPdpZD/zzaf4CFV43ZCMJRhVxSgtwzti0rdocFWOcQvH26QbJ44Ji/U
+	 ZVmWfgFBFzPS3+2mTxv3uhAQOjm7tEYX0E5PpwwkOZTjlz14ZaRUUi9TCuv41/wGT/ZVI
+	 vaD/GOeJR0oBB7kklazZttWUcpx7clOSa8YDTkE4tvBHTUBJtuNI+LGWc1z+Sye42QGjv
+	 TzOi1/bX5J/rB9HL76JADD95fqCpC5aSLnamSvE+GbHGimu0w1X86Cbk+Dqy1OBrUIw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390323;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=OSihAAf5q94l/2kK+By00Dpgv6a8SyX/XnFvOc/zXrw=;
+	b=amAaofhh7I0cRUiq4rzgpKaof1UU/ZLCUDhzPPeGwqw4Sem4OySPnY2MPwYISClpmwKc
+	 n9YAsAnDlueHcVrq7w5N2+oeYHq1a07XNgF0WRcU0Z8CIOXBNAfHbHdS6EniPpJd6wF9e
+	 L1iO2jRqE2NTGye0o9AVadAfNFNbzPlFpjG2h2BZxTjwqsCj8euhTR4puUhUTPFd0ZCbF
+	 J/vjb/aWvWZ4SDY1XTzkx0nuwXHrB1Nz2sL6p5O2U7J9IqyJxTdAj5OPm8LyyWJlpz2Qx
+	 wz/1Fuw7y7xj1mAeR+73VXCF+RxErv38nu9vVm+fgBzdxb/6vJ4XpODnbViHUnIr4EQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amperfied.com;
+	spf=pass smtp.mailfrom=amperfied.com;
+	dkim=pass header.d=HDMnet.onmicrosoft.com header.i=@HDMnet.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-HDMnet-onmicrosoft-com header.b=Zdz8thd5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.114
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11023114.outbound.protection.outlook.com [52.101.72.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0225606A332;
-	Fri,  4 Dec 2026 12:47:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DED24606A330;
+	Fri,  4 Dec 2026 13:18:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DED24606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amperfied.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amperfied.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CcJKsxB5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBB7F1F000CE;
-	Fri,  4 Dec 2026 12:47:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388454;
-	bh=rvNgTevriWKbKctKh7odqcIs/12l0Cpdpdssu5zIsSk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=CcJKsxB5ETLmO46BsLMXSe7OtDs4eEFVVU9D7BwbJLAqI0D8SQxIEI4yFowkuYCaY
-	 Eiqs+vtPpkRi5AwG4FouBeEg58ppVbTrR7Mo4/xo8FKvapwlU7OjZu8K59XW6hlUQx
-	 cM1XvzU9lb3Ewevt83DrrJrBuvaIS4g56hOVSHdgPwKWKCtsPTE61R2jk31UNz9y1B
-	 /BKmRewwY4Vk221DuvzQ01NAIk8Fjm4tPaa43rGLRRRqfKaA/wqykkbTLgrUJuf6NQ
-	 3VEGn8s1vndVXNWHqtHNxjXdsl3mUF3UH4buYZqYEFCl6B3LZtDeVdKbO9H1MjtoRt
-	 TtU3enQ4SimBw==
-Subject:
- Re: [PATCH net v4 4/4] net: ethernet: ti: cpsw_ale: verify ALE table reads
-From: netdev-bot+sashiko@kernel.org
-To: manuel.janocha@amperfied.com
-Cc: s-vadapalli@ti.com, rogerq@kernel.org, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- vigneshr@ti.com, linux-omap@vger.kernel.org, netdev@vger.kernel.org,
- kuniyu@google.com
-Date: Fri, 04 Dec 2026 12:47:33 +0000
-Message-ID: <179638845330.3146.9315395558299268483@kernel.org>
-In-Reply-To: <20261203-cpsw-ale-lock-v4-4-4ecfbc4bb042@amperfied.com>
+	dkim=pass (1024-bit key) header.d=HDMnet.onmicrosoft.com header.i=@HDMnet.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-HDMnet-onmicrosoft-com header.b=Zdz8thd5
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GzKkdyzLqWi2paLtAEs783UMEM4K4EU0WSR6RjSIzLcSe2mYta/z7bDt/WhOa+2QQvMUooAwTO8r0nUtxvN9ZjGuOigpMA14ZIiIdRfyLuWz0+BhCxi7ChfJXw/RORq+RAVv8JnGXpGQLWnQMXtZmeUyE03rA+K/81E9ERIeiv74bu2XgcEPlMLKuLb12TJtKoZzV2nzkVWM3RUqFqTAzi+yQBlIS3CHyBYGdOkMJFrIY2QBP01yUDlsiOfHZfCgyi4p0dhlsW4zzq2RblbqxsAlFJPNI0OwHrpJIWUguOqWI2R0muKUc5ZCvTjo1MJLlFaa30ctsmHBr7d3fCZqJw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=OSihAAf5q94l/2kK+By00Dpgv6a8SyX/XnFvOc/zXrw=;
+ b=Z23vXuGtxZvj4FLzbLZldynErAFwUBuSXXOx+v6HfG+5cIwwiOUa5bOLmoQeEXTxoxY6hF71nFSdipz8w/0A/xn2qE58jaQqlTBgJDWpYx4n1NgJn0K9ZcYEci4jnmIo5+tZe8OALFHT5VTGBuZY/D41gij+LdlQcXr5NV2OQ35eqBxjAxUs7tF0AAXoiNUAs2p7qgNo0uwIHbbDd1/TVOzFl49fVMPdNdikb/vN5qd/6ts3AXEeRrYp/011uauw440jtmfWFSpoLNhcIJgkbXmB1x8odeWjQcw4pYUvfefGo2lSrkPKr0Q7iMiilMdeZsqsbPCWvzScvyXHzs1BuQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amperfied.com; dmarc=pass action=none
+ header.from=amperfied.com; dkim=pass header.d=amperfied.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=HDMnet.onmicrosoft.com; s=selector2-HDMnet-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=OSihAAf5q94l/2kK+By00Dpgv6a8SyX/XnFvOc/zXrw=;
+ b=Zdz8thd5OjbvuFCsQ4J/O/B1ebOR5mw8i9MFER+X2NkVECdvXjJsoDxH1mHO+qWvEb6gH488WqzKMv69+XSkywS57p+/LvMQO+kLyeWN5qOFdAwgNk1MpUrb+yHT2FnvhqlCnKuZg81aDV90BlbPCMGJReyNRI6xvHXrXA3cHlk=
+Received: from AMZPR05MB226513.eurprd05.prod.outlook.com
+ (2603:10a6:20b:7c2::22) by DB9PR05MB8911.eurprd05.prod.outlook.com
+ (2603:10a6:10:371::21) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Fri, 4 Dec
+ 2026 13:18:41 +0000
+Received: from AMZPR05MB226513.eurprd05.prod.outlook.com
+ ([fe80::fe73:350a:5eb5:8281]) by AMZPR05MB226513.eurprd05.prod.outlook.com
+ ([fe80::fe73:350a:5eb5:8281%7]) with mapi id 15.21.0688.009; Fri, 4 Dec 2026
+ 13:18:41 +0000
+From: "Janocha, Manuel" <Manuel.Janocha@amperfied.com>
+To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
+CC: "s-vadapalli@ti.com" <s-vadapalli@ti.com>, "rogerq@kernel.org"
+	<rogerq@kernel.org>, "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>,
+	"davem@davemloft.net" <davem@davemloft.net>, "edumazet@kernel.org"
+	<edumazet@kernel.org>, "kuba@kernel.org" <kuba@kernel.org>,
+	"pabeni@redhat.com" <pabeni@redhat.com>, "vigneshr@ti.com" <vigneshr@ti.com>,
+	"linux-omap@vger.kernel.org" <linux-omap@vger.kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, "kuniyu@google.com"
+	<kuniyu@google.com>
+Subject: Re: [PATCH net v4 4/4] net: ethernet: ti: cpsw_ale: verify ALE table
+ reads
+Thread-Topic: [PATCH net v4 4/4] net: ethernet: ti: cpsw_ale: verify ALE table
+ reads
+Thread-Index: AQHdgx/XZs0cG2T9h0e2Zur4yA/aBrdM1QOAgAAIsVA=
+Date: Fri, 4 Dec 2026 13:18:40 +0000
+Message-ID:
+ <AMZPR05MB226513A5E2E53D70B2CDCD6D94804A2@AMZPR05MB226513.eurprd05.prod.outlook.com>
 References: <20261203-cpsw-ale-lock-v4-4-4ecfbc4bb042@amperfied.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+ <179638845330.3146.9315395558299268483@kernel.org>
+In-Reply-To: <179638845330.3146.9315395558299268483@kernel.org>
+Accept-Language: de-DE, en-US
+Content-Language: de-DE
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amperfied.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: AMZPR05MB226513:EE_|DB9PR05MB8911:EE_
+x-ms-office365-filtering-correlation-id: 7e90339d-d15e-41ed-610f-08df52091d53
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|376014|23010399003|366016|7416014|1800799024|261026121527099003|38070700021|261022113327099003|261021121427099003|10067099003|56012099006|261102123227099003|261022105027099003|261028144727099003|261022075727099003|261026140227099003|261021123027099003|11063799006|18002099003|22082099003|4143699003|6133799003;
+x-microsoft-antispam-message-info:
+ DpPgyDQmoEL1zXefM7mcLrDs1DNRvtvGTHNIVpEjEADS76U55aTjPNvjvvHSMBzUaTKVSUkEjjz5Hz4mZJmYTVkRA2E5UU6lJ9sag1dMi1JiMquyDOSeS9jetjuocKT2maNOLeWQ1KMtGnqrqKhHI7bmyhwOAL2ENUGuxScqN5PgriB3P/I3bGzHpAmdY5PZmVOxlRs/g99aG2Ajunoqdz5/c3yfCVlN8tA/JvHa9/nszaIpBL8u3Mxo1fMIGltlunRPGGaXg6E2viDj9G4PMKp6nI0UO9XYGy4yVqUzsjVppAfSYHIOFFwvGVtdLK8Ogh02IYHbR7XrqapwTw3eLOefJNdKk3zE3gxSSFibKUK24vqoQro1FldMOusGIb+XHdfFLcsNT5WchVkPvT+4EX6uVZoRd2RrjlAMrthoRvL/Q3qdLTsKqY7X00LhrpRo8NSI9rLSsuM7qmA92akhOk6LqZL7YzubbinWuM6uaFcQ3KkChunoYGnNz9n42UwA6VIFp97JlQv4o7ktdEAuzhc/d8wycaYsqoIHHprwMm3FKu2Zxza8Af3FHerlMEDolLGmCgHqrvQyxE8es2nM1jtHgPWE6c+1NT8l5WJsQFqoqHldzvYBFaovUxeMGomWqspHK0nH+6jv/ETTmH8MSar6/IESJJjeA90mgHtOsmeUzjotRAT6g+5myHIvpoRXUQCkwU+Yg/yErqR0Xur9bUfZB7g8GlB24NLGiU/lN9A=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AMZPR05MB226513.eurprd05.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(7416014)(1800799024)(261026121527099003)(38070700021)(261022113327099003)(261021121427099003)(10067099003)(56012099006)(261102123227099003)(261022105027099003)(261028144727099003)(261022075727099003)(261026140227099003)(261021123027099003)(11063799006)(18002099003)(22082099003)(4143699003)(6133799003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?OzUqvxPzZFacoCXFYT5u/oHqFzNvwiFgdqqsTcTTrfV/mt5eSWL11dgrNP8u?=
+ =?us-ascii?Q?YzcbPfYM6fT4GDYdoehD58qw08Dj9npWvNi4gWzqdAvjFwvLj7rjFBQhrjGr?=
+ =?us-ascii?Q?mf31TwneosIWxhmCueoYJUpPMoawBf03u5t2ReBzUU4kl3vS1SE73kxsi5gZ?=
+ =?us-ascii?Q?KB1v2z0Gi4JKjLdnWLrCYk2NQN3gbVvO6anElXWOtgS6GzpSlmsJcZ7mPyBZ?=
+ =?us-ascii?Q?cVrPRPEHTmq8UXL+N3kShqrT5N5LCdQhZv2flMRtpl30SGKSat8eRVZvIECC?=
+ =?us-ascii?Q?kYhioyxWKYbJGHaobI9b7hW/vh30VRNfuyAyZ+eT4d4Rit2cPj9pbnK2rrxb?=
+ =?us-ascii?Q?rETsxYeoOX7fMzwXVWiNNfLRLYOxVYGe8CP8vel/LWCuN3BLEw6IN8Mfh/Eg?=
+ =?us-ascii?Q?a4Oga3+LLKOjC1BpiTzVRed2hrTQHlNVHDEoCPx53Zg6y6lkrgDxp6q/j94t?=
+ =?us-ascii?Q?tufrRrvkf1nHQxEPR/Y5ijbhIWXozMK8PtepIldklTzgm5Sdu4Gni3kjKVWa?=
+ =?us-ascii?Q?SYPuFqg97Q2NBGtjnSz20MRAFojnCH0Mvk6LoBlGu6TOEBA4szxXpBLqKfr6?=
+ =?us-ascii?Q?zN2+92RwReqsKEduPc5Gtz0bpihk9bt9ZHg0QgY5M4f+/ZF35aqelTdwTkSY?=
+ =?us-ascii?Q?lUazl04LpemwqzZ5zdeMTuXQShTBJXZ9KQVggWK6fU3Xqi4h5PBBFLH+ZZ8k?=
+ =?us-ascii?Q?mqcsu7n2wfd21iMpun30hw/lgS45J1AYcSmE2avpLud2NbE+KP+p+C8TD9s+?=
+ =?us-ascii?Q?EgJmx33WKi6nJvDX/CC/EI5R89jRcPVilw/ZRyKdxS2ZzsDQZlbBJ2d6nTIs?=
+ =?us-ascii?Q?0hIxXW2IivT2g1wwnHYuWcwvsNEQIKf3hobwbAL2uJ6xIJSo3JPs2OITaKeD?=
+ =?us-ascii?Q?gsRv7CWW5SwBnMVZd2rZNo4syESYYlLJc+BNCVIW5VJ+AZshsI8GXIMgFSd/?=
+ =?us-ascii?Q?Lg/rf37bAXBM1HlzyZvPvRD5V+hrxSAyXxK5lKfysBAUTCmO5T44VfCXk1aC?=
+ =?us-ascii?Q?WIHBZwSi5nH7jGkdPtATRH7TJNscIIFks5/0kWfP9vwrzoOUr7FbdqTU1taA?=
+ =?us-ascii?Q?pPZjY5nqmG3epQx7z2TIJ92qEeozUtSBHlPRuyWSpap1CYK6tnGlu3pHD+CT?=
+ =?us-ascii?Q?aHqjpFOl2LLEFqSb3fdRz4VicBNj8wj2KE5h/HuUzE+hNpfGkvjdttK4LYxk?=
+ =?us-ascii?Q?vVnw4aMajMhvf+RLhrNfquRrUkAW8Zq17JSgdZ8wOMOdtKklf7UJeyIYMoE+?=
+ =?us-ascii?Q?OlLm2nl38V6P3Hb2nySdlw2f1TrG5ILX8LA9mewMHDN7TdkebCuOZKvsKgOP?=
+ =?us-ascii?Q?P800p/ml2m/AqiDCyHV+xIhKJxRxisEZxNzZKvkTKkQFrJ+o2e5/88afw9PI?=
+ =?us-ascii?Q?mAGOC2oKxm9JWHTbBjcJzvbabLsozzlx4H1kxHbGm35WFSRntCrzfNskCCox?=
+ =?us-ascii?Q?TuQ3nOjTkzlqWSKFCbYI49m7ZLcGLDUufcbJUYJh4q340ksdEAuWFpCLfrhm?=
+ =?us-ascii?Q?fAV9J5lT1MNjszs4MC1pqzi/SozYuCDkzMizWQyyrDm/ftxR37ZMJ1dPcvEV?=
+ =?us-ascii?Q?WezBUmmq/ldaM9wnBuFYPpiAETgvbLaCfXFY/cLyS0WBlrO9PG7JpZdBVQxs?=
+ =?us-ascii?Q?e5sLZbNd3bg55f2Tf4bKy1wUMbdLAFwgOAEMmybD3hV2ris0cQd6U7pXFUK6?=
+ =?us-ascii?Q?UlIdqJB6eTd9Ao/zSaufuWgp9aUQFpJ8RyDrdyjE1hNjkWdMsG8CyzNYs+Nl?=
+ =?us-ascii?Q?j8eU7V7Q+w=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -64,167 +152,38 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-OriginatorOrg: amperfied.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AMZPR05MB226513.eurprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7e90339d-d15e-41ed-610f-08df52091d53
+X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 13:18:40.9833
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 1ecae040-8cfa-4ec7-b64e-d74102821989
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: ojzeLCXMM6CBYGjqcDO5UX579sstmHXzg646eLkc3P7pgH1OVgWGK17rCMtX8RELJX4ajoYxNdlnQE15O2CFIzJGWDXZ5OdZzcDIZWlTM+E=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR05MB8911
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+> Does this -EIO reach anything that acts on it?
+[...]
+> Should these callers propagate or retry on -EIO? Alternatively, should
+> the match functions skip the unreadable index when it cannot be the
+> entry being looked up?
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
+As for v3: am65-cpsw-nuss drops the -EIO, as it drops the add and
+delete results today. It only comes after four read pairs that did not
+match. The hardware entry then stays as it is and a ratelimited warning
+names the index. Acting on the result in the am65 callers would be a
+separate driver change, not part of this fix.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Skipping the unreadable index is not safe. The match functions cannot
+tell whether that index holds the entry being looked up, and if it
+does, an add would allocate a second entry for the same VLAN or
+address.
 
-- [Medium] This patch adds a new -EIO return to the cpsw_ale add, delete
-  and modify paths for the case where a verified read never stabilizes.
+> This is a pre-existing issue, but now that the suspend result depends
+> on this dump: can common->ale_context be NULL here?
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  am65_cpsw_nuss_probe() allocates common->ale_context with…
-
---
-
-net: ethernet: ti: cpsw_ale: verify ALE table reads
-
-The commit adds the feature flag CPSW_ALE_F_TBL_READ_VERIFY for the
-am64-cpswxg ALE. With the flag set, every table read is done twice and
-retried until both reads match. After four failed tries cpsw_ale_read()
-returns -EIO, and the add, delete, modify and dump paths in cpsw_ale.c
-now pass that -EIO back to their callers.
-
-> diff --git a/drivers/net/ethernet/ti/am65-cpsw-nuss.c b/drivers/net/ethernet/ti/am65-cpsw-nuss.c
-> index 0ad6145822445..9c969f5af1b64 100644
-> --- a/drivers/net/ethernet/ti/am65-cpsw-nuss.c
-> +++ b/drivers/net/ethernet/ti/am65-cpsw-nuss.c
-> @@ -3723,7 +3723,10 @@ static int am65_cpsw_nuss_suspend(struct device *dev)
->  	struct net_device *ndev;
->  	int i, ret;
->  
-> -	cpsw_ale_dump(common->ale, common->ale_context);
-> +	ret = cpsw_ale_dump(common->ale, common->ale_context);
-> +	if (ret)
-> +		return ret;
-> +
-
-[Severity: High]
-This is a pre-existing issue, but now that the suspend result depends
-on this dump: can common->ale_context be NULL here?
-
-am65_cpsw_nuss_probe() allocates it and does not check the result:
-
-drivers/net/ethernet/ti/am65-cpsw-nuss.c:am65_cpsw_nuss_probe() {
-    ...
-	common->ale_context = devm_kzalloc(dev,
-					   ale_entries * ALE_ENTRY_WORDS * sizeof(u32),
-					   GFP_KERNEL);
-	ret = am65_cpsw_init_cpts(common);
-    ...
-}
-
-If that allocation fails, probe still completes. On the next system
-suspend, this call chain writes through the NULL pointer:
-
-am65_cpsw_nuss_suspend()->cpsw_ale_dump()->cpsw_ale_read()->cpsw_ale_read_entry()
-
-On resume, cpsw_ale_restore(common->ale, common->ale_context) would also
-read through it.
-
-Should probe return -ENOMEM when this allocation fails?
-
-> diff --git a/drivers/net/ethernet/ti/cpsw_ale.c b/drivers/net/ethernet/ti/cpsw_ale.c
-> index 69861d451ce41..9d0d9fdb716c0 100644
-> --- a/drivers/net/ethernet/ti/cpsw_ale.c
-> +++ b/drivers/net/ethernet/ti/cpsw_ale.c
-
-[ ... ]
-
-> @@ -397,7 +430,8 @@ static int cpsw_ale_match_vlan(struct cpsw_ale *ale, u16 vid)
->  	int type, idx;
->  
->  	for (idx = 0; idx < ale->params.ale_entries; idx++) {
-> -		cpsw_ale_read(ale, idx, ale_entry);
-> +		if (cpsw_ale_read(ale, idx, ale_entry) < 0)
-> +			return -EIO;
->  		type = cpsw_ale_get_entry_type(ale_entry);
->  		if (type != ALE_TYPE_VLAN)
->  			continue;
-
-[ ... ]
-
-> @@ -667,8 +717,10 @@ static int __cpsw_ale_add_vlan(struct cpsw_ale *ale, u16 vid, int port_mask,
->  	int idx;
->  
->  	idx = cpsw_ale_match_vlan(ale, vid);
-> -	if (idx >= 0)
-> -		cpsw_ale_read(ale, idx, ale_entry);
-> +	if (idx == -EIO)
-> +		return -EIO;
-
-[Severity: Medium]
-Does this -EIO reach anything that acts on it?
-
-cpsw_ale_match_vlan() and cpsw_ale_match_addr() stop at the first
-index whose read fails. That index does not have to be the entry being
-looked up. When that happens, __cpsw_ale_add_vlan(), cpsw_ale_add_ucast()
-and cpsw_ale_add_mcast() return before cpsw_ale_match_free() or
-cpsw_ale_write() runs, so nothing is written to the table.
-
-The am65-cpsw-nuss callers that program the entries the port needs
-ignore the return value. For example, in am65_cpsw_nuss_common_open():
-
-	cpsw_ale_add_vlan(common->ale, 0, port_mask,
-			  port_mask, port_mask,
-			  port_mask & ~ALE_PORT_HOST);
-
-If this fails, no VID 0 entry exists and untagged receive is dead, but
-open still returns 0. That is the symptom the commit message describes
-as its motivation.
-
-am65_cpsw_nuss_ndo_slave_set_mac_address() ignores both results. It then
-commits the new MAC and returns 0:
-
-	cpsw_ale_del_ucast(common->ale, ndev->dev_addr,
-			   HOST_PORT_NUM, 0, 0);
-	cpsw_ale_add_ucast(common->ale, sockaddr->sa_data,
-			   HOST_PORT_NUM, ALE_SECURE, 0);
-
-am65_cpsw_nuss_ndo_slave_set_rx_mode() flushes the port from every mcast
-entry first and then ignores the result of each re-add:
-
-	cpsw_ale_flush_multicast(common->ale, port_mask, -1);
-	...
-			cpsw_ale_add_mcast(common->ale, ha->addr,
-					   port_mask, 0, 0, 0);
-
-When a re-add fails, that group is gone from hardware and nothing retries
-it.
-
-am65_cpsw_init_port_emac_ale(), am65_cpsw_init_port_switch_ale() and
-am65_cpsw_init_stp_ale_entry() also ignore the add_ucast/add_mcast
-results for the host MAC, broadcast and STP entries.
-
-The commit message says:
-
-    After four unsuccessful tries warn (ratelimited) and return -EIO. The
-    callers leave the hardware entry alone in that case:
-    ...
-       The add functions return -EIO without allocating a free slot or
-       writing, the delete functions return -EIO instead of
-       -ENOENT.
-
-That is true inside cpsw_ale.c. In am65-cpsw-nuss.c, where these entries
-are actually programmed, the error is dropped and the driver reports
-success.
-
-Should these callers propagate or retry on -EIO? Alternatively, should
-the match functions skip the unreadable index when it cannot be the
-entry being looked up?
-
-> +	if (idx >= 0 && cpsw_ale_read(ale, idx, ale_entry) < 0)
-> +		return -EIO;
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203-cpsw-ale-lock-v4-0-4ecfbc4bb042%40amperfied.com
+Yes, the allocation in am65_cpsw_nuss_probe() is not checked. This does
+not depend on this series, because the dump already wrote through that
+pointer before it. I will send a separate fix for net.
