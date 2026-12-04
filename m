@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388452;
-	b=N3etGnZdxKIFIWt62vHrh6j+UaiymqQRHayp5ybtCx3qIeN+YoK4n7e1Z8A4ueW1sied
-	 iljdVrNyuMDibC1eQik0RsyxDFFWDhPjG7XifTW6A1ZkNcbIn7wVz82gv0fhgodXacrjv
-	 PkmBBFNYRDQxYya2MTUz2iZx31Y/p44JgS5RQzg1m64mrEuLprRnuhVQl0hMsOh7OpkCL
-	 y7jJNfzc4XEREuw5JDgiZsraPenwbMS80OKVnZKOnFcdB+Zxv0StUQ7mhW9eWFzCJu1p1
-	 B4wxzZEwAEMZ480aP9ngZ+zYt/JBQ2o3LFy2VyUDnqQ2gCd2jJCt01zy+DV+KXgbDPg==
+	t=1796388453;
+	b=PvaPmd53UWaus04BMkEUCoVZ34PY7/oZ2aOwM3nA0xeM8Rg720J9XXPeM+jFi91OLHe7
+	 1ITRwUtrWgrTlAg3ymomrZaUtLVV0gqBlLTAavkF406fuOcdpjYEXFqVIWfdPchPurAtT
+	 4buAwTBa8Vg6g6ib+21WcQuW8J5yajSeSiz89D32mApz8NGtayBesa0REAn78sUIQuLU6
+	 Ydj6whU8lh8K9/KuAZpzXHOnDW6ltYUa5pLoWXIT6dLWlozaJxsd0BGA/LGhwLUqWMINk
+	 4Iam0j0YVl31W0Wrs6arIMapfrAoYUp+QIbOyJgAVARrbwT6TPvoMC76+DkD7PLJN0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388452;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388453;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=MPkiftDd04oVsaDCLb7DpnkOGpR3RWOO+FB+Q8Ryoog=;
-	b=nHF4nq9lL/QtQvo2BrTaiWaTBsgp1mzHnDAQZKvs8o99tOfnqBxF+Eld8J/2xKwwhbgL
-	 BZuQu19QB+XYsrWnnzyPYoU2/Rx66XsBGcGPgtdxEDrnQljkq4ak7U6TYEZfcqWpSj6/c
-	 aGOAV7ZPPpRj6Zk84/TNGiIpBTcBIF335sFBzGnTxv8gue4tP376QlUgRp6kZTOj2a8Sy
-	 1ghOOloNwfPFEX1CGo8f22uawFxUsseFbhJgRftTSQVOsaVGsR/sUts8de0uKJJ/E7nFV
-	 hPGp0h9x977dCNU5NnNz+/aAugbaS9huAj0D0GNo6Fn0z9o6gWyowGYCzfru1V/21jg==
+	bh=7Z4FEypaQ+qtwk5uKns/lc40HiKd/2hXXv7Xthk6yIk=;
+	b=j2chPiafArwNCIm1HqwdNVPzMHXOoCLExV3Kyv5qoljVgX+Mk2kUPARK4HZ6deiMIGuM
+	 +JyaZg2i5wgiLjhFEcz7pq/RBPyIDX+5Fni72CSFTr0IE5SZaDBrbHzPwDumgwhVo9iPg
+	 mfNKlJCJe9v9brCrk+jzCOJUGdeUB0jGaKOEu5iIPJ0YPw0uuQ+W6ySTxfVWW3PGVd8BQ
+	 aUx0dH2VLaq/4RGJGEExZDQ5qOvEH2DqfmCixqvb+oN7zOxDFoHFprIMsTZAkU7p9nr3i
+	 4lazxT/f4oV1trMdLDeeBfhKu7GCulT/iCjsY06rqg7/rlkFTjiHVxQtf8oIQlk3TCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RM/mDqhT";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehMGjyll;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62968606A333;
-	Fri,  4 Dec 2026 12:47:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71DFA606A336;
+	Fri,  4 Dec 2026 12:47:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RM/mDqhT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 579041F00897;
-	Fri,  4 Dec 2026 12:47:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehMGjyll
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 858F51F00897;
+	Fri,  4 Dec 2026 12:47:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388451;
-	bh=MPkiftDd04oVsaDCLb7DpnkOGpR3RWOO+FB+Q8Ryoog=;
+	s=k20260515; t=1796388453;
+	bh=7Z4FEypaQ+qtwk5uKns/lc40HiKd/2hXXv7Xthk6yIk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=RM/mDqhTgqGQwsb+1q79CnkY6ueI//WpG6H6e2/Jk3nJ0Gw+25ZXYZGx7/DRfMjmn
-	 vkzFXYj2gnfbeUfcmUYki9L/3I9it+H07Ln9s1+pVTsbiO5aENKkvzFDbueqsuNoKZ
-	 rUGm2xceb2UjMCiYCjViVyTbDaqDsffxA13Bekd25tsxF7/d2bCBoDMnScIn+J1Dbl
-	 zqdwE5DMyIJ3/YM6ELuCckuRJChbwYil1Xm0iUX935BJ4uQyi+K52drXJ8yc4w4dhi
-	 42kksgcTU2vZ9Et01cF5hgCDBxBgrbm9nJ7ePTxKwiwWsZ+XC0pta1R/nYCZv/uA8e
-	 0zDHv6aOznSZA==
-Subject: Re: [PATCH net v4 2/4] net: ethernet: ti: cpsw_ale: serialize ALE
- table accesses
+	b=ehMGjyllHiwuX47QeKahFQU2vkXrA1kc1Azt8BM+9i7Mkgy6/qDHnABwxx35wFztI
+	 HEESfbK74BFkRVXOalu1l+dPq23kvqrHQD0d9mifF9OiT2OqbsCwwxiEdVU7nVcPWT
+	 Wqic4OAnaACNP7fGH+IJ0p9UMDI7u3w7QXx/QoKNdbSVO3/rPgTgVlx6e6nKloyLVc
+	 qdpR7v+ARrlP3yz3ptd/ViJ46FCSGAwlcBbnktuDJ9UZd3PlZ2R/CDr8DSeyTXDR1x
+	 cy2NsTdd9MyMaid7gYOMevSFFaNWzChowWasEHdAWftIKsahreWjuVXUO9b0X0uFET
+	 XYjufqpwxOKHg==
+Subject: Re: [PATCH net v4 3/4] net: ethernet: ti: cpsw_ale: serialize control
+ register updates
 From: netdev-bot+sashiko@kernel.org
 To: manuel.janocha@amperfied.com
 Cc: s-vadapalli@ti.com, rogerq@kernel.org, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  vigneshr@ti.com, linux-omap@vger.kernel.org, netdev@vger.kernel.org,
  kuniyu@google.com
-Date: Fri, 04 Dec 2026 12:47:30 +0000
-Message-ID: <179638845089.3146.9429239253121285604@kernel.org>
-In-Reply-To: <20261203-cpsw-ale-lock-v4-2-4ecfbc4bb042@amperfied.com>
-References: <20261203-cpsw-ale-lock-v4-2-4ecfbc4bb042@amperfied.com>
+Date: Fri, 04 Dec 2026 12:47:32 +0000
+Message-ID: <179638845211.3146.15846010964997411812@kernel.org>
+In-Reply-To: <20261203-cpsw-ale-lock-v4-3-4ecfbc4bb042@amperfied.com>
+References: <20261203-cpsw-ale-lock-v4-3-4ecfbc4bb042@amperfied.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -71,55 +71,72 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The changelog of "net: ethernet: ti: cpsw_ale: serialize ALE
-  table accesses" refers to other patches by their position in the…
+- [Low] This patch has an undeclared stable-backport dependency, and its
+  Fixes tag does not match the tag on the patch it depends on.
 
 --
 
-net: ethernet: ti: cpsw_ale: serialize ALE table accesses
+net: ethernet: ti: cpsw_ale: serialize control register updates
 
-This adds a spinlock to struct cpsw_ale and takes it with spin_lock_bh()
-in all exported cpsw_ale functions that access the ALE table. Without it,
-ndo_set_rx_mode() running without RTNL on one am65-cpsw/netcp port can
-interleave its index and data register accesses with a VLAN or address
-operation on another port. cpsw_ale_add_vlan() is split into a locked
-wrapper and an unlocked __cpsw_ale_add_vlan() helper, which
-cpsw_ale_vlan_add_modify() calls with the lock held.
+This patch takes the ALE spinlock around the read-modify-write in
+cpsw_ale_control_set(). Without it, two concurrent updates of different
+fields in the same control register, such as ALE_PORTCTL or ALE_CONTROL,
+can lose each other's change. It also extends the comment on the lock in
+struct cpsw_ale to cover the control registers.
 
-> The lock is taken with spin_lock_bh(). ndo_set_rx_mode() already runs
-> with bottom halves disabled, and no caller runs in hard interrupt
-> context, so hard interrupts stay enabled while the table is scanned.
-> netcp was the only caller that took the lock with interrupts disabled
-> (netcp_rx_add_vid() and netcp_rx_kill_vid()); the previous patch
-> changed that.
-
-[ ... ]
-
-> are not missing serialization: with the lock held, a table read can
-> still return a wrong entry, which patch 4 handles. These numbers are
-> from v1 (spin_lock_bh()) and v2 (spin_lock_irqsave()) of this patch.
-> This version was run with the whole series on net v7.4-rc3: 60 runs
-> of 120 seconds passed and lockdep stayed silent.
+> diff --git a/drivers/net/ethernet/ti/cpsw_ale.c b/drivers/net/ethernet/ti/cpsw_ale.c
+> index dc550142ed822..69861d451ce41 100644
+> --- a/drivers/net/ethernet/ti/cpsw_ale.c
+> +++ b/drivers/net/ethernet/ti/cpsw_ale.c
+> @@ -1205,9 +1205,11 @@ int cpsw_ale_control_set(struct cpsw_ale *ale, int port, int control,
+>  	offset = info->offset + (port * info->port_offset);
+>  	shift  = info->shift  + (port * info->port_shift);
+>  
+> +	spin_lock_bh(&ale->lock);
+>  	tmp = readl_relaxed(ale->params.ale_regs + offset);
+>  	tmp = (tmp & ~(mask << shift)) | (value << shift);
+>  	writel_relaxed(tmp, ale->params.ale_regs + offset);
+> +	spin_unlock_bh(&ale->lock);
 
 [Severity: Low]
-This isn't a bug, but once this is merged, nothing in git identifies "the
-previous patch" or "patch 4".
+Will this patch backport cleanly to the stable trees its tags select?
 
-Could the changelog name these patches by subject instead? From the
-series, they look like "net: netcp: do not disable interrupts in the VLAN
-callbacks" and "net: ethernet: ti: cpsw_ale: verify ALE table reads".
+The baseline has neither ale->lock nor the comment that the cpsw_ale.h
+hunk edits. The previous patch in the series, "net: ethernet: ti:
+cpsw_ale: serialize ALE table accesses", adds both, along with the
+spin_lock_init().
 
-The changelog says 2 of 19 runs on net and 1 of 29 runs on 6.18 still
-lost the VID 0 entry. A stable backporter reading only this commit can't
-tell which commit fixes those failures.
+The two patches have different Fixes tags:
 
-The netcp prerequisite does name this patch by subject and says the two
-must be backported together, so the dependency is only recorded in one
-direction. The "verify ALE table reads" follow-up has no Cc: stable tag.
-It only has a Fixes: tag for 1dd3841033b3. Should it be tagged for stable
-as well?
+  previous patch:
+    Fixes: 1767bb2d47b7 ("ipv6: mcast: Don't hold RTNL for IPV6_ADD_MEMBERSHIP and MCAST_JOIN_GROUP.")
 
-Also, could the v1/v2 revision history move below the --- line?
+  this patch:
+    Fixes: db82173f23c5 ("netdev: driver: ethernet: add cpsw address lookup engine support")
+    Cc: stable@vger.kernel.org
+
+db82173f23c5 dates from 2012, so stable tooling would queue this patch
+for every maintained branch. The prerequisite would only be picked for
+branches that contain 1767bb2d47b7, which dates from July 2025.
+
+Older LTS branches such as 5.10, 5.15, 6.1, 6.6 and 6.12 don't contain
+1767bb2d47b7. There the cpsw_ale.h hunk wouldn't apply. If only the
+cpsw_ale.c hunk were taken, the build would fail with 'struct cpsw_ale'
+has no member named 'lock'.
+
+The changelog also says:
+
+  This does not depend on the RTNL change named in the previous patch.
+
+That holds for the race itself. Could it lead a backporter to treat the
+code change as standalone, though?
+
+Would it help to add a stable dependency annotation, for example:
+
+  Cc: stable@vger.kernel.org # depends on "net: ethernet: ti: cpsw_ale: serialize ALE table accesses"
+
+Another option is to align the Fixes tags so both patches go to the same
+stable branches.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203-cpsw-ale-lock-v4-0-4ecfbc4bb042%40amperfied.com
