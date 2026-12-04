@@ -1,61 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796351658;
-	b=cn7k43H22jbI7z6xcTrpJsgVn+n7x5L86SJ1eZf1AP2c+CzzJtdqsns5eo3HSyLo2HDO
-	 xRN/LBEoDXPGvHbv3t+MReGT/e9/uswyP0GlVBZ1UJVXH09gxYqCTU22leTudx3rgPRdu
-	 fVaR7BPwZD8OnHPSBwNASrUyLl/SYicv1CJrR7LRD2bKcHiXHjRZv3uehzvAa9D27/VXb
-	 /inn/zkIlg/JrM0hWfs8o1JB2adZXonAovnigwfOr+Nk8zmpgS7XO/8ERDM+2/XN1Fhcn
-	 pYX1ccHfTsRXe3e3IcCxBXBFVOcyTOGaQ9woC4QwD7oo9r4RiXyDtpzY12KuamEoYnA==
+	t=1796354003;
+	b=PkVWBLGARl3oGuYti00cblZnuPlmBlYsYyO20nYRjSQFtvcvR/CnzpW60vth6MkWYdCg
+	 bjJ8ixiD8fA0gQqz8QR9IOVx52lNd+XVO7NVO0TovoF8/nhgvQprrHXl20IhYK1Prx1ya
+	 vEpMchpZ8qBV8LahHFhjtGKEZp8zfMd3ggpjVKD6OFq1bCPHPp/xgWExrKLdldXcjI31D
+	 LrEHIxDezXSihtirGCduAJBz8gcX4ykcGhuJlwW2X6SwxmjPo8bdq+bKEGZhT527/svMr
+	 RfqvVyU2yn9wKHtSCuc0gsxlSdwtFv4ztjrjR6MYZFL6ZC+BhXnTlf8HV52xbnvYFxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796351658;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=KOWUmya55eyguprcmqSsa/7LQQaqPNvdiCAgzxjzw+Q=;
-	b=VoRgXheva8tXbbzOnd5dbeXHTeiyYdsovBNNBkH1//aLjiHX2f7WOxGM7zlp7NIdMNbz
-	 OmXJaGka9cbk2llLPMgW2ZyE5uFwfcxI24A6/gwoxw6GxN77obkzSca3yHAfDHRQKRzd7
-	 aECCvA2KHgZZjpanhpM7IRkow/hrgxZXWmugxEz0PJsRSuRGuyTbejxKPvKfzMIWGt8bY
-	 huZfRpNnaepyYHVvXcUO6xrquZUpC8no9ugfEn2Bot2VFe8NmpNB71ly6mwpMP1cvyK7M
-	 xtK4PCBejlmWDgINbbf1RR94oMJS4H64dLHalvJDvgDSarCvV/rnqXisxlFZmqjxUXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354003;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer;
+	bh=P5N0JEP5ejcvC7nFlE0Zn8HSzONrn/YAOlThtpbyJMQ=;
+	b=vep+Cakm3s44hElpmHhcxmv5qYmpRoOZn++2Co/IbrXQE65TQ81VchL6ROMQQ1oH2318
+	 zwiRUtTyIWxAV/yqZynnlBQ5IzZZ8wind4SUgNjPa04MkNCXOqH124e+tJdQ1eeMJcoSh
+	 Q7BkgJ/GyTO5v9MKQL3+GqbCcHdfw/dRpGQ4hKNnt1wqQFXzJuRGBKtjGU4l2hcuRcO5h
+	 C9NMv2/DiAKcsPR2gAnI2tgygmok9F+2fp7Y92HGoP7LkOhpeHjTDmGXcvkp2B+366qJD
+	 TDv9swDH+lwL91l5uy4ElNsFAW3h6tRmEeXtsYwWuXiOznur3w2U0MO14i1lKDP6MHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kt+fQtbK;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=telaak.dev;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=74.125.224.42
+Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8037606A322
-	for <linux-omap@vger.kernel.org>; Fri,  4 Dec 2026 02:34:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8037606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kt+fQtbK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=KO
-	WUmya55eyguprcmqSsa/7LQQaqPNvdiCAgzxjzw+Q=; b=kt+fQtbKvzboSaKtEd
-	Vd4y6DzQC/tHHqUNLAb/+1+bOCIDKMYsQn7/+ZmwAjYSyNWnGfWIv//ykWY+1KpY
-	pIQKbtHGvQMDTDolHmdFtvDvYBCtOp5LcLxgEJMnv6xAtmt8geoGxeXMB7Bj4Kt4
-	Ccm9i4dK7Vu0FIGtjBRbtqoOY=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD318ZrJhJrXby2NA--.21070S2;
-	Fri, 04 Dec 2026 10:33:16 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Roger Quadros <rogerq@kernel.org>,
-	Tony Lindgren <tony@atomide.com>,
-	Russell King <linux@armlinux.org.uk>
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-omap@vger.kernel.org,
-	Pengpeng Hou <hppiscas@163.com>
-Subject: [PATCH] ARM: OMAP2+: display: use IS_ENABLED(CONFIG_FB_OMAP2)
-Date: Fri,  4 Dec 2026 10:33:13 +0800
-Message-ID: <179635159347.74470.16721954824494760766@163.com>
-X-Mailer: git-send-email 2.50.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C3D4606A337
+	for <linux-omap@vger.kernel.org>; Fri,  4 Dec 2026 03:13:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C3D4606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-67dc7eb1442so443942d50.0
+        for <linux-omap@vger.kernel.org>; Thu, 03 Dec 2026 19:13:21 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796354001; x=1796958801;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=P5N0JEP5ejcvC7nFlE0Zn8HSzONrn/YAOlThtpbyJMQ=;
+        b=kJ6/RoY6FvPOMOVeldBN1ZvNqnG5cqdds2g4FK9/GyVUtjTWq4OriyMdbAVvjAfSCr
+         /jKC+Ao6jId3bGNjWCh7GjeilYeGGnmcmeWZii0Cgc0tw/HXbhoVSd9uLz6hFQQdiObh
+         S3jjhNhpLwxA3VeV5Bk8LjQv2FxRnqNl0lhqT7p8j/s/aOzpWYd5WlfjJ0PjCSf4eBhI
+         Wg74rxYlZubuE4EQEfBh2QVZ1H7qsxfiZRH5FN2GFJNr0Yi6kIBNoRUwwotT/Kcd94hp
+         g6NFyMz6UAZLSPfpdrffXYOnqN3nBOihDo8XfM77V1RXK/bNFjIKZ9joVHrozI7WGKrW
+         6B3g==
+X-Forwarded-Encrypted: i=1; AL+hErGQwEYc+/tWQNviyg/tN6/foctyvE6NCD9qq9yDzGfUmfNkoXmoHTnKJ80OH78RdIrci+iqJiJ8Zxyl@vger.kernel.org
+X-Gm-Message-State: APuU4Z/wyF5RbEzadSQxoyb/cBpmEcHLluSLjYCuHjAV1aKphB8oAfvc
+	vnL3m/oQ7nLf+CE8JwgzzF7e4BjcBO8aVh6D/XZtLJhX7aQbJhzeffmQ
+X-Gm-Gg: AZFdTZdRfEfM9a9TuDtxV2CkkBrWpZFKqZ/j495VKUIoNnDrrUeSmo5HCYwzc2T5VMb
+	C00VEfXKHQ7kgMmuO2XN0VRTBlmGrgHf81f2KSo+dF3AHtCEIBStA94v+rN7bW2czmicHJrscSL
+	17T6tteO3XIEKXjrhvSaqqxKdQrwXQPsm45hAnqI1PwoPSb1EoiogKfGP6PYdvdbYYmDZksVECl
+	474Qujwilmy74VTCtouVvz7jh9Eb/Q72ddnHXcvmHi6WPb+qM3IqqSdy2HpAvLoUuhfHNyBKjMC
+	I2HK1ZMEFLWAhwrpfEHDl+/G9wQ2STnjifDdqFStxiiggP1d+srQO56u1oFzeslcUcuHWeqLuWx
+	mYsxUhhxzu/+PAWxN3iJqthohJFC0Id7HZz+0l8ikYblwhM3AWGT1NgonNykkFsVlh/WXDo6Buz
+	3sWzwC9fr0D+1g/BqiLG2gM75HOH50O0vyl+rAD8OQR2Ts7PR8BLDn/lpfFtyT/D+DQM9UupxRj
+	rN+hgXTvduBibpl+EXpU9Ep6twLzyO1/F0bUT1tgq72GjL2kkkYKjJaNY4UllJwgETe4K2yU4bO
+	8nUxSsPhtbHHdogcXlHqPRBey9loqdchnTUsiNHZckzsaEwc7Y3vkveLsrsz7HQZa2gEJQhLW4t
+	w4u59mSe/hwQpvN/TsLrQEB2Rwnzkbv0pxFYcf6u//fX/zoobdGv90WUU485WXLyWwZguiiW73f
+	MSOasFPP2w85Ygju4nLHubu1oQ2y2bYg==
+X-Received: by 2002:a05:690e:144a:b0:67d:a3f0:7d98 with SMTP id 956f58d0204a3-67f7245ba4amr515695d50.81.1796354001043;
+        Thu, 03 Dec 2026 19:13:21 -0800 (PST)
+Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([71.68.170.161])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd1ba08sm502685d50.14.2026.12.03.19.13.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 19:13:20 -0800 (PST)
+From: Joseph Telaak <joseph@telaak.dev>
+Date: Thu, 03 Dec 2026 22:13:16 -0500
+Subject: [PATCH v4 1/2] ASoC: ti: omap-mcbsp: Use all 8 bits of CLKGDV
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -65,49 +78,46 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD318ZrJhJrXby2NA--.21070S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tFy3Ww17Xw4UZry5trWxXrb_yoW8XrW3pa
-	yktayvkry8WF1xKayDAF1kWrW8C3s5Ww1jvrW5Cw129ayUZrWxZa4rKayDAasrJr93G3Wr
-	ZFWYyw1IvFZ5Ar7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRZYFPUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7g0EzGsSJm351AAA30
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-omap-mcbsp-tdm-slot-v4-1-08985f4284f9@telaak.dev>
+References: <20261203-omap-mcbsp-tdm-slot-v4-0-08985f4284f9@telaak.dev>
+In-Reply-To: <20261203-omap-mcbsp-tdm-slot-v4-0-08985f4284f9@telaak.dev>
+To: Jarkko Nikula <jarkko.nikula@bitmer.com>, Sen Wang <sen@ti.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, linux-omap@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Joseph Telaak <joseph@telaak.dev>
+X-Mailer: b4 0.16.0
 
-OMAP platform setup does not create the display helper devices for a
-modular omapfb driver. The helper registration is built into platform
-code and is needed before the later driver can match.
+CLKGDV is bits 7:0 of SRGR1, as its comment says and as set_clkdiv()
+intends with CLKGDV(0xff), but the macro masks the value with 0x7f, so
+a divider above 128 is programmed 128 lower.
 
-Use IS_ENABLED while retaining the checks for a supported, available DSS
-device tree node.
+Mask with 0xff. The only set_clkdiv() user, omap3pandora, divides by 8,
+so nothing changes for it; this lets the set_tdm_slot() support that
+follows use dividers up to 256.
 
-The issue was found by our static-analysis tool and manually reviewed.
-
-Fixes: 5ce783025c82 ("ARM: OMAP2+: Don't register omapdss device for omapdrm")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+Acked-by: Jarkko Nikula <jarkko.nikula@bitmer.com>
+Signed-off-by: Joseph Telaak <joseph@telaak.dev>
 ---
-The original patch was prepared with Gemini. Codex assisted with this
-review and revision (Assisted-by: gpt 5).
-Built the ARM OMAP display.o target with Clang 18 and W=1, FB_OMAP2=m
-and DRM_OMAP disabled. The omap_display_device symbol was absent before
-the change and present afterwards with the same configuration. No panel
-was exercised.
-
- arch/arm/mach-omap2/display.c | 2 +-
+ sound/soc/ti/omap-mcbsp-priv.h | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/arm/mach-omap2/display.c b/arch/arm/mach-omap2/display.c
-index dbec3bb9fbf469492856cc1e35e472ddc62b0dd2..0b96e7da2eac45548088093264cfef7dc5e8ec90 100644
---- a/arch/arm/mach-omap2/display.c
-+++ b/arch/arm/mach-omap2/display.c
-@@ -57,7 +57,7 @@
-  */
- #define FRAMEDONE_IRQ_TIMEOUT		100
+diff --git a/sound/soc/ti/omap-mcbsp-priv.h b/sound/soc/ti/omap-mcbsp-priv.h
+index da519ea1f303..324c5d7d431d 100644
+--- a/sound/soc/ti/omap-mcbsp-priv.h
++++ b/sound/soc/ti/omap-mcbsp-priv.h
+@@ -136,7 +136,7 @@ enum {
+ #define XPHASE			BIT(15)
  
--#if defined(CONFIG_FB_OMAP2)
-+#if IS_ENABLED(CONFIG_FB_OMAP2)
- static struct platform_device omap_display_device = {
- 	.name          = "omapdss",
- 	.id            = -1,
+ /************************* McBSP SRGR1 bit definitions ************************/
+-#define CLKGDV(value)		((value) & 0x7f)		/* Bits 0:7 */
++#define CLKGDV(value)		((value) & 0xff)		/* Bits 0:7 */
+ #define FWID(value)		(((value) & 0xff) << 8)	/* Bits 8:15 */
+ 
+ /************************* McBSP SRGR2 bit definitions ************************/
 
-base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+-- 
+Git-155)
 
