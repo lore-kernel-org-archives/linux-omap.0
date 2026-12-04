@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796374416;
-	b=AXbV90CfK4UOrKWDpTIis2oRMkmf3+Nak9NL3nHbSe+S8xxjwXocV3BaB2timp6VPMYN
-	 wtoNB3qRJmLVolS2XvKvCJ1npxStW951z5NXObuASzdxm+3UndWuOONErhhnnzY8IX+l8
-	 EVPzLYrTY0vc1OfP0xV70p6sGt3kYUEJKQ8CSfFfUFEPUXyyajshiA018aINwT97r6odA
-	 XDZcyuaW/vNTUOkt1JSwZz4EHP0BAxOXaIjkxgAN8wpVKP9IqG3v/cMrbGoTanwHIZbso
-	 ZOxvy6oEqbFWkh8V2M85bzcizk18kanY55krYbpkFbo7Ni9zxgBw7d4OtylUXaNQ2Vg==
+	t=1796374417;
+	b=R26yBg8ad5pYa52jtsHwUxmkrY0cS7nsKOQgkgYg5Qy5IUjWM4/UKuiDqzwxxhgAEutz
+	 1AaQfpqbBt7dljo3WSwLXj8UN+0RCljLiOGigNwTU4yJRovBesZJySKLTH+U/lz0J3tng
+	 LtCzPQ/QRYzMzU5kX8PjBL6i7QG95HyWdZgOmuaooWq1esW6HtZWSYbjMvBfo5lOQrbyJ
+	 iLCPNQVxTzGmF8lY+SGGy9umdwa2pxlft6E/gbdG/5p7Ozz5fMIGTQVms0bg+B2fFrvs0
+	 vqD4n1UmS00z/AJby2pE8ksr2mprMNTYin6dPUfjy+CjvR6rdUfenPpKrGIL7lohfXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796374416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796374417;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=cIWu3a/joKxGoD49JFCxIDTtaTTOI9olxW0glxfhKAQ=;
-	b=mTMNVSaD03JKPx/vJtCDI5jEossJ9TA4C3KztQ7VRIVhH1I0G/zmK4YGHnSyC6zJlFRZ
-	 OcdzNNiH1f46f1fUDLSQ/PhGgSGFRPmlIcIMC/YZ5VMNw4E/z3XbeFSO2g14ydf0MI36x
-	 hRiwR5yNxWJtfTGFREiVcOUgajyXttzT/8w8AfHod2Zow4MOGWZ8bv5UEMMxylf5z1dqV
-	 j4sNo7gz61zs5XQfm20nSwOFvNd0cN/XrLvfCShslxFxmugG6ByJ/vlQGkVGuWvVYckrl
-	 wFmwAzII/81FJBy5D2O+kQrVeBD3lZgrnqmhasHCQd8DkUUkymTdUsjD0hKctpQftOw==
+	bh=UF/IgZxEwtImoVRWhODP2cujyUKLLZ5VTjGFH9F+uQk=;
+	b=ijb81JpGh8hhwxI1pORqknIuVVZ6rPMMJ2NhRNDk6segR7paMzpWtgMT2rD3zkUTmq9w
+	 wJ3Nx5YQKdZREWK4hO95Nr2Gw6vzOAbcNAEB9LlgRMrbr0yYS1f9saPVGhPD0G0c0uHh1
+	 XR/UCTbRJIoh3aVgabzgHo/+HMLoJLdV45HEWctihCB4CdVg8dF1dzrWBvdvxELGnE8jS
+	 Y8TK+JQ+Op1QCsMSovF0gxLU5AhSosdPLobo3wDokiOM57axwdzX18atjP3EPwBAIjxpz
+	 eJzMNBMex9ri4piBhOZQor6gTJkZctZuUm9PqAjjlv1sFwERCAXO7u8kPQTwmjCBbrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mH6idouo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiQb1cos;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A167A606A332;
-	Fri,  4 Dec 2026 08:53:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCE43606A33C;
+	Fri,  4 Dec 2026 08:53:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mH6idouo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 363261F0092C;
-	Fri,  4 Dec 2026 08:53:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiQb1cos
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5C001F000CE;
+	Fri,  4 Dec 2026 08:53:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796374416;
-	bh=cIWu3a/joKxGoD49JFCxIDTtaTTOI9olxW0glxfhKAQ=;
+	s=k20260515; t=1796374417;
+	bh=UF/IgZxEwtImoVRWhODP2cujyUKLLZ5VTjGFH9F+uQk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=mH6idouoQnk2BU4xv2X/G6ecYltvBd9lCRHf1wSs5UN6PHhf57+ReiaUO0c6qAfdC
-	 Bfue+B1oNVmTpp2L8eG7mojjLm7ca7ugy/3HOj+CZg/s2TfphgL4PAs7/UQjGeDM0X
-	 DLbs7N6nfg7Ix86eRZX1STOG441Xz21OM7syrfKEJQWc7ZAnYI0ExpAhRkGGKqwYWy
-	 oo3+8j5hB6A1Tog9ebKmv8Yh8CaxkAOrDtoyVmiJYYLKtUBN6Va9NtCtCYvPpdIxlO
-	 3FBZ6F2Ta5JYV/vVlVs9hVMxjQXPVb/WyX6tJP+yOsMmqifNL1KpMZkmXmWTbFOGMy
-	 JI/3VIlN+Yd5g==
-Subject: Re: [PATCH net-next 1/3] net: ethernet: ti: cpsw_new: bypass ALE in
- promiscuous mode
+	b=NiQb1cosZXcsnyQN6lWDPoQAWSsGLf9zgXtlb3QesEExwgbludKOLvzv5igQ5p2Me
+	 FwY6KBqoT1BiMbzcIWJNVKP3Gd5Q+rRm+L4ICFJP2CF8aWLYfWV4U9F7fZSrU6NPvD
+	 By5U5oOdQpcbQvtYfHEzRpKupthSWWad5Fe0M7I0dxA/1ue1bD52QRj6EL4nzl5X0Q
+	 Jiv8JyWgE2XslKruHst0cMvOipLKTINbr/aeYa/iPhgZ9D1gM6VYE9RdDzWK0aEXhr
+	 8NOSIQp9+TL18ai2IzioNJ3NI8A7a/C0hjNn+g0IfaQPgmI0XOMfzaf4z2hikv/cNI
+	 gLEWeuv4zzMSg==
+Subject: Re: [PATCH net-next 2/3] net: ethernet: ti: cpsw: forward unknown
+ VLANs in promiscuous switch mode
 From: netdev-bot+sashiko@kernel.org
 To: alexander.sverdlin@siemens.com
 Cc: netdev@vger.kernel.org, s-vadapalli@ti.com, rogerq@kernel.org,
@@ -50,10 +50,10 @@ Cc: netdev@vger.kernel.org, s-vadapalli@ti.com, rogerq@kernel.org,
  haokexin@gmail.com, lgs201920130244@gmail.com, aleksandr.loktionov@intel.com,
  ilias.apalodimas@linaro.org, m-karicheri2@ti.com, grygorii.strashko@ti.com,
  mugunthanvnm@ti.com, linux-omap@vger.kernel.org, lukas.stockmann@siemens.com
-Date: Fri, 04 Dec 2026 08:53:34 +0000
-Message-ID: <179637441476.3146.34017527871295106@kernel.org>
-In-Reply-To: <20261203080514.577407-2-alexander.sverdlin@siemens.com>
-References: <20261203080514.577407-2-alexander.sverdlin@siemens.com>
+Date: Fri, 04 Dec 2026 08:53:36 +0000
+Message-ID: <179637441631.3146.10682708359159776909@kernel.org>
+In-Reply-To: <20261203080514.577407-3-alexander.sverdlin@siemens.com>
+References: <20261203080514.577407-3-alexander.sverdlin@siemens.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -67,10 +67,10 @@ List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 4 · Low: 2
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,242 +78,124 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The patch leaves two owners of the global ALE_BYPASS bit and
-  only handles one direction of the conflict.
-- [Medium] ALE_BYPASS is a global ALE_CONTROL bit
-  (ale_controls[ALE_BYPASS] has port_offset=0 and port_shift=0, so the…
-- [Medium] Promiscuous-originated ALE_BYPASS can survive a switch-mode
-  transition made while all interfaces are down.
-- [Medium] After this patch, two paths read and write the ALE_BYPASS bit
-  and its shadow cpsw->ale_bypass, and no common lock serializes them.
-- [Low] The commit message's root cause is incomplete.
-- [Low]…
+- [Medium] The patch may not fix what it says it fixes.
+- [Medium] Suppose the Unknown VLAN register does control forwarding of
+  unknown VIDs, as the commit message assumes.
 
 --
 
-net: ethernet: ti: cpsw_new: bypass ALE in promiscuous mode
+net: ethernet: ti: cpsw: forward unknown VLANs in promiscuous switch mode
 
-This commit changes cpsw_set_promiscious() in the cpsw_new driver so that
-a promiscuous dual-MAC port enables ALE_BYPASS instead of
-ALE_P0_UNI_FLOOD. With that, frames tagged with VIDs the ALE doesn't know
-reach the host. On leaving promiscuous mode the devlink-configured bypass
-value is restored, and cpsw_dl_switch_mode_set() re-applies rx mode after
-a switch mode change.
+In legacy cpsw switch mode, this commit sets the ALE unknown VLAN member
+list and the unknown and registered multicast flood masks to all ports
+while the interface is promiscuous. It clears them again when promiscuity
+is turned off. The goal is to let frames from VLAN-tagging DSA switches
+such as LAN9303 reach the host.
 
-> In dual-MAC mode the ALE is VLAN-aware and the Unknown VLAN register is
-> left at its reset value, so frames tagged with a VID the ALE doesn't know
-> are dropped even if the interface is promiscuous. ALE_P0_UNI_FLOOD only
-> helps with unknown unicast in known VLANs.
+> diff --git a/drivers/net/ethernet/ti/cpsw.c b/drivers/net/ethernet/ti/cpsw.c
+> index 14350ec5b7d0c..1390bf5ecba8c 100644
+> --- a/drivers/net/ethernet/ti/cpsw.c
+> +++ b/drivers/net/ethernet/ti/cpsw.c
+> @@ -150,11 +150,27 @@ static void cpsw_set_promiscious(struct net_device *ndev, bool enable)
+>  
+>  			/* Flood All Unicast Packets to Host port */
+>  			cpsw_ale_control_set(ale, 0, ALE_P0_UNI_FLOOD, 1);
+> +
+> +			/* Forward packets of VLANs unknown to the ALE */
+> +			cpsw_ale_control_set(ale, 0, ALE_PORT_UNKNOWN_VLAN_MEMBER,
+> +					     ALE_ALL_PORTS);
+> +			cpsw_ale_control_set(ale, 0, ALE_PORT_UNKNOWN_MCAST_FLOOD,
+> +					     ALE_ALL_PORTS);
+> +			cpsw_ale_control_set(ale, 0,
+> +					     ALE_PORT_UNKNOWN_REG_MCAST_FLOOD,
+> +					     ALE_ALL_PORTS);
 
-[Severity: Low]
-Is this root cause description complete? In dual-MAC mode
-cpsw_port_add_dual_emac_def_ale_entries() also sets the per-port
-drop-unknown-VLAN bit explicitly:
+[Severity: Medium]
 
-drivers/net/ethernet/ti/cpsw_new.c:cpsw_port_add_dual_emac_def_ale_entries() {
+Are these writes enough on their own while the ALE is still VLAN-aware?
+In switch mode, cpsw_init_host_port() does this:
+
+drivers/net/ethernet/ti/cpsw.c:cpsw_init_host_port() {
     ...
-	cpsw_ale_control_set(cpsw->ale, priv->emac_port,
-			     ALE_PORT_DROP_UNKNOWN_VLAN, 1);
+	cpsw_ale_control_set(cpsw->ale, HOST_PORT_NUM, ALE_VLAN_AWARE,
+			     CPSW_ALE_VLAN_AWARE);
     ...
 }
 
-So programming the Unknown VLAN register alone would not be enough in
-dual-MAC mode. In switch mode, cpsw_port_add_switch_def_ale_entries()
-clears this bit.
+CPSW_ALE_VLAN_AWARE is 1, and this patch does not change ALE_CONTROL
+bit 2.
 
-Could the commit message mention this as well?
+As I recall, the CPSW TRM describes ALE_VLAN_AWARE as "0 = flood if VLAN
+not found, 1 = drop packet if VLAN not found". I have not been able to
+re-check that against the TRM. If the hardware works that way, the
+unknown VLAN masks only apply in the VLAN-unaware case.
 
-> diff --git a/drivers/net/ethernet/ti/cpsw_new.c b/drivers/net/ethernet/ti/cpsw_new.c
-> index 9ea7b6ffc992b..5f0fe96814f0c 100644
-> --- a/drivers/net/ethernet/ti/cpsw_new.c
-> +++ b/drivers/net/ethernet/ti/cpsw_new.c
-> @@ -100,15 +100,13 @@ static void cpsw_set_promiscious(struct net_device *ndev, bool enable)
->  	}
->  
->  	if (enable) {
-> -		/* Enable unknown unicast, reg/unreg mcast */
-> -		cpsw_ale_control_set(cpsw->ale, HOST_PORT_NUM,
-> -				     ALE_P0_UNI_FLOOD, 1);
-> +		/* Bypass also delivers frames of VLANs unknown to the ALE */
-> +		cpsw_ale_control_set(cpsw->ale, HOST_PORT_NUM, ALE_BYPASS, 1);
+The LAN9303 source port VIDs would then still be dropped while the
+conduit is promiscuous. cpsw.c never sets default_vlan, so the ALE only
+knows VID 0 and the VIDs the host adds.
 
-[Severity: Medium]
-ALE_BYPASS is a global ALE_CONTROL bit, and the port argument is ignored:
+Two other things point the same way:
 
-drivers/net/ethernet/ti/cpsw_ale.c:
-	[ALE_BYPASS]		= {
-		.name		= "bypass",
-		.offset		= ALE_CONTROL,
-		.port_offset	= 0,
-		.shift		= 4,
-		.port_shift	= 0,
-		.bits		= 1,
-	},
+- gbe_init_host_port() in netcp_ethss.c is the only other in-tree user of
+  these masks. It sets ALE_PORT_UNKNOWN_VLAN_MEMBER and never sets
+  ALE_VLAN_AWARE.
 
-If one dual-MAC port becomes promiscuous, does this also switch off
-hardware filtering for the other, non-promiscuous port? Unicast
-destination, multicast and VLAN membership filtering would all be
-bypassed.
+- The sibling commit "net: ethernet: ti: cpsw_new: bypass ALE in
+  promiscuous mode" fixes the same symptom with ALE_BYPASS, which works
+  whatever VLAN_AWARE is set to. That commit has a Tested-by. This one
+  does not, and the rest of the series seems to have been tested in
+  dual_emac mode, which never reaches this branch.
 
-For example, with the DSA conduit on port 1 in promiscuous mode, the port
-2 netdev would receive every frame on its wire and have to drop them in
-software. Before this patch, the only setting shared between the ports
-was P0_UNI_FLOOD.
+Has legacy cpsw switch mode with only this patch been shown on hardware
+to receive LAN9303-tagged frames? If not, the fix may need to clear
+ALE_VLAN_AWARE or enable ALE_BYPASS while promiscuous.
 
-The commit message says port separation is preserved. That holds for
-forwarding. Should it also say that the sibling port loses its hardware
-filtering?
+If so, this part of the commit message would also need updating:
 
-[Severity: Low]
-The documentation now contradicts this. The Dual mac mode section of
-Documentation/networking/device_drivers/ethernet/ti/cpsw_switchdev.rst
-still says:
-
- - optimized promiscuous mode: The P0_UNI_FLOOD (both ports) is enabled in
-   addition to ALLMULTI (current port) instead of ALE_BYPASS.
-   So, Ports in promiscuous mode will keep possibility of mcast and vlan
-   filtering, ...
-
-Should that text be updated together with this change?
-
->  
->  		dev_dbg(cpsw->dev, "promiscuity enabled\n");
->  	} else {
-> -		/* Disable unknown unicast */
-> -		cpsw_ale_control_set(cpsw->ale, HOST_PORT_NUM,
-> -				     ALE_P0_UNI_FLOOD, 0);
-> +		cpsw_ale_control_set(cpsw->ale, HOST_PORT_NUM, ALE_BYPASS,
-> +				     cpsw->ale_bypass);
+  "In switch mode the ALE is VLAN-aware and the Unknown VLAN register is
+  left at its reset value, so frames tagged with a VID the ALE doesn't
+  know are dropped even if the interface is promiscuous."
 
 [Severity: Medium]
-This restores the devlink value when leaving promiscuous mode. What about
-the other direction? cpsw_dl_ale_ctrl_set() still writes the register
-directly:
 
-drivers/net/ethernet/ti/cpsw_new.c:cpsw_dl_ale_ctrl_set() {
-    ...
-	case CPSW_DL_PARAM_ALE_BYPASS:
-		ret = cpsw_ale_control_set(cpsw->ale, 0, ALE_BYPASS,
-					   ctx->val.vbool);
-		if (!ret) {
-			cpsw->ale_bypass = ctx->val.vbool;
-			cpsw_port_offload_fwd_mark_update(cpsw);
-		}
-    ...
-}
+If these masks do take effect, does writing ALE_ALL_PORTS here also
+forward unknown-VID frames between the two external slave ports, and not
+just to the host?
 
-Suppose ale_bypass is set to false through devlink while a dual-MAC port,
-such as the DSA conduit, is promiscuous. Wouldn't that clear ALE_BYPASS
-while IFF_PROMISC stays set? Frames with unknown VIDs would then be
-dropped again until a later rx_mode event re-runs
-cpsw_set_promiscious().
+ALE_ALL_PORTS is 0x7, which covers the host, port 1 and port 2. The
+ALE_UNKNOWNVLAN fields are global (port_offset and port_shift are 0 in
+ale_controls[]), so they apply to every ingress port.
 
-cpsw_dl_ale_ctrl_get() also reports the hardware bit, not
-cpsw->ale_bypass:
+This branch also sets ALE_PORT_NOLEARN and ALE_PORT_NO_SA_UPDATE on all
+ports, so unknown-VID unicast is always flooded to every port in the
+member list.
 
-	ctx->val.vbool = cpsw_ale_control_get(cpsw->ale, 0, ALE_BYPASS);
+With LAN9303 on slave port 1, this seems to have three effects:
 
-Would devlink param show now report ale_bypass as true whenever a
-dual-MAC port is promiscuous, even though it was never enabled through
-devlink? Documentation/networking/devlink/ti-cpsw-switch.rst describes
-this parameter as a bypass mode that the user enables for debugging.
+- Every frame LAN9303 sends to the CPU with a source-port VID is also
+  flooded out slave port 2. DSA keeps the conduit promiscuous, so in
+  practice this happens all the time.
 
-The patch already re-applies rx mode after the switch_mode writer of
-ALE_BYPASS. Could cpsw_dl_ale_ctrl_set() do the same, or write the
-effective value (cpsw->ale_bypass or any promiscuous dual-MAC slave)?
-The getter could then return cpsw->ale_bypass.
+- Host TX in switch mode is non-directed and goes through the ALE
+  lookup, so DSA-tagged frames from the host also go out port 2.
 
-The later patches in this series don't appear to touch cpsw_new.c, so
-this would remain in the final state.
+- A device on slave port 2 can send frames with LAN9303 management VIDs.
+  Those now reach the LAN9303 CPU port; before this patch they were
+  dropped.
 
-[Severity: Medium]
-Is anything serializing this read of cpsw->ale_bypass with
-cpsw_dl_ale_ctrl_set()?
+Some context makes this less of a change. Switch mode already gives known
+VLANs ALE_ALL_PORTS membership through cpsw_add_vlan_ale_entry() and
+cpsw_add_default_vlan(). Promiscuous mode already floods known-VLAN
+unicast to both ports. So this extends an existing design choice.
 
-cpsw_ndo_set_rx_mode_work() holds rtnl_lock and netif_addr_lock_bh.
-devlink_param_set() calls param->set() under the devlink instance lock
-only, and cpsw_dl_ale_ctrl_set() doesn't take rtnl, unlike
-cpsw_dl_switch_mode_set().
+Is it intended that VLAN filtering between the external ports stops
+whenever the host is promiscuous, for example under tcpdump or DSA? If
+so, could the commit message mention this side effect?
 
-One possible interleaving:
-
-rx_mode work (leaving promisc)          devlink set ale_bypass=false
-cpsw_set_promiscious(ndev, false)
-  reads cpsw->ale_bypass == true
-                                        cpsw_dl_ale_ctrl_set()
-                                          ALE_BYPASS = 0
-                                          cpsw->ale_bypass = false
-  cpsw_ale_control_set(..., ALE_BYPASS, 1)
-
-Wouldn't the hardware then stay in bypass while cpsw->ale_bypass is
-false? The getter would also report true right after the parameter was
-set to false.
-
-The unlocked read-modify-write of ALE_CONTROL already existed through
-ALE_P0_UNI_FLOOD. What's new is that both paths now share the same bit
-and the same shadow variable. Taking rtnl_lock in cpsw_dl_ale_ctrl_set()
-and re-applying rx mode there might address both this and the issue
-above.
+>  			dev_dbg(&ndev->dev, "promiscuity enabled\n");
+>  		} else {
 
 [ ... ]
-
-> @@ -1769,6 +1767,14 @@ static int cpsw_dl_switch_mode_set(struct devlink *dl, u32 id,
->  		cpsw_ale_control_set(cpsw->ale, 0, ALE_BYPASS, 0);
->  		cpsw->data.dual_emac = true;
->  	}
-> +
-> +	/* ALE_BYPASS has been reset above, re-apply promiscuity */
-> +	for (i = 0; i < cpsw->data.slaves; i++) {
-> +		struct net_device *sl_ndev = cpsw->slaves[i].ndev;
-> +
-> +		if (sl_ndev && netif_running(sl_ndev))
-> +			cpsw_ndo_set_rx_mode(sl_ndev);
-> +	}
->  exit:
->  	rtnl_unlock();
-
-[Severity: Medium]
-What happens if the switch mode is changed while all interfaces are
-down? The !if_running path jumps straight to exit:
-
-	if (!if_running) {
-		/* all ndevs are down */
-		cpsw->data.dual_emac = !switch_en;
-		...
-		goto exit;
-	}
-
-That skips both the ALE_BYPASS reset and this new loop.
-
-The sequence would be:
-
-1. A dual-MAC port is promiscuous, so ALE_BYPASS is 1.
-
-2. All ports are brought down. cpsw_ndo_stop()->cpsw_ale_stop() only
-   sets ALE_CLEAR and clears ALE_ENABLE.
-
-3. devlink switch_mode is set to true, which takes the !if_running path.
-
-4. A port is opened. cpsw_ale_start() and cpsw_init_host_port_switch()
-   don't write ALE_BYPASS. cpsw_set_promiscious() returns early because
-   cpsw_is_switch_en() is true.
-
-If ALE_CONTROL survives the soft reset or runtime PM idle, could the
-switch end up running with ALE bypass on while cpsw->ale_bypass is
-false?
-
-Once both ports are bridged, cpsw_port_offload_fwd_mark_update() decides
-from the software flag:
-
-	if (!cpsw->ale_bypass &&
-	    (cpsw->br_members == (ALE_PORT_1 | ALE_PORT_2)))
-		set_val = 1;
-
-With offload_fwd_mark set, the software bridge would not forward, and the
-hardware would not forward either. Before this patch the leftover state
-was only P0_UNI_FLOOD, and cpsw_init_host_port_switch() sets that anyway.
-
-I haven't confirmed whether the hardware resets ALE_CONTROL here.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203080514.577407-1-alexander.sverdlin%40siemens.com
