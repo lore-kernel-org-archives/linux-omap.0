@@ -1,86 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796674391;
-	b=YtUGx1XFWteaUC5r73gwzRtYqmqMmNivqO68plNfxzeEPNXrWX8mrj7+IVT2eDDgxs07
-	 4fLkCEkkRdt7kaUzxDTNfYjlwnt1TSy7GNZrkmvWclRdvphySSTHOxtNADZzfXx8GtrRD
-	 kb4oXXB8mzbjS80OI+Bo4k/IaMwwj2MXTZCOnIRR9eqIBtp4CF9CRYTCrW0X2h3IJi76n
-	 YWoQl9FDW06AztMfbrOpysCye3H9dw3UGwos/DF8PkFfJFJgJVptSaGTwLcmbfRHzXSLn
-	 W5uRzCCwJlAV4o4zsbQDSM61YDlC1dpE06sY/D/O1Kpy0K+tUh5WqF0xa4HKuaNuQQg==
+	t=1796674403;
+	b=bvK8gyraAm0cO6YQo4MgTlAiXPv8evejUTOYEt9WctQKjTIeXBpY+GIzS5zHhFqUB0FK
+	 k55dwlCnPPTLuH4+qBZur7MWCkKtkKvFgyEPk6N4McAx+zFRDZzlVIRuCTVY1i5U7tscY
+	 H6MwGvlTw2gney99gBR4IlpnfidA90j/o+StPnrKr68+0LvVZETbgkQ3pWW+KoBtq2mY3
+	 Qppo7YGMgj8fcNbO8Gg9v8HvihdBpHx6JMZ5RzU8Np2FwXsXRoyn9KlBE3VwbXGzjgXZv
+	 RWhMyeVJBEpSLIa4pHl+sHuUw8wUhey/uhSCWieuidZJtdfmDjDHbuInCVsBEQarlFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796674403;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=gmLtLC2eR2XXUinzN7QVTYzpq86J4cyxZn/nZpmUdpc=;
-	b=JMuuxGv4EUsquG1TCK/mNJ8TZK2sBBfeeKZuE1Yg1+KwEk3b4ksTmjwMisvALgRedS99
-	 k9NY4/olt8s7jM/611+BkMxYgCVodMn/RhoSEtcJ7kF9mzwnVuOanL9f+LiiJvfpexaDz
-	 74Mn1owzcNr87EPi8yE8OKw/Dc+MZUzruCYKdPxezsXCwBY5bEscs+/3RJ/2b/q9z+WY+
-	 iGtsL7HHR/SaQjprd+xA58u1AsaInuRuMpItnCiKGk/Ar10XefcE6DjiuA+F1gPiXrDPV
-	 9wwj1aF7qtmRsOjBgdnnfhQiPyQfMQ3rLCzbEWSyRrIiXn9PuTulxdtRZ7J89m6Cybw==
+	bh=wnvQRmtIrQXSppUdXeKitR/4pYac9erXixP7Hpxfri0=;
+	b=PPodtj8KebTciJMKuYEDx0k+5TbaS6msVQuUM9EPcuALoRBjF/lYZ6WOzVC7YNbVyNc/
+	 KyPrTLBlPs3K5lbagzeWJdgTaaecoCYfeuVEHgOQApeMj9xyo4dI9MPi/kXDvm5MHAoBN
+	 YBl38urT9+R+10LYKuWoSqpxyKMGzI1yJbavRru0cfFCMTfMGQbQQ4RYLnGRY9VxFgs/0
+	 9q9WETaDbUSITer11Vf54eH1D1j5tge+F1dIfhaS6Hu9WRNszlqQ3hA9M4+xr/MMUEKW6
+	 BkQvJXmiHFHrR95ZK8H5sPSLLWornnffXqoIW+9tHle88WL2EiTdo9v+Cek/a4NQT4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=HN3Dhbp0;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Qu9EwAS8;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32215606A33A
-	for <linux-omap@vger.kernel.org>; Mon,  7 Dec 2026 20:13:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32215606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCAA7606A32D
+	for <linux-omap@vger.kernel.org>; Mon,  7 Dec 2026 20:13:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCAA7606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=HN3Dhbp0
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f03eeda984so21441285ad.2
-        for <linux-omap@vger.kernel.org>; Mon, 07 Dec 2026 12:13:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Qu9EwAS8
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f0481b35c9so25802895ad.0
+        for <linux-omap@vger.kernel.org>; Mon, 07 Dec 2026 12:13:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796674391; x=1797279191; darn=vger.kernel.org;
+        d=baylibre.com; s=google; t=1796674402; x=1797279202; darn=vger.kernel.org;
         h=content-type:mime-version:message-id:date:subject:cc:to:from:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gmLtLC2eR2XXUinzN7QVTYzpq86J4cyxZn/nZpmUdpc=;
-        b=HN3Dhbp08NeIDEp8p0NKdbwowUeEanNZAMKl/VwTJwmNdaz0zpoRjSwhIVjfGmcAA9
-         qX7agEUaulHRx1VjUJ+Fkbf0IELCFgNcHKCNf9WCeGs5htmJIocm4Ntz7unRoS5JbJ9/
-         QjGStC5dcIAC2IqgJRp6aznhZxXaEDtvwJFeOGQ9XiURt3NX2AlkbYlN9kwfMRjvcydT
-         gxNzcRWN/929Jo1ffTBKymReaNrcNbFX7h8iLzpCXpkwSXoI9XSfCwKrBoPn4Z2a0YVm
-         llpFpn/UCE6V3g6HSvLk5vWaTaEPEXOHqoch/b6Q5moOwM3mdmJsBqf2r285x5XthlXc
-         +0jw==
+        bh=wnvQRmtIrQXSppUdXeKitR/4pYac9erXixP7Hpxfri0=;
+        b=Qu9EwAS8UzCzSEobeNxzRDNlSX2n+YDHLC3D+bS5T/lyk7v+UkkwQaVSTcuX6ehe9t
+         evLyL0tthfPueUJ07tYJzl2rmpmQykkkaeTExrdL1ypdIfEbBNAjTnqxOExU9ICiDET6
+         NhhZGMsvP+QovqpYeZ9scwY6S6ogKRYZCw5g2ViTmIK9/TNnPwE5AQNtuS40CyP75V08
+         t4UNVNhaCpXyMJfsKgu51LNRc4qo9qUnPGqW88l6xjZnu63B3Ar53I6yEd3LosVhZM24
+         HYMaz2+qo+25OtBVzaod9f0zifv5eE3cmhoOmTGvOYDJf0VikcpDKeQssJAPcVWmYRMH
+         aUnQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796674391; x=1797279191;
+        d=1e100.net; s=20260707; t=1796674402; x=1797279202;
         h=content-type:mime-version:message-id:date:subject:cc:to:from
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=gmLtLC2eR2XXUinzN7QVTYzpq86J4cyxZn/nZpmUdpc=;
-        b=Ob8HwB1YyUOCdxuy5TVTUbvBRiZWR9cwIGg4U8SVoMdun6/77ie0sBl9BBssUmufJn
-         uOB7EUrpDTmUyciqgplYCxlcYkAG4wUv0/QOSuPCWiwya0KKEZtODaY5Kf3731/jjtup
-         aHVX8Ie+jpyeoz5/2XQjn5NuzXz0E2cNU8vqzb415quf8uoBq700kOcZ0oebSCStvCN7
-         q46ZfN2A9eXTydozzT79jwRjRP7I+xQJOrtJnfB3NfriG5egpNpEhnpNFJPohDhkfnag
-         DhZr24+7l2w/kGwX7CqXNFxdwSOxUr6gpb7hQoVK+GiZYSyX91jv/aA/oLmI/erjA4L1
-         mG1Q==
-X-Gm-Message-State: AB4q+uETGg5OGWPojv6++0YS0T9rqDJdxu1rKZaB+Ev1G7GUSRCK5oe2
-	KZRcqyDaCHKCmdzWKON+CtJNs2iFJ/ROqpbC402aSwFp31j29C5+5k50GMv3ix9gZ/I=
-X-Gm-Gg: AZFdTZfY72RPuRrcNOm5QgXAbVvBTIBv8YxpyR460TsftUmmu+b1LDn0uCxoqX7qEY6
-	AEGLs8pSvO+W4zzs2mPDC8yAro1P5ITuEXY+LBu8sqYgLTlxwlls6sH4FsxYiyHOQAl6iL7JLvg
-	1Sfar56KF2WY7mWCfHlZYYudzjdP9RP/kfp3vLtWobF/CP+8Si3TrDExqwOnAppWKrzqPt0W+NM
-	3WrNrmJ7DFqoYpPo0ENyPGpPBfsJ/KYBuph/zarCNJhYh7JwEw/kWiRqIxN613k4MX2O3E8zkSL
-	sKL0P1lcbvkmsXUwgyT6aCPgVsiN7ygjJxhBHdxIlgsqEZ1El1F0qJqzs2Q7DJy5juuJHSUFqfX
-	TCbTSS//+AGu91lcAcdKtO8TaZJqkaVk/feOFFiSCoKDYVBCspdwEJQ7FT0zdAJzk4pBpB7Rwq4
-	YE2/uMjNDA3BD0yVLur6u9HJtS2LwgxELCs+aepRWoqbPwfTrkYXZsa8KMKVXJ7gqPRRW9Ftbe8
-	e5PFhs7AibbRz6Z2J3jWdiyJjcsxekH8voR+6wwDWlCrPeYE0SoLfbq4YDqqO0EVIwD8u6L1b5w
-	VxgQ6QKCOR1thizv7d/lH6tMTw==
-X-Received: by 2002:a17:903:11c8:b0:2e9:787c:8e68 with SMTP id d9443c01a7336-2f1b9d1509bmr113953705ad.0.1796674390681;
-        Mon, 07 Dec 2026 12:13:10 -0800 (PST)
+        bh=wnvQRmtIrQXSppUdXeKitR/4pYac9erXixP7Hpxfri0=;
+        b=2vxtegm9JLtYFHiK2bWAuKm0i89DrGN0nOHm14o9aGtAMgYa48Pmei0sZ+EjaO5M7h
+         zmyymtRhnDNetRT4JvR0A6kX8y+5yn4AmyBvhEKg5FqKZW7Tj1D1sBzxLq52Ir9jS9yV
+         EZlRjCQBTmI0lyLVw2LmRTDz8iGi94RGHjNBCwyYkcCC5GnAHljBr8Rk69I0Y3NuW30S
+         weCun/a/rP175I8UdfNvXjx3Eu4+CS8GdXMK1+mEEeoxViJs8WUui9zIwVNNYEqM9X2c
+         DDFuLomBYYU8ygp5BQpiuOqJaJYaIbXgVFEQAccL0uL9099/3absfa6SCWJ6bvJSZ3tw
+         oNQQ==
+X-Gm-Message-State: AB4q+uEkU5+FkdpKkzjT2ylGnFY+3VRFTU7EGOgrD/4/oY3gJG6SWX56
+	eHC+L4NIwd3KHtkviGX94UexgeMTBImRc6vR5TvHnn6yrznRXZSZim7SCMG+rLRasq45A7aYH6l
+	GiYtlkPw=
+X-Gm-Gg: AZFdTZeoWwN7v0pmlS2F1PesLamtiTPrrIbe0pE/5bVN3rUNbxuy8WyngNkCtsjcX7l
+	JNv/HRp61OZmDfeOr41BACx/glrHTyPql2eonH6K0YqF5+3kXXTsBtVTj35oMh7Tj40VImwXvSZ
+	jj0mf79/y3rbPFKKNITNo9gHRaJSqjarLSOMvNKVOS2x0QiOkgRqabkDgk4gRTsz6qTVwTJKO8Y
+	XhZzbKCAfCxLyNia4BuM8AXdo6h61eG6Ns/qdC8FZIT40y/m9wLyaafz+OIUDSRbPUUj8QrP//D
+	c/oI+36Z9lSGFBaonMuPhdckAmwGUJ2y29Hzpn01RSs7NYD2wX79+bM6bzKtLQBJzOeYML0njYl
+	WgArJ+MFi51t9FG4K80G/bwdrL72wQ9uFqiZr70EtSPei+oYsaimQB5a7ivs0yHj+pRp0lRwVY+
+	4Eh44071DtjZQqx2bHoLlAL8b4GraxwEZNNZFmDKn7c+tpu3vni8J9wSb4v8zuq7MofC/wMgcq6
+	Re92C8Mw0DYRVnbmxE+TQjdCiOLnUYvP1IbRRnjPFH/pVJB55+sVhTRhFROTdsstMAnpBrBVjBm
+	Ba8S3J//f5ZrcipekVYk7fesVw==
+X-Received: by 2002:a17:903:3887:b0:2f0:8c3f:b59d with SMTP id d9443c01a7336-2f1ba19ef96mr101115355ad.62.1796674401153;
+        Mon, 07 Dec 2026 12:13:21 -0800 (PST)
 Received: from localhost ([71.212.200.170])
-        by smtp.gmail.com with UTF8SMTPSA id d9443c01a7336-2f1b78fab9fsm55375985ad.15.2026.12.07.12.13.10
+        by smtp.gmail.com with UTF8SMTPSA id d9443c01a7336-2f1b791c609sm55525465ad.34.2026.12.07.12.13.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 12:13:10 -0800 (PST)
+        Mon, 07 Dec 2026 12:13:20 -0800 (PST)
 From: Kevin Hilman <khilman@baylibre.com>
 To: soc@lists.linux.dev
 Cc: linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: [GIT PULL] ARM: soc: omap updates for v7.5
-Date: Mon, 07 Dec 2026 12:13:09 -0800
-Message-ID: <7h1p7sonmy.fsf@baylibre.com>
+Subject: [GIT PULL] soc: drivers: OMAP updates for v7.5
+Date: Mon, 07 Dec 2026 12:13:20 -0800
+Message-ID: <7hzeugn927.fsf@baylibre.com>
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -98,50 +99,29 @@ The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
 are available in the Git repository at:
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/khilman/linux-omap.git tags/omap-for-v7.5/soc-signed
+  git://git.kernel.org/pub/scm/linux/kernel/git/khilman/linux-omap.git tags/omap-for-v7.5/drivers-signed
 
-for you to fetch changes up to 7b5fc58bf4305c7d01cfcf559deeba07614f2696:
+for you to fetch changes up to 7cceecc97fb4a16eb0a39483ef33aa09f21ab788:
 
-  ARM: OMAP2+: display: use IS_ENABLED(CONFIG_FB_OMAP2) (2026-12-04 10:37:50 -0800)
-
-----------------------------------------------------------------
-ARM: omap: soc updates for v7.5
-- fix reference leaks
-- suspend/resume fixes
-- misc fixes and cleanups
+  bus: ti-sysc: unregister notifier on driver register failure (2026-12-02 16:31:23 -0800)
 
 ----------------------------------------------------------------
-Andreas Kemnade (4):
-      ARM: omap: cpuidle34xx: balance cpu_pm_enter/exit()
-      ARM: omap: cpuidle34xx: Constify state info
-      ARM: omap: omap_hwmod: do not WARN() on missing nodes for hwmods
-      ARM: OMAP2+: fix omap_device with noirq_suspend
+soc: drivers: OMAP updates for v7.5
+- bus: ti-sysc: AM3/OMAP3 fixes
+- bus: ti-sysc: lifetime fixes
 
-Ettore Chimenti (1):
-      ARM: OMAP2+: ti81xx: use non-scalable voltage domains
+----------------------------------------------------------------
+Andreas Kemnade (1):
+      bus: ti-sysc: fix I2C quirk for OMAP3 variants
 
-Haoxiang Li (1):
-      ARM: OMAP2+: Fix a reference leak bug in omap_hwmod_fix_mpu_rt_idx()
+Can Peng (1):
+      bus: ti-sysc: unregister notifier on driver register failure
 
-Kevin Hilman (TI) (1):
-      ARM: OMAP2+: pm34xx: add NEON wakeup dependency before clockdomain idle
+Markus Schneider-Pargmann (TI) (1):
+      bus: ti-sysc: Don't reserve the system timers on AM33xx
 
-Pengpeng Hou (1):
-      ARM: OMAP2+: display: use IS_ENABLED(CONFIG_FB_OMAP2)
+Zhu Jun (1):
+      bus: ti-sysc: Put the OCP node after checking compatibility
 
-Thomas Fourier (1):
-      ARM: omap1: Fix request_irq() leak
-
-Yuho Choi (1):
-      ARM: OMAP2+: Fix CPCAP node reference leaks
-
- arch/arm/mach-omap1/omap-dma.c                | 17 +++--------------
- arch/arm/mach-omap2/cpuidle34xx.c             | 11 +++++------
- arch/arm/mach-omap2/display.c                 |  2 +-
- arch/arm/mach-omap2/omap_device.c             |  2 +-
- arch/arm/mach-omap2/omap_hwmod.c              |  7 +++++--
- arch/arm/mach-omap2/omap_twl.c                | 10 ++++++++--
- arch/arm/mach-omap2/pm34xx.c                  | 20 ++++++++++++++------
- arch/arm/mach-omap2/pmic-cpcap.c              | 11 +++++++++--
- arch/arm/mach-omap2/voltagedomains3xxx_data.c |  2 +-
- 9 files changed, 47 insertions(+), 35 deletions(-)
+ drivers/bus/ti-sysc.c | 38 ++++++++++++++++++++++++++------------
+ 1 file changed, 26 insertions(+), 12 deletions(-)
