@@ -1,110 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796652778;
-	b=THWdFROYgNV6D9+44PWfW/TVAc8RdxSLQUNcEJl0kpMRGTcn00KNXFmyT8zVair6Zwnm
-	 v0JIVrmBBKdoYeH2r/J5Wwhf4YFU5UuRRSDEeBJFlS/dF/hfZR8nOsFzWOvWrXmBG1JXm
-	 mL1giR2Uq2k9HWQtKjrobQQE4JxzoOHP5X22kH7hkqaN/nwM7+brdss2BAewe4BYUkBQA
-	 ZKoOvVstCTpIo4j+9SyvHzrdbDzVZQX37mu7oV9dlLgxi49D4War4Qguityapi7KBVfzV
-	 2X9cYzbTtfKJZUxouPDsXedKJrIewRXZpstTslJHu1qMyPM6vSeZyUanFqvK2xDiJnw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652778;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=C9ExT8SY53f2f/1y5sjbxTaXgT+CEgJwqIKT13AEkdk=;
-	b=ORHbt+JWRs9Xlfg9/Ikzrx5IKv2Y1sZtkRfRU130UBpoybDKFwyA9pe1LBUCVKrax/zh
-	 jaJ6E8CJnQipDh9Xw+QCMYT+dgGuCzzjjGZaHf2QrvyNk71O3kyygernuJs7X28MuQUSu
-	 qCPnD+fMO59uxY/l2C3EDrqrUIBPfoUoF1sN2bY2/FpgQ47w7cctI51XDN1/g6mTAbP+Z
-	 41IlTUjrxUVRjzdVhog+xrvbpqs+qTZ3cl+bVhC06PbQqQHoDno05HQvKYX1trujx6wmM
-	 Ylirlp7bjvSb0l4yEr6zbkvAx1eDHpJL/5xsvUIeMgVjboVCc+utMXE8D5ArknuvQwg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=axis.com;
-	spf=pass smtp.mailfrom=axis.com;
-	dkim=pass header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=JG8C1h2S;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.48
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013048.outbound.protection.outlook.com [52.101.83.48])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796654878;
+	b=xbDxUdXzZPbeFg9UdchCHGcBE6TVLzi1X20aZAxYDzJ0E6stPLpfCfmfmHPyNqyZtgKp
+	 30rJmKF00aML51DQTLKk/cruEdtZM83qCDks2LcwV7Gxc9jUVCiUp8JSa4pb2v9v1IKk9
+	 9FCulLB+wh3bn37K9+95Ot9e+TeCso64OhhvbnfGkYAcuvxt1XBC3+fttW/+/c0iajbcM
+	 UHIf2d9SCTK2hTNC8YK0Ki0O1uzqgZKkuf50lRT+hB5XOxPa4qbMTHS+rCYQ+UWVMTW2N
+	 k7fiaulwYkR8y3Gx75rORUQaWo32HpVX+Rg0c4yCDVBw/41cUpFP1WJFDtCOLGR5bgQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654878;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=GdD/G/KoqC2oL5Pcqxs+IYaBu9rTN+gLUYuz0Xyknvg=;
+	b=J2ehB/c1+jVWcbS1kgQAQe/yGkNjOHjZeBwg+eZYk6omhMeOyMuPwLz3Wz24aXc3DWO0
+	 +ef6r3GwvdsqJWsVOV8dDk5nV77/3MJQFocquC8wpuoPWkS1tHo4SJQnXhRUQlUEOhvOF
+	 JeiMYyYfWeiDomMuJM79N8dIzSpuow1bOsQrWcDNy9VsL7AQoihZY4vP4+64nl03Y10kU
+	 D/tm4s1CM7FjssXbtKiT9EyK8UUJnMjJLkReDglAgBXdbEugEM2fOI7fAwRAhnaC3/zyv
+	 jZMFlwHcJ8ynhDOd9VMiqPcz5Yn66bEAEItQ69QaBpk/n0fUk4WRulIBDVkxs11nJlg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZQIj2xG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBAFF606A31D;
-	Mon,  7 Dec 2026 14:12:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBAFF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axis.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axis.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA274606A31D;
+	Mon,  7 Dec 2026 14:47:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=JG8C1h2S
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vQtetBmYK7QmLmUeLNnogrPgCAgdZUxCZbypm2OXETx24zlhub21jAGI4rnfvKzjHUQ9G1pk2S9z4fJRCQ8a4dGx8PCOAmmEFeiILkrOroR9eACo5AKMttrFLieuo2hFJO4yDs/JCn5hKjkuXRxVFObpwv/1sDd8N6rg7Xy3gfQU2ek2HGrtwJSzaaxlf6r3KgZq4rBwPtlX3mmCSrmcE1sXVVp/thTpPGEUq2q/8swLx6bA2JQcFhgx6HUUQXhbJu75tts/IWzfXPI6rpzS4mzr33Tj743UXQQcRDTHpKI9KpjKzHzCZ0z/wIc8Uzc/ADjq5Cclz7Jk3FyNpMe9WQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=C9ExT8SY53f2f/1y5sjbxTaXgT+CEgJwqIKT13AEkdk=;
- b=hTm6Wt+x2cAOzWEXV6Bb8eOOvYKGBdh+sm9gxAcd8A4G2okGL/jEqGdrReJGBbymd/RXCmbXt2jswQa6BhXj572aPodaERzw+JthPaTeSe/V6aSpIQ98JgQXDUZ0346iahcgSa75kb6Jv9WYePz6+hdR66+SQcMcv+sIHPUsb2IJaQ5k6utTVDO1AWLUQL8CeDvzVFxXW4IpTniObS6VDwfTre56CptVeWRB8dqREaJqQT5RA86EZI4uN0LR0Twd3ZDFjgCjORrfwvoHogy9pvb12hBLYAFqbt0wKKHEWuR/NKJO3VcURy5/K8QWJXnJ5Nze+9kfMibT/Q2W3/qsqA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 195.60.68.100) smtp.rcpttodomain=gmail.com smtp.mailfrom=axis.com; dmarc=pass
- (p=none sp=none pct=100) action=none header.from=axis.com; dkim=none (message
- not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=C9ExT8SY53f2f/1y5sjbxTaXgT+CEgJwqIKT13AEkdk=;
- b=JG8C1h2Sqc55axILMoSPioyUPl8U/xO9viNeiQ3ZwZgD+pkpLC+qwL0dGosS5QV2FkN5Dn9vYgXeYGRe0hkPhNFivhxAXhyDrlebiZgMWshiI7zC2vaNdH+ZvVBD6Y/iM8+fVytGAHe0gwI+HT2hOSvRWiAptx8z2mYNz+4pz3U=
-Received: from DUZPR01CA0300.eurprd01.prod.exchangelabs.com
- (2603:10a6:10:4b7::24) by GV2PR02MB9663.eurprd02.prod.outlook.com
- (2603:10a6:150:dd::22) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 14:12:51 +0000
-Received: from DU2PEPF00028D06.eurprd03.prod.outlook.com
- (2603:10a6:10:4b7:cafe::75) by DUZPR01CA0300.outlook.office365.com
- (2603:10a6:10:4b7::24) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
- Dec 2026 14:12:51 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 195.60.68.100) smtp.mailfrom=axis.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=axis.com;
-Received-SPF: Pass (protection.outlook.com: domain of axis.com designates
- 195.60.68.100 as permitted sender) receiver=protection.outlook.com;
- client-ip=195.60.68.100; helo=mail.axis.com; pr=C
-Received: from mail.axis.com (195.60.68.100) by
- DU2PEPF00028D06.mail.protection.outlook.com (10.167.242.166) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 14:12:51 +0000
-Received: from se-mail10w.axis.com (10.20.40.10) by se-mail11w.axis.com
- (10.20.40.11) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Mon, 7 Dec
- 2026 15:12:50 +0100
-Received: from axis.com (10.4.0.28) by se-mail10w.axis.com (10.20.40.10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39 via Frontend
- Transport; Mon, 7 Dec 2026 15:12:50 +0100
-Date: Mon, 7 Dec 2026 15:12:49 +0100
-From: Jesper Nilsson <jesper.nilsson@axis.com>
-To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-CC: Kees Cook <kees+treewide@kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-gpio@vger.kernel.org>,
-	<linux-arm-kernel@axis.com>, <linux-omap@vger.kernel.org>, Andrew Lunn
-	<andrew@lunn.ch>, Gregory Clement <gregory.clement@bootlin.com>, "Sebastian
- Hesselbarth" <sebastian.hesselbarth@gmail.com>, Linus Walleij
-	<linusw@kernel.org>, Jesper Nilsson <jesper.nilsson@axis.com>, Lars Persson
-	<lars.persson@axis.com>, Vladimir Zapolskiy <vz@mleia.com>, Tony Lindgren
-	<tony@atomide.com>, Haojian Zhuang <haojian.zhuang@linaro.org>
-Subject: Re: [PATCH] pinctrl: replace remaining GPLv2 license headers with
- SPDX-License-Identifier
-Message-ID: <axa-4YumnLS6-3pE@axis.com>
-References: <20261206214944.225180-1-enelsonmoore@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZQIj2xG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AD181F00A11;
+	Mon,  7 Dec 2026 14:47:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796654877;
+	bh=GdD/G/KoqC2oL5Pcqxs+IYaBu9rTN+gLUYuz0Xyknvg=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=VZQIj2xG2VBSb0odcE8o0GaXElMRGHL3z7YsrGcUO5x6KuRktFmcxVaSCPonlIqXx
+	 yVKubfAJbDufDMftwF4VXz4Fv/EhIZkm/SMPApyVxIlG7jBCKCPgItL8CX6zbv5rwf
+	 KbE9g7RWvUFBp+LSkqcCmkfYlpdlEJGx2HErMf7klvrKmDjAgH9pN5xDG/lzHhW5hC
+	 7IUVJ+MOouT/t14eBHFIoga0n1TDHSP++oBKCATUg4c6iKwUR5km74qW9HEQPN3i7/
+	 HvYNy5bqkmc6/YlWXlhk/BVw+lkrXyYRoW9MpR75hWtXyHFrlDJ1LjW3/sNHaxnlkV
+	 ao2OcK2qFBynw==
+From: Mark Brown <broonie@kernel.org>
+To: Yuwei Chen <2522445001@qq.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, 
+ Jarkko Nikula <jarkko.nikula@bitmer.com>, Sen Wang <sen@ti.com>, 
+ linux-sound@vger.kernel.org, linux-omap@vger.kernel.org
+In-Reply-To: <tencent_1757DD1E485ECDDE2BF777AD450553E8AB0A@qq.com>
+References: <tencent_1757DD1E485ECDDE2BF777AD450553E8AB0A@qq.com>
+Subject: Re: [PATCH] ASoC: ti: omap-abe-twl6040: fix device node leak in
+ probe
+Message-Id: <179665118947.222727.5454792605573061424.b4-ty@b4>
+Date: Mon, 07 Dec 2026 13:46:29 +0000
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -114,55 +60,46 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261206214944.225180-1-enelsonmoore@gmail.com>
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DU2PEPF00028D06:EE_|GV2PR02MB9663:EE_
-X-MS-Office365-Filtering-Correlation-Id: aa0fa810-7254-47de-3c11-08df546c2e22
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|376014|7416014|82310400026|18002099003|22082099003|10067099003|56012099006|261028144727099003|261026140227099003|261022105027099003|261026121527099003|261009223027099003|11063799006|13003099007;
-X-Microsoft-Antispam-Message-Info:
-	AwUJAw4rUQ7wIliZKSUyPZE7Rr+XBLTagfE6w/Wrw84e9nxpS/EQrhRULJ0NTNFU/84mccqb1OS8cpAB8yFEoctoqoxmKc6W0vU84ET59RLVOjIey9yuxFqvpoc7mqmkx+TvMvrI5z/VjJ/VqJoJN55OPqXNp/S+brGfuzP2Z9i3E+p9S1T+MQxOYwCoaJ23eMxxtvXRcejyjVQ5kdobV3dlvvwQ3DJ0k5yNmemUSqiC/E/+mIfGmofJtnbStfB7SGNh+bELl71YqxC3z47Mvr2uL3aqVUL1Ap/rZ0F+3onfBzhoic1Dm2NHCvklIU+oeOCu3bGeh5C2Zc1MIs7joXnmizv8gE3QoctfmIv864j1WgvSfPrY9eqEjm+p7VzCJHZG7+o7GKgC8/UR5rri0Hs6+bXp+q4nyGfNQAdtBlTwPWnPqfhGZHuewx5jcEXAXEXbYgV7kr6c9rYxpTY2qobzKQWsDYvR54lDQWK4IM/fZ7KjGMsIGePaGnEGgy+vzWCIjHW4fr0FuSTNH7gTrtTvmZ1KZO8YLPE9ttD2m2FweGrquR+WsU4AbDIXslcOjXe/1T/RbctAZLdQGM7Xb6UJ2u5X7lWgk5+1um9d4AdNexI/Wkv1LJcxaV+GPkfs+lf3nMRQ7ARQbZ59d0vfyBavQHWC0PDPz9FmAzlO0PijF18ZB4VWlk7qi+C/N5QdHNftDyC7BXJEbtLYobLjWw==
-X-Forefront-Antispam-Report:
-	CIP:195.60.68.100;CTRY:SE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.axis.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(376014)(7416014)(82310400026)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261022105027099003)(261026121527099003)(261009223027099003)(11063799006)(13003099007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	rh6qU0GeVQ/eIB0KJ/O0joZQzG8Nk77COT3XoihykzPUepfFKKrpdVP2oh6sqtkSgQRKWfgqxc67QYj1ufEShdfHhiurVBPj0E0X2Nnd+pf39TWirOWmTmKb6tXDoEpOauY/Cu0ys1Z9sbW+QVCkJ+1zrH1fXeNeVgyfvaoPoIb5SIj87kETx0FzC4qmugeMUSq/PKQ5/foWVSTON/PSkoqWnkBDG4/FLoekoeEAK3t3zlbKhGKEF+OeuZbs9oet2DS4bS5j0qSzmzi2B6mUwTW4wL18gryDFojbV0LSN4fEjaU+awkxC047amgoW4xZa3/ssVFj6fZUEMweEPBFo9hOj5i7E0rsv1wOJ861wR411hQADSNiAzx/hkn6byu4NsAdclQvJ6n3olSdvRXeG0YGD2qxUMlBZ/x40mXJnRIhiYxVjm8swA0E22O9f9bX
-X-OriginatorOrg: axis.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 14:12:51.6589
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: aa0fa810-7254-47de-3c11-08df546c2e22
-X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=78703d3c-b907-432f-b066-88f7af9ca3af;Ip=[195.60.68.100];Helo=[mail.axis.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DU2PEPF00028D06.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR02MB9663
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1130; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=k+SCbm2JgMryzwXJ7hhMj9kUa46F1OqQKNGTMUKLL78=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFjksFXNErKrlpb/J+3hXDt7G7J12WuROY0tK678r98
+ 8dunfNj6yhlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBEfA4yMsyPqav8/dGfXW3u
+ H03d1PPmvdUJ28Xubp362/hjz4p+hUJGhj2Bri23a08dtVu1/siORke50D9rv51QNA9nuJvouzN
+ nKTsA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Sun, Dec 06, 2026 at 01:49:39PM -0800, Ethan Nelson-Moore wrote
-> [You don't often get email from enelsonmoore@gmail.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
-> 
-> A few remaining pinctrl drivers contain GPLv2 boilerplate text in
-> their header comments. Replace this text with SPDX-License-Identifier
-> comments.
-> 
-> These changes were largely scripted.
-> 
-> Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-> ---
-> [...]
+On Tue, 01 Dec 2026 22:23:01 +0800, Yuwei Chen wrote:
+> ASoC: ti: omap-abe-twl6040: fix device node leak in probe
 
->  drivers/pinctrl/pinctrl-artpec6.c           | 5 +----
+Applied to
 
-Acked-by: Jesper Nilsson <jesper.nilsson@axis.com>
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-> [...]
+Thanks!
 
-/^JN - Jesper Nilsson
--- 
-               Jesper Nilsson -- jesper.nilsson@axis.com
+[1/1] ASoC: ti: omap-abe-twl6040: fix device node leak in probe
+      https://git.kernel.org/broonie/sound/c/402674aa42b0
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
