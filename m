@@ -1,87 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796674403;
-	b=bvK8gyraAm0cO6YQo4MgTlAiXPv8evejUTOYEt9WctQKjTIeXBpY+GIzS5zHhFqUB0FK
-	 k55dwlCnPPTLuH4+qBZur7MWCkKtkKvFgyEPk6N4McAx+zFRDZzlVIRuCTVY1i5U7tscY
-	 H6MwGvlTw2gney99gBR4IlpnfidA90j/o+StPnrKr68+0LvVZETbgkQ3pWW+KoBtq2mY3
-	 Qppo7YGMgj8fcNbO8Gg9v8HvihdBpHx6JMZ5RzU8Np2FwXsXRoyn9KlBE3VwbXGzjgXZv
-	 RWhMyeVJBEpSLIa4pHl+sHuUw8wUhey/uhSCWieuidZJtdfmDjDHbuInCVsBEQarlFQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674403;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=wnvQRmtIrQXSppUdXeKitR/4pYac9erXixP7Hpxfri0=;
-	b=PPodtj8KebTciJMKuYEDx0k+5TbaS6msVQuUM9EPcuALoRBjF/lYZ6WOzVC7YNbVyNc/
-	 KyPrTLBlPs3K5lbagzeWJdgTaaecoCYfeuVEHgOQApeMj9xyo4dI9MPi/kXDvm5MHAoBN
-	 YBl38urT9+R+10LYKuWoSqpxyKMGzI1yJbavRru0cfFCMTfMGQbQQ4RYLnGRY9VxFgs/0
-	 9q9WETaDbUSITer11Vf54eH1D1j5tge+F1dIfhaS6Hu9WRNszlqQ3hA9M4+xr/MMUEKW6
-	 BkQvJXmiHFHrR95ZK8H5sPSLLWornnffXqoIW+9tHle88WL2EiTdo9v+Cek/a4NQT4A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Qu9EwAS8;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796708976;
+	b=aKLT/FHiLQIcGZEADEr5mSRKbHN/2vT+lBP5TBOuzlZDhzdmadnhQDE8TyJyl8BihmSH
+	 Fe43G2BF1snh/cwIU8vOaPCyaHQ2Oo33drwiG0b/UEUUKT7EoMSDtC3a7bOHd8Yr1SRdc
+	 cSaGQU140Ws6hAn1uNMNyFrjaNN7eu35xq9Zl8vJBHfM7R1MPBk87JUWtc+fOOlArGTgx
+	 GgkXtXYTUKXXtUFHx7maGheG0ZcIsMx16slbWOHzC/QV4eNjlgKD2kwyA5pbywCIWfYdV
+	 HAQ81xu2GW7Q809f4D8RaRHPv4K+eyIZspxWv4gTMzpoyuUINz2fGbRD4ukTgvFYPSA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796708976;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Xv8Xo6rIXguu0p9wjspyIJhOhq0uYQfOmPlq+ghqh6I=;
+	b=5XqgOxFkrg+nKlBgpdJoClfO+Qsm/hDT8i1aRppIgC2XPTTtwUKYoF2si03ZQjHhiej/
+	 CWCgTiFTADZstOn4PwA+WRaQdafCHGZn5L1lualNj+9SBKZMnRv2JLI9FAe3XK8Bc7Vp/
+	 xbLJFYX9HDqCwTADGecGtLsiowju9hcrhYsS0pEVUQ7kHN/uJL0v3DUoZfxH+Lh6wXZUv
+	 2ynLcP4BczhbV8YcrqwzBclGsgoonhEECXIcB/0BrQchfuSQoQRBOQ5ifUlHcLwqPo2Je
+	 MZrL6qWsBBqZ2cPwrCpo+CxYh4SICZyy4REPkI8ca1yygQndjEET2q39ltC951Zd1sQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iPkisA/p";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA200606A31D;
+	Tue,  8 Dec 2026 05:49:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iPkisA/p
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796708976;
+	b=2QM2nU+R13IAWMSiyEjJW+skbPhj9itI/KGMuvYlflNWrbXmePS2i5IC+j+I1ecjTJgK
+	 btEQcR6O5xR4TlrxiqO+SL2PEJ11kwzlgu85x6jed03ijfOUsgSI6G/AkZEhtGz8JpLkX
+	 ltD/EcEnY/VTz/IiSoiK3gc1b6nAKnOykym7PRdUFsd1R0f6l3KUdbn1ymzD3xm3QZ+1k
+	 U0hXXDfxYxNvSTAvGDdNRTpB7lusB2fW2Kn5rBcDXILWjpvq1kflGyBmdB5rt6wu5vdsG
+	 whZQVtgKpAjmxCJQoUMJ2q4YjdrlKxfP1glLhx9RmLr702ZqrSZ3N+VDxPX3Xt+Nznw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796708976;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Xv8Xo6rIXguu0p9wjspyIJhOhq0uYQfOmPlq+ghqh6I=;
+	b=oOe7VlBL10dp9ZPR6Km2eHGpSEvFu0T+G1lLGAF5tsoqXnzb7pKWg1rW36nQK3029k54
+	 dT0Hle9UOiSvx6tBI3Cowy7atOv5d8kW9F30OBNPndu14ctKLF2YEyvUlesnnECP5ESoW
+	 07MA7yIQEcx+mLSzHRbX+8DY7sfuwav3RWqcbAe+gmPFsSAQO9lVkGS9DsA/TXlE16/w5
+	 V2wXoy5VRdWM5vfasp0IqW4JdL6tPJOPN9Z/FZORVYGLQPuejuXJOReiGQDn3sOnYQvN1
+	 RYHfFCQgy1YTC6vjJ4WjX/+hpWAppH/HeK+Cp8ZowzSX5ZGCkZmkQdGwbZzymyRcePw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCAA7606A32D
-	for <linux-omap@vger.kernel.org>; Mon,  7 Dec 2026 20:13:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCAA7606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Qu9EwAS8
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f0481b35c9so25802895ad.0
-        for <linux-omap@vger.kernel.org>; Mon, 07 Dec 2026 12:13:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796674402; x=1797279202; darn=vger.kernel.org;
-        h=content-type:mime-version:message-id:date:subject:cc:to:from:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wnvQRmtIrQXSppUdXeKitR/4pYac9erXixP7Hpxfri0=;
-        b=Qu9EwAS8UzCzSEobeNxzRDNlSX2n+YDHLC3D+bS5T/lyk7v+UkkwQaVSTcuX6ehe9t
-         evLyL0tthfPueUJ07tYJzl2rmpmQykkkaeTExrdL1ypdIfEbBNAjTnqxOExU9ICiDET6
-         NhhZGMsvP+QovqpYeZ9scwY6S6ogKRYZCw5g2ViTmIK9/TNnPwE5AQNtuS40CyP75V08
-         t4UNVNhaCpXyMJfsKgu51LNRc4qo9qUnPGqW88l6xjZnu63B3Ar53I6yEd3LosVhZM24
-         HYMaz2+qo+25OtBVzaod9f0zifv5eE3cmhoOmTGvOYDJf0VikcpDKeQssJAPcVWmYRMH
-         aUnQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796674402; x=1797279202;
-        h=content-type:mime-version:message-id:date:subject:cc:to:from
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=wnvQRmtIrQXSppUdXeKitR/4pYac9erXixP7Hpxfri0=;
-        b=2vxtegm9JLtYFHiK2bWAuKm0i89DrGN0nOHm14o9aGtAMgYa48Pmei0sZ+EjaO5M7h
-         zmyymtRhnDNetRT4JvR0A6kX8y+5yn4AmyBvhEKg5FqKZW7Tj1D1sBzxLq52Ir9jS9yV
-         EZlRjCQBTmI0lyLVw2LmRTDz8iGi94RGHjNBCwyYkcCC5GnAHljBr8Rk69I0Y3NuW30S
-         weCun/a/rP175I8UdfNvXjx3Eu4+CS8GdXMK1+mEEeoxViJs8WUui9zIwVNNYEqM9X2c
-         DDFuLomBYYU8ygp5BQpiuOqJaJYaIbXgVFEQAccL0uL9099/3absfa6SCWJ6bvJSZ3tw
-         oNQQ==
-X-Gm-Message-State: AB4q+uEkU5+FkdpKkzjT2ylGnFY+3VRFTU7EGOgrD/4/oY3gJG6SWX56
-	eHC+L4NIwd3KHtkviGX94UexgeMTBImRc6vR5TvHnn6yrznRXZSZim7SCMG+rLRasq45A7aYH6l
-	GiYtlkPw=
-X-Gm-Gg: AZFdTZeoWwN7v0pmlS2F1PesLamtiTPrrIbe0pE/5bVN3rUNbxuy8WyngNkCtsjcX7l
-	JNv/HRp61OZmDfeOr41BACx/glrHTyPql2eonH6K0YqF5+3kXXTsBtVTj35oMh7Tj40VImwXvSZ
-	jj0mf79/y3rbPFKKNITNo9gHRaJSqjarLSOMvNKVOS2x0QiOkgRqabkDgk4gRTsz6qTVwTJKO8Y
-	XhZzbKCAfCxLyNia4BuM8AXdo6h61eG6Ns/qdC8FZIT40y/m9wLyaafz+OIUDSRbPUUj8QrP//D
-	c/oI+36Z9lSGFBaonMuPhdckAmwGUJ2y29Hzpn01RSs7NYD2wX79+bM6bzKtLQBJzOeYML0njYl
-	WgArJ+MFi51t9FG4K80G/bwdrL72wQ9uFqiZr70EtSPei+oYsaimQB5a7ivs0yHj+pRp0lRwVY+
-	4Eh44071DtjZQqx2bHoLlAL8b4GraxwEZNNZFmDKn7c+tpu3vni8J9wSb4v8zuq7MofC/wMgcq6
-	Re92C8Mw0DYRVnbmxE+TQjdCiOLnUYvP1IbRRnjPFH/pVJB55+sVhTRhFROTdsstMAnpBrBVjBm
-	Ba8S3J//f5ZrcipekVYk7fesVw==
-X-Received: by 2002:a17:903:3887:b0:2f0:8c3f:b59d with SMTP id d9443c01a7336-2f1ba19ef96mr101115355ad.62.1796674401153;
-        Mon, 07 Dec 2026 12:13:21 -0800 (PST)
-Received: from localhost ([71.212.200.170])
-        by smtp.gmail.com with UTF8SMTPSA id d9443c01a7336-2f1b791c609sm55525465ad.34.2026.12.07.12.13.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 12:13:20 -0800 (PST)
-From: Kevin Hilman <khilman@baylibre.com>
-To: soc@lists.linux.dev
-Cc: linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: [GIT PULL] soc: drivers: OMAP updates for v7.5
-Date: Mon, 07 Dec 2026 12:13:20 -0800
-Message-ID: <7hzeugn927.fsf@baylibre.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 13F8A1F0092B;
+	Tue,  8 Dec 2026 05:49:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796708976;
+	bh=Xv8Xo6rIXguu0p9wjspyIJhOhq0uYQfOmPlq+ghqh6I=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=iPkisA/peiLAhNV/EFawIvoC4LGi04YPvxjIQKHVY85hr6MjP5yoXWz+Ka/pfSwyy
+	 igbZjpBOJqbb8DjZoAwHVwoqA47QJ6AcWj5emIEj+dyIQYT4LJjJ9+vpZuKg28O0FO
+	 6bJQaXlthEgXb/RBN/GcR8t63Pr7IbvNmoIFwi8tsNlOi3A8W0hA1/nAhPhoONgTd0
+	 zzU2KruV0sDMZ2J89AYcU/DfwQomcrwizKl3CPa+8bTDqEuOEjzD5zuShn7WaLzWN6
+	 pCJqqERiA5GGyw7vTNvtg96ifX72harIgdKlhYLeyf4wwgHWKpuQkisHW87b6a0taa
+	 aUwkKCP1vNGHg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 933935115E;
+	Tue,  8 Dec 2026 05:49:35 +0000 (UTC)
+From: Mingjie Shen via B4 Relay <devnull+shen497.purdue.edu@kernel.org>
+Date: Tue, 08 Dec 2026 00:49:19 -0500
+Subject: [PATCH] clk: ti: composite: Use %pOFn for the component node name
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -91,37 +82,65 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-clk-ti-composite-pofn-v1-1-5d9584d0746c@purdue.edu>
+X-B4-Tracking: v=1; b=H4sIAF6aF2sC/yXMTQqDMBBA4avIrDugwQbpVUoXOk50+pOETBRBv
+ Ltpu/wW7+2gnIQVbtUOiVdRCb6guVRAc+8nRhmLwdTGNqbukN4vzIIUPjGoZMYYnEd7Na5rh57
+ YjlDamNjJ9vveH3/rMjyZ8ncGx3ECZTU3eHkAAAA=
+X-Change-ID: 20261208-clk-ti-composite-pofn-652f84bace6d
+To: Tero Kristo <kristo@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: linux-omap@vger.kernel.org, linux-clk@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Mingjie Shen <shen497@purdue.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796708975; l=1151;
+ i=shen497@purdue.edu; s=20261208; h=from:subject:message-id;
+ bh=akn5HeTGfRINXOz77mNIhaDN4UzjruM4wt3H2dp7Qno=;
+ b=7AFsfb57sCKHe8VXWByB0NM0w8mFDfnm//ldjvbxLUmwulAW1QDLBME1w+trFWW3wSnp75jXW
+ 7CtYf1vBJLdB2BNel59In7NT1sHj8jEj0wlZ6DtG+xukt9HPMqswB8s
+X-Developer-Key: i=shen497@purdue.edu; a=ed25519;
+ pk=rs2rPQlpawFh2T+3EKQj3jd+QRFMHIBWwdxiQd1iiCA=
+X-Endpoint-Received: by B4 Relay for shen497@purdue.edu/20261208 with
+ auth_id=1790
+X-Original-From: Mingjie Shen <shen497@purdue.edu>
+Reply-To: shen497@purdue.edu
+Content-Transfer-Encoding: 7bit
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+From: Mingjie Shen <shen497@purdue.edu>
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+Commit e665f029a283 ("clk: Convert to using %pOFn instead of
+device_node.name") converted the parent node of this pr_debug() to
+%pOFn, but left the component node printed with %s and its name
+pointer. Convert it too.
 
-are available in the Git repository at:
+Signed-off-by: Mingjie Shen <shen497@purdue.edu>
+---
+ drivers/clk/ti/composite.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/khilman/linux-omap.git tags/omap-for-v7.5/drivers-signed
+diff --git a/drivers/clk/ti/composite.c b/drivers/clk/ti/composite.c
+index c379bbdae25a..c97d5e5202ec 100644
+--- a/drivers/clk/ti/composite.c
++++ b/drivers/clk/ti/composite.c
+@@ -128,8 +128,8 @@ static void __init _register_composite(void *user,
+ 
+ 		comp = _lookup_component(cclk->comp_nodes[i]);
+ 		if (!comp) {
+-			pr_debug("component %s not ready for %pOFn, retry\n",
+-				 cclk->comp_nodes[i]->name, node);
++			pr_debug("component %pOFn not ready for %pOFn, retry\n",
++				 cclk->comp_nodes[i], node);
+ 			if (!ti_clk_retry_init(node, hw,
+ 					       _register_composite))
+ 				return;
 
-for you to fetch changes up to 7cceecc97fb4a16eb0a39483ef33aa09f21ab788:
+---
+base-commit: 843d45aa0fe3ed801982ef30a7cc50be4dc5c390
+change-id: 20261208-clk-ti-composite-pofn-652f84bace6d
 
-  bus: ti-sysc: unregister notifier on driver register failure (2026-12-02 16:31:23 -0800)
+Best regards,
+--  
+Mingjie Shen <shen497@purdue.edu>
 
-----------------------------------------------------------------
-soc: drivers: OMAP updates for v7.5
-- bus: ti-sysc: AM3/OMAP3 fixes
-- bus: ti-sysc: lifetime fixes
 
-----------------------------------------------------------------
-Andreas Kemnade (1):
-      bus: ti-sysc: fix I2C quirk for OMAP3 variants
-
-Can Peng (1):
-      bus: ti-sysc: unregister notifier on driver register failure
-
-Markus Schneider-Pargmann (TI) (1):
-      bus: ti-sysc: Don't reserve the system timers on AM33xx
-
-Zhu Jun (1):
-      bus: ti-sysc: Put the OCP node after checking compatibility
-
- drivers/bus/ti-sysc.c | 38 ++++++++++++++++++++++++++------------
- 1 file changed, 26 insertions(+), 12 deletions(-)
