@@ -1,54 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796757318;
-	b=46617RuzZq/S9di/Sz2ckyxxH9pHD+NZrMpocBWYLC4wpta0NSB0xZHi53Rx9Q+r0Cjg
-	 oSoLk6N4uY8WfXZlppxifKAX4oylIx8DN9PG2SSVulheQvkPGN67Pd+pmsuFT8R7zrftv
-	 3yFalGyYJFfWR+2d7K8Ao9CBVWYtAwAA9edptIKx5FWEPvGY0oOLVRu3AK1m/tBlcEDDa
-	 Act0mRxfBvH9vUy8SPEkcQ2mX51T4DHzW5/psKEgOPdbvb+OrnQP8xW3lCkv5cCCyakVN
-	 qBXx1zuGbtgXjM5exj+UULTphXmo/LEAwjFCEQA3z/CTq8zWXCnmTo1p6pQ2gPXYtlQ==
+	t=1796760981;
+	b=FOPjMV8vjeHP4bOUuc0vhOijZh5WnW3tZIs/J+CXRNJ+a0IlJEziOcwwDfQhazl/5usc
+	 e0un8mBeJOYaH2XkJEUPS8QiDhLqXF8SKyqtV9k6LxwhpxvBGrOiDrEgHcAfHZfzMn/cr
+	 mPUeO5MZzexCwO8psiE6CIbj9Yv4UalgwSICII34sI9UyU8YFmvROIa1QUd1nmnz4l5+p
+	 EVfT5k9k17tyOngdeP6QMfpOCRgl1fsSZy+XpCl2G0mGTMBUUVB2NatWXWrpgspziQjLy
+	 86aAPrEJJiYJ+Ycd6p/q8sPaeAsjM8hXvj0yD9kxIXH9t+y2pNZCXFGldVgSs3cUmnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796757318;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5/v7h9CMc/qEWq93q8XBhgOW5tnl9q8wma8xeHYmDgM=;
-	b=pYzoMs4s4m3CUpUocBCIrNJ8Ax3Zs+B83w3vLM7LY5qYz4iPOpY59ni5NdqJ68HWa6GT
-	 dXuyQBfkEZzY3OiQjzRV4TEmxzlkRhXyoH8HngRqZSYkKdW06S23w+YZL5HmlSrdreGez
-	 ir2fMpvGpiEIrz4e3dtMySoJKpRlnSPQCxBpQ2JIwQfpX6Ovzu7mj5ksy6a8yFPeMIMaO
-	 VCIFvR7I+1fY+tI1ZYW6Kru6cRIFH5Cew0TsENhhOAYQ+ZQRH4g8VlGuXqXvdeCPdtUUH
-	 dRAavUjbY9f/VlNPnLs2GG4InJ3v9zI2Bg8/uyS1ge9HV6nz1LWV4J7H45ChYMAjuUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796760981;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zF/hKpN3zJBg4PKQAsPZx0LJwAB5XUfPLfQPTIYP+HA=;
+	b=WL3ulpCEPfib61LF/CNu21z1HtByjhrKecYCCZf1RbAZhooJQegLUZSj6v7Ebl92sRac
+	 2YJn5df68FmFhd+E/KsfSysAqZBk0VdbcyVlV7wpD/vAoyGgRo2+paYvG9VVtZ7EbelJv
+	 qz0ZH8wXLb6lPRrCdyiHfrTaPgJHOG0U4R93RGfrqPEqRSqMkMXHCUSVsC3CYgp0J9qUb
+	 zWFTUCmJIzsQTFeotVFCF/X1kHFfnrBHsuBWutKZo0WeCS3f9x62QHN9IZrgjDKH1MimQ
+	 UDxrByjkGlTBwGAbbYG/lDXnqsrkwEngONmQRKLnt2L32c9MDRvHCfoZuXe+7PSamPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8N0nobv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b="P/uKy61R";
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 899CE606A33E;
-	Tue,  8 Dec 2026 19:15:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BBBA606A32D;
+	Tue,  8 Dec 2026 20:16:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BBBA606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8N0nobv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC9591F00936;
-	Tue,  8 Dec 2026 19:15:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796757318;
-	bh=5/v7h9CMc/qEWq93q8XBhgOW5tnl9q8wma8xeHYmDgM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=g8N0nobvGQ1lQYKyyJXawgulalWUtzHJsHn6vQG/NpY2hoB5BfyRow9b+5aDvAgAn
-	 jJFQT9AVXDNeN+jj2x/KtYEdSXaahLUhNtAVh8ATEq0CzEblcsWktBH1/FbAuVgrJ9
-	 bN2YkGd6DzTwcTuZFnDtH4U50v0ltCW+rXl9bu1ZpdwQ5MweLC1IdhcfhxESnKtS13
-	 ug6WdUa2JRIOR1wIk99Y98Vdv4zkdnlrbJYntwTxRmV3VDnqKYHikLECuuvuBC7hoR
-	 f0GRxt2tMTyz584lEMM2SFVymHqJYxKNKhRNbGOjYFsLFfrRNBmduzsPNcstRAS3O1
-	 kOrw4azAhnEkA==
-Date: Tue, 8 Dec 2026 19:15:14 +0000
-From: Lee Jones <lee@kernel.org>
-To: shao.mingyin@zte.com.cn
-Cc: mfd@lists.linux.dev, tony@atomide.com, linux-omap@vger.kernel.org,
-	support.opensource@diasemi.com, patches@opensource.cirrus.com,
-	ckeepax@opensource.cirrus.com, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 3/3] mfd: da9052: Balance the parent IRQ wake reference
-Message-ID: <20261208191514.GC12361@kernel.org>
-References: <20261127121734430rp7P_HaHukJyZYs7OMQjx@zte.com.cn>
- <20261127121741073W2BoV0DVn2BMW3wTrqImO@zte.com.cn>
+	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=P/uKy61R
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=zF/hKpN3zJBg4PKQAsPZx0LJwAB5XUfPLfQPTIYP+HA=; t=1796760980; x=1797970580; 
+	b=P/uKy61RCu7tMkKfrjlWfhd+Kr55Xv/g/EZo1fQOFHauAMX0rzJKeh9Ta/KM7GXt3MpDWPyDHPr
+	NUUGkuD3t3Z3ErGuvQwpB07ejmDbK7Mc8W/8gl4G0FgNIzXpV9+BWEdKU4hRP9+g3CFpaok1c2LRn
+	AY3B56XVDTBd9crawXBklR/5b2cT7jwqvZyfSsmY7iTmbUmY/PnL1gj1oKX7QBrS0cOipqiHIlGXp
+	dDNVk5bSNcmZe2l4lgbTW7/PyWNOhbA61v+6pSbYqFxQyMNDhGZSGjvYKb2LtfVL2500CqSzIHKm3
+	R5IbyE1bk5T5WYIEUhnq0kzMTnYXQ5hB5SOw==;
+Date: Tue, 8 Dec 2026 21:13:56 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: "A. Sverdlin" <alexander.sverdlin@siemens.com>
+Cc: linux-i2c@vger.kernel.org, Vignesh R <vigneshr@ti.com>, Aaro Koskinen
+ <aaro.koskinen@iki.fi>, Janusz Krzysztofik <jmkrzyszt@gmail.com>, Tony
+ Lindgren <tony@atomide.com>, Kevin Hilman <khilman@baylibre.com>, Roger
+ Quadros <rogerq@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+ Shubhrajyoti D <shubhrajyoti@ti.com>, Felipe Balbi <balbi@ti.com>, Wolfram
+ Sang <wsa@kernel.org>, Alexander Kochetkov <al.kochet@gmail.com>,
+ linux-omap@vger.kernel.org, Lukas Stockmann <lukas.stockmann@siemens.com>,
+ stable@vger.kernel.org
+Subject: Re: [PATCH 2/4] i2c: omap: Never move more bytes than the message
+ has
+Message-ID: <20261208211356.26114c7a@kemnade.info>
+In-Reply-To: <20261203080245.572992-3-alexander.sverdlin@siemens.com>
+References: <20261203080245.572992-1-alexander.sverdlin@siemens.com>
+	<20261203080245.572992-3-alexander.sverdlin@siemens.com>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -58,91 +69,30 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127121741073W2BoV0DVn2BMW3wTrqImO@zte.com.cn>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Fri, 27 Nov 2026, shao.mingyin@zte.com.cn wrote:
+On Thu,  3 Dec 2026 09:02:38 +0100
+"A. Sverdlin" <alexander.sverdlin@siemens.com> wrote:
 
-> da9052_irq_init() enables wake on the chip IRQ before requesting ADC_EOM.
-> The error path and da9052_irq_exit() leave a successful wake enable
-> unbalanced, so the IRQ retains its wake reference after probe failure
-> or device removal.
-> 
-> Enable wake after requesting ADC_EOM, and record whether the enable
-> succeeded. Drop that reference before tearing down the parent IRQ
-> chip. The device can still probe when wake is unavailable.
-> 
-> Fixes: ed05be56643e ("mfd: da9052: Register ability of device to cause a wake-up interrupt")
-> Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
-> ---
-> Changes in v2:
-> - Enable wake after requesting ADC_EOM and keep the conditional
->   disable for irqchips that reject wake enable.
-> 
-> Previous version: https://lore.kernel.org/all/20261107162123768WcPgulYo-5-EuCbXTrwwH@zte.com.cn/
-> 
-> Build-tested on Linux-next next-20261118 with GCC 13.3.0 for x86_64.
-> 
->  drivers/mfd/da9052-irq.c          | 7 +++++--
->  include/linux/mfd/da9052/da9052.h | 1 +
->  2 files changed, 6 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/mfd/da9052-irq.c b/drivers/mfd/da9052-irq.c
-> index abbdbf0337e2..0fbf274a8fd2 100644
-> --- a/drivers/mfd/da9052-irq.c
-> +++ b/drivers/mfd/da9052-irq.c
-> @@ -259,8 +259,6 @@ int da9052_irq_init(struct da9052 *da9052)
->  		goto regmap_err;
->  	}
 >  
-> -	enable_irq_wake(da9052->chip_irq);
-> -
->  	ret = da9052_request_irq(da9052, DA9052_IRQ_ADC_EOM, "adc-irq",
->  			    da9052_auxadc_irq, da9052);
+>  		if (stat & OMAP_I2C_STAT_RRDY) {
+>  			u8 num_bytes = 1;
+> +			int ret;
 >  
-> @@ -269,6 +267,9 @@ int da9052_irq_init(struct da9052 *da9052)
->  		goto request_irq_err;
->  	}
+>  			if (omap->threshold)
+>  				num_bytes = omap->threshold;
 >  
-> +	ret = enable_irq_wake(da9052->chip_irq);
-> +	da9052->irq_wake_enabled = !ret;
+> -			omap_i2c_receive_data(omap, num_bytes, false);
+> +			ret = omap_i2c_receive_data(omap, num_bytes, false);
+> +			if (ret < 0)
+> +				break;
+> +
+>  			omap_i2c_ack_stat(omap, OMAP_I2C_STAT_RRDY);
+>  			continue;
+>  		}
 
-Suggest da9052->irq_wake_enabled = !enable_irq_wake(da9052->chip_irq);
+What is the idea behind not acking it on error?
 
-With a supporting comment perhaps.
-
->  	return 0;
->  
->  request_irq_err:
-> @@ -281,6 +282,8 @@ int da9052_irq_init(struct da9052 *da9052)
->  int da9052_irq_exit(struct da9052 *da9052)
->  {
->  	da9052_free_irq(da9052, DA9052_IRQ_ADC_EOM, da9052);
-> +	if (da9052->irq_wake_enabled)
-> +		disable_irq_wake(da9052->chip_irq);
-
--NOSQUISH - pop a new line here please.
-
->  	regmap_del_irq_chip(da9052->chip_irq, da9052->irq_data);
->  
->  	return 0;
-> diff --git a/include/linux/mfd/da9052/da9052.h b/include/linux/mfd/da9052/da9052.h
-> index 9cb2fc2938ce..ba155de6bf24 100644
-> --- a/include/linux/mfd/da9052/da9052.h
-> +++ b/include/linux/mfd/da9052/da9052.h
-> @@ -92,6 +92,7 @@ struct da9052 {
->  	u8 chip_id;
->  
->  	int chip_irq;
-> +	bool irq_wake_enabled;
->  
->  	int fault_log;
->  
-> 
-> base-commit: e8017d29067fd1310a65c3494ce1a1b492adbac6
-> -- 
-> 2.43.0
-
--- 
-Lee Jones
+Regards,
+Andreas
