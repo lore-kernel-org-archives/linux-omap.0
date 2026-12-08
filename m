@@ -1,78 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796708976;
-	b=aKLT/FHiLQIcGZEADEr5mSRKbHN/2vT+lBP5TBOuzlZDhzdmadnhQDE8TyJyl8BihmSH
-	 Fe43G2BF1snh/cwIU8vOaPCyaHQ2Oo33drwiG0b/UEUUKT7EoMSDtC3a7bOHd8Yr1SRdc
-	 cSaGQU140Ws6hAn1uNMNyFrjaNN7eu35xq9Zl8vJBHfM7R1MPBk87JUWtc+fOOlArGTgx
-	 GgkXtXYTUKXXtUFHx7maGheG0ZcIsMx16slbWOHzC/QV4eNjlgKD2kwyA5pbywCIWfYdV
-	 HAQ81xu2GW7Q809f4D8RaRHPv4K+eyIZspxWv4gTMzpoyuUINz2fGbRD4ukTgvFYPSA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796708976;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Xv8Xo6rIXguu0p9wjspyIJhOhq0uYQfOmPlq+ghqh6I=;
-	b=5XqgOxFkrg+nKlBgpdJoClfO+Qsm/hDT8i1aRppIgC2XPTTtwUKYoF2si03ZQjHhiej/
-	 CWCgTiFTADZstOn4PwA+WRaQdafCHGZn5L1lualNj+9SBKZMnRv2JLI9FAe3XK8Bc7Vp/
-	 xbLJFYX9HDqCwTADGecGtLsiowju9hcrhYsS0pEVUQ7kHN/uJL0v3DUoZfxH+Lh6wXZUv
-	 2ynLcP4BczhbV8YcrqwzBclGsgoonhEECXIcB/0BrQchfuSQoQRBOQ5ifUlHcLwqPo2Je
-	 MZrL6qWsBBqZ2cPwrCpo+CxYh4SICZyy4REPkI8ca1yygQndjEET2q39ltC951Zd1sQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iPkisA/p";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA200606A31D;
-	Tue,  8 Dec 2026 05:49:36 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iPkisA/p
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796708976;
-	b=2QM2nU+R13IAWMSiyEjJW+skbPhj9itI/KGMuvYlflNWrbXmePS2i5IC+j+I1ecjTJgK
-	 btEQcR6O5xR4TlrxiqO+SL2PEJ11kwzlgu85x6jed03ijfOUsgSI6G/AkZEhtGz8JpLkX
-	 ltD/EcEnY/VTz/IiSoiK3gc1b6nAKnOykym7PRdUFsd1R0f6l3KUdbn1ymzD3xm3QZ+1k
-	 U0hXXDfxYxNvSTAvGDdNRTpB7lusB2fW2Kn5rBcDXILWjpvq1kflGyBmdB5rt6wu5vdsG
-	 whZQVtgKpAjmxCJQoUMJ2q4YjdrlKxfP1glLhx9RmLr702ZqrSZ3N+VDxPX3Xt+Nznw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796708976;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Xv8Xo6rIXguu0p9wjspyIJhOhq0uYQfOmPlq+ghqh6I=;
-	b=oOe7VlBL10dp9ZPR6Km2eHGpSEvFu0T+G1lLGAF5tsoqXnzb7pKWg1rW36nQK3029k54
-	 dT0Hle9UOiSvx6tBI3Cowy7atOv5d8kW9F30OBNPndu14ctKLF2YEyvUlesnnECP5ESoW
-	 07MA7yIQEcx+mLSzHRbX+8DY7sfuwav3RWqcbAe+gmPFsSAQO9lVkGS9DsA/TXlE16/w5
-	 V2wXoy5VRdWM5vfasp0IqW4JdL6tPJOPN9Z/FZORVYGLQPuejuXJOReiGQDn3sOnYQvN1
-	 RYHfFCQgy1YTC6vjJ4WjX/+hpWAppH/HeK+Cp8ZowzSX5ZGCkZmkQdGwbZzymyRcePw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796719452;
+	b=Ahpt3zsUQ0UGACAzD1pHUafK1DtaWrKizC0oHV6R39Qh1+s3lTiVoRmAU+A3IGBNJYjq
+	 gojvDkFdTVWFvy5Nsf+cqfQOJlbZGQwmfUJ6QVh1FWUi4G43MuuRL0YfBjVTVhyCqSFKs
+	 9wlmf0bosG5zTo8XIVz0TQHpHecjp8nkAmN9XjszHv2Mj6E5lx0qdHGLGfQd/Af5qeSRW
+	 QqDrisGTl4RYrY9ZeMuk8Gsjk4apKwXXND6R4UJMnvbkKJTBvBrj9DkOiyvDNraLdf5EH
+	 tHy/2hwMJbBaIK3xjFqWi76Wv8VWj0G2FSe0n8fDVEldY9IW2cWEi+9MBE6eHpY8OTQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719452;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Virus-Scanned;
+	bh=0HY8n/svHJ8uAP1QnxFCJccZ7BXc+FHZaJKMOK7hzHM=;
+	b=kXm6vlfeT9mr4IDjaSayz5TS1rDO+Io0yajiQRA/zDor/Bvbash/omeBZocH792uy1ra
+	 4XCPjBxFvidZOxRV0B1sSYuYuk6wxCe3GjvUfQJ3Yw49gl0Qav6XFnF7sdRt5gOmpq7yk
+	 phVpmbGgFpik9TTvFusfJ1IyYsNpSWsv6XvGIjgIcqvBLfYzu6GJZoUmXxHeeq3XTy11w
+	 qopTY5e+j4mIdBCW/nxF75LT+rPv2IlgfnsFXZsiVJB5Nwdinx+C21WKkzPvLl3EDGgDC
+	 xZYnFOTOHCmz2kAdEsodVQQwtTlJr7lgSh5TMWl1LWObDiSC1ZRN/zq9mn+drfnGnGA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ew.tq-group.com;
+	spf=pass smtp.mailfrom=ew.tq-group.com;
+	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=GSmVEajz;
+	arc=none smtp.remote-ip=188.40.3.216
+Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 13F8A1F0092B;
-	Tue,  8 Dec 2026 05:49:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796708976;
-	bh=Xv8Xo6rIXguu0p9wjspyIJhOhq0uYQfOmPlq+ghqh6I=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=iPkisA/peiLAhNV/EFawIvoC4LGi04YPvxjIQKHVY85hr6MjP5yoXWz+Ka/pfSwyy
-	 igbZjpBOJqbb8DjZoAwHVwoqA47QJ6AcWj5emIEj+dyIQYT4LJjJ9+vpZuKg28O0FO
-	 6bJQaXlthEgXb/RBN/GcR8t63Pr7IbvNmoIFwi8tsNlOi3A8W0hA1/nAhPhoONgTd0
-	 zzU2KruV0sDMZ2J89AYcU/DfwQomcrwizKl3CPa+8bTDqEuOEjzD5zuShn7WaLzWN6
-	 pCJqqERiA5GGyw7vTNvtg96ifX72harIgdKlhYLeyf4wwgHWKpuQkisHW87b6a0taa
-	 aUwkKCP1vNGHg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 933935115E;
-	Tue,  8 Dec 2026 05:49:35 +0000 (UTC)
-From: Mingjie Shen via B4 Relay <devnull+shen497.purdue.edu@kernel.org>
-Date: Tue, 08 Dec 2026 00:49:19 -0500
-Subject: [PATCH] clk: ti: composite: Use %pOFn for the component node name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 380D6606A698;
+	Tue,  8 Dec 2026 08:44:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 380D6606A698
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=GSmVEajz
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=ew.tq-group.com; s=default2602; h=Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
+	Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID;
+	bh=0HY8n/svHJ8uAP1QnxFCJccZ7BXc+FHZaJKMOK7hzHM=; b=GSmVEajz9mtj8qz4M5AKabPadI
+	EQloh1DDSNZECEItoJVtwmhnlMKCFu5dFNgpb9WBNB3mHjCn73gLGAq84hJVNvgOQgLbuLqCXyLSp
+	nc+b09hVf0v5jwe8fRRpaHYEEYaTUx+xsTEjAtKOk9U+c9Ja0n+JnRFQvdeafaxgaHJd48VyGNa52
+	VQwypqJ7YY/i/XlhnVmOLsR4kZCBm5IJUdM0bZvcwic8qwUmsl6hJY72V0guJvh1j3lUvQuQqCdfX
+	dEMwAX9/IW3PxAUwIel0wY0VeHrAQkCu8D7qCamF4BkFOtI92KPyWuCUluLyIBocf/zrBK1aSFxsr
+	jUqlcrXw==;
+Received: from sslproxy06.your-server.de ([78.46.172.3])
+	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96.2)
+	(envelope-from <alexander.stein@ew.tq-group.com>)
+	id 1xaqnt-0007Q6-0B;
+	Tue, 08 Dec 2026 09:44:05 +0100
+Received: from localhost ([127.0.0.1])
+	by sslproxy06.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <alexander.stein@ew.tq-group.com>)
+	id 1xaqns-0005V3-1n;
+	Tue, 08 Dec 2026 09:44:04 +0100
+From: Alexander Stein <alexander.stein@ew.tq-group.com>
+To: Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Roger Quadros <rogerq@kernel.org>,
+	Tony Lindgren <tony@atomide.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Alexander Stein <alexander.stein@ew.tq-group.com>,
+	linux-omap@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux@ew.tq-group.com,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 4/4] ARM: dts: omap: am335x-mba335x: Add LVDS display overlay
+Date: Tue,  8 Dec 2026 09:43:49 +0100
+Message-ID: <20261208084351.1402365-5-alexander.stein@ew.tq-group.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261208084351.1402365-1-alexander.stein@ew.tq-group.com>
+References: <20261208084351.1402365-1-alexander.stein@ew.tq-group.com>
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -82,65 +85,156 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-clk-ti-composite-pofn-v1-1-5d9584d0746c@purdue.edu>
-X-B4-Tracking: v=1; b=H4sIAF6aF2sC/yXMTQqDMBBA4avIrDugwQbpVUoXOk50+pOETBRBv
- Ltpu/wW7+2gnIQVbtUOiVdRCb6guVRAc+8nRhmLwdTGNqbukN4vzIIUPjGoZMYYnEd7Na5rh57
- YjlDamNjJ9vveH3/rMjyZ8ncGx3ECZTU3eHkAAAA=
-X-Change-ID: 20261208-clk-ti-composite-pofn-652f84bace6d
-To: Tero Kristo <kristo@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-omap@vger.kernel.org, linux-clk@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Mingjie Shen <shen497@purdue.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796708975; l=1151;
- i=shen497@purdue.edu; s=20261208; h=from:subject:message-id;
- bh=akn5HeTGfRINXOz77mNIhaDN4UzjruM4wt3H2dp7Qno=;
- b=7AFsfb57sCKHe8VXWByB0NM0w8mFDfnm//ldjvbxLUmwulAW1QDLBME1w+trFWW3wSnp75jXW
- 7CtYf1vBJLdB2BNel59In7NT1sHj8jEj0wlZ6DtG+xukt9HPMqswB8s
-X-Developer-Key: i=shen497@purdue.edu; a=ed25519;
- pk=rs2rPQlpawFh2T+3EKQj3jd+QRFMHIBWwdxiQd1iiCA=
-X-Endpoint-Received: by B4 Relay for shen497@purdue.edu/20261208 with
- auth_id=1790
-X-Original-From: Mingjie Shen <shen497@purdue.edu>
-Reply-To: shen497@purdue.edu
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Virus-Scanned: Clear (ClamAV 1.4.7/28205/Tue Dec  8 07:27:31 2026)
 
-From: Mingjie Shen <shen497@purdue.edu>
+This adds support for Tianma TM070JVHG33 LVDS display on interface X17/X18
+on MBa335x.
 
-Commit e665f029a283 ("clk: Convert to using %pOFn instead of
-device_node.name") converted the parent node of this pr_debug() to
-%pOFn, but left the component node printed with %s and its name
-pointer. Convert it too.
-
-Signed-off-by: Mingjie Shen <shen497@purdue.edu>
+Signed-off-by: Alexander Stein <alexander.stein@ew.tq-group.com>
 ---
- drivers/clk/ti/composite.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ arch/arm/boot/dts/ti/omap/Makefile            |  4 +
+ .../omap/am335x-mba335x-lvds-tm070jvhg33.dtso | 89 +++++++++++++++++++
+ arch/arm/boot/dts/ti/omap/am335x-mba335x.dts  |  8 ++
+ 3 files changed, 101 insertions(+)
+ create mode 100644 arch/arm/boot/dts/ti/omap/am335x-mba335x-lvds-tm070jvhg33.dtso
 
-diff --git a/drivers/clk/ti/composite.c b/drivers/clk/ti/composite.c
-index c379bbdae25a..c97d5e5202ec 100644
---- a/drivers/clk/ti/composite.c
-+++ b/drivers/clk/ti/composite.c
-@@ -128,8 +128,8 @@ static void __init _register_composite(void *user,
+diff --git a/arch/arm/boot/dts/ti/omap/Makefile b/arch/arm/boot/dts/ti/omap/Makefile
+index 1157eb282b202..60d47b45be8d1 100644
+--- a/arch/arm/boot/dts/ti/omap/Makefile
++++ b/arch/arm/boot/dts/ti/omap/Makefile
+@@ -85,6 +85,9 @@ am335x-bonegreen-hdmi-00a0-dtbs := am335x-bonegreen-eco.dtb \
+ am335x-icev2-prueth-dtbs := am335x-icev2.dtb \
+ 	am335x-icev2-prueth-overlay.dtbo
  
- 		comp = _lookup_component(cclk->comp_nodes[i]);
- 		if (!comp) {
--			pr_debug("component %s not ready for %pOFn, retry\n",
--				 cclk->comp_nodes[i]->name, node);
-+			pr_debug("component %pOFn not ready for %pOFn, retry\n",
-+				 cclk->comp_nodes[i], node);
- 			if (!ti_clk_retry_init(node, hw,
- 					       _register_composite))
- 				return;
-
----
-base-commit: 843d45aa0fe3ed801982ef30a7cc50be4dc5c390
-change-id: 20261208-clk-ti-composite-pofn-652f84bace6d
-
-Best regards,
---  
-Mingjie Shen <shen497@purdue.edu>
-
++am335x-mba335x-lvds-tm070jvhg33-dtbs := am335x-mba335x.dtb \
++	am335x-mba335x-lvds-tm070jvhg33.dtbo
++
+ dtb-$(CONFIG_SOC_AM33XX) += \
+ 	am335x-baltos-ir2110.dtb \
+ 	am335x-baltos-ir3220.dtb \
+@@ -107,6 +110,7 @@ dtb-$(CONFIG_SOC_AM33XX) += \
+ 	am335x-icev2-prueth.dtb \
+ 	am335x-lxm.dtb \
+ 	am335x-mba335x.dtb \
++	am335x-mba335x-lvds-tm070jvhg33.dtb \
+ 	am335x-moxa-uc-2101.dtb \
+ 	am335x-moxa-uc-8100-me-t.dtb \
+ 	am335x-myirtech-myd.dtb \
+diff --git a/arch/arm/boot/dts/ti/omap/am335x-mba335x-lvds-tm070jvhg33.dtso b/arch/arm/boot/dts/ti/omap/am335x-mba335x-lvds-tm070jvhg33.dtso
+new file mode 100644
+index 0000000000000..0ec4e303ec80c
+--- /dev/null
++++ b/arch/arm/boot/dts/ti/omap/am335x-mba335x-lvds-tm070jvhg33.dtso
+@@ -0,0 +1,89 @@
++// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
++/*
++ * Copyright (c) 2026 TQ-Systems GmbH <linux@ew.tq-group.com>, D-82229 Seefeld, Germany.
++ * Author: Alexander Stein
++ *
++ */
++
++/dts-v1/;
++/plugin/;
++
++#include <dt-bindings/gpio/gpio.h>
++
++&{/} {
++	lvds_encoder: lvds-encoder {
++		compatible = "ti,sn75lvds83", "lvds-encoder";
++		powerdown-gpios = <&expander1 3 GPIO_ACTIVE_LOW>;
++		power-supply = <&vcc3v3>;
++
++		ports {
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			port@0 {
++				reg = <0>;
++
++				lvds_encoder_in: endpoint {
++					remote-endpoint = <&lcdc_out>;
++				};
++			};
++
++			port@1 {
++				reg = <1>;
++
++				lvds_encoder_out: endpoint {
++					remote-endpoint = <&panel_in>;
++				};
++			};
++		};
++	};
++
++	panel {
++		compatible = "tianma,tm070jvhg33";
++		backlight = <&backlight>;
++		enable-gpios = <&expander1 1 GPIO_ACTIVE_HIGH>;
++		power-supply = <&vcc5v5>;
++
++		port {
++			panel_in: endpoint {
++				remote-endpoint = <&lvds_encoder_out>;
++			};
++		};
++	};
++};
++
++&backlight {
++	pwms = <&ecap2 0 50000 0>;
++	brightness-levels = <0 4 8 16 32 64 128 255>;
++	default-brightness-level = <7>;
++
++	status = "okay";
++};
++
++/*
++ * See also:
++ * https://git.u-boot-project.org//u-boot/u-boot/-/commit/8c17cbdf8a8023abdd0009af4dc9dbc0541b4a0f
++ */
++&emif {
++	ti,pr-count-cos1 = <0x3d>;
++	ti,pr-count-cos2 = <0x3d>;
++	ti,pr-count-old = <0x3d>;
++};
++
++&epwmss2 {
++	status = "okay";
++};
++
++&ecap2 {
++	status = "okay";
++};
++
++&lcdc {
++	status = "okay";
++
++	port {
++		lcdc_out: endpoint {
++			remote-endpoint = <&lvds_encoder_in>;
++		};
++	};
++};
+diff --git a/arch/arm/boot/dts/ti/omap/am335x-mba335x.dts b/arch/arm/boot/dts/ti/omap/am335x-mba335x.dts
+index c2bf44e4c4a79..768ae9214d491 100644
+--- a/arch/arm/boot/dts/ti/omap/am335x-mba335x.dts
++++ b/arch/arm/boot/dts/ti/omap/am335x-mba335x.dts
+@@ -79,6 +79,14 @@ vcc3v3: regulator-vcc3v3 {
+ 		regulator-always-on;
+ 	};
+ 
++	vcc5v5: regulator-vcc5v0 {
++		compatible = "regulator-fixed";
++		regulator-name = "VCC5V0";
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		regulator-always-on;
++	};
++
+ 	sound {
+ 		compatible = "simple-audio-card";
+ 		simple-audio-card,name = "tqm-tlv320aic32";
+-- 
+2.55.0
 
