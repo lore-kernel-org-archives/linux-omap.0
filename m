@@ -1,89 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796851052;
-	b=PEGen3Xu+b8W8qxM8+X5qqwmBqnk/wcaX5CsGmtsYEiBTGuzDcV3zAyW+ZkxLHJw0iZz
-	 kM37nQSpYwOVSk1q64qYqhdbcnBgPyKxfhmB5w7xZ13P3ZeyZkwXP7k84RUI74kjY7vV7
-	 fflofx1eFJESRn04BuLNnKSIEISZF2VL/tgVXI+uar8OGu/xM8Zws6CwRPggS0RPn3Y5U
-	 oHoKuwThwAT0KZyACuw161yAwYxVmsAM1s36hrNxjzXkkMuVH5ypGdPzSiqRLMJfTbb3F
-	 3iU50w4zh2q7iS2BMa3pAzX2uyAGaAkjuHeOoS9FbWEmCw7jJaeKOUpA17j3NKE7Tew==
+	t=1796853654;
+	b=f8NlT+vziF+nnR82PQojQ/sGAvyam6iABAFziJhpR21oiMXR/EC9MGl80E5mvIPnrJdW
+	 +L1sr0TS8ZVGqpSDTz9ZfkCQHXqQFdLyErZeYkGPImb+gOPI4wllrPBAYlH8QYhs6e1y4
+	 elZK/RrhxAVPwFDayktt2kN/ePHlLm5Ch+KEvfA9vaok0dMW6gfdC/EsdnZdXG8S2x/ow
+	 egVZfAYltpHaZBD+ftNA346ijZX2iYITc6SjH4o6sjHNRobX+T9/PeJePSfBCg29cPmw2
+	 t4Jwg1n/KL/KhuTSryu4ImXUKJIjFNHb8HDWbk1jT5s5tYAyAR6P/8rVjb2Jttd9EVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796851052;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=gsaAFBd3c7pwPnoRLxp6tHydOmsWOR7hhvgMMQXhxbM=;
-	b=YtMkIPurIHELElwXTcMYB3G6Ed/RvwnIw6q552ImCu58ip6TbQoUEFcDKUZ4e2sleCZ3
-	 ELdeDuhG612SpmWy4Pc8CKyGcMl+DJt+ZsUpGNbc4PzHSYGZ2DbUq2nK/h8juLTzFNxDw
-	 M7ovb3xE5xcrwIDm5tWpr4fq2rRX89oLM985KGAUFO9thP68h9KxVdFdl1DY9LRh0rDkv
-	 /EXaEIx7F2hPLFyyPw7B9pYnt2q2YhKgYO52TGXoQRbH4Sz3DmhBTrNiY+RX9kkA21mfA
-	 ZlSkrlYCPBD2UQPacHz1MXCdgOtVkklweH/cnwRRDM2siMm3jPguy0huou8UFGxyewg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796853654;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=k5es15/wJlwIxMDHcF26gtqbJnd9yMWkl04XIYrywg8=;
+	b=eWHbrcj38DzIzlxZMxYkbnp9GPFkS/y8b9ZOu3qT+CUTnqGpSMC+EPmI1Gg2RGzdPfxp
+	 Pg3LrmQJrcDpHuRw4zIqe+h/s//3F07VUdPgQVU3XpwP3+1OPjgsnWrpm3kC1JISzqc/N
+	 hbc/4dICI4w+tjALlnoZC7uuc2zgm1bJmvo9Wgko7LR/W6FX/DX9kFbWxi2pHCz9I+mJB
+	 OCLK5FN1ZGt17qK+VIw4WMzJslqot3WSWvp0mtV2jmOcrRwYSvfFn5Q7lInvZ6LvCpsj5
+	 YoDXcpTFuBHNE5XRLo2ys4jDsZCMdFAcVZm5arZYqT1Prw0DHl4bceHNHLjX1Sb1KoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PYSMUJjZ;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b="S3UQ/BhS";
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE8A606A33F
-	for <linux-omap@vger.kernel.org>; Wed,  9 Dec 2026 21:17:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CE8A606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FFD2606A31A;
+	Wed,  9 Dec 2026 22:00:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FFD2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PYSMUJjZ
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-386d822a548so227346eec.0
-        for <linux-omap@vger.kernel.org>; Wed, 09 Dec 2026 13:17:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796851050; x=1797455850; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gsaAFBd3c7pwPnoRLxp6tHydOmsWOR7hhvgMMQXhxbM=;
-        b=PYSMUJjZWzyu/php+Nf5W7wGqXiFBAzv+PT3+S0a6rnO62XPwXMuIljxEacOBl1gfz
-         +aorGJko07H80LOyv6gf4NGlj6CxHdLCGY72rXA+pUi6GMfCUu5kCQ8jJnBjCQ0VFAg8
-         HCL68JsKRTNoziSd2S9WAB2GbFD7AS/sY1vFY7vCmrGwgYEzkaYUIksCGFCMSduppwHu
-         ZssQpaO23KSKie4r7Z3FkBdkJqbtTDgTceLP23ya5EC3IKBRtOMnBO0QwYizK1i4oskY
-         H6QuvFznTr3uYo11ymEeCqc46uQRp9H6xV0/Xo8mQ0mqqO/O0Ljsxf/jAXDGhcZlwJk4
-         7xdA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796851050; x=1797455850;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gsaAFBd3c7pwPnoRLxp6tHydOmsWOR7hhvgMMQXhxbM=;
-        b=ePzHd9kGGvinRDhi0suEWnIGWepidUiTSKjf9kuJXOVNhu0jLwewMIvNhSb7gUSbCX
-         48+9y7lBN4OUoytDQ+Q2xnQ63d3AEJ2qROw/zA4ieZTBOVZ7XymufiSk6Lz3BnMW6uld
-         p/GARU/hPNaEvRkUgQBmoOc8BHzhy/plQXpIE99Y0CnkIYaNfZ3Bsh72lH5li+cPlHTL
-         g72jZJUme2J5Rdm961ADjCePOFYjVlneJMVQOj8YxmGr/QD1Td0hzeZO/kpbdZwlreov
-         Oa5pDd/NoLkacLm8ecj1yISDzYC62RRHaxZ9Q6v8QLRGTN7II9XSok/5hZbheKD3si+X
-         NWkw==
-X-Forwarded-Encrypted: i=1; AL+hErFJi/FIgBPFnRzWl3H8ntsJi7IKZuQj5TnIcv/oIzo6Wwr+CsfA3HRdJuZIhO0ZiTDiXJld3n3rRqOJ@vger.kernel.org
-X-Gm-Message-State: AB4q+uGoM6avpqZ+JACDoAdsSifeHd2zcDcemOsHAjhhrUPiEK0qf/fx
-	eohWenb34GqdQhfYIuSb8XjjbVkZVhvJTic/ckP7ABiVraYwsfUq5cNls+VXXQ==
-X-Gm-Gg: AZFdTZfQ/yHBSoJkaA6HRH0sUwE1Z1p9g0XYXwwHofYsIytIsZ024E5vJQ335RimXw2
-	WVAsulDP0jXtXYIcM4yJt8a2sXoqhqzdCrMuwVvdG56XRJw07m8Ty6H6yINKwgNFvPfPVlFLcJ2
-	xJywMAes9bL7qtbtKhZmqCQERaHz397JtJaM5cOi6+JbLaoodmMSqnSDmVoOjyQCsawhSQSn4F2
-	nYM39tYHStkUQC8XoXrWH06EYb3ouW3QsRQ4KMIV7zhwdRmMg45Xd0L4yjVF/Su3SHBZb9T0FE3
-	AHGqmUgHsG1WpO8nsXs+uQ8D/wlptZbGNPh5Iqj308MI6JTm4bu3XpE9j/aw33o8y2oxM27HJgR
-	+1gzpFSzPUl5pl+hqLBQ63jd+AJUl6ojJr7Bl8k78eCW4QD/lSMuakyCkfoCXUjiTFK66ZtCO2i
-	iFzTwtLR14nHkcUMpQjqOysAQw2B5vmrmoRmWyZgagmdt2/8NcNb0xpw7WvkBguDFxbCeIjUcqW
-	Yn3XJrW5EwxHbu5c8PEAhxkm4XfeRFR4Ra7Q9yBODfGDA0Mg0N+FroqMuC7OR+Xv+QqKB69h+0p
-	BGzC43Hi3msHjvjpfuqvZHBGq0Uj9BXeO/V3MViNv0A=
-X-Received: by 2002:a05:693c:41db:10b0:386:a8e0:ac22 with SMTP id 5a478bee46e88-389c33baea1mr3675561eec.0.1796851050336;
-        Wed, 09 Dec 2026 13:17:30 -0800 (PST)
-Received: from [10.176.29.252] ([2409:40c2:5058:c651:76df:dddf:593f:7c65])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6ada5sm11624282eec.10.2026.12.09.13.17.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 13:17:29 -0800 (PST)
-From: Bhargav Joshi <j.bhargav.u@gmail.com>
-Date: Thu, 10 Dec 2026 02:45:15 +0530
-Subject: [PATCH v2 8/8] ARM: dts: ti: omap: omap3: drop redundant
- ti,omap34xx compatible
+	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=S3UQ/BhS
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=k5es15/wJlwIxMDHcF26gtqbJnd9yMWkl04XIYrywg8=; t=1796853653; x=1798063253; 
+	b=S3UQ/BhSQNskXu0CxQhIeU/WsySR1a25dyCYnmfHPz58sT8F8YY1YtudHxJw2mzOadlB37YxGeS
+	xXdLuOAbNwPkD8BkFnm5EBnp8D/UhsYa046dimj0waqhFUnv84tsUogDwZGFeTujn7x2Mr+fxpjj9
+	MefrLQHhdKwiPozwc4t8TSEL8BXNA1CydZpZxnKueKXI5SdqzFeMi0jQyXaYHgVkK74Jx8IcJ8eye
+	Eno52A6LBPVO9OdRYfhVkoJiDUQBJXigPtZqTEQPJGgf114voQKdZEvrzuW0AyjPNVooGy1EfRu0U
+	DabT8E76Pda4Yc1ID4++WfMYirGClHTBJwkQ==;
+Date: Wed, 9 Dec 2026 23:00:35 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: Antoni Pokusinski <apokusinski01@gmail.com>
+Cc: vigneshr@ti.com, andi.shyti@kernel.org, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, aaro.koskinen@iki.fi,
+ khilman@baylibre.com, rogerq@kernel.org, tony@atomide.com,
+ jmkrzyszt@gmail.com, sumit.semwal@linaro.org, christian.koenig@amd.com,
+ phasta@kernel.org, linux-omap@vger.kernel.org, linux-i2c@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linaro-mm-sig@lists.linaro.org
+Subject: Re: [PATCH v4 0/3] i2c: omap: add support for DMA
+Message-ID: <20261209230035.432d7ade@kemnade.info>
+In-Reply-To: <20261125184750.57866-1-apokusinski01@gmail.com>
+References: <20261125184750.57866-1-apokusinski01@gmail.com>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -93,110 +67,66 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-ti-omap-dts-fix-v2-8-4b0904c4688b@gmail.com>
-References: <20261210-ti-omap-dts-fix-v2-0-4b0904c4688b@gmail.com>
-In-Reply-To: <20261210-ti-omap-dts-fix-v2-0-4b0904c4688b@gmail.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Aaro Koskinen <aaro.koskinen@iki.fi>, 
- Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
- Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
- Mark Jackson <mpfj@newflow.co.uk>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-omap@vger.kernel.org, Bhargav Joshi <j.bhargav.u@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796850955; l=3535;
- i=j.bhargav.u@gmail.com; h=from:subject:message-id;
- bh=jri6nBzGvo7WR0hrKsV9CTp3NHp+rQpMzDIfCM+mcUU=;
- b=QAAHAX9Sk3wQ73cbUUnisb8IJgEkm0GLH7bVRK2psuOq7MGXEDY5BvfX/gPLsGtsaOJ/2VXkh
- YFRPQxBK8HlC28e0Qe+KUCHg5lryqzW65pUf/NyJ/l1OmgUhc/3ZRvF
-X-Developer-Key: i=j.bhargav.u@gmail.com; a=ed25519;
- pk=IqNDwUZKECEA+n8wXctFLBbYL9NhFstZNbOznm/nX1k=
 
-Commit 6ddf6c91e6f8 ("ARM: dts: omap3: bulk convert compatible to be
-explicitly ti,omap3430 or ti,omap3630 or ti,am3517") added "ti,omap3430"
-to but left "ti,omap34xx" behind. Drop the redundant "ti,omap34xx".
+On Wed, 25 Nov 2026 19:47:45 +0100
+Antoni Pokusinski <apokusinski01@gmail.com> wrote:
 
-Signed-off-by: Bhargav Joshi <j.bhargav.u@gmail.com>
----
- arch/arm/boot/dts/ti/omap/omap3-cm-t3530.dts  | 2 +-
- arch/arm/boot/dts/ti/omap/omap3-ha-lcd.dts    | 3 ++-
- arch/arm/boot/dts/ti/omap/omap3-ha.dts        | 3 ++-
- arch/arm/boot/dts/ti/omap/omap3-sbc-t3530.dts | 3 ++-
- arch/arm/boot/dts/ti/omap/omap3-thunder.dts   | 3 ++-
- 5 files changed, 9 insertions(+), 5 deletions(-)
+> Hello,
+> This patchset introduces support for the TX & RX DMA transfers in the
+> am335x/omap I2C controller. I tested this implementation on AM335x 
+> (Beaglebone Black) and things seem to work fine.
+> 
+This creates no havoc on OMAP4/3 in PIO mode.
+so:
 
-diff --git a/arch/arm/boot/dts/ti/omap/omap3-cm-t3530.dts b/arch/arm/boot/dts/ti/omap/omap3-cm-t3530.dts
-index 0c6f14963e5ea..0a32ccc84e932 100644
---- a/arch/arm/boot/dts/ti/omap/omap3-cm-t3530.dts
-+++ b/arch/arm/boot/dts/ti/omap/omap3-cm-t3530.dts
-@@ -9,7 +9,7 @@
- 
- / {
- 	model = "CompuLab CM-T3530";
--	compatible = "compulab,omap3-cm-t3530", "ti,omap3430", "ti,omap34xx", "ti,omap3";
-+	compatible = "compulab,omap3-cm-t3530", "ti,omap3430", "ti,omap3";
- 
- 	/* Regulator to trigger the reset signal of the Wifi module */
- 	mmc2_sdio_reset: regulator-mmc2-sdio-reset {
-diff --git a/arch/arm/boot/dts/ti/omap/omap3-ha-lcd.dts b/arch/arm/boot/dts/ti/omap/omap3-ha-lcd.dts
-index 94f6b7931e333..e231209be3a15 100644
---- a/arch/arm/boot/dts/ti/omap/omap3-ha-lcd.dts
-+++ b/arch/arm/boot/dts/ti/omap/omap3-ha-lcd.dts
-@@ -8,7 +8,8 @@
- 
- / {
- 	model = "TI OMAP3 HEAD acoustics LCD-baseboard with TAO3530 SOM";
--	compatible = "headacoustics,omap3-ha-lcd", "technexion,omap3-tao3530", "ti,omap3430", "ti,omap34xx", "ti,omap3";
-+	compatible = "headacoustics,omap3-ha-lcd", "technexion,omap3-tao3530",
-+		     "ti,omap3430", "ti,omap3";
- };
- 
- &omap3_pmx_core {
-diff --git a/arch/arm/boot/dts/ti/omap/omap3-ha.dts b/arch/arm/boot/dts/ti/omap/omap3-ha.dts
-index 19e471eb3b4e1..d4d883f588eca 100644
---- a/arch/arm/boot/dts/ti/omap/omap3-ha.dts
-+++ b/arch/arm/boot/dts/ti/omap/omap3-ha.dts
-@@ -8,7 +8,8 @@
- 
- / {
- 	model = "TI OMAP3 HEAD acoustics baseboard with TAO3530 SOM";
--	compatible = "headacoustics,omap3-ha", "technexion,omap3-tao3530", "ti,omap3430", "ti,omap34xx", "ti,omap3";
-+	compatible = "headacoustics,omap3-ha", "technexion,omap3-tao3530",
-+		     "ti,omap3430", "ti,omap3";
- };
- 
- &omap3_pmx_core {
-diff --git a/arch/arm/boot/dts/ti/omap/omap3-sbc-t3530.dts b/arch/arm/boot/dts/ti/omap/omap3-sbc-t3530.dts
-index 1beefc3194224..c2b4c707cd9e0 100644
---- a/arch/arm/boot/dts/ti/omap/omap3-sbc-t3530.dts
-+++ b/arch/arm/boot/dts/ti/omap/omap3-sbc-t3530.dts
-@@ -8,7 +8,8 @@
- 
- / {
- 	model = "CompuLab SBC-T3530 with CM-T3530";
--	compatible = "compulab,omap3-sbc-t3530", "compulab,omap3-cm-t3530", "ti,omap3430", "ti,omap34xx", "ti,omap3";
-+	compatible = "compulab,omap3-sbc-t3530", "compulab,omap3-cm-t3530",
-+		     "ti,omap3430", "ti,omap3";
- 
- 	aliases {
- 		display0 = &dvi0;
-diff --git a/arch/arm/boot/dts/ti/omap/omap3-thunder.dts b/arch/arm/boot/dts/ti/omap/omap3-thunder.dts
-index c87956c59b083..a0cd06d4e39ac 100644
---- a/arch/arm/boot/dts/ti/omap/omap3-thunder.dts
-+++ b/arch/arm/boot/dts/ti/omap/omap3-thunder.dts
-@@ -8,7 +8,8 @@
- 
- / {
- 	model = "TI OMAP3 Thunder baseboard with TAO3530 SOM";
--	compatible = "technexion,omap3-thunder", "technexion,omap3-tao3530", "ti,omap3430", "ti,omap34xx", "ti,omap3";
-+	compatible = "technexion,omap3-thunder", "technexion,omap3-tao3530",
-+		     "ti,omap3430", "ti,omap3";
- };
- 
- &omap3_pmx_core {
+Tested-by: Andreas Kemnade <andreas@kemnade.info> # OMAP3/4
 
--- 
-2.56.1
+> Kind regards,
+> Antoni Pokusinski
+> ---
+> Changes since v3:
+> Some minor changes to fix the issues reported by sashiko:
+> * resize_fifo: changed type of the `size` argument from u8 to u16
+> * xfer_msg: fixed style of the REVISIT comment
+> * xfer_msg: implemented fallback to PIO if DMA transfer setup fails
+> * xfer_msg: disable the DMA request as the first step of the cleanup
+>             (instead of the last step)
+> * probe: introduced intermediate `dma` variable
+> * probe: all DMA init errors except EPROBE_DEFER are now treated the
+>          same way: dev_warn() + fallback to PIO
+> 
+> Changes since v2:
+> * dropped patch "i2c: omap: remove unused is_rdr and is_xdr function arguments"
+> * added `omap_i2c_disable/enable_pio_irqs()` helper functions
+> * probe: added `if (omap->dma)` before the DMA free
+> * xfer_data: signal DMA completion in the case of NACK interrupt
+> * complete_cmd: signal DMA completion in the case of bus error (e.g. AL)
+> * xfer_msg: removed incorrect checks `if (!omap->cmd_err)`
+> * xfer_msg: added handling of DMA/IRQ cleanup in the `b_hw && stop` path
+> 
+> Changes since v1:
+> * new patch "i2c: omap: remove unused is_rdr and is_xdr ..."
+> * probe: added `goto err_dma_free` instead of `return`
+>          in the case of failed `i2c_add_numbered_adapter()`
+> * changes in XRDY/RRDY, XDR/RDR interrupts management:
+>   - init: do not enable the above-mentioned intrerupts
+>   - xfer_msg: enable the interrupts before any non-DMA transfer
+>   - xfer_msg: disable the interrupts after any non-DMA transfer
+> * xfer_msg: added checks on `omap->cmd_err` to catch
+>             NACK or AL error occured during DMA transfers
+> * general: moved scheme-related macros to the top of the file
+> 
+> 
+> Antoni Pokusinski (3):
+>   dt-bindings: i2c: ti,omap4-i2c: Add DMA properties
+>   ARM: dts: am33xx-l4: Add missing DMAs for I2C controllers
+>   i2c: omap: add DMA support
+> 
+>  .../devicetree/bindings/i2c/ti,omap4-i2c.yaml |  12 +
+>  arch/arm/boot/dts/ti/omap/am33xx-l4.dtsi      |   4 +
+>  drivers/i2c/busses/i2c-omap.c                 | 377 ++++++++++++++++--
+>  3 files changed, 370 insertions(+), 23 deletions(-)
+> 
 
