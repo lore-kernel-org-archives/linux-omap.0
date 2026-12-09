@@ -1,82 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796902206;
-	b=rbf42BcJJFqng2Buh8WVY4Fe1XLVZXTNnJFPYd4EqJfCiYBOzX7bjWU18qp4aQrJhR6a
-	 QbRQDezweqmfvNttatIVaI5Ik6IlEX7sPVVrVZAGA2Uc/FkZwGfSm+EoRY70rcp8Gs0c0
-	 3pN88t9EzOptG1u2sF20hhJuUwAyCjx/THs2NN+cZkiW3KA1AWKCirtOrb3c9RHV/v2qZ
-	 z1ZfkHbr3QwBWNAXs7KiL2E++qb9FaIzImBaPQDC+KUqMp5mYksREt/Rk/srGmPd6x4pG
-	 DfWmSYwdwxeKPKaFtRncKwLF+Dx+7Y2BGfynsxffzLqUTAiKf1MFrXCzpD6vOAGnxCw==
+	t=1796903471;
+	b=Jq7qak7od3vjxmz1hvEjRK0vfe/iIkEghkuFkVgaJoTjW0+mD0YMB4dV7or4XrtKujQf
+	 tDw9HhVU+SwmB96+Bw/4MjNQit+tnCty3JnQJPBRiaDhMXfzydJ8LparU0udR/w2Mfk+L
+	 OTgRQXMXVyZDx1Gba5qMoFuPQ6eKsz1pkeBRZiTXKEF7weGxmtZ1xCEuVY7tigs/xo9dA
+	 iEvGLpFGN/KH9rOKQqierAmJqF24ZIM6bXiqD2QIztCoit8u2w40UnraIHs/Spb13cPdR
+	 loy0FEJScxpUswMmwGfXBFbPyEVmN0oKkbifP3WwNb5mVT/gE42aoVSMu5ySbomMcbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796902206;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=zCTL3IAiIEPSUZ8h0ypLRxyTXpwZgODrfN2U5uhsg10=;
-	b=zUF17GQ4k9hgb1H8zaWIbgrDCHSVGQI8I++A2OqIvXDVdHeg1y6mBhlsm/ftnkYnwlXm
-	 TwhpxBk+V6F9h/rqgBeWSvozKEU+D+Jim2wHciZvC8DP4eTEwKoS/OOnyzibsOXetm7Ml
-	 fhGJw0SLn6cXFy7FY5EJuU/p1nN2VSK91YrsDF2Cz3h57UDpSrTrqrjDBuvIlOz1dB9D2
-	 HtPnxY9slaO01UGu6eFsIVaPwONuxpl08+Qk70LXXAD8l0b/wJMWVLM/0HiMqXozXAwq4
-	 HIc2J1n+SQQx8pwguckUKnomQ6lQN8J9YvNntAR5lpwvLLXyJB5KPDrDWzRbuyIbqJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903471;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=6ogjIL/zSOnUT+X36Tf1wrVa/VbuwGk+a0nYi8UXTII=;
+	b=Pn5ptQti9kQza2nnHXAYMzKbYshAgdADCiGpS9SjVT7hu9DhUtKD378KarEXRhwpKidP
+	 x2sdazuKqqfydjzpuaeepvBTexE5WrJ2Ga7gkvSAHQ3a3APOnxVSUGQvxbuvntIS2lXgS
+	 LVgTY83zLlNe4h9CtTp/Mxv3TJffyD8uhVN34G9g6tJvurOiIW7y6wVmplWRcGNpFUFZ3
+	 nM/eXEwAPJ3gAYCKSMQRSzugas7IPpoMbz5VyhQLea6GVw9UAsrxKVli38PPobjgI5/lv
+	 KLOwmnmhxLOFV91/pS2Qy0BSSn0ITQ8HM1zlHBEcrcs0cBZdf38app/U7CrOWTO2kLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PXkHX5Zs;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G7jfo3F5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39202606A327;
-	Thu, 10 Dec 2026 11:30:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39202606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63866606A31D;
+	Thu, 10 Dec 2026 11:51:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PXkHX5Zs
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id A2C4C4E4194C;
-	Thu, 10 Dec 2026 11:30:03 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 6599A604ED;
-	Thu, 10 Dec 2026 11:30:03 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 428B811ED1A1E;
-	Thu, 10 Dec 2026 12:29:41 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796902195; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=zCTL3IAiIEPSUZ8h0ypLRxyTXpwZgODrfN2U5uhsg10=;
-	b=PXkHX5ZsYyIZjDHSDPxy/eeS4RjM3n3/oIkrbJt0GDA+sosrGlOgv9pQQp5tHqN6pLUaE1
-	r/LgVhADhDWO3Za/j8iFQrDUMKIkW+2yFMR1rFkW/0lFsUKUDg2SzNmDSMLNa+94AF7j/1
-	Dn0KnOz8ojV2kF5dYR0MM9vjvxrzy6lJm33rga1N73G5dCIbqido74gBzmSAxTcWp0efw1
-	OBIESRVY/HVQmPm6tlAOS2FiqWiQ5HdLPCJHZlMO5AzrUyLK8AZ3OL8QTSbi+zQ9gzjt3V
-	0IkLHw5OBZC5cQXs2uvdP+Mvny2N8HONqQ/FNtPZLsl+X3bI0vcKv/3OxJq6mg==
-Date: Thu, 10 Dec 2026 12:29:40 +0100
-From: Herve Codina <herve.codina@bootlin.com>
-To: Andrew Lunn <andrew@lunn.ch>, Rob Herring <robh@kernel.org>, Saravana
- Kannan <saravanak@kernel.org>, Geert Uytterhoeven
- <geert+renesas@glider.be>, Kalle Niemi <kaleposti@gmail.com>, Matti
- Vaittinen <mazziesaccount@gmail.com>, Aaro Koskinen <aaro.koskinen@iki.fi>,
- Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman
- <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, Tony Lindgren
- <tony@atomide.com>, Russell King <linux@armlinux.org.uk>, Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J. Wysocki"
- <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Johan Hovold
- <johan@kernel.org>
-Cc: linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- driver-core@lists.linux.dev, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Allan Nielsen <allan.nielsen@microchip.com>,
- Horatiu Vultur <horatiu.vultur@microchip.com>, Daniel Machon
- <daniel.machon@microchip.com>, Steen Hegelund
- <steen.hegelund@microchip.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH v11 0/5] lan966x pci device: Add support for SFPs,
- simple-bus part
-Message-ID: <20261210122940.270dd2c3@bootlin.com>
-In-Reply-To: <20261119113758.603074-1-herve.codina@bootlin.com>
-References: <20261119113758.603074-1-herve.codina@bootlin.com>
-Organization: Bootlin
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G7jfo3F5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 090B11F00A06;
+	Thu, 10 Dec 2026 11:51:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796903471;
+	bh=6ogjIL/zSOnUT+X36Tf1wrVa/VbuwGk+a0nYi8UXTII=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=G7jfo3F5dS9f/QB41KmOoiXHCiH8IXkBggRtq8Ut8qwWD13BQ1LApupz+xWirQmAk
+	 dpDUjn49vEX6mpHn9gR9WgLeV83Qk7QBfb76fcSliM145JKavZdqetQF9fZFtUeC+R
+	 3PbxrBJT1O01VEIySvcgy8NiarlxHESacsnTA6c3+Nubux8B+vpnpjtLX1nXJu9v98
+	 tBk+Y2xlDx8iPUvI0B/sY0Q2HkG+Klpx2eyqkUM25E0fGO6DFsGPnSTWPm0pUPOv4P
+	 0cUGRRMbDXbpfdp+egiuy5cMKv+t2WdM4/ALTl9iXcW2E4VXMuH/TjIIlZTHFZwpO7
+	 nEi3uMWi5wC2A==
+From: Mark Brown <broonie@kernel.org>
+To: Aaro Koskinen <aaro.koskinen@iki.fi>, 
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
+ Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Laxman Dewangan <ldewangan@nvidia.com>, 
+ Jerome Berclaz <jerome.berclaz@proton.me>
+Cc: linux-omap@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Svyatoslav Ryhel <clamor95@gmail.com>, linux-tegra@vger.kernel.org
+In-Reply-To: <20261122-tps65910-shutdown-ext-control-v1-1-e86b284e8c6c@proton.me>
+References: <20261122-tps65910-shutdown-ext-control-v1-1-e86b284e8c6c@proton.me>
+Subject: Re: [PATCH] regulator: tps65910: keep external control of
+ always-on rails at shutdown
+Message-Id: <179685953578.65207.15736390983358654931.b4-ty@b4>
+Date: Wed, 09 Dec 2026 23:38:55 +0000
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -86,136 +63,38 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
 
-Hi Rob, Saravana, Rafael, Danilo, Johan, Greg,
+On Sun, 22 Nov 2026 09:50:09 -0800, Jerome Berclaz wrote:
+> regulator: tps65910: keep external control of always-on rails at shutdown
 
-I didn't receive any feedback on this patch.
+Applied to
 
-Is there anything I can do to move forward?
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-7.5
 
-Best regards,
-Hervé
+Thanks!
 
-On Thu, 19 Nov 2026 12:37:51 +0100
-Herve Codina <herve.codina@bootlin.com> wrote:
+[1/1] regulator: tps65910: keep external control of always-on rails at shutdown
+      https://git.kernel.org/broonie/regulator/c/f9060b7b867b
 
-> Hi,
-> 
-> Previously, I sent a big picture series adding support for SFP ports
-> available on the LAN966x PCI device [0].
-> 
-> In this series patches touch several parts and sub-system in the kernel.
-> Reviews have be done and it makes sense to split the series and send
-> parts separately.
-> 
-> This current series is the extraction of patches related to the
-> simple-bus driver. It has to be seen as a continuation of the big
-> picture series but related to this specific simple-bus part.
-> 
-> Patch 1 fixes an already existing issue reported by Sashiko.
-> Patch 2 removes the no more useful remove() function.
-> 
-> Patch 3 depopulates devices populated at probe() when the driver is
-> unbound.
-> 
-> Patch 4 prepares TI OMAP bus-only devices to be populated by the
-> simple-pm-bus probe().
-> 
-> Patch 5 makes the simple-bus driver compatible with fw_devlink
-> expectation consisting in creating its child devices at probe.
-> 
-> [0] https://lore.kernel.org/all/20260325143555.451852-1-herve.codina@bootlin.com/
-> 
-> Best regards,
-> Hervé
-> 
-> Changes:
-> 
-> v10 -> v11
->   v10: https://lore.kernel.org/all/20261119110014.582363-6-herve.codina@bootlin.com/
-> 
->   - Patches 1..4
->     No change
-> 
->   - Patch 5
->     Fix commit mentioned in Fixes tag.
-> 
-> v9 -> v10
->   v9: https://lore.kernel.org/all/20261109140916.90625-1-herve.codina@bootlin.com/
-> 
->   - Patches 1..3
->     No change
-> 
->   - Patch 4 (new patch in v10)
->     Prepares TI OMAP bus-only devices to be populated by the
->     simple-pm-bus probe(). This fixes an issue reported by Sashiko
->     related auxdata lookup table dropped in simple_pm_bus_probe().
-> 
->   - Patch 5 (patch 4 in v9)
->     Use of_platform_default_populate() instead of of_platform_populate()
->     for bus-only devices to fix the 'unpopulated grandchildren in
->     simple_pm_bus_populate()' issue reported by Sashiko.
->     Add Fixes tag.
-> 
-> v8 -> v9
->   v8: https://lore.kernel.org/all/20260630102717.413501-1-herve.codina@bootlin.com/
-> 
->   Rebase on top of v7.4-rc1
-> 
->   - Patch 1 (new patch in v9)
->     Fix an issue reported by Sashiko related to possible inconsistencies
->     between operations done at probe() and the ones done at remove().
-> 
->   - Patch 2 (new patch in v9)
->     Fully remove the remove() function.
-> 
->   - Patch 3
->     Changed the way depopulate is performed and use devres feature.
->     Took into account a pm_runtime possible issue (reported by Sashiko)
->     related to async pm_request_idle() triggered when all child devices
->     are removed from the bus.
-> 
->   - Patch 4
->     Use devres feature.
-> 
-> v7 -> v8
->   v7: https://lore.kernel.org/all/20260511155902.34534-1-herve.codina@bootlin.com/
-> 
->   Rebase on top of v7.2-rc1
->   No nother changes
-> 
-> v6 -> v7
-> 
->   Rebase on top of v7.1-rc1
-> 
->   - Patch 1
->     No changes
-> 
->   - Patch 2
->     Fix conflict due to device_has_driver_override() introduction.
-> 
-> Older iterations:
->   Patches 4 and 5 in the big picture series
->   https://lore.kernel.org/all/20260325143555.451852-1-herve.codina@bootlin.com/
-> 
-> Herve Codina (5):
->   bus: simple-pm-bus: Avoid inconsistencies between probe() and remove()
->   bus: simple-pm-bus: Remove the remove() function
->   bus: simple-pm-bus: Remove child devices when the bus is unbound
->   ARM: OMAP2+: pdata-quirks: Pass auxdata for simple-bus devices
->   bus: simple-pm-bus: Populate child nodes at probe
-> 
->  arch/arm/mach-omap2/pdata-quirks.c |  1 +
->  drivers/bus/simple-pm-bus.c        | 92 ++++++++++++++++++++++--------
->  2 files changed, 70 insertions(+), 23 deletions(-)
-> 
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
 
--- 
-Hervé Codina, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
