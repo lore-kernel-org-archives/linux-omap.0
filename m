@@ -1,56 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796825649;
-	b=UdR4R4lux+MQuqVcl0gMYh7jGEGKE7k6E39ovFfn/6vzVcfovp6fTw+qEfZt923xL2Up
-	 V80BJrJ4pDTlkPwy3xqKQYXcAdjBPXLD3AaI9DOj7MibcDYc0P6O0KaDGlE77kYz7Vt7v
-	 2CuH0eBgyxpDM3YMYx8BFHc2VW4RjBkI45Pg8Gmz+UBEwSnZTW115rAu1D0dQo4mFZ3yc
-	 +RxbSja1e9I+/ak39eub7iF19QY1CoY04tR2sR+xIcY6VvZFhBGHtkFLfulcGam5R61rD
-	 KHIxNfdmRvVGq1uMAEhRjNKFMUdih444NRkNyAG8lLp2OwGDNxyR9h5/DaVQZjzGSqA==
+	t=1796827933;
+	b=Of++uxee32+bs+oYvYypLcE8dEhfMQZuVCL/WOS/yRaaJO5GVXqqYtC7joA/kMZVb/Xy
+	 gQFylUerUlS52VM+wNUxjN0FPogZund3hAZsRY/0ntla5CC4Kjxo1Vpb+R9H4n48YCo+u
+	 ilb1Mwu6TwQRKInB2uHXnJv5BAq7+BIAXmim100mbSHCT6Pdi7bPYksbOmka1E4mMI9O+
+	 aVGcxCRuNHcDhJZ0ggOzm99BnYNYMj+6ZDMeAQT7dbUboNizfYgc9ppmHIMqap5JiEVyK
+	 vsbPOzCkJ75lMNqfgKPnjblGKzxHIAGxAG/xHTBVL6Y+SxPs6nDjH3I4b83JemyDWmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825649;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=vt1tRs1P2SDaOLxF+PtXWY4BWOl0dg6wxSYC2wFYirA=;
-	b=wKS2aLTJEfitQ0hbLarprNqSD9KHWtREFIqlcrwjT2wMVL/ROZW4MEj4Gt7bVkLK+5J4
-	 8sD41CKmxA2ymRo1q2w/ckPZl9WhJerLoV7/SnGSCylqSVoAK/Va57TvwHTfilfWKDaim
-	 z/9m93nruhAl/BcdfCEQuJoA+vXz3UztZhZK2/rN86KLfDkHk58IiR4OCH+2BjRCAsZ3I
-	 99BhJ0GmN4MGU9HA2o6xRNJ8nuMZf9L8Xe+mD4LBcNQs1k9MQKsCGgjKWQxnhLrZ0++iK
-	 ZTbIxuRpRaIM7zCNUnYNak2EoKbIeltY+P0Vu2lUgHWhm3DMpP719BqiRuIwNeaDHCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827933;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7+PO6+0xJYQEfNp6tUH8WM8wz6runl3683apa07ZNKg=;
+	b=sXHciqzpoDR+1UQtkSqSjTU9U6ige49ghERYgssb55FXvVmVVNhn5Ukkz9i4lsh/lx2E
+	 0anpXzHQx7WTMk6P4Ez2RRo8mmuEKU33f7I5aoJK7SnpU6xY/6xodck79vt8HUvCI6J3e
+	 cgDdAEzwTfFuMFXUXwWKVs4AUkJLmtnfuvDizoTQN3y9/9u+GoHOuclbctlcVA8Ip9k59
+	 PlwOChmnjAfoOqB5/lGC68+1bt3McM0gHIg6dXYmBbFaR8nQMahk45x0BruoQtLIiVGV2
+	 r6WR78LXH0dY1hGrxR01LO/Drpzaxb3KsWHUdO90fRQC2/9Ct5tlXoQt8QJXzNUOhdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=FgTXSAtG;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtIr9hAu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACCC2606A32D;
-	Wed,  9 Dec 2026 14:14:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACCC2606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3C6E606A31D;
+	Wed,  9 Dec 2026 14:52:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=FgTXSAtG
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70528c357;
-	Wed, 9 Dec 2026 22:13:54 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: vigneshr@ti.com
-Cc: lpieralisi@kernel.org,
-	kwilczynski@kernel.org,
-	mani@kernel.org,
-	robh@kernel.org,
-	bhelgaas@google.com,
-	linux-pci@vger.kernel.org,
-	s-vadapalli@ti.com,
-	linux-omap@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v2] PCI: dra7xx: Remove the IRQ domain with the root port
-Date: Wed,  9 Dec 2026 22:13:53 +0800
-Message-ID: <20261209141353.53963-1-liguangshuo@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtIr9hAu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DCB71F0092B;
+	Wed,  9 Dec 2026 14:52:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796827933;
+	bh=7+PO6+0xJYQEfNp6tUH8WM8wz6runl3683apa07ZNKg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dtIr9hAu0DD66zcJER+ioZdz6Au/+MBEv1ZMmpyA63OD12U7HoQ17AjfhWUq3eS+s
+	 5wCrHUjVXWiSP0UwAHeyXp5gv0OoIvyY4pi/31A/0alkubuefirdeAezt+iWlICvMK
+	 JG8cVlx8kjSd2QRIdCnrmK/+KrA1vXAj+C20IYH+tfATKE+ueKzRkGgkiKJVvTVyPj
+	 Z4MDAxMdaCgNs/igbLrJ4Hmg2Smir0oYNyMo8fUGCdheDPbUC9IOoYdqtuKEYKs1D8
+	 V1J8Dw7PNrPNqkqu8z3hZuA0ha6WWIYs2Oq7LOZufjB9lOTXkLOCWM7WXdjOzu1HqJ
+	 CU2ZBAA3bh8aA==
+Date: Wed, 9 Dec 2026 15:52:05 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Ajay Neeli <ajay.neeli@amd.com>, 
+	Uwe =?utf-8?Q?Kleine-K=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>, Christian Marangi <ansuelsmth@gmail.com>, 
+	Josua Mayer <josua@solid-run.com>, Enrico Zanda <e.zanda1@gmail.com>, 
+	Abdurrahman Hussain <abdurrahman@nexthop.ai>, linux-i2c@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linuxppc-dev@lists.ozlabs.org, linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-mediatek@lists.infradead.org, imx@lists.linux.dev, openbmc@lists.ozlabs.org, 
+	linux-omap@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+	linux-samsung-soc@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+	linux-stm32@st-md-mailman.stormreply.com, Codrin Ciubotariu <codrin.ciubotariu@microchip.com>, 
+	Nicolas Ferre <nicolas.ferre@microchip.com>, Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>, Michal Simek <michal.simek@amd.com>, 
+	Thomas Richard <thomas.richard@bootlin.com>, Jochen Friedrich <jochen@scram.de>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Nirujogi Pratap <pratap.nirujogi@amd.com>, Bin Du <bin.du@amd.com>, Paul Cercueil <paul@crapouillou.net>, 
+	Stefan Roese <sr@denx.de>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Frank Li <Frank.Li@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
+	Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>, 
+	Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>, 
+	Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>, 
+	Peter Korsgaard <peter@korsgaard.com>, Andrew Lunn <andrew@lunn.ch>, 
+	Aaro Koskinen <aaro.koskinen@iki.fi>, Janusz Krzysztofik <jmkrzyszt@gmail.com>, 
+	Tony Lindgren <tony@atomide.com>, Andreas Kemnade <andreas@kemnade.info>, 
+	Kevin Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, Vignesh R <vigneshr@ti.com>, 
+	Heiko Stuebner <heiko@sntech.de>, Krzysztof Kozlowski <krzk@kernel.org>, 
+	Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>, 
+	Wolfram Sang <wsa+renesas@sang-engineering.com>, Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>, 
+	Alain Volmat <alain.volmat@foss.st.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+	Alexandre Torgue <alexandre.torgue@foss.st.com>, Ard Biesheuvel <ardb@kernel.org>
+Subject: Re: [PATCH v1 1/1] i2c: drivers: Use HZ_PER_MHZ and KHZ_PER_MHZ in
+ the drivers
+Message-ID: <axlq8ugoAQO7ti9C@zenone.zhora.eu>
+References: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -60,191 +85,22 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25b2757c203a1kunm511d6ace4df96
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSRlIVksdTUJIT0pPTEJDH1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
-	NDVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=FgTXSAtGoR7YuzMMpNZBg/mePM0tYyuYVTmzp0O/yjhn2SXwi0fl++f1LQqsjYYVDGXdDQ6Dr7sKjLOG8hhyAqX5B0HWgLaox8EprF6Rw2T/UaOxn5U22XPhHaaFoqfpHrafH0gWZKAgUCKlM7dBWPe4XYY/aqHezrSVabJwvxo=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=vt1tRs1P2SDaOLxF+PtXWY4BWOl0dg6wxSYC2wFYirA=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
 
-Failed probe and driver removal can leave the chained handler and
-INTx domain pointing to freed controller data. Install the handler
-after creating the domain in the host init callback. Remove the
-handler, mappings and domain in the matching deinit callback.
+Hi Andy,
 
-Tear down the controller on removal before powering off the PHYs.
-In endpoint mode, stop the link and notify the endpoint functions
-before deinitializing the controller.
+On Mon, Dec 07, 2026 at 06:46:35PM +0100, Andy Shevchenko wrote:
+> The drivers may use predefined constants where it is appropriate.
+> Some of them are already using these under slightly different names.
+> We will convert them later to use newly introduced defines.
+> 
+> While at it, replace the kernel.h with units.h.
+> 
+> Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 
-This issue was found by our static analysis tool under development.
+looks all good to me. Pushed in i2c/i2c.
 
-Fixes: 47ff3de911a7 ("PCI: dra7xx: Add TI DRA7xx PCIe driver")
-Fixes: 9a5595ab21a9 ("PCI: dwc: pci-dra7xx: Fix MSI IRQ handling")
-Fixes: 3b868d150efd ("PCI: dra7xx: Make it a kernel module")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
----
-Changes in v2:
-  - Stop the endpoint link and notify endpoint functions before teardown.
-  - Add Fixes tags for the chained handler and module support.
-
- drivers/pci/controller/dwc/pci-dra7xx.c | 65 +++++++++++++++++--------
- 1 file changed, 44 insertions(+), 21 deletions(-)
-
-diff --git a/drivers/pci/controller/dwc/pci-dra7xx.c b/drivers/pci/controller/dwc/pci-dra7xx.c
-index 1d8eeb013769..383cf122cf99 100644
---- a/drivers/pci/controller/dwc/pci-dra7xx.c
-+++ b/drivers/pci/controller/dwc/pci-dra7xx.c
-@@ -91,6 +91,7 @@ struct dra7xx_pcie {
- 	struct phy		**phy;
- 	struct irq_domain	*irq_domain;
- 	struct clk              *clk;
-+	int			main_irq;
- };
- 
- struct dra7xx_pcie_of_data {
-@@ -176,16 +177,6 @@ static void dra7xx_pcie_enable_interrupts(struct dra7xx_pcie *dra7xx)
- 	dra7xx_pcie_enable_msi_interrupts(dra7xx);
- }
- 
--static int dra7xx_pcie_host_init(struct dw_pcie_rp *pp)
--{
--	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
--	struct dra7xx_pcie *dra7xx = to_dra7xx_pcie(pci);
--
--	dra7xx_pcie_enable_interrupts(dra7xx);
--
--	return 0;
--}
--
- static int dra7xx_pcie_intx_map(struct irq_domain *domain, unsigned int irq,
- 				irq_hw_number_t hwirq)
- {
-@@ -342,7 +333,7 @@ static irqreturn_t dra7xx_pcie_irq_handler(int irq, void *arg)
- 	return IRQ_HANDLED;
- }
- 
--static int dra7xx_pcie_init_irq_domain(struct dw_pcie_rp *pp)
-+static int dra7xx_pcie_host_init(struct dw_pcie_rp *pp)
- {
- 	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
- 	struct device *dev = pci->dev;
-@@ -355,8 +346,6 @@ static int dra7xx_pcie_init_irq_domain(struct dw_pcie_rp *pp)
- 		return -ENODEV;
- 	}
- 
--	irq_set_chained_handler_and_data(pp->irq, dra7xx_pcie_msi_irq_handler,
--					 pp);
- 	dra7xx->irq_domain = irq_domain_create_linear(of_fwnode_handle(pcie_intc_node),
- 						      PCI_NUM_INTX, &intx_domain_ops, pp);
- 	of_node_put(pcie_intc_node);
-@@ -365,11 +354,25 @@ static int dra7xx_pcie_init_irq_domain(struct dw_pcie_rp *pp)
- 		return -ENODEV;
- 	}
- 
-+	irq_set_chained_handler_and_data(pp->irq, dra7xx_pcie_msi_irq_handler, pp);
-+	dra7xx_pcie_enable_interrupts(dra7xx);
- 	return 0;
- }
- 
-+static void dra7xx_pcie_host_deinit(struct dw_pcie_rp *pp)
-+{
-+	struct dra7xx_pcie *dra7xx = to_dra7xx_pcie(to_dw_pcie_from_pp(pp));
-+	unsigned int i;
-+
-+	irq_set_chained_handler_and_data(pp->irq, NULL, NULL);
-+	for (i = 0; i < PCI_NUM_INTX; i++)
-+		irq_dispose_mapping(irq_find_mapping(dra7xx->irq_domain, i));
-+	irq_domain_remove(dra7xx->irq_domain);
-+}
-+
- static const struct dw_pcie_host_ops dra7xx_pcie_host_ops = {
- 	.init = dra7xx_pcie_host_init,
-+	.deinit = dra7xx_pcie_host_deinit,
- };
- 
- static int dra7xx_pcie_ep_init(struct dw_pcie_ep *ep)
-@@ -490,10 +493,6 @@ static int dra7xx_add_pcie_port(struct dra7xx_pcie *dra7xx,
- 	/* MSI IRQ is muxed */
- 	pp->msi_irq[0] = -ENODEV;
- 
--	ret = dra7xx_pcie_init_irq_domain(pp);
--	if (ret < 0)
--		return ret;
--
- 	pci->dbi_base = devm_platform_ioremap_resource_byname(pdev, "rc_dbics");
- 	if (IS_ERR(pci->dbi_base))
- 		return PTR_ERR(pci->dbi_base);
-@@ -671,6 +670,19 @@ static int dra7xx_pcie_configure_two_lane(struct device *dev,
- 	return 0;
- }
- 
-+static void dra7xx_pcie_deinit(struct dra7xx_pcie *dra7xx)
-+{
-+	struct dw_pcie *pci = dra7xx->pci;
-+
-+	if (pci->mode == DW_PCIE_RC_TYPE) {
-+		dw_pcie_host_deinit(&pci->pp);
-+	} else {
-+		dw_pcie_stop_link(pci);
-+		pci_epc_deinit_notify(pci->ep.epc);
-+		dw_pcie_ep_deinit(&pci->ep);
-+	}
-+}
-+
- static int dra7xx_pcie_probe(struct platform_device *pdev)
- {
- 	u32 reg;
-@@ -814,6 +826,7 @@ static int dra7xx_pcie_probe(struct platform_device *pdev)
- 		dev_err(dev, "INVALID device type %d\n", mode);
- 	}
- 	dra7xx->pci->mode = mode;
-+	dra7xx->main_irq = irq;
- 
- 	ret = devm_request_threaded_irq(dev, irq, NULL, dra7xx_pcie_irq_handler,
- 					IRQF_SHARED | IRQF_ONESHOT,
-@@ -826,10 +839,7 @@ static int dra7xx_pcie_probe(struct platform_device *pdev)
- 	return 0;
- 
- err_deinit:
--	if (dra7xx->pci->mode == DW_PCIE_RC_TYPE)
--		dw_pcie_host_deinit(&dra7xx->pci->pp);
--	else
--		dw_pcie_ep_deinit(&dra7xx->pci->ep);
-+	dra7xx_pcie_deinit(dra7xx);
- 
- err_gpio:
- err_get_sync:
-@@ -840,6 +850,18 @@ static int dra7xx_pcie_probe(struct platform_device *pdev)
- 	return ret;
- }
- 
-+static void dra7xx_pcie_remove(struct platform_device *pdev)
-+{
-+	struct dra7xx_pcie *dra7xx = platform_get_drvdata(pdev);
-+	struct device *dev = &pdev->dev;
-+
-+	devm_free_irq(dev, dra7xx->main_irq, dra7xx);
-+	dra7xx_pcie_deinit(dra7xx);
-+	pm_runtime_put_sync(dev);
-+	pm_runtime_disable(dev);
-+	dra7xx_pcie_disable_phy(dra7xx);
-+}
-+
- static int dra7xx_pcie_suspend(struct device *dev)
- {
- 	struct dra7xx_pcie *dra7xx = dev_get_drvdata(dev);
-@@ -923,6 +945,7 @@ static const struct dev_pm_ops dra7xx_pcie_pm_ops = {
- 
- static struct platform_driver dra7xx_pcie_driver = {
- 	.probe = dra7xx_pcie_probe,
-+	.remove = dra7xx_pcie_remove,
- 	.driver = {
- 		.name	= "dra7-pcie",
- 		.of_match_table = of_dra7xx_pcie_match,
-
-base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
+Thanks,
+Andi
