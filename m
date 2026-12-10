@@ -1,57 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796907146;
-	b=LbysAlHUTpuHmzFmJOXru/sYPFpwU9Gns6kmLM7R27IjDC2SpxVJnGcmmX5mDwZMXO+3
-	 16sRsLaaLEMrn1QuTR8U0ILCRUj986S7xurfNQryGGOIz8UfpdeEWtHVm5v5X1VlvMjZv
-	 nqiUWBrd0Cww8Xdk2eRM8h9EAN2V2uiIgzroOz6cqkrOVQDXwicFJuXdXXlTbUWo6cYd+
-	 vYShDe4z13onGpf3q02/QGH9g0tuQBVxZ1sZJ2Aj6roCQbT5o3zc07CzFk/KX0XJCOFOv
-	 8CvZ9pNJIyz83UBi9rQ34sC39MNyZtqYkfgd8+wiqzexx5QfLUNeDykeGfjVWY1eG4Q==
+	t=1796908085;
+	b=WoqjmPuJ0N+p6MAkF0RHpUPczjIsuRRkQkU7Zg/hM4PMIKWM1yGbJRGJMfLV9cjDWFyS
+	 paJ57wlKhxnVzplPCDc01d+kdR91k94jsjz6nMjojtrC19rKhEJl1qP5+hhG+hZf5IpOl
+	 VU0nAH0dzwQgs5CDM/KHHDUEQNf+M2I7ERvHfiRxES0utbZfI3nURl6/kzz8vgusFjBnI
+	 AEDqYJ2dIdCJ4zVGYk848TyxM3MQCcwMOUOKq4Uz9mJBxki/G9qs/4IDzAKcvOIP2pKQH
+	 ErJSyTkIpQqxFz99f3cpVl/X+YuwXfdAJ7W+cBUEEZoEwnpB1JoKwGNgPphgbB/dOuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796907146;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908085;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=GgTGMG8c+bILlv9rIUh4ME2Jp1mlVUcf2xcbnTiZSFI=;
-	b=ZgQQSueaxauvg4SuO2Q1l6bRynT+Hda7SkW4xHA18GktTdw5FaWual+/1Zoahks6Cr/K
-	 ArTNU1MLFeVPMX1GBQbEw06RpFThNRXUT5GaSHaSDMbxyULddDvssdGeVDIDHEzlGm7Qa
-	 uVYQahsKENDqGQm1RwAR6nSeVJq075v+AhLZPLOSBELRc7y2ETGaGdZy3s+NMKzZOcGAc
-	 FbLXXw6UeUU+yjH163zgjWUCiWOPKQUKdf+m3y/QQBwKQbJLfifFnr9gzHbC2eNpCauyd
-	 CIesHE9PjCAtqwIkxUt8XdB42TC8AqnlhVo7RZpJq4v/8h/+RN3mfQZVantsdF72SFw==
+	bh=6phDQeYkTcRs6r5VDEHvuj1wzhOMxDSL/vtQ+HacJVU=;
+	b=owN5IRkUKoiA72mHvxQ3Zaf1+IQ/D2pNLw/R7MFaJs4VGrfKDoMsPS47YKqSoCx6+AM6
+	 bsNesg7+VuTdvdrY3sl2udaAxvpQjlJcYPt904gfJsCTde93jy8i4kD8nTrY5fPeEFcPT
+	 6kiAuZFtnRbhS8pA1D4Mlj6cYJgmjIj2GHbaSA8DHhvDg6283UZavamDfQ27VdFpPhqIr
+	 znDJNEw8bw//oJUN4O/dE24Y6CimkI8EKpGcg6SQJKNfIHqiYKcaK6dzx4ykbjb/CStnC
+	 euYLuLAKP84C+w+x3Euk2GSA7+pbF6/YQsttcxRqqQyH7hZeQm2JJPVlbPPMuHNkT+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.sdu.edu.cn;
 	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=EhMB9jcY;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=EhWBMXjv;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AF09606A31A;
-	Thu, 10 Dec 2026 12:52:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AF09606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2567606A33F
+	for <linux-omap@vger.kernel.org>; Thu, 10 Dec 2026 13:08:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2567606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=EhMB9jcY
+	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=EhWBMXjv
 Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7076c66c5;
-	Thu, 10 Dec 2026 20:52:20 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 707720703;
+	Thu, 10 Dec 2026 21:07:59 +0800 (GMT+08:00)
 From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: netdev@vger.kernel.org,
-	s-vadapalli@ti.com,
-	rogerq@kernel.org
-Cc: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	r-gunasekaran@ti.com,
+To: aaro.koskinen@iki.fi,
+	andreas@kemnade.info,
+	khilman@baylibre.com,
+	rogerq@kernel.org,
+	tony@atomide.com,
+	lee@kernel.org
+Cc: sameo@linux.intel.com,
+	grygorii.strashko@ti.com,
 	linux-omap@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	daniel.machon@microchip.com
-Subject: [PATCH net v2] net: ethernet: ti: davinci_mdio: Fix potential MDIO bus leak on probe failure
-Date: Thu, 10 Dec 2026 20:52:19 +0800
-Message-ID: <20261210125219.181745-1-liguangshuo@mail.sdu.edu.cn>
+	mfd@lists.linux.dev
+Subject: [PATCH v2] mfd: twl6030: Fix potential stale IRQ data on removal
+Date: Thu, 10 Dec 2026 21:07:57 +0800
+Message-ID: <20261210130758.209367-1-liguangshuo@mail.sdu.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
@@ -63,86 +61,67 @@ List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2600303c503a1kunm0e32854f9399f
+X-HM-Tid: 0aa2601157ae03a1kunm34bd40c79472b
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQk8YVkpPHxpMTR9OTk9PT1YeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGE1MVhhLQx4ZGR8fGEsYSFYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
 	NDVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=EhMB9jcYSYQVBi8io09iG+rv89oUZBIZH7tA600gV9Amkia/u46E+tD2ngylctlKvWpvhpsIbSc2g38VIMudvw8dDTY4GH/u+JJleDOzWvSkCNEshmXyd75KNIi4RHzY8JDaRZLj9HSRIddPu2qwXbx148wiCVIuwPfGQpcmeEw=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=GgTGMG8c+bILlv9rIUh4ME2Jp1mlVUcf2xcbnTiZSFI=;
+	b=EhWBMXjvaBmwwpvnaGnteXjMeYzyCnL01Wl0bBhCq+5A034lmJYn26llaOEit2nrHvWfIL9l5m/QM02t9t04WQ0apnu1bivHlx0Z7QF9dUl6DaoAehcptwwKMYkcLsx0b3up2MIwC+CPFgtTGbKqp3719UyyG7PYT/lifzrthnM=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=6phDQeYkTcRs6r5VDEHvuj1wzhOMxDSL/vtQ+HacJVU=;
 	h=date:mime-version:subject:message-id:from;
 
-In manual mode, alloc_mdio_bitbang() allocates the bus and takes a
-module reference. If of_mdiobus_register() fails, the error path
-disables runtime PM and returns without freeing the bus. Earlier
-probe failures after allocation can also leak it.
+The TWL6030 IRQ domain remains registered after its managed data is
+freed. The parent IRQ is also freed with a different dev_id from the one
+used at registration, leaving its handler installed.
 
-Manage the bitbang bus with a cleanup action so probe failure and
-normal removal both release it.
+Since commit c7a29ed399bb ("mfd: twl-core: Clear twl_priv pointer on
+teardown and probe failure"), twl_remove() removes both the OF and MFD
+children before calling twl6030_exit_irq(). The comment about live
+children no longer applies.
+
+Free the parent handler with the matching dev_id, dispose of the child
+IRQ mappings, and remove the domain after the children have been removed.
 
 This issue was found by our static analysis tool under development.
-Table VII of the APISpecGen paper previously reported the same leak.
 
-I checked the error path in the source and built davinci_mdio.o on arm64
-with W=1 under allyesconfig and allmodconfig. I did not trigger the
-failure on hardware or run networking selftests.
-
-Fixes: d04807b80691 ("net: ethernet: ti: davinci_mdio: Add workaround for errata i2329")
-Link: https://www.ndss-symposium.org/wp-content/uploads/2025-2001-paper.pdf#page=16
+Fixes: 0aa8c6853121 ("mfd: twl6030-irq: Create struct twl6030_irq")
 Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 ---
 Changes in v2:
-  - Wrap the cleanup registration to keep it under 80 columns.
-  - Link to v1: https://lore.kernel.org/r/20261208105718.2841615-1-liguangshuo@mail.sdu.edu.cn
+  - Explain why the children are gone before IRQ teardown.
+  - Declare the loop variable in the for statement.
+  - Link to v1: https://lore.kernel.org/r/20261202-561e10a4ba-mfd-twl6030@mail.sdu.edu.cn
 
- drivers/net/ethernet/ti/davinci_mdio.c | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ drivers/mfd/twl6030-irq.c | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/net/ethernet/ti/davinci_mdio.c b/drivers/net/ethernet/ti/davinci_mdio.c
-index c413887657e9..2e66a414d861 100644
---- a/drivers/net/ethernet/ti/davinci_mdio.c
-+++ b/drivers/net/ethernet/ti/davinci_mdio.c
-@@ -534,6 +534,11 @@ static const struct mdiobb_ops davinci_mdiobb_ops = {
- 	.get_mdio_data = davinci_get_mdio_data,
- };
- 
-+static void davinci_mdio_free_bitbang(void *bus)
-+{
-+	free_mdio_bitbang(bus);
-+}
-+
- static int davinci_mdio_probe(struct platform_device *pdev)
+diff --git a/drivers/mfd/twl6030-irq.c b/drivers/mfd/twl6030-irq.c
+index b3e9fbeb5acb..c95f3066d00e 100644
+--- a/drivers/mfd/twl6030-irq.c
++++ b/drivers/mfd/twl6030-irq.c
+@@ -366,16 +366,11 @@ void twl6030_exit_irq(void)
  {
- 	struct mdio_platform_data *pdata = dev_get_platdata(&pdev->dev);
-@@ -573,6 +578,13 @@ static int davinci_mdio_probe(struct platform_device *pdev)
- 		return -ENOMEM;
+ 	if (twl6030_irq && twl6030_irq->twl_irq) {
+ 		unregister_pm_notifier(&twl6030_irq->pm_nb);
+-		free_irq(twl6030_irq->twl_irq, NULL);
+-		/*
+-		 * TODO: IRQ domain and allocated nested IRQ descriptors
+-		 * should be freed somehow here. Now It can't be done, because
+-		 * child devices will not be deleted during removing of
+-		 * TWL Core driver and they will still contain allocated
+-		 * virt IRQs in their Resources tables.
+-		 * The same prevents us from using devm_request_threaded_irq()
+-		 * in this module.
+-		 */
++		free_irq(twl6030_irq->twl_irq, twl6030_irq);
++		for (int i = 0; i < TWL6030_NR_IRQS; i++)
++			irq_dispose_mapping(irq_find_mapping(twl6030_irq->irq_domain, i));
++		irq_domain_remove(twl6030_irq->irq_domain);
++		twl6030_irq = NULL;
  	}
+ }
  
-+	if (data->manual_mode) {
-+		ret = devm_add_action_or_reset(dev, davinci_mdio_free_bitbang,
-+					       data->bus);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	if (IS_ENABLED(CONFIG_OF) && dev->of_node) {
- 		const struct davinci_mdio_of_param *of_mdio_data;
- 
-@@ -662,12 +674,7 @@ static void davinci_mdio_remove(struct platform_device *pdev)
- {
- 	struct davinci_mdio_data *data = platform_get_drvdata(pdev);
- 
--	if (data->bus) {
--		mdiobus_unregister(data->bus);
--
--		if (data->manual_mode)
--			free_mdio_bitbang(data->bus);
--	}
-+	mdiobus_unregister(data->bus);
- 
- 	pm_runtime_dont_use_autosuspend(&pdev->dev);
- 	pm_runtime_disable(&pdev->dev);
 
-base-commit: 08d0d57c8b4e3bb880f959d2ef94c67d4cce8a40
+base-commit: 19c6e65d6dacf69c1cbc2abaa7c653c0228603c0
