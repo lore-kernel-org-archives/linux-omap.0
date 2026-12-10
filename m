@@ -1,65 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894813;
-	b=l9Om37IA7HQCVEmxqKrcRcz0U6HVX7rxLpeQfQ29EgC2OmmPfR79bUFuyeFNjGGukXrb
-	 xrE1Ve+x4sqyKKnNn6ZojPZUEV9VfnpCb835sT04n9O5Rq6IGcJ2VNZi50Y/FBUJIEw6H
-	 +S5lZl1b0Oz/uW4cs4151OGZy3fYfADnZImACeE9gBY5EQOtLtDBoqucSU5b5mnp+8IJc
-	 3diakfGMyC4kTp+usl6ocP8HO/NenqDOBjWEIjU7Rkx0121KITSw5vj1e+IQTHPjoTTz7
-	 TVuMP+Wk3/h4YIrlcrwhLbep/oiIn4VYNJqn8eRr1q7mS3EeE9C1vZJN+faB5OX/Ncg==
+	t=1796896589;
+	b=3vP9K5BUNtVzvubyMrliDjj7Kqyv5YrVZ5vyvxQlwlFG/+udc47eDhclJfixBB2x7TL0
+	 t50Rp9VH1+kri/K8OrV2tR3agh0MxmfAwA+VjyxNGP+A/QedXvNA0veBoPFD8I21YA4jC
+	 IA7A5i0yHB33mgqlLZ3I6e0MKNV6Ictj9inprM0r7T7rYppIchj1TkkIrDt4b/RW1Zh2k
+	 FSEqJmXsyn0VUQ+Lz/uFaBdy9hUBvn5Ouq6KwK3sFjOnA73plbwuaHvGUmLuGjGn3idEn
+	 Q0GfS8Vjlf1aOpPkOoibeNGgsm1xY2mZ66feSbJhwWbfVHZJ7a6tshjU/+bnEK4woaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894813;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=zPntUXOplFZ7AKEhPtLAmt/RuT84BcFy8Va8Tk45Kt0=;
-	b=T8baa6DKl2i5PMMpRhYRLQPqFsDdidH9rZ4Ob6Sd0m8dAWyrolt0n9LohfsxSFPEO0Lp
-	 SnyE/Pbfk7zLfPIpnxcvwyHdK/KUKJ+Bbt0WqJqpE8Xdxm/7CGp9HzUTV2Jkmh6QgRaSE
-	 uCQaMxn8f+X0cx648S1TmFo9bGobtq0eF/1huIMgXkXv76anPF6TCYhw4pAHCWDOxXgzS
-	 IXUx+UbdlSiTFkrqUNG00RaaBxr5nXKgjQS/5WL9woSesRKQHPckZZhR22h94GzshRw0p
-	 2rF9uvnN03lDzWqAc/nVqm1OcE0w/pbVtDcKNicC//pU2Kiw2h7aTTo5TYAjbCTcLDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896589;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Eu+qc6+L9cTo9QAv0QRDiRaF5Qhs0uTA5AZWNJXpJaI=;
+	b=RKTNXYcmeMzPb7qDpmydcw0E5dtsBLHbyqeVuK+OWYxo/Kqj1vc4BC6abifYi1sIqrqz
+	 vuIRfkvTxpnoGPSXAR3ODJEQNYQ5x5Vd2JSbvnQpNFZAOVPrDcctEt5Oj3BgR8XUUw7Zy
+	 +7T5nRIt5EgdVDaBfeboRGPKTNDMdxRynv/hQ+OhIusSSKG0my120/+d8JmV69Dx/5vlG
+	 h3k9NtNK3bc67PSVJYREeEJmuiJ3hLue0imGSyV9Lp+f/C4s9avLGTTYEOJnE1tb/kxb+
+	 ls36Jpi0pWcbp6qg7kA5Qzir/AKhuXrDKPPsE/H80XJKW3t9MHPtfed2O34SP7pHwHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CNaNJwnI;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kQlDj4xB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76C85606A31A;
-	Thu, 10 Dec 2026 09:26:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76C85606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14909606A31A;
+	Thu, 10 Dec 2026 09:56:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CNaNJwnI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=zP
-	ntUXOplFZ7AKEhPtLAmt/RuT84BcFy8Va8Tk45Kt0=; b=CNaNJwnIYUU7AQWs3C
-	qCS5saK++a+9hkhQcDas0BvgGkwihMY6Jwd2I2AgQOZ4r7Tclxri7JIGKcOktK+k
-	C4g72oe2haGp2nkQqdzGfokw+6IuIUVAihxA5yWUVbCRyaq7qhSIoRokiw0cKu0O
-	tsCYLcPX4UH5B9GDGulEs67xU=
-Received: from Precision-7960.. (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wDnD9Y0cBprJr0lOw--.34121S2;
-	Thu, 10 Dec 2026 17:26:13 +0800 (CST)
-From: Hans Zhang <18255117159@163.com>
-To: bhelgaas@google.com,
-	mani@kernel.org,
-	lpieralisi@kernel.org,
-	kwilczynski@kernel.org,
-	vigneshr@ti.com
-Cc: a-garg7@ti.com,
-	robh@kernel.org,
-	s-vadapalli@ti.com,
-	linux-pci@vger.kernel.org,
-	linux-omap@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Hans Zhang <18255117159@163.com>,
-	Nianlei Jiang <nl@viewing.cc>
-Subject: [PATCH] PCI: j721e: Fix runtime PM reference imbalance in j721e_pcie_ctrl_init()
-Date: Thu, 10 Dec 2026 17:26:08 +0800
-Message-ID: <20261210092608.1907927-1-18255117159@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kQlDj4xB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC7601F0092B;
+	Thu, 10 Dec 2026 09:56:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796896588;
+	bh=Eu+qc6+L9cTo9QAv0QRDiRaF5Qhs0uTA5AZWNJXpJaI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kQlDj4xBAUPy7xOxcGgRLuWqas3yv8Xzz2QN4v66aSwZxrCqAN1dc4+CdNtfD+Ivt
+	 i1YHkA8/421NBrRnb42Ep1EMZqM7Vm2y/8BAs8VtNExZNnb+W8u9bF19TtCmE++iD7
+	 1DSaVSxXM3hbco1mMv4BoXt3rjRBqaBaJXCo61sxrHHWEyux4m9dTCnEqVo4kbTotg
+	 cFS7pHMZyHl1wbOsSffucHFu4OXIKWnkli061uzfSWnWgzy5u8VpWeGFtCCyF+dANM
+	 gJuDJBeHq+2t+A9Mgg1xRehe/BMCajdwjP7E24VaKeKmvGZ+9yhNK3AAcyR+LsPl7M
+	 EgITg7XBxDNGA==
+Date: Thu, 10 Dec 2026 09:56:24 +0000
+From: Lee Jones <lee@kernel.org>
+To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Cc: aaro.koskinen@iki.fi, andreas@kemnade.info, khilman@baylibre.com,
+	rogerq@kernel.org, tony@atomide.com, gg@slimlogic.co.uk,
+	sameo@linux.intel.com, grygorii.strashko@ti.com,
+	linux-omap@vger.kernel.org, mfd@lists.linux.dev
+Subject: Re: [PATCH] mfd: twl6030: Fix potential stale IRQ data on removal
+Message-ID: <20261210095624.GB12361@kernel.org>
+References: <20261202-561e10a4ba-mfd-twl6030@mail.sdu.edu.cn>
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -69,89 +58,64 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnD9Y0cBprJr0lOw--.34121S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAF4rKr4fCF4xuF4rWFy7Awb_yoW5CrW7pF
-	W2qay7JF1xXFWfXanay3WxXFy3Gr95AFWUJ39ag3WfZr12kF98tryUKFyftFWIkFWkuF1U
-	Jw42ya429F13tF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piJ3ktUUUUU=
-X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC7BWKLmsacDUvkwAA3V
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202-561e10a4ba-mfd-twl6030@mail.sdu.edu.cn>
 
-j721e_pcie_ctrl_init() powers off the controller with pm_runtime_put_sync()
-before programming the strap settings and powers it back on afterwards
-with pm_runtime_get_sync(). If any of the strap programming steps
-(j721e_pcie_set_mode(), j721e_pcie_set_link_speed(), or
-j721e_pcie_set_lane_count()) fails, the function returns without powering
-the controller back on, leaving the runtime PM usage counter unbalanced
-and the device suspended. The caller's error path then calls
-pm_runtime_put(), underflowing the usage counter.
+On Wed, 02 Dec 2026, Guangshuo Li wrote:
 
-On error, power the controller back on using pm_runtime_resume_and_get(),
-which also replaces the deprecated pm_runtime_get_sync().
+> The TWL6030 IRQ domain remains registered after its managed data is
+> freed. The parent IRQ is also freed with a different dev_id from the one
+> used at registration, leaving its handler installed.
+> 
+> Free the parent handler with the matching dev_id, dispose of the child
+> IRQ mappings, and remove the domain after the children have been removed.
+> 
+> This issue was found by our static analysis tool under development.
+> 
+> Fixes: 0aa8c6853121 ("mfd: twl6030-irq: Create struct twl6030_irq")
+> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+> ---
+>  drivers/mfd/twl6030-irq.c | 17 +++++++----------
+>  1 file changed, 7 insertions(+), 10 deletions(-)
+> 
+> diff --git a/drivers/mfd/twl6030-irq.c b/drivers/mfd/twl6030-irq.c
+> index 502b1542186b..ffe1b5d750e9 100644
+> --- a/drivers/mfd/twl6030-irq.c
+> +++ b/drivers/mfd/twl6030-irq.c
+> @@ -364,18 +364,15 @@ int twl6030_init_irq(struct device *dev, int irq_num)
+>  
+>  void twl6030_exit_irq(void)
+>  {
+> +	unsigned int i;
+> +
+>  	if (twl6030_irq && twl6030_irq->twl_irq) {
+>  		unregister_pm_notifier(&twl6030_irq->pm_nb);
+> -		free_irq(twl6030_irq->twl_irq, NULL);
+> -		/*
+> -		 * TODO: IRQ domain and allocated nested IRQ descriptors
+> -		 * should be freed somehow here. Now It can't be done, because
+> -		 * child devices will not be deleted during removing of
+> -		 * TWL Core driver and they will still contain allocated
+> -		 * virt IRQs in their Resources tables.
+> -		 * The same prevents us from using devm_request_threaded_irq()
+> -		 * in this module.
+> -		 */
+> +		free_irq(twl6030_irq->twl_irq, twl6030_irq);
+> +		for (i = 0; i < TWL6030_NR_IRQS; i++)
 
-Fixes: f842d3313ba1 ("PCI: j721e: Fix programming sequence of "strap" settings")
-Co-developed-by: Nianlei Jiang <nl@viewing.cc>
-Signed-off-by: Nianlei Jiang <nl@viewing.cc>
-Signed-off-by: Hans Zhang <18255117159@163.com>
----
- drivers/pci/controller/cadence/pci-j721e.c | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+Nit: New for() loops should look like this:
 
-diff --git a/drivers/pci/controller/cadence/pci-j721e.c b/drivers/pci/controller/cadence/pci-j721e.c
-index ae29ab4194d4..15c50a61db96 100644
---- a/drivers/pci/controller/cadence/pci-j721e.c
-+++ b/drivers/pci/controller/cadence/pci-j721e.c
-@@ -295,9 +295,9 @@ static int j721e_pcie_ctrl_init(struct j721e_pcie *pcie)
- 	 * To ensure that the "reset-values" are sampled accurately, power
- 	 * off the PCIe Controller before programming the "strap" settings
- 	 * and power it on after that. The runtime PM APIs namely
--	 * pm_runtime_put_sync() and pm_runtime_get_sync() will decrement and
--	 * increment the usage counter respectively, causing GENPD to power off
--	 * and power on the PCIe Controller.
-+	 * pm_runtime_put_sync() and pm_runtime_resume_and_get() will decrement
-+	 * and increment the usage counter respectively, causing GENPD to power
-+	 * off and power on the PCIe Controller.
- 	 */
- 	ret = pm_runtime_put_sync(dev);
- 	if (ret < 0) {
-@@ -308,22 +308,22 @@ static int j721e_pcie_ctrl_init(struct j721e_pcie *pcie)
- 	ret = j721e_pcie_set_mode(pcie, syscon, offset);
- 	if (ret < 0) {
- 		dev_err(dev, "Failed to set pci mode\n");
--		return ret;
-+		goto err_power_on;
- 	}
- 
- 	ret = j721e_pcie_set_link_speed(pcie, syscon, offset);
- 	if (ret < 0) {
- 		dev_err(dev, "Failed to set link speed\n");
--		return ret;
-+		goto err_power_on;
- 	}
- 
- 	ret = j721e_pcie_set_lane_count(pcie, syscon, offset);
- 	if (ret < 0) {
- 		dev_err(dev, "Failed to set num-lanes\n");
--		return ret;
-+		goto err_power_on;
- 	}
- 
--	ret = pm_runtime_get_sync(dev);
-+	ret = pm_runtime_resume_and_get(dev);
- 	if (ret < 0) {
- 		dev_err(dev, "Failed to power on PCIe Controller\n");
- 		return ret;
-@@ -336,6 +336,10 @@ static int j721e_pcie_ctrl_init(struct j721e_pcie *pcie)
- 		return 0;
- 
- 	return j721e_enable_acspcie_refclk(pcie, syscon);
-+
-+err_power_on:
-+	pm_runtime_resume_and_get(dev);
-+	return ret;
- }
- 
- static int cdns_ti_pcie_config_read(struct pci_bus *bus, unsigned int devfn,
+for (int i = 0; ...
+
+> +			irq_dispose_mapping(irq_find_mapping(twl6030_irq->irq_domain, i));
+> +		irq_domain_remove(twl6030_irq->irq_domain);
+> +		twl6030_irq = NULL;
+>  	}
+>  }
+>  
+> 
+> base-commit: c787bea172f881c6589d61671840bafee8738488
+
 -- 
-2.43.0
-
+Lee Jones
