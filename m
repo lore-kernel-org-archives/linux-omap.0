@@ -1,76 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914520;
-	b=0mSQbjlpbcYaTB/V14htEKtwd/g7soLRjAc8Yt2x3JU6Rv4ANgB5PHX5upyQ17kBsmqE
-	 39EStHcpuYHapk3SSnlv4kbieI0xrlMgA8DCgFEHTLzOuAirevxjJt6vphqpOUP77EAFf
-	 dFVMUXNhPsbBYR+bFgsrqABDTVKhtKKh/BGlSDW7db1LFf3ZyOhOiJLdsHj6TiJgOhFY1
-	 rBxJjT9Uz6Ez3ufiYlX2lXuqA5GLZQUeG1OZj/zypy97DWElk3KSk+EpS4XeycYyAlJZ8
-	 Q6r6FBGTW8Lo8jX8OM4EzEKiluOjUQU86GGEkQei0ozOuEMFVrirKV3Iy1vEImy+UYA==
+	t=1796914557;
+	b=Hhtbqer4Qj87jjX2UUA4UKBzvUnNs3uB6EyNohjXTUHIQk603iYQv77ZqpFDOW1rspgE
+	 k4My3u/1f4+HkJcAaszYuTBYlY06UaV8VpzQLkcMD5tIiLtGUMovmU56Ow+DaDjTS9H6M
+	 wlEN6zza9S5Y0SnNnPPrGUe5K+rHuCU2XAe5QtHnV/gQCGXrAhWCGupNMqyG7GWCx1nsX
+	 Spf2xZuyozQHJwt5/GL8Y5okokCBeKO71BS2EF/9fdpCe4bQG1pR8ghGIlHpPpyDty1fY
+	 7K/Fc9iHDEZnnMMzkJP9WFMRKN15LXTxzE2Biy5MJC0gK2X963eohWF9TcXY3CxYyYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914520;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914557;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=8H8Z7BwDRUufiENc3KEY4gkfQR/ajV0I/EoA2ILFo4M=;
-	b=r6kQTMFXcDplnyaFcBUvY94hGfCayxsc/VKXlyUifvS4s1wT9/c8mi1g6IrcakYgR2Lt
-	 M/zMwtASF+cjNOocAHcIyanR8uZbtdZal8KIMZZDHxAIKW+CA0LxFjZiBOZl+pRlT17sY
-	 B6bDXBg7aHdYL8qf24JYmlXb2Nv0+PxfRlD4E7c7q1+7WaHkuKiZadxSETVB6JEXiicuH
-	 UktEu7x40TbNYSUCUNebQ9H25hHdgGhsRGp89YEOYKM8Mw683qBHpHX1q6DP7fwaxI46L
-	 Lt15EAieJrHJyIJFOHYSIw/QEnMVTTM96rgfaKAZ6vn6lN6hvRBDa2GG75hdZHbDKvw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=edng7AmDLfk4pJTA88bqS8gFPEgA9BBKD8YE9G9b4IM=;
+	b=V9T4J4ZaSAXM0/vuh4toYX1mOrRumhnzxNOPSlxXWtVNC9Ks7xIrPdZZBtApkuDML4T2
+	 e7jUAS1V0p/cWwq9twql1/UmULLhUMIISjYBFI9PXjtemhjZma1p/JbEg1L+juPEYS13M
+	 cPkg0UpuOScQSBF42xrB6Ysk5wcEfiROC7wh3ax418Un8pN+/bd0m7C8cfypORCii72/f
+	 R4Rgx65sxIY+BbUbGj+vE+ugrzxTeQqXXoYAOpaGnjiEpLMWuY41LcqTnlQbQ484Ft8Af
+	 7V3K1ny3RzOanB+PJeWwPvUrl6Y2W1NkNayrhGNI7F32tn7PmBaKXFWN5CuomWNpWjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jTB4Rw/W";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHOKTyT5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 745A2606A32F;
-	Thu, 10 Dec 2026 14:55:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 841BE606A32D;
+	Thu, 10 Dec 2026 14:55:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jTB4Rw/W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B5091F00A10;
-	Thu, 10 Dec 2026 14:55:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHOKTyT5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFC391F00A07;
+	Thu, 10 Dec 2026 14:55:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796914520;
-	bh=8H8Z7BwDRUufiENc3KEY4gkfQR/ajV0I/EoA2ILFo4M=;
-	h=From:To:Cc:Subject:Date;
-	b=jTB4Rw/WUG6FVM7YYto4Zpbw7W3bhtc29DBcLuSaKZKNTbdDUo/j+ivVEBYXvXqR2
-	 dJXn/6cZ6qt9G1YZae7AK1/vvjR3RrtpEo3Jn4GDZ7BQIZT/WDsbmyRGuFPcTxCFlM
-	 etsT1kMy7EeeFPzj5uMHlclvQa87I3uehZHGpgUPKCcjeHYkl9fD2v1PrUtR60rmds
-	 VW0kYlXoiyeYpi06pL6gZnwkdUn8CAQPub6RdwEOOMGSpmUzo6KxgWUswHTiqVITPU
-	 c9LMXHFS31SpYS1nkwOkMjhihLuxedpMpTW8kDgl9d0HbFDJRUgfHdvWX1nw79JsLP
-	 Apb0oxey5nnLw==
+	s=k20260515; t=1796914557;
+	bh=edng7AmDLfk4pJTA88bqS8gFPEgA9BBKD8YE9G9b4IM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=OHOKTyT5pKrlJOHbmTRdUWJcffRGQW1pBMmDKo4aLhgh4vXr9s0UOKnyovr3+eTZ8
+	 T60pX9fjPScG+RDHUssHT0dWcwnz1rCHNMK7V78qyxzJnUtd+l37+WE7Vbaw+F+6r/
+	 MG8Inn2T4xqvbdlfFPsFHlYzrxyJz8wRtGgdhdIKe3S7n0Q1zy9ahwrlkQaL2kas8k
+	 vWhDMY5L9vphsRWeikjerPcXUEUPi+5Ei28DbSF/vW/GivHo2Nb6IPGfo1cvbsEmff
+	 LLwghs7Kt1HaxGjlju8kzW4vIZUJKRxUzD/vhxbBnwmzYQOLMSxeP7wZC3/k4QXFnt
+	 j+2TwuNbCXdCg==
 From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>,
+To: lee@kernel.org,
 	Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Alexey Charkov <alchark@flipper.net>,
 	Andreas Kemnade <andreas@kemnade.info>,
-	Corentin Labbe <clabbe@baylibre.com>,
-	Douglas Anderson <dianders@chromium.org>,
-	Eduardo Candelaria <jedu@slimlogic.co.uk>,
-	Esteban Blanc <eblanc@baylibre.com>,
-	Graeme Gregory <gg@slimlogic.co.uk>,
-	Gyungoh Yoo <jack.yoo@maxim-ic.com>,
-	Jerome Neanne <jneanne@baylibre.com>,
-	Jin Park <jinyoungp@nvidia.com>,
 	Kevin Hilman <khilman@baylibre.com>,
-	Laxman Dewangan <ldewangan@nvidia.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	linux-omap@vger.kernel.org,
-	Mal Nadar <m.nirmaladevi@ltts.com>,
-	Mark Brown <broonie@kernel.org>,
-	Markus Schneider-Pargmann <msp@baylibre.com>,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
-	Rajendra Nayak <rnayak@ti.com>,
 	Roger Quadros <rogerq@kernel.org>,
-	Samuel Ortiz <sameo@linux.intel.com>,
-	Stephen Warren <swarren@nvidia.com>,
-	Tony Lindgren <tony@atomide.com>
-Subject: [PATCH v2 0/9] regulator: Fix locking, OOB read, lifetime, and global state bugs (batch 2)
-Date: Thu, 10 Dec 2026 14:54:15 +0000
-Message-ID: <20261210145513.2606807-1-lee@kernel.org>
+	Tony Lindgren <tony@atomide.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Graeme Gregory <gg@slimlogic.co.uk>,
+	Eduardo Candelaria <jedu@slimlogic.co.uk>,
+	Markus Schneider-Pargmann <msp@baylibre.com>,
+	linux-omap@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH v2 5/9] regulator: tps65910: Fix OOB read and bit shift in external sleep config
+Date: Thu, 10 Dec 2026 14:54:20 +0000
+Message-ID: <20261210145513.2606807-6-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210145513.2606807-1-lee@kernel.org>
+References: <20261210145513.2606807-1-lee@kernel.org>
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -80,80 +69,97 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These issues were reported by Sashiko.
+tps65910_regs contains 14 regulators including VBB at index 13, whereas
+tps65910_ext_sleep_control has only 13 elements.  Both tps65910_probe()
+and tps65910_shutdown() iterate up to pmic->num_regulators and index
+pmic->ext_sleep_control[id] out of bounds for VBB.
 
-This series (batch 2) addresses nine Critical and High severity reports
-across regulator core, OF helpers, and regulator drivers, rebased onto
-linux-next.  The fixes cover event-forwarding teardown and deferred
-supply cleanup in regulator_register(), supply disable locking on
-enable failure, NULL device_node validation in
-of_regulator_bulk_get_all(), per-device state duplication in max8907
-and aat2870, tps65910 external sleep config OOB bounds, and tps6594
-external regulator IRQ handling and child platform device binding.
+In addition, unsupported rails such as VRTC use 0, which collides with
+VMMC and LDO6 (offset 0, bit 0), and computing
+(1 << pmic->ext_sleep_control[id] & 0xFF) shifts by more than 31 bits
+whenever regs_offs is non-zero because << binds tighter than &.
 
-v1 => v2:
- - Split v1 patch 1/8 (regulator core) into two bisect-safe commits as
-   requested by Doug Anderson: unregister event forwarding on error
-   (patch 1) and defer rdev->supply cleanup on set_machine_constraints()
-   error while dropping the unused _regulator_put() forward declaration
-   (patch 2)
- - Rebase onto linux-next
+Introduce EXT_CONTROL_REG_NONE as a distinct sentinel for rails without
+external sleep control (VRTC and VBB), add BUILD_BUG_ON() array-size
+checks, return early in tps65910_set_ext_sleep_config() for unsupported
+rails, and use BIT(pmic->ext_sleep_control[id] & 0xFF) for bit_pos.
 
-Cc: "André Draszik" <andre.draszik@linaro.org>
-Cc: Aaro Koskinen <aaro.koskinen@iki.fi>
-Cc: Alexey Charkov <alchark@flipper.net>
-Cc: Andreas Kemnade <andreas@kemnade.info>
-Cc: Corentin Labbe <clabbe@baylibre.com>
-Cc: Douglas Anderson <dianders@chromium.org>
-Cc: Eduardo Candelaria <jedu@slimlogic.co.uk>
-Cc: Esteban Blanc <eblanc@baylibre.com>
-Cc: Graeme Gregory <gg@slimlogic.co.uk>
-Cc: Gyungoh Yoo <jack.yoo@maxim-ic.com>
-Cc: Jerome Neanne <jneanne@baylibre.com>
-Cc: Jin Park <jinyoungp@nvidia.com>
-Cc: Kevin Hilman <khilman@baylibre.com>
-Cc: Laxman Dewangan <ldewangan@nvidia.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>
-Cc: linux-omap@vger.kernel.org
-Cc: Mal Nadar <m.nirmaladevi@ltts.com>
-Cc: Mark Brown <broonie@kernel.org>
-Cc: Markus Schneider-Pargmann <msp@baylibre.com>
-Cc: Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: Rajendra Nayak <rnayak@ti.com>
-Cc: Roger Quadros <rogerq@kernel.org>
-Cc: Samuel Ortiz <sameo@linux.intel.com>
-Cc: Stephen Warren <swarren@nvidia.com>
-Cc: Tony Lindgren <tony@atomide.com>
+Fixes: 03746dcbde75 ("regulator: tps65910: Add backup battery regulator")
+Closes: https://sashiko.dev/#/bug/linux-ed3bcc60-149e-497b-93aa-50138953c49a
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/regulator/tps65910-regulator.c | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-Lee Jones (9):
-  regulator: core: Unregister event forwarding on regulator_register()
-    error
-  regulator: core: Defer supply cleanup on set_machine_constraints()
-    error
-  regulator: max8907: Duplicate of_regulator_match table per device
-  regulator: tps6594-regulator: Use dedicated handler for external
-    regulator IRQs
-  regulator: tps65910: Fix OOB read and bit shift in external sleep
-    config
-  regulator: tps6594-regulator: Bind IRQ resources to child platform
-    device
-  regulator: core: Respect is_locked when disabling supply on enable
-    failure
-  regulator: of: Guard against NULL device_node in
-    of_regulator_bulk_get_all()
-  regulator: aat2870: Duplicate regulator data per device
-
- drivers/regulator/aat2870-regulator.c  | 30 +++++++++-----
- drivers/regulator/core.c               | 19 +++++----
- drivers/regulator/max8907-regulator.c  | 57 +++++++++++---------------
- drivers/regulator/of_regulator.c       |  3 ++
- drivers/regulator/tps65910-regulator.c | 20 +++++++--
- drivers/regulator/tps6594-regulator.c  | 27 +++++++++---
- 6 files changed, 95 insertions(+), 61 deletions(-)
-
+diff --git a/drivers/regulator/tps65910-regulator.c b/drivers/regulator/tps65910-regulator.c
+index b99923773701..d42ffc237bf4 100644
+--- a/drivers/regulator/tps65910-regulator.c
++++ b/drivers/regulator/tps65910-regulator.c
+@@ -271,9 +271,10 @@ static struct tps_info tps65911_regs[] = {
+ 	},
+ };
+ 
++#define EXT_CONTROL_REG_NONE			(~0U)
+ #define EXT_CONTROL_REG_BITS(id, regs_offs, bits) (((regs_offs) << 8) | (bits))
+ static unsigned int tps65910_ext_sleep_control[] = {
+-	0,
++	EXT_CONTROL_REG_NONE,
+ 	EXT_CONTROL_REG_BITS(VIO,    1, 0),
+ 	EXT_CONTROL_REG_BITS(VDD1,   1, 1),
+ 	EXT_CONTROL_REG_BITS(VDD2,   1, 2),
+@@ -286,10 +287,11 @@ static unsigned int tps65910_ext_sleep_control[] = {
+ 	EXT_CONTROL_REG_BITS(VAUX2,  0, 4),
+ 	EXT_CONTROL_REG_BITS(VAUX33, 0, 5),
+ 	EXT_CONTROL_REG_BITS(VMMC,   0, 0),
++	EXT_CONTROL_REG_NONE,
+ };
+ 
+ static unsigned int tps65911_ext_sleep_control[] = {
+-	0,
++	EXT_CONTROL_REG_NONE,
+ 	EXT_CONTROL_REG_BITS(VIO,     1, 0),
+ 	EXT_CONTROL_REG_BITS(VDD1,    1, 1),
+ 	EXT_CONTROL_REG_BITS(VDD2,    1, 2),
+@@ -822,10 +824,16 @@ static int tps65910_set_ext_sleep_config(struct tps65910_reg *pmic,
+ 		int id, int ext_sleep_config)
+ {
+ 	struct tps65910 *mfd = pmic->mfd;
+-	u8 regoffs = (pmic->ext_sleep_control[id] >> 8) & 0xFF;
+-	u8 bit_pos = (1 << pmic->ext_sleep_control[id] & 0xFF);
++	u8 regoffs;
++	u8 bit_pos;
+ 	int ret;
+ 
++	if (pmic->ext_sleep_control[id] == EXT_CONTROL_REG_NONE)
++		return 0;
++
++	regoffs = (pmic->ext_sleep_control[id] >> 8) & 0xFF;
++	bit_pos = BIT(pmic->ext_sleep_control[id] & 0xFF);
++
+ 	/*
+ 	 * Regulator can not be control from multiple external input EN1, EN2
+ 	 * and EN3 together.
+@@ -1104,6 +1112,8 @@ static int tps65910_probe(struct platform_device *pdev)
+ 	switch (tps65910_chip_id(tps65910)) {
+ 	case TPS65910:
+ 		BUILD_BUG_ON(TPS65910_NUM_REGS < ARRAY_SIZE(tps65910_regs));
++		BUILD_BUG_ON(ARRAY_SIZE(tps65910_regs) !=
++			     ARRAY_SIZE(tps65910_ext_sleep_control));
+ 		pmic->get_ctrl_reg = &tps65910_get_ctrl_register;
+ 		pmic->num_regulators = ARRAY_SIZE(tps65910_regs);
+ 		pmic->ext_sleep_control = tps65910_ext_sleep_control;
+@@ -1117,6 +1127,8 @@ static int tps65910_probe(struct platform_device *pdev)
+ 		break;
+ 	case TPS65911:
+ 		BUILD_BUG_ON(TPS65910_NUM_REGS < ARRAY_SIZE(tps65911_regs));
++		BUILD_BUG_ON(ARRAY_SIZE(tps65911_regs) !=
++			     ARRAY_SIZE(tps65911_ext_sleep_control));
+ 		pmic->get_ctrl_reg = &tps65911_get_ctrl_register;
+ 		pmic->num_regulators = ARRAY_SIZE(tps65911_regs);
+ 		pmic->ext_sleep_control = tps65911_ext_sleep_control;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
