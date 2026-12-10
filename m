@@ -1,54 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896589;
-	b=3vP9K5BUNtVzvubyMrliDjj7Kqyv5YrVZ5vyvxQlwlFG/+udc47eDhclJfixBB2x7TL0
-	 t50Rp9VH1+kri/K8OrV2tR3agh0MxmfAwA+VjyxNGP+A/QedXvNA0veBoPFD8I21YA4jC
-	 IA7A5i0yHB33mgqlLZ3I6e0MKNV6Ictj9inprM0r7T7rYppIchj1TkkIrDt4b/RW1Zh2k
-	 FSEqJmXsyn0VUQ+Lz/uFaBdy9hUBvn5Ouq6KwK3sFjOnA73plbwuaHvGUmLuGjGn3idEn
-	 Q0GfS8Vjlf1aOpPkOoibeNGgsm1xY2mZ66feSbJhwWbfVHZJ7a6tshjU/+bnEK4woaA==
+	t=1796897067;
+	b=fxUHXo29rupPG9fCMXoAgfG8uOd1WB717DOFvW5bRBksyDoPqJvQrEqr4+fmihXoPyz5
+	 p5SnViVR23JwksjfNAs5aei3U2jSLLbA1hSuC4T0bKWnm8SaUqdLBNZtyWkQ96DHldX0B
+	 c+yHjXOxXTxfzAZwMSqSuuU+X6ia5DGGmksU1lSvjL1sM0vN0gpV0UkKBjcfg/y0bE18P
+	 mvwBCD0X4bWgRbwptfjee25w4mEJ4HkDsF8xL1RltEEz7eQyC2yPOVL3vwPpgx4NNY9/s
+	 VMgSyQjDusVqdJILv5rs02Z/ss6yG/9R8mU7VNkqEKFFUed2aqzD90o6G/IxC9r2Reg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896589;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Eu+qc6+L9cTo9QAv0QRDiRaF5Qhs0uTA5AZWNJXpJaI=;
-	b=RKTNXYcmeMzPb7qDpmydcw0E5dtsBLHbyqeVuK+OWYxo/Kqj1vc4BC6abifYi1sIqrqz
-	 vuIRfkvTxpnoGPSXAR3ODJEQNYQ5x5Vd2JSbvnQpNFZAOVPrDcctEt5Oj3BgR8XUUw7Zy
-	 +7T5nRIt5EgdVDaBfeboRGPKTNDMdxRynv/hQ+OhIusSSKG0my120/+d8JmV69Dx/5vlG
-	 h3k9NtNK3bc67PSVJYREeEJmuiJ3hLue0imGSyV9Lp+f/C4s9avLGTTYEOJnE1tb/kxb+
-	 ls36Jpi0pWcbp6qg7kA5Qzir/AKhuXrDKPPsE/H80XJKW3t9MHPtfed2O34SP7pHwHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897067;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Jw5NL71D6KtZWtLK9di03bBDBcoVc9210p/4owHMScI=;
+	b=YojtEKviIWDj4cgfFs/KC48fpO5rU+7X4rRty0/hmaD6hV7mtgBtrO3N1ePKpcIQI1hF
+	 8SJsne9k5mt3y5xkM6Z+RQ2mTtsH1JX6KYNZKF9bm+IDk1pLvtVubPtN4PfL3PY28z2kr
+	 9qg31+jl8znzAunMRg5uOngVkj3FenZjUwND5RV7Akjcjv2x5rB/+ohHq0ePOSP29EJy6
+	 LWh3jRGxGLsn5HeLi8epYEJ6uQsq+GvAhatVjbv4CpU5kJcKjAmaF8aNONiPZw4iLVkF2
+	 8oWD2TeIaP3JLGiMYz7jiKjrcSom6NnoJptyhE/Xr4i9x97+8jHUrtB7JHIpLDnDpTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kQlDj4xB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=8xUcd4+n;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14909606A31A;
-	Thu, 10 Dec 2026 09:56:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77BE7606A6A7;
+	Thu, 10 Dec 2026 10:04:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77BE7606A6A7
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kQlDj4xB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC7601F0092B;
-	Thu, 10 Dec 2026 09:56:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796896588;
-	bh=Eu+qc6+L9cTo9QAv0QRDiRaF5Qhs0uTA5AZWNJXpJaI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kQlDj4xBAUPy7xOxcGgRLuWqas3yv8Xzz2QN4v66aSwZxrCqAN1dc4+CdNtfD+Ivt
-	 i1YHkA8/421NBrRnb42Ep1EMZqM7Vm2y/8BAs8VtNExZNnb+W8u9bF19TtCmE++iD7
-	 1DSaVSxXM3hbco1mMv4BoXt3rjRBqaBaJXCo61sxrHHWEyux4m9dTCnEqVo4kbTotg
-	 cFS7pHMZyHl1wbOsSffucHFu4OXIKWnkli061uzfSWnWgzy5u8VpWeGFtCCyF+dANM
-	 gJuDJBeHq+2t+A9Mgg1xRehe/BMCajdwjP7E24VaKeKmvGZ+9yhNK3AAcyR+LsPl7M
-	 EgITg7XBxDNGA==
-Date: Thu, 10 Dec 2026 09:56:24 +0000
-From: Lee Jones <lee@kernel.org>
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: aaro.koskinen@iki.fi, andreas@kemnade.info, khilman@baylibre.com,
-	rogerq@kernel.org, tony@atomide.com, gg@slimlogic.co.uk,
-	sameo@linux.intel.com, grygorii.strashko@ti.com,
-	linux-omap@vger.kernel.org, mfd@lists.linux.dev
-Subject: Re: [PATCH] mfd: twl6030: Fix potential stale IRQ data on removal
-Message-ID: <20261210095624.GB12361@kernel.org>
-References: <20261202-561e10a4ba-mfd-twl6030@mail.sdu.edu.cn>
+	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=8xUcd4+n
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=Jw5NL71D6KtZWtLK9di03bBDBcoVc9210p/4owHMScI=; t=1796897065; x=1798106665; 
+	b=8xUcd4+nA0Wx/F4tDDu3SptHAZai4Hf7IwhNBjjmldHR0MJJCxR/jRVLiFwhIdgV5iRPI3oSn11
+	iywGrr6as8PO78SBkWTyMChwFaK8m/dK4orr6pf3g+RKJAVRs6qIvx4gslXd/n/6tNbdWA4UJO0eH
+	5jUO9W4T3VoIbW5HBqmObvV1qYSj+y5lbwdrJgncMa/1ZIKn9R9/h7iw9z8RRnmg73xx5GrUo6fub
+	OoiB3aaCyUB6cW+2KrcaPPIZ/VqhS3Wv89koyBltG22I5r8qWf5iMvlOu4IPnHBg53xU/19Ms0uTu
+	YDwO7AvJZJlHFxd+nnigLJfjabUyJ194W6LA==;
+Date: Thu, 10 Dec 2026 11:04:18 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: "Sverdlin, Alexander" <alexander.sverdlin@siemens.com>
+Cc: "andi.shyti@kernel.org" <andi.shyti@kernel.org>,
+ "linux-i2c@vger.kernel.org" <linux-i2c@vger.kernel.org>,
+ "linux-omap@vger.kernel.org" <linux-omap@vger.kernel.org>
+Subject: Re: [PATCH 0/4] i2c: omap: Fix interrupt storms and overruns after
+ bus disturbances
+Message-ID: <20261210110418.0c55f5cf@kemnade.info>
+In-Reply-To: <012bdfe979d7f120ade8894259b25cc6eb49baa2.camel@siemens.com>
+References: <20261203080245.572992-1-alexander.sverdlin@siemens.com>
+	<axmwFl7xqDSX1x76@zenone.zhora.eu>
+	<20261209210157.5a830e99@kemnade.info>
+	<012bdfe979d7f120ade8894259b25cc6eb49baa2.camel@siemens.com>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -58,64 +66,41 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202-561e10a4ba-mfd-twl6030@mail.sdu.edu.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, 02 Dec 2026, Guangshuo Li wrote:
+On Thu, 10 Dec 2026 08:23:59 +0000
+"Sverdlin, Alexander" <alexander.sverdlin@siemens.com> wrote:
 
-> The TWL6030 IRQ domain remains registered after its managed data is
-> freed. The parent IRQ is also freed with a different dev_id from the one
-> used at registration, leaving its handler installed.
-> 
-> Free the parent handler with the matching dev_id, dispose of the child
-> IRQ mappings, and remove the domain after the children have been removed.
-> 
-> This issue was found by our static analysis tool under development.
-> 
-> Fixes: 0aa8c6853121 ("mfd: twl6030-irq: Create struct twl6030_irq")
-> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-> ---
->  drivers/mfd/twl6030-irq.c | 17 +++++++----------
->  1 file changed, 7 insertions(+), 10 deletions(-)
-> 
-> diff --git a/drivers/mfd/twl6030-irq.c b/drivers/mfd/twl6030-irq.c
-> index 502b1542186b..ffe1b5d750e9 100644
-> --- a/drivers/mfd/twl6030-irq.c
-> +++ b/drivers/mfd/twl6030-irq.c
-> @@ -364,18 +364,15 @@ int twl6030_init_irq(struct device *dev, int irq_num)
->  
->  void twl6030_exit_irq(void)
->  {
-> +	unsigned int i;
-> +
->  	if (twl6030_irq && twl6030_irq->twl_irq) {
->  		unregister_pm_notifier(&twl6030_irq->pm_nb);
-> -		free_irq(twl6030_irq->twl_irq, NULL);
-> -		/*
-> -		 * TODO: IRQ domain and allocated nested IRQ descriptors
-> -		 * should be freed somehow here. Now It can't be done, because
-> -		 * child devices will not be deleted during removing of
-> -		 * TWL Core driver and they will still contain allocated
-> -		 * virt IRQs in their Resources tables.
-> -		 * The same prevents us from using devm_request_threaded_irq()
-> -		 * in this module.
-> -		 */
-> +		free_irq(twl6030_irq->twl_irq, twl6030_irq);
-> +		for (i = 0; i < TWL6030_NR_IRQS; i++)
+> Hi Andreas,
+>=20
+> On Wed, 2026-12-09 at 21:01 +0100, Andreas Kemnade wrote:
+> > > > =C2=A0=C2=A0 i2c: omap: Abort the transfer on persistent wrong-dire=
+ction status
+> > > > =C2=A0=C2=A0 i2c: omap: Never move more bytes than the message has
+> > > > =C2=A0=C2=A0 i2c: omap: Fail the message on too much work in one IRQ
+> > > > =C2=A0=C2=A0 i2c: omap: Reset the controller after arbitration loss=
+=C2=A0  =20
+> > >=20
+> > > would be nice to have someone from TI/OMAP reviewing these
+> > > patches, but the i2c-omap driver looks almost abandoned.
+> > >=20
+> > > I'll hold a little more to see if we find some reviewers.
+> > >  =20
+> >=20
+> > well, Sashiko found issues, I was just about to add me R-By, but then I
+> > found the Sashiko email. =20
+>=20
+> did it? Then I must be embargoed by Sashiko ;-)
+> Didn't receive anything on this series from Sashiko up to now,
+> otherwise I'd address the issues.
+>=20
+That is all strange. I found it in the web interface. I do not unterstand
+the rules who gets which report yet. At least I am listed as Maintainer
+for that file.
 
-Nit: New for() loops should look like this:
+https://sashiko.dev/#/patchset/20261203080245.572992-1-alexander.sverdlin%4=
+0siemens.com
 
-for (int i = 0; ...
-
-> +			irq_dispose_mapping(irq_find_mapping(twl6030_irq->irq_domain, i));
-> +		irq_domain_remove(twl6030_irq->irq_domain);
-> +		twl6030_irq = NULL;
->  	}
->  }
->  
-> 
-> base-commit: c787bea172f881c6589d61671840bafee8738488
-
--- 
-Lee Jones
+Regards,
+Andreas
