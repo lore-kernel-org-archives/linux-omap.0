@@ -1,56 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908085;
-	b=WoqjmPuJ0N+p6MAkF0RHpUPczjIsuRRkQkU7Zg/hM4PMIKWM1yGbJRGJMfLV9cjDWFyS
-	 paJ57wlKhxnVzplPCDc01d+kdR91k94jsjz6nMjojtrC19rKhEJl1qP5+hhG+hZf5IpOl
-	 VU0nAH0dzwQgs5CDM/KHHDUEQNf+M2I7ERvHfiRxES0utbZfI3nURl6/kzz8vgusFjBnI
-	 AEDqYJ2dIdCJ4zVGYk848TyxM3MQCcwMOUOKq4Uz9mJBxki/G9qs/4IDzAKcvOIP2pKQH
-	 ErJSyTkIpQqxFz99f3cpVl/X+YuwXfdAJ7W+cBUEEZoEwnpB1JoKwGNgPphgbB/dOuw==
+	t=1796909659;
+	b=AaV1lj/mPH+HDnTSf1y9XO2C0LdlN1NisZTUk7W0PsdI4Jku+QMxsbDnAdWNUvVZjtse
+	 G/Ll645E1qPdFxto1GZ69yX8ZE/yIFAoAYaSAU92AmE0doQKz4+SmVlm1o8UW0DtEdFK+
+	 m7I3GtlRy64ybWf6BR1FBt87o82PCrNbxJ8L3JKWLdy6p09BxwLPISNzWlbupgtR+qPN3
+	 ML41sxtRzOxd3gZbDN/2vj7bXNEunbt8VCFwJBn6ZSapiKMXlV8uU+C6RTdJBbNZuZ6Ma
+	 G9PpsZI0CFeC+LXk/07cb0J/n4n9ERtgYgpBseR+uz1rnR77qsJKFkib/vo8Ff+S2Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908085;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=6phDQeYkTcRs6r5VDEHvuj1wzhOMxDSL/vtQ+HacJVU=;
-	b=owN5IRkUKoiA72mHvxQ3Zaf1+IQ/D2pNLw/R7MFaJs4VGrfKDoMsPS47YKqSoCx6+AM6
-	 bsNesg7+VuTdvdrY3sl2udaAxvpQjlJcYPt904gfJsCTde93jy8i4kD8nTrY5fPeEFcPT
-	 6kiAuZFtnRbhS8pA1D4Mlj6cYJgmjIj2GHbaSA8DHhvDg6283UZavamDfQ27VdFpPhqIr
-	 znDJNEw8bw//oJUN4O/dE24Y6CimkI8EKpGcg6SQJKNfIHqiYKcaK6dzx4ykbjb/CStnC
-	 euYLuLAKP84C+w+x3Euk2GSA7+pbF6/YQsttcxRqqQyH7hZeQm2JJPVlbPPMuHNkT+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796909659;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=PeDpC0tqGeX6fY0bLBcju8zQdlrWKMlica+Q4M1CfrI=;
+	b=SEYU+j1tj48hkwQLuRTcXUu00ihm2x+0RFrbXzU6Z1rVG3ZC8H+hB0xL1B93uStzP5hA
+	 bH9T+SeCpBSXPiMWUYO07hgrR3h62VGWqkiUuLNdoLa9xbl9RpJhzsIHAjHpAPXlW0wrg
+	 e83DITfnkyB45KUmFWmFM7IvRjtVCKmN3mA/PWkY9onoSKkj/6Aoi7D1DOn5Lb6tEqVPP
+	 ahwGTdctso/wqQJUMMZ5lzoYRG9+ny9UCpp6s74psH2Wnu+DUIyxrqCcuoJQtFIxG3dcX
+	 zL7hOwEkl3P+LIq+jniXx2Ny0yxIo6j//5ApYFd0OPUx6eidKD2xYRlc+1DxyhW6qLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=EhWBMXjv;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JLrbObhu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2567606A33F
-	for <linux-omap@vger.kernel.org>; Thu, 10 Dec 2026 13:08:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2567606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BE7F606A31A
+	for <linux-omap@vger.kernel.org>; Thu, 10 Dec 2026 13:34:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=EhWBMXjv
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 707720703;
-	Thu, 10 Dec 2026 21:07:59 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: aaro.koskinen@iki.fi,
-	andreas@kemnade.info,
-	khilman@baylibre.com,
-	rogerq@kernel.org,
-	tony@atomide.com,
-	lee@kernel.org
-Cc: sameo@linux.intel.com,
-	grygorii.strashko@ti.com,
-	linux-omap@vger.kernel.org,
-	mfd@lists.linux.dev
-Subject: [PATCH v2] mfd: twl6030: Fix potential stale IRQ data on removal
-Date: Thu, 10 Dec 2026 21:07:57 +0800
-Message-ID: <20261210130758.209367-1-liguangshuo@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JLrbObhu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 392391F00A12
+	for <linux-omap@vger.kernel.org>; Thu, 10 Dec 2026 13:34:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796909659;
+	bh=PeDpC0tqGeX6fY0bLBcju8zQdlrWKMlica+Q4M1CfrI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=JLrbObhufTi7638w9aeceGdn87zdUlwd89kMjCcUSVp7hKSfVYJHRo5d8mzuD/fEk
+	 sXb0dJwLf1EZ0dgCWWhPCY9Y8sjaUcA5P7s4xZHlzbWHCEx/E61MQnyXsnpj8Iy+Vk
+	 sGAIvfwzuMEec+9dNXHTePPQaANoNZU6HL5sdzjvBENmKvMlX/rZ3I/abLwI5fcp0r
+	 bCjWJrHX1j2zPVCCFbvc7b82rZZ/APO5SypYozMTMBds/V3MVJXDQR4UF8IUf6Au1C
+	 Hyed8ZBxyU4viMUX19p/Fks0gWWageQPOlWLfw1lYyeNVjHeYiYQIiY13mbIkr6Hvy
+	 Ryt3QCVxSOQDw==
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c3a2d1c96dso465834e87.2
+        for <linux-omap@vger.kernel.org>; Thu, 10 Dec 2026 05:34:19 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFH8LWuaF70jrcGKY5H/bgSKsnYAsk4PA5W2xdkXiJYBESLyk3vq+qQWOPWLZtqHXpYKfmgvnjrPRaG@vger.kernel.org
+X-Gm-Message-State: AB4q+uGh/vUVQ9BqbWQuLVOqxS77OmsvSHzD6iMihx+Bzn+hPXB3OMWX
+	RObtX3d3Ypboz1Lrb4oJE645S9M2UwmNhMsSrvqtYsklyBSdpggDLvCt3t9aB/MJEtcItQ0PFf1
+	9+f1anI5nHk8bjViOkYCcTFAhe7wpnh8=
+X-Received: by 2002:a05:6512:3a94:b0:5c3:a845:c336 with SMTP id
+ 2adb3069b0e04-5c3b4bb3df0mr1485100e87.32.1796909657666; Thu, 10 Dec 2026
+ 05:34:17 -0800 (PST)
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -60,68 +59,82 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2601157ae03a1kunm34bd40c79472b
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGE1MVhhLQx4ZGR8fGEsYSFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
-	NDVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=EhWBMXjvaBmwwpvnaGnteXjMeYzyCnL01Wl0bBhCq+5A034lmJYn26llaOEit2nrHvWfIL9l5m/QM02t9t04WQ0apnu1bivHlx0Z7QF9dUl6DaoAehcptwwKMYkcLsx0b3up2MIwC+CPFgtTGbKqp3719UyyG7PYT/lifzrthnM=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=6phDQeYkTcRs6r5VDEHvuj1wzhOMxDSL/vtQ+HacJVU=;
-	h=date:mime-version:subject:message-id:from;
+References: <cover.1796203691.git.lee@kernel.org>
+In-Reply-To: <cover.1796203691.git.lee@kernel.org>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 10 Dec 2026 14:34:04 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkxFA7JjXfQYpMgDLhrabzKW62Cws-Vw88CFODnzU6m=Q@mail.gmail.com>
+X-Gm-Features: Aa3M54raA5WZgytcnn7Uidc41k22HoE4a_peoHObdL80pmS6Nl9tYp5V5ESBK2E
+Message-ID: <CAD++jLkxFA7JjXfQYpMgDLhrabzKW62Cws-Vw88CFODnzU6m=Q@mail.gmail.com>
+Subject: Re: [PATCH 00/12] pinctrl: Fix Critical and High issues reported by
+ Sashiko (batch 3)
+To: Lee Jones <lee@kernel.org>
+Cc: linux-kernel@vger.kernel.org, 
+	Alexandre Torgue <alexandre.torgue@foss.st.com>, Andre Przywara <andre.przywara@arm.com>, 
+	Andy Shevchenko <andy.shevchenko@gmail.com>, Antonio Borneo <antonio.borneo@foss.st.com>, 
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Bjorn Helgaas <bhelgaas@google.com>, 
+	Chen-Yu Tsai <wens@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Dmitry Osipenko <digetx@gmail.com>, 
+	Dong Aisheng <aisheng.dong@nxp.com>, Fabien Dessenne <fabien.dessenne@foss.st.com>, 
+	Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
+	Gary Bisson <gary.bisson@boundarydevices.com>, Gregory Bean <gbean@codeaurora.org>, 
+	Haibo Chen <haibo.chen@nxp.com>, Haojian Zhuang <haojian.zhuang@linaro.org>, 
+	Husaini Zulkifli <muhammad.husaini.zulkifli@intel.com>, imx@lists.linux.dev, 
+	Jacky Bai <ping.bai@nxp.com>, Jacky Huang <ychuang3@nuvoton.com>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Jonathan Hunter <jonathanh@nvidia.com>, 
+	Ju Nan <junan76@163.com>, linux-arm-kernel@lists.infradead.org, 
+	linux-gpio@vger.kernel.org, linux-omap@vger.kernel.org, 
+	linux-stm32@st-md-mailman.stormreply.com, linux-sunxi@lists.linux.dev, 
+	linux-tegra@vger.kernel.org, Lokesh Vutla <lokeshvutla@ti.com>, 
+	Mark Gross <mgross@linux.intel.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+	Maxime Ripard <mripard@kernel.org>, Mehmet Fide <mehmet.fide@screeningeagle.com>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Nishanth Menon <nm@ti.com>, NXP S32 Linux Team <s32@nxp.com>, 
+	Pengutronix Kernel Team <kernel@pengutronix.de>, Rob Herring <robh@kernel.org>, Rosen Penev <rosenp@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, Sascha Hauer <s.hauer@pengutronix.de>, 
+	Shan-Chun Hung <schung@nuvoton.com>, Shawn Guo <shawn.guo@linaro.org>, 
+	Sowjanya D <lakshmi.sowjanya.d@intel.com>, Sowjanya Komatineni <skomatineni@nvidia.com>, 
+	Takashi Sakamoto <o-takashi@sakamocchi.jp>, Thierry Reding <thierry.reding@kernel.org>, 
+	Tony Lindgren <tony@atomide.com>, 
+	=?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>, 
+	Vijayakannan Ayyathurai <vijayakannan.ayyathurai@intel.com>, 
+	"Vineetha G. Jaya Kumaran" <vineetha.g.jaya.kumaran@intel.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The TWL6030 IRQ domain remains registered after its managed data is
-freed. The parent IRQ is also freed with a different dev_id from the one
-used at registration, leaving its handler installed.
+Hi Lee,
 
-Since commit c7a29ed399bb ("mfd: twl-core: Clear twl_priv pointer on
-teardown and probe failure"), twl_remove() removes both the OF and MFD
-children before calling twl6030_exit_irq(). The comment about live
-children no longer applies.
+thanks for persisting with these patches, much appreciated!!
 
-Free the parent handler with the matching dev_id, dispose of the child
-IRQ mappings, and remove the domain after the children have been removed.
+On Wed, Dec 2, 2026 at 10:31=E2=80=AFAM Lee Jones <lee@kernel.org> wrote:
+> Lee Jones (12):
+>   pinctrl: stm32: Validate npins against STM32_GPIO_PINS_PER_BANK
+>   pinctrl: imx: Validate pin_id in imx_pinctrl_parse_pin_mmio()
+>   pinctrl: single: Protect group and function updates with
+>     pctldev->mutex
+>   pinctrl: imx: Propagate DT parsing errors in imx_pinctrl_probe_dt()
+>   pinctrl: tegra: Require at least one register bank in
+>     tegra_pinctrl_probe()
+>   pinctrl: imx: Serialise MMIO register updates with a spinlock
+>   pinctrl: nuvoton: ma35: Avoid double free of shared pin configs
+>   pinctrl: keembay: Check src before calling keembay_find_free_slot()
+>   pinctrl: ti: iodelay: Protect generic group addition with
+>     pctldev->mutex
 
-This issue was found by our static analysis tool under development.
+All of these applied. Some had trivial conflicts that resolved
+with patch -p1 < patch so I think they are OK.
 
-Fixes: 0aa8c6853121 ("mfd: twl6030-irq: Create struct twl6030_irq")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
----
-Changes in v2:
-  - Explain why the children are gone before IRQ teardown.
-  - Declare the loop variable in the for statement.
-  - Link to v1: https://lore.kernel.org/r/20261202-561e10a4ba-mfd-twl6030@mail.sdu.edu.cn
+>   pinctrl: sunxi: Serialise per-bank regulator request and free
 
- drivers/mfd/twl6030-irq.c | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
+This one has nontrivial conflicts with my "devel" branch
+probably due to other changes I applied.
 
-diff --git a/drivers/mfd/twl6030-irq.c b/drivers/mfd/twl6030-irq.c
-index b3e9fbeb5acb..c95f3066d00e 100644
---- a/drivers/mfd/twl6030-irq.c
-+++ b/drivers/mfd/twl6030-irq.c
-@@ -366,16 +366,11 @@ void twl6030_exit_irq(void)
- {
- 	if (twl6030_irq && twl6030_irq->twl_irq) {
- 		unregister_pm_notifier(&twl6030_irq->pm_nb);
--		free_irq(twl6030_irq->twl_irq, NULL);
--		/*
--		 * TODO: IRQ domain and allocated nested IRQ descriptors
--		 * should be freed somehow here. Now It can't be done, because
--		 * child devices will not be deleted during removing of
--		 * TWL Core driver and they will still contain allocated
--		 * virt IRQs in their Resources tables.
--		 * The same prevents us from using devm_request_threaded_irq()
--		 * in this module.
--		 */
-+		free_irq(twl6030_irq->twl_irq, twl6030_irq);
-+		for (int i = 0; i < TWL6030_NR_IRQS; i++)
-+			irq_dispose_mapping(irq_find_mapping(twl6030_irq->irq_domain, i));
-+		irq_domain_remove(twl6030_irq->irq_domain);
-+		twl6030_irq = NULL;
- 	}
- }
- 
+>   pinctrl: stm32: Protect irqmux restore with hwspinlock during resume
+>   pinctrl: sx150x: Register threaded IRQ after adding GPIO chip
 
-base-commit: 19c6e65d6dacf69c1cbc2abaa7c653c0228603c0
+Those two applied.
+
+Keep these coming! (Less work for me, plus avoids the
+buzz of inexperienced contributors sending the same but not
+as nicely done...)
+
+Yours,
+Linus Walleij
