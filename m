@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893410;
-	b=W93qU+r/9X8DRAOIQX351ztAFvSXjkX92uToPKfmSGdQNz6RJyryj4uEcTF1XVOEVdL4
-	 gN/NBJF5Awi2bPm1ypCgjeyxn2T6B6peooI10QFKRduIYP0df9S1ADncgDzbM+oCcE5Si
-	 JxGLl2VAhYfWThZsIrQ6oB2xaf5rJ9H/HnL3oNT4ITW+6wO4Byv2ZimBvnCRmayf5Fywp
-	 CQ8gTbnkUUgHRh+MQ2ZgMVZXZSM6nyKhQkBsN4rI3yzZwjgQ7P3InTfshO5AIQ2amPp5K
-	 wkEOyaAMdX7b58Rn1Xr8CtB74hYclaKjm13JJJVybbGGaA1XTQqoIYvd+JJzxcXkVGw==
+	t=1796893512;
+	b=UYIdGrA1uiPu6nK/rNFqLxHjIk2E40r5+dDj1aX8qh9VFlHVSCUvnIYm6CCqyv1bKUXh
+	 kbMovZ6Z8+MZwlx3YNPMZmprVH2pZUy30wRsLYP1DSpbuS8SBPQ5s9h0ROFjsMSojaj8p
+	 OxgOt3aE1lQQc41KWsGUiyNjebTeE8AfsV5srlf38A/46abM/Ur3fdlF0LTIMrH0zgyK9
+	 sERBE9+V8C4L3sZXC5BzwcLnTj95LNYCHbdW+FKO0TROjZaIbQDa4L3d+7rUE0OxHB4rW
+	 WET1vp4mRTng7buPG/KnX11JYquJ+QzXdkiybs5TPSKxqSZfVwo5G2elxAtepa1XZ9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893410;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893512;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xO0aK7XLgKvdnELwuc8pCGdL+TvP3Eiwtnhuil16DQQ=;
-	b=njAvGhTNMUbzMOXHeNa+3UJ90QXe38F8rUAz9vSn57W2x+TV4hNinmAD+ZreVcwrBYeE
-	 jT3xOhPHQAYWi/AdbI5xSNSqboOnhPLGVpqeTjI+E2gj9+AXVofkYQMLMGSU8ltlRE5/P
-	 2Sr87me04wiLuQno78iNbk2HWJU29MHbPOvw6q5eizmyKvKLiF4BCKLtW0IItaszNZBKk
-	 qgYJ6ZzFpUnWUOg3mPlDkabSTRXWUfpGgY02W53Lj1poOk2pZJrVxr77us8TcZ+It8Ao8
-	 VaKgo3u8OeBNCfSBoXGsYFRKH4R9fUG+McYifppXxLKcZgdarWwg9c3eTzZUrocGsjg==
+	bh=yzrYeNPhZOnk9tq3bmdUq7WTB62pnuWAaWQCkr8bPrc=;
+	b=foAnnFD/+TCtKzf96zdR2T1lw7MH8CNYgK1GYBFGEwnzJ814Lm90weMS4HcqvoHwB3u0
+	 LwWXHe/E88q8PNu2vS4gvaJQofl/vmcFpKHwI7Na1lfL2G1HcZfxAf0Dos7XLbzde37bY
+	 8xcrUo59KqbL+12/9QrwbBhHH2Zat300sdPP/LGkTtoFsuqU8OdU36bPL5tyB1zh8Znlx
+	 +fnLzzOcXXrCNNzl7XRZJslVmkmtGHz28AI40/STICfs9+K2vj26dsyKpu5/s/sTE9juV
+	 ZBpgZL4QdacZ+oe4TgEKJama71EZA//cK1qZ5mQkcGiJKhcn7tz8cZylaPlxcZ+vKbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChywECJd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7PRRBJa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC1C606A31A;
-	Thu, 10 Dec 2026 09:03:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B9AE606A33C;
+	Thu, 10 Dec 2026 09:05:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChywECJd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3F3F1F0092B;
-	Thu, 10 Dec 2026 09:03:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7PRRBJa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A91F1F00A06;
+	Thu, 10 Dec 2026 09:05:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796893409;
-	bh=xO0aK7XLgKvdnELwuc8pCGdL+TvP3Eiwtnhuil16DQQ=;
+	s=k20260515; t=1796893512;
+	bh=yzrYeNPhZOnk9tq3bmdUq7WTB62pnuWAaWQCkr8bPrc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ChywECJdK+4yNgcQL+6izWmRYF53zFtD4v1rZosde1gS8UP3i+B5Foeu5jB7swAcK
-	 uyWssU7PeHw9+OutIW5DTwfKykhK1iw/TPgohzeEzReoefWpuqH3nxh79njH6Tazym
-	 UPO4EDcY0ca5X7QmPHMYZgy046z9lQaPOzIzlCJ4LPH7DQsSwlIYr6DXY8RTgT3vOe
-	 /k5PomGcYlM+eVXxALmKU1gXu+iyvxcMdydioPIPpV1aHObz8sLp7Va0cTs8FXwpz+
-	 92t8ADgWMzcy+RRoMaQ4M7BnedFZjsz3WHcykDN2wtkV9kCyGfaXe/GzB3CwjnWgGG
-	 /HKr3cBgfIoTQ==
-Date: Thu, 10 Dec 2026 10:03:26 +0100
+	b=Y7PRRBJaWZ+EXc8xjFclf8KKXrL6LkL7h/b4n07vzVcaosR9qdEMrD+ofMNTLdJ/y
+	 Sqwo7eE4rFIqLtxMBAxUrogUElx/DijTFNMxdD8JaYaqPvH9JxPoyPPclI+qS3f10v
+	 rwop+zmJW6P01t6S9BcEy2qW3t8zIcyKrwcU3A3N+XeIITMpYDIeCHyaOzAZJdO1Q8
+	 3lSyz3S+YlISWBo0wo2q80p5vaK4bPyP+k2sXIyS6qSt8ov/81IvQqLvaV3dvO/SMl
+	 yPQHuF9qH9GrXOjB4p158RJ0vYqaaa5lJczqCGIcOioKzxyZGVLe5V5uW2Sh2piyZ7
+	 bJsDzy1P4TZmQ==
+Date: Thu, 10 Dec 2026 10:05:08 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Bhargav Joshi <j.bhargav.u@gmail.com>
 Cc: Rob Herring <robh@kernel.org>, 
@@ -48,11 +48,11 @@ Cc: Rob Herring <robh@kernel.org>,
 	Kevin Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, 
 	Tony Lindgren <tony@atomide.com>, Mark Jackson <mpfj@newflow.co.uk>, devicetree@vger.kernel.org, 
 	linux-kernel@vger.kernel.org, linux-omap@vger.kernel.org
-Subject: Re: [PATCH v2 2/8] dt-bindings: arm: ti: omap: add EETS PDU001 and
- Newflow NanoBone
-Message-ID: <20261210-victorious-hyrax-from-wonderland-c610cd@quoll>
+Subject: Re: [PATCH v2 3/8] dt-bindings: arm: omap: document missing AM33xx
+ boards and SoMs
+Message-ID: <20261210-positive-cyan-macaque-ae9f0e@quoll>
 References: <20261210-ti-omap-dts-fix-v2-0-4b0904c4688b@gmail.com>
- <20261210-ti-omap-dts-fix-v2-2-4b0904c4688b@gmail.com>
+ <20261210-ti-omap-dts-fix-v2-3-4b0904c4688b@gmail.com>
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -64,18 +64,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261210-ti-omap-dts-fix-v2-2-4b0904c4688b@gmail.com>
+In-Reply-To: <20261210-ti-omap-dts-fix-v2-3-4b0904c4688b@gmail.com>
 
-On Thu, Dec 10, 2026 at 02:45:09AM +0530, Bhargav Joshi wrote:
-> am335x-pdu001.dts and am335x-nano.dts are in tree, but their root
-> compatible only lists the SoC compatible "ti,am33xx", so it does not
-> identify the board. Document "eets,pdu001" and
-> "newflow,am335x-nanobone".
+On Thu, Dec 10, 2026 at 02:45:10AM +0530, Bhargav Joshi wrote:
+> Several AM33xx devicetrees trigger dtbs_check warnings because their
+> compatibles are missing from omap.yaml.
+> 
+> Document the missing AM33xx compatibles (Bosch Guardian, Gumstix Pepper,
+> Moxa UC-2101, TCL SL50, BeagleBone Blue, AM335x EVM-SK, and VScom
+> OnRISC), and for boards based on the MYiR MYC-AM335X and Grinn ChiliSOM
+> modules.
+> 
+> Signed-off-by: Bhargav Joshi <j.bhargav.u@gmail.com>
+> ---
+>  Documentation/devicetree/bindings/arm/ti/omap.yaml | 21 +++++++++++++++++++++
+>  1 file changed, 21 insertions(+)
 
-So basically you "Document compatibles for existing boards foo and bar,
-which lacked the front compatible so far."
-
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
