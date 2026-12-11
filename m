@@ -1,47 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979637;
-	b=Ip1IBz8HZZZWsHR8MlwMXqd/ya8xmY+MlFXCqpgXe6Skn0rxTy10vProJVa2+MsTqMIT
-	 tJxcRNRYYWplW9KHVtHWpnbUvd2f8teWuygaLiYV/mXw+4yh8b32HYc+JHjy33k0rNl8e
-	 KoNs5vPTVzkCsedgbIkxVsaDO8JJ33j62QR/9CEUiJ/N/l/+hDbjn5qufwBFOtBA8FmvU
-	 4YefLrb/JhN03D8BQSC/2eVmMIDN6Qf3/kg7u76qpy2huv/tULUXnI/I0iCp9YQf9t7r7
-	 Hy9P6S3Aaw5ZgdLYYkPb2LTN1FCzzzyScOS7RZFodVNHvKXFpkCFjXK+Cm7bnBG2jvQ==
+	t=1796993838;
+	b=BS4IbvblI5AuuhSBm5di4bca0rLvvr8uNSw76Ig7h6MLNVkzCgFDRonqkGngaKXux6Cb
+	 uEIhqvQZc+TW0/EfKR8ijjwF09dkEqTOWSt1JSoV0Mk1rgONAhCbWX6mpgC0ZmAy7LbMw
+	 qwCj+OT0Px6C09RYriqZyXxxngoM/4XuubsAl2M3jTNYqAMmpQJn2HGprasPtSMJhzydG
+	 eqM1wRTcdw80f60V/7rAEAfJkl+tjRBqxyHN5Wf2uoh2kc8o5JVOZmSWJgeUUF/iBf6ib
+	 NKKO83A4Pik/47Lws/XUH0S8c6KYXqCgBsnXrJOkvFPy9dFM6puKa4zbLrXqblIgisg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979637;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796993838;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Wr8tU7w1uBddEwopjieXzESWpBkbfsnKY8p10zq7TC4=;
-	b=b3pbf6Y0AMkZ6pdq+gZzTMa2XS2WdfVUAMUbkkyQoE6theLEwxpRLjR4Vo/YHFvAmfgP
-	 zzHe+bbhVJxMfuLmOT7ox5nXc5zCMSNuxoIEK3F5Q5NHC5H3BnRzl4X1+RsHxIObE7ksh
-	 tk5eKVHOqfC0wkIBO0s6xOPBvrF6X9KyliR4StZOl3spDAdOUQenFCUcM0RjcrXd3/Hzf
-	 DKdLxaOL+vpMgV3C7r9Iov41oLqaFhw2n+vvNctREHi4FewPnZdv0WNxm2fJz2kvHgJZ3
-	 5rwiRLRqt3mx6s5wpiJlPNbCbcmzFzwTanxaYznLNPRxSLIMXir8U26Ev8hI2dg5WGg==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=K8mG0LF50b56g7mtkWpYvJfESKa250n+U50z0zr6qdA=;
+	b=wP75MADRsF7LFjdiBXVlKUTlvqdyo3uhCXUI8sbxyiLVnmEU+751pP8c2scPU1SCTUKJ
+	 /+EoiLwxxXIGckv0/rGkA+ksBgkzFnzeXUeG5EcbJ+caCWnGtnIhcs4WjMbu/6Y6Pjveh
+	 /L+dMUwdYySfxyP+X6hdt4fncr9sX+F7ryV756ZUa0nwFnE/BB0zf7cWHWfwOua2IU7OU
+	 ynej3hUVVlpZVSz9r0O6E0ETeOykMgn2zGTzdheTW5ibqmJuoimE0KjSNLoTUHef+S983
+	 GTFNVdFXH6thPx/jzwjoK5MefQbOxgTpSu3+6F9+/WfyeJ0pSpP2yCutELudU6a+llA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d9P5+aHH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AsXiFHUq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD6BC606A682;
-	Fri, 11 Dec 2026 09:00:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE117606A681;
+	Fri, 11 Dec 2026 12:57:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d9P5+aHH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D87A1F0092B;
-	Fri, 11 Dec 2026 09:00:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AsXiFHUq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 616171F0093B;
+	Fri, 11 Dec 2026 12:57:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796979637;
-	bh=Wr8tU7w1uBddEwopjieXzESWpBkbfsnKY8p10zq7TC4=;
+	s=k20260515; t=1796993838;
+	bh=K8mG0LF50b56g7mtkWpYvJfESKa250n+U50z0zr6qdA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=d9P5+aHHYyQxuBg7rnOcgLo7M9v3tiqUYqUyuV0njG6PuME5JMAGp6ZfBgpiiVYaU
-	 LowDg4sxdRWp4pOzNEtLL9Urf+CEPQcy+KtuB2+M5VS1YgV1OCSxYZYncWJ3RVCuU0
-	 z/ygROJfNj3qBS+aYhCrxk2TIxMJfMyeW8SeQggKpdwHrKhIneSrDGMaGQ2PybRFe+
-	 h2Gibfrj3Fc9F8qAkSzJjz26ZOteTGtR62AQVr0MIEVrK9SfdLIR5YwzV14WePXO0Z
-	 YOaz/9yRQRh6yjI8ZMkaeYTneitZM7Nq/bDw+9HoybroSX2Fb8rfKKfdTL7jsTxWAi
-	 vH9qz+KkBOE8w==
-Date: Fri, 11 Dec 2026 09:00:29 +0000
-From: Lee Jones <lee@kernel.org>
-To: Mark Brown <broonie@kernel.org>
+	b=AsXiFHUqOTfhlExz3M0bATmhY7fEB4hMHvccTJnNeTxdA7pPPYx//+cQ17HP4ZY4x
+	 SEG4w82m61ExySWRnLXJLjMS2e3q+tUh7iQMxC7cBhZvXVoNzOOOL6nwc5Cuc43wTq
+	 5hYF5a5jfc9v/VFs2tHuUBJ0AfUVM9chQeIpbj1iI/7NXtoTpyL4uRsBKCUi7xRsY2
+	 yalDunBLaODw+r4lm1nvOyqvHsrLSA/AE11oonT6O/JMyi196teJ5huSZXSpZwN3wY
+	 VeB1l4gzIM4f6Q5RFQIUPOAKiTBksnBpRS9Q+xEdZ3E7vx8MtgxIHE8WFnKFonIH0b
+	 jlulV0egnQkwg==
+Date: Fri, 11 Dec 2026 12:57:10 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Lee Jones <lee@kernel.org>
 Cc: linux-kernel@vger.kernel.org,
 	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
 	Aaro Koskinen <aaro.koskinen@iki.fi>,
@@ -67,9 +68,10 @@ Cc: linux-kernel@vger.kernel.org,
 	Tony Lindgren <tony@atomide.com>
 Subject: Re: [PATCH v2 0/9] regulator: Fix locking, OOB read, lifetime, and
  global state bugs (batch 2)
-Message-ID: <20261211090029.GG49569@kernel.org>
+Message-ID: <80926393-bd1e-4ec8-9989-ba9ab1411099@sirena.org.uk>
 References: <20261210145513.2606807-1-lee@kernel.org>
  <179692712516.176092.5077743597174008568.b4-review@b4>
+ <20261211090029.GG49569@kernel.org>
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -79,36 +81,49 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="zUoFz86KlmmxQUgN"
+Content-Disposition: inline
+In-Reply-To: <20261211090029.GG49569@kernel.org>
+X-Cookie: Never trust an operating system.
+
+
+--zUoFz86KlmmxQUgN
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179692712516.176092.5077743597174008568.b4-review@b4>
 
-On Thu, 10 Dec 2026, Mark Brown wrote:
+On Fri, Dec 11, 2026 at 09:00:29AM +0000, Lee Jones wrote:
 
-> > These issues were reported by Sashiko.
-> 
-> > This series (batch 2) addresses nine Critical and High severity reports
-> > across regulator core, OF helpers, and regulator drivers, rebased onto
-> > linux-next.  The fixes cover event-forwarding teardown and deferred
-> > supply cleanup in regulator_register(), supply disable locking on
-> > enable failure, NULL device_node validation in
-> > of_regulator_bulk_get_all(), per-device state duplication in max8907
-> > and aat2870, tps65910 external sleep config OOB bounds, and tps6594
-> > external regulator IRQ handling and child platform device binding.
-> 
-> I am not seeing any benefit in throwing a pile of unrelated changes into
-> a series, it's not like these are similar fixes in different places or
-> anything.  It does nothing to help review and means everyone gets more
-> mail.
+> Sorry Mark, but I very much disagree with this.  I just complained at a
+> contributor for doing exactly this.  Sending 10s of individual patches
+> would be all kinds of chaotic.
 
-Sorry Mark, but I very much disagree with this.  I just complained at a
-contributor for doing exactly this.  Sending 10s of individual patches
-would be all kinds of chaotic.
+Not on my end, I'm working with the series as a unit here and "whatever
+Lee sent today" isn't really a useful unit, nor is most of the series
+at all relevant to most of the people you've CCed here.
 
-If you prefer applying patches individually, please apply the ones you
-like and I'll respin the ones with suggestions.  Then patches can be
-grouped and applied as a set if applicable, and no one gets unnecessary
-"no functional change" / [RESEND]s.
+> If you prefer applying patches individually, please apply the ones you
+> like and I'll respin the ones with suggestions.  Then patches can be
+> grouped and applied as a set if applicable, and no one gets unnecessary
+> "no functional change" / [RESEND]s.
 
--- 
-Lee Jones
+This causes annoyances due to special casing which for this sort of
+minor stuff is at least as annoying as having to read everything again,
+and like I say look at the CC list.
+
+--zUoFz86KlmmxQUgN
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsb8yYACgkQJNaLcl1U
+h9DhDAgAgf6Zs7YsRC/4WjS8ZXmfYRtfFYSD8YvaM5yxwfPNnJZ6+C6+a7vQgyNE
+pejWqERiaGaXYUmJ5Xd3wuqlEVEgfKEp0QwEADmAsqYpHKMgBFvAV4rBCwAE7ovk
+s/NBl8T3T1CLtz9Mq+jYW4ADr7Zy/L1UCLAobVa1AUThqEQsTUNu1jpYimZt/S/0
+20WpjVodWtMFtzz8ZRG0DflIegLOw+ahi+cBae+R8geLvBfBhiv+ew8z+N/p5w/S
+AEiL5QCvLzsiEskv87D2nsXXzicxoQqsOzDxjrjO/c+mZbnyfHJaCmwH8idToRyG
+RVgXxYepz2mXTtd04nSVwwaHdZdciA==
+=shdb
+-----END PGP SIGNATURE-----
+
+--zUoFz86KlmmxQUgN--
