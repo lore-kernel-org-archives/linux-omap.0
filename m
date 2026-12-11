@@ -1,55 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796941376;
-	b=GLeo2uG+iO98BDo/egNRlHyyImn6uU5NNm2dn6Kn0LtjjSgGoeq+G4BI0vLG8pz7inRc
-	 v8FUyB0oKrAfIP7Tp6NZXQ0MbfAg/ioBebHz2aGuaVsETGRrcH5KGxq66RK6ItxIt7dLn
-	 jk0EQMtwcN8C2Qv7Fbqgt48WjRGp+zJ+6R9ir1Xz5V2IaybV0mhayM6aEZb0vQDKcbzXi
-	 VhhHvMuYgJj/4X/1P1svTiaNIumaOlnClzUyPUBBVZgAnRlZczPaF4mzR1VlM30G082wz
-	 +tOeKzIzdEA1o3aybbWbstvM0XIDvbCGPUKiif9EE+sOOLeubuSSwhSGt6fVpsbyzVw==
+	t=1796956525;
+	b=u1iUPFZ4UcIkJRgeH6N9yLQnA0jFlXo1PsUNa85LnvE9iLUgi1HJtRrSjbGqrsbD4o4/
+	 SiD319evwr/P1CzPVowYIzVlF76vpg9S4AWvQqgT5x+9u2sN7kLno21Ym6FWNoakul3ry
+	 y70k0UiZAW/RyQkaNBU8qCdaRCuAfEocWRErwFCNiSMJnJuZROoAkNh3pvV/muEzSgfcm
+	 0qGPu4ycQowUVd/6R2J3uStxpKWYdb8j64spBGjF/DJy7rsgvdDyo7AW8gDXXfYu/obPS
+	 w+QphoDKbdcl/3C1huDLyzjN8uc0pRWwkbPQnlWyXKm9NdTPOf6Jgvqe1jPdVG4eBFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796941376;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=4kYvqkwTOGjurm1WgAIZOzJ/AVHvNzSTwS/kt5S7TG0=;
-	b=AP+UHAZBi67KRiYyDIQbVugFVcLbb7qUkCRV/zKRJVaKO2BMvgz8IYDqT1J9KewilTm0
-	 pRyekSO2KuPOsZnt32K0gYLa/shNTmZehla9ZTqth3WvzgR+O6RZmvS53yslrzWdNjpMT
-	 Zvfg9EUAtv5D4MpWxggan0V0HUe6907BsWOT0XvqA0g8m1fgIdeZipZzkbA7s2ndzUBW8
-	 rsorHd8TKYkIMYDCNKr3WQT4oCAwh0NxGpK5W0/xTuYCP79SscTq0DyJTlEHCh5PvH8IE
-	 g58Ez2XFyj4wSb7hwCEcFjq7XISqZhKGtsF8jYcQ3Vt5JH6Y1N9u/PPSOqHn+VqlNKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796956525;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=T/PpN5rEGHCxAADAePMkqmsi3bxQKmowOGYrUYfWDws=;
+	b=IzOdVsoSDjnSiNhXdY0TeoC8HCscyfaAlXAekECYSELo5PmU6vJ0eNCYNJI8P2QaWSJS
+	 uGp1fQkOvHmCHrwaNq+V5pZbiOj2A40kf8zS09bDUq3380eOl+nljzwZvYLU2NaSOnTLN
+	 pEssF5k/76oFZMkJF8yt6fQkR7tJ6XqyH8kXJMLVWp9RaxZuX1TFqP10SglLO5ozhpFmx
+	 x1UCaBjutkZwnPNXa2St7IJkWyPJoDMFIv8KJPvEmfuFgjHVvVjqkrHDMc7R+h7kkSI3Y
+	 9Vs7uObPWznM3h+BfwckcR/l0mG7drafQYOJ0Ye7QNck3kOPzSzXG0y2zFWw7QnQgOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZ8jfFvi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=Rxcp1Ccg;
+	arc=none smtp.remote-ip=220.197.31.7
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C7A6606A329
-	for <linux-omap@vger.kernel.org>; Thu, 10 Dec 2026 22:22:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92D48606A31A;
+	Fri, 11 Dec 2026 02:35:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92D48606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZ8jfFvi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAF6B1F00A10
-	for <linux-omap@vger.kernel.org>; Thu, 10 Dec 2026 22:22:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796941375;
-	bh=4kYvqkwTOGjurm1WgAIZOzJ/AVHvNzSTwS/kt5S7TG0=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=gZ8jfFviejJkC0kWnjZbVBd55DseC9oj/VKJV9Saia9qImH+SUpfP2j+lqfX9oY3K
-	 FSKIwTLxb1DPjnBxTniBRESPxrIuljoI4V3/zu1iKVwNkrV92Hfnslj5o0ogLeDZv4
-	 1CpEsqpTXQ6t8uN1aG6x7a2iMemzNVAUW0Snhou3bNE4zU/8ZBmXd1ht5DkDKZz5+6
-	 jOGDo+rB8wulM19+YY/6Uxeajcgc5NwIspFR3UV3QScjHWJU+nkbvmTLzWSjYCJpjs
-	 9RAX3FvspH4lvJpqhkDtuWtj62EUPS4BOBoA9OMiY+2suC/DTkOgNzWYpuPKI7hNhq
-	 VnN42sb9/xdKg==
-Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3b03082c3d9so3438661fa.0
-        for <linux-omap@vger.kernel.org>; Thu, 10 Dec 2026 14:22:55 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHZeQMvUSsKK4yTDJ7upYCOZQF2OEEYtsVTXKrz5He8BD1MoapfX5f1TQmMtf4DdqLTzjMHKyB60skb@vger.kernel.org
-X-Gm-Message-State: AB4q+uGcSKgtJsKlXJycI4h6LIuirwkvFZlnv2DJjN26NpHXqTY4XkhJ
-	I0Comh+1B6jfQHv4wkdo7VT0xQl3RxHpieJssKbCdnYbtdqld6zFZoCjhFDPPwmd/ouywUtzf0S
-	pOvPsqx8Qo2I2tRkzNaOZRkdbWDwmAHg=
-X-Received: by 2002:a05:6512:2512:b0:5c3:35f6:bc44 with SMTP id
- 2adb3069b0e04-5c50553647amr151123e87.42.1796941374618; Thu, 10 Dec 2026
- 14:22:54 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=Rxcp1Ccg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=T/
+	PpN5rEGHCxAADAePMkqmsi3bxQKmowOGYrUYfWDws=; b=Rxcp1Ccgj/tVgs3zRq
+	1eYGNNBM6cHHykWUIGlwvNGkCc0WdCnxs+nXEw+4tbtg0lIHd1ISJqMXPP4966rG
+	UnNwjK4DICM2lFboSgkz5x9d1oVYBRUVAu71rWqPVLHCbRt2ys4bqi7os0Xy16DY
+	H6bjan8KVOVxnrIIOGKLg9dWw=
+Received: from jrlc.. (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3n4BLYRtrmuIaFA--.53989S3;
+	Fri, 11 Dec 2026 10:34:51 +0800 (CST)
+From: XueBing Chen <chenxb_99091@126.com>
+To: Tony Lindgren <tony@atomide.com>,
+	Haojian Zhuang <haojian.zhuang@linaro.org>,
+	Linus Walleij <linusw@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org,
+	linux-omap@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	XueBing Chen <chenxb_99091@126.com>
+Subject: [PATCH 1/1] pinctrl: single: Allocate context at probe time
+Date: Thu, 10 Dec 2026 21:34:51 -0500
+Message-Id: <20261211023451.188805-2-chenxb_99091@126.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261211023451.188805-1-chenxb_99091@126.com>
+References: <20261211023451.188805-1-chenxb_99091@126.com>
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -59,59 +67,98 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208153145.1241156-1-lee@kernel.org>
-In-Reply-To: <20261208153145.1241156-1-lee@kernel.org>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 23:22:42 +0100
-X-Gmail-Original-Message-ID: <CAD++jLm0_aNdu=V8o+zaTAb2MBP4ZgDb-Qbgs7Sza=bieG_xPw@mail.gmail.com>
-X-Gm-Features: Aa3M54pSxIRLL3uMlwKsH9Yz1A-D6k867RPBJ4lZnpHRTPxIn3vEzXFPHjMF6A4
-Message-ID: <CAD++jLm0_aNdu=V8o+zaTAb2MBP4ZgDb-Qbgs7Sza=bieG_xPw@mail.gmail.com>
-Subject: Re: [PATCH v2 00/11] pinctrl: Fix 11 critical and high bugs across
- pinctrl drivers (batch 3)
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, 
-	=?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>, 
-	"Vineetha G. Jaya Kumaran" <vineetha.g.jaya.kumaran@intel.com>, Alexander Sverdlin <alex@sverdlin.org>, 
-	Alexandre Torgue <alexandre.torgue@foss.st.com>, Andy Shevchenko <andy.shevchenko@gmail.com>, 
-	Antonio Borneo <antonio.borneo@foss.st.com>, Dmitry Osipenko <digetx@gmail.com>, 
-	Dong Aisheng <aisheng.dong@nxp.com>, Fabien Dessenne <fabien.dessenne@foss.st.com>, 
-	Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
-	Gary Bisson <gary.bisson@boundarydevices.com>, Gregory Bean <gbean@codeaurora.org>, 
-	Haojian Zhuang <haojian.zhuang@linaro.org>, 
-	Husaini Zulkifli <muhammad.husaini.zulkifli@intel.com>, imx@lists.linux.dev, 
-	Jacky Bai <ping.bai@nxp.com>, Jacky Huang <ychuang3@nuvoton.com>, 
-	Jonathan Hunter <jonathanh@nvidia.com>, Kees Cook <kees+treewide@kernel.org>, 
-	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
-	linux-omap@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
-	linux-tegra@vger.kernel.org, Lokesh Vutla <lokeshvutla@ti.com>, 
-	Mark Gross <mgross@linux.intel.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Nishanth Menon <nm@ti.com>, NXP S32 Linux Team <s32@nxp.com>, 
-	Pengutronix Kernel Team <kernel@pengutronix.de>, Rob Herring <robh@kernel.org>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Shan-Chun Hung <schung@nuvoton.com>, 
-	Shawn Guo <shawn.guo@linaro.org>, Sowjanya D <lakshmi.sowjanya.d@intel.com>, 
-	Sowjanya Komatineni <skomatineni@nvidia.com>, Thierry Reding <thierry.reding@kernel.org>, 
-	Tony Lindgren <tony@atomide.com>, 
-	Vijayakannan Ayyathurai <vijayakannan.ayyathurai@intel.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3n4BLYRtrmuIaFA--.53989S3
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAr4DtF4DGFyDKrW3XF1xuFg_yoW5Xw4Upa
+	n3AFW5KrWUJ39rZr1vv3WDZFy3Cw4Iq3y8Cryvk3s5Gay5CrZ5JFZ5Aas0qrW5WrWkuFy5
+	tF40q34DA3WUJaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRiNVPUUUUU=
+X-CM-SenderInfo: hfkh05lebzmiizr6ij2wof0z/xtbBqAsM0WsbYUtyowAA31
 
-On Tue, Dec 8, 2026 at 4:31=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
+pcs_save_context() is called from the noirq suspend path. In this
+context, the memory allocator has already restricted I/O and filesystem
+reclaim paths (see kernel/power/main.c). While GFP_KERNEL is not
+strictly illegal here, allocating memory at this stage is fragile and
+can abort the entire suspend process on failure.
 
-> v1 =3D> v2:
->  - Rebase onto next-20261207
->  - Drop pinctrl: sunxi patch to avoid conflicting with Yang Siyuan's earl=
-ier in-flight submission
->  - Rework pinctrl: imx group parse error handling to preserve non-fatal m=
-alformed DT behaviour while preventing uninitialised group_desc insertion
->  - Clarify why pinctrl: stm32 must retain pctl->irqmux_lock with hwspin_l=
-ock_timeout_in_atomic()
->  - Collect Reviewed-by tags from Antonio Borneo, Bartosz Golaszewski, Fra=
-nk Li, Ju Nan, and Neil Armstrong
+The buffer size (pcs->size) is fixed and known at probe time. Allocate
+saved_vals during pcs_probe() instead, using GFP_KERNEL. This moves
+the allocation failure to device initialization, leaving the suspend
+path to only save register values.
 
-Ripped out v1 and applied this v2 instead.
-Much more successful!
+Use devm_kmalloc() instead of devm_kzalloc(), as the saved register
+values are always written before being read during restore, making
+zero-initialization functionally unnecessary.
 
-Only two patches needed a bit of fuzzing now.
+Signed-off-by: XueBing Chen <chenxb_99091@126.com>
+---
+ drivers/pinctrl/pinctrl-single.c | 25 +++++++++----------------
+ 1 file changed, 9 insertions(+), 16 deletions(-)
 
-Yours,
-Linus Walleij
+diff --git a/drivers/pinctrl/pinctrl-single.c b/drivers/pinctrl/pinctrl-single.c
+index 10f52a7a5..b0dcdabbf 100644
+--- a/drivers/pinctrl/pinctrl-single.c
++++ b/drivers/pinctrl/pinctrl-single.c
+@@ -1631,7 +1631,7 @@ static int pcs_irq_init_chained_handler(struct pcs_device *pcs,
+ 	return 0;
+ }
+ 
+-static int pcs_save_context(struct pcs_device *pcs)
++static void pcs_save_context(struct pcs_device *pcs)
+ {
+ 	int i, mux_bytes;
+ 	u64 *regsl;
+@@ -1640,12 +1640,6 @@ static int pcs_save_context(struct pcs_device *pcs)
+ 
+ 	mux_bytes = pcs->width / BITS_PER_BYTE;
+ 
+-	if (!pcs->saved_vals) {
+-		pcs->saved_vals = devm_kzalloc(pcs->dev, pcs->size, GFP_ATOMIC);
+-		if (!pcs->saved_vals)
+-			return -ENOMEM;
+-	}
+-
+ 	switch (pcs->width) {
+ 	case 64:
+ 		regsl = pcs->saved_vals;
+@@ -1663,8 +1657,6 @@ static int pcs_save_context(struct pcs_device *pcs)
+ 			*regshw++ = pcs->read(pcs->base + i);
+ 		break;
+ 	}
+-
+-	return 0;
+ }
+ 
+ static void pcs_restore_context(struct pcs_device *pcs)
+@@ -1699,13 +1691,8 @@ static int pinctrl_single_suspend_noirq(struct device *dev)
+ {
+ 	struct pcs_device *pcs = dev_get_drvdata(dev);
+ 
+-	if (pcs->flags & PCS_CONTEXT_LOSS_OFF) {
+-		int ret;
+-
+-		ret = pcs_save_context(pcs);
+-		if (ret < 0)
+-			return ret;
+-	}
++	if (pcs->flags & PCS_CONTEXT_LOSS_OFF)
++		pcs_save_context(pcs);
+ 
+ 	return pinctrl_force_sleep(pcs->pctl);
+ }
+@@ -1847,6 +1834,12 @@ static int pcs_probe(struct platform_device *pdev)
+ 	}
+ 
+ 	pcs->size = resource_size(pcs->res);
++	if (pcs->flags & PCS_CONTEXT_LOSS_OFF) {
++		pcs->saved_vals = devm_kmalloc(pcs->dev, pcs->size, GFP_KERNEL);
++		if (!pcs->saved_vals)
++			return -ENOMEM;
++	}
++
+ 	pcs->base = devm_ioremap(pcs->dev, pcs->res->start, pcs->size);
+ 	if (!pcs->base) {
+ 		dev_err(pcs->dev, "could not ioremap\n");
+-- 
+2.34.1
+
