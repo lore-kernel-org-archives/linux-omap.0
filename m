@@ -1,89 +1,89 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797189428;
-	b=0gN4DBD8o61qAxDDoa6ARpG8D/pUeZNYdpuenhh98z5P2RoG1wY8SlBGsOZsbQ/p+rtZ
-	 HJqq6Bl9jl5zZaU8d1fWxrf+pnkvzkTXqIFbImOPNze/rHTcjcpCsI89jkVECUX+jlEWe
-	 7HXBmGsBt2QpoSmP4TLF2BuhTvFMdmjYxDDy5RkYnBa+2ZZQKP5o4efiSU3zox79yVhph
-	 UM2dA4FL/JCNqDeEzptUFvWcYxx6QKJnD8nBDuvi5GK8uSQimV68HDhY2TR6PWRdu/LBH
-	 UoScp7wFLt+UBXCG02OcOoaLRhF/7RwD2hpBqmNrou93YRv1KTz0C/ac/wgOSEptufA==
+	t=1797189439;
+	b=BJTwOVTM/x12VOzg7KjO8GeaI/7QRwYinXF8jHWuhJJdt6Iv5tKlmzeNvE+4ZaNFZ0n5
+	 FWP4Y0zAMVW7upVhhw8Yg38yPXbwoXgoaVUtE+9E6RwjWLyDRl0rxmykewgX03l7X/cua
+	 gD2jc6QneOVq6gZ2JyOpdWNC95QfQRCtaoAOAJLqoozVQ3v+xWfe6QlYtcXs/OydBpIZE
+	 Uo0BN+PCgb5r359jbC3N69/vIkhqtqbsXQj0Z+WfNKhNrUr7zhFBtO987OQZ0V+8JtPJJ
+	 1euPU6N+sRx5EcJSVwDghJhKh5ixCQ9ykpgyUNzIrlXoI0lXWNenq3mrBcR92buQJTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797189428;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797189439;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=UeRRdKQkXrAfNbMal9HvF/HfWqVpK8yomvuYlBWMEAk=;
-	b=5Ch7+2HQF1qKAOP1AFV+CiCES0R1RnvGSzaItNrv3xMsjBuGcsNZ47nlXVpct8H9lUbO
-	 FFPARxqQ/4ygwW1EsvWN0C7atF/eOOb8Hrqtft8kG51mrMyPxqe2GEBFwmQjuN++QQfOo
-	 DNH/nwGdXlusfd0BQteCWQtbxe4aDw8ttjynuGf2xkvbUPfIsLlaO+n9jCeqGsmIOUm0a
-	 CEYqmLbcCd931xH3ibAKbbgt975e6Jif53fQBYz6rDQj7vRZBFO33Gz1aDKg+kZFP6082
-	 R0myO/dPOV92+AMRbfYJ2ELF84yX7wuG58/zV8afMt5OyDRR+FzldEDIUhV0RJxycCQ==
+	bh=Eh643SXwWWxx7lxWxdUIkilLmW+PnxiejVCW92S5H4Q=;
+	b=u0zkz2ske24eRldNH0WxSfrzC0PaPIH6gm7LuRH4Ib944dbJBqm8kp5Ttgz2W7on0FmL
+	 OCemF7e1FWawKrOULhxtuRlOxeOWFLIc06JeobuWrl7noDnJL2yOok1yHC56deqxS5PVm
+	 2uj86u/e6FD+jQjRHHMnJyeLDmorgqz1Q5SXKyTiKDde3TXEIJxcX6HAxQGzmB9jbuj8K
+	 6BUQl6KzSEZOmXiP3ZtM77WhsiyZNPInAfQ/V0g0caQ1u8lJ+jiF1lio9uiW77J9Yojqv
+	 0oooWaitx6aWc3JPT+Ynw5NR9+8RlhUm+suwXLhefxdKGYtlhUM5P7uNQVh0OcGYJUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lTMRZvGq;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hKEG8yuG;
 	arc=none smtp.remote-ip=74.125.82.181
 Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66790606A33E
-	for <linux-omap@vger.kernel.org>; Sun, 13 Dec 2026 19:17:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66790606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9077606A31D
+	for <linux-omap@vger.kernel.org>; Sun, 13 Dec 2026 19:17:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9077606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lTMRZvGq
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-387504e3f72so130442eec.2
-        for <linux-omap@vger.kernel.org>; Sun, 13 Dec 2026 11:17:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hKEG8yuG
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-386a2dc17adso278352eec.0
+        for <linux-omap@vger.kernel.org>; Sun, 13 Dec 2026 11:17:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797189426; x=1797794226; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797189438; x=1797794238; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UeRRdKQkXrAfNbMal9HvF/HfWqVpK8yomvuYlBWMEAk=;
-        b=lTMRZvGqe/pEBlZPaKPTmhRbWbwZSv1gI2eTfGC4h93D0Zf/ZO3OGMOkQcnnyzuXxL
-         ruBiVr0bwFn4SUIbLb9G7Z+EdVWg0/syYQiIrEIkQ4yDqV2iCNPqJzohyiOi/eof7iSm
-         139rPNfgO40WcENnVQs8zBZPXBIfDQrqYFdKBFelbjUkV2XH1Z5PjkQz/h2thcmP0xfO
-         4OGPIZtt1ezE/GoDQDNvYaTnBsBmwNfeakSEvmPgvsJAn5T12/dDnNDfH0uzlE5HIY2Y
-         WygHoRXkWUP3qYRHXn/FAOslYiPObvwTFqOtIs65KQRI+VJoqGSBBhieUrW9w6LhUEbr
-         pj8w==
+        bh=Eh643SXwWWxx7lxWxdUIkilLmW+PnxiejVCW92S5H4Q=;
+        b=hKEG8yuGEXesYIz/6WvfsLx0cbFxcjwIT67yLALiXXN0loNH14P1NzpxQkM4p//ANX
+         HPRZeb1F07Zc2j8rUtWFhfdZOshdrq/zX6wT6jkyV4MdNpYTZDBZlLreoq+4VY/pfsJw
+         Mqpr0hbnbtKc7VwlAkFTyG2zxC+7a6AsRRSuMKu6Nxvub+OtmhHQ1iMTM9uGSNWLVP0z
+         UeQJWC6zzGP+i79C5AcZb5P/Etem3TVBYfa8P+BCNoo/Cy1Xq16RPK5NE293/V3zupd/
+         0Kw/pNXht1HBNf4akGNzYa1n3/CL7nRLEBPWF+8Y9HzbYRibz78X8eKq7NvSrKoJyA6+
+         olgw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797189426; x=1797794226;
+        d=1e100.net; s=20260707; t=1797189438; x=1797794238;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UeRRdKQkXrAfNbMal9HvF/HfWqVpK8yomvuYlBWMEAk=;
-        b=jg+oVHJ+ZURP3LGGPr2h9kfkMSup607Yx/MwaA8wXykXVDphRjKsyfF2R81iXzjj3x
-         nnxl5mbHD/1VQtgwHYYcabZj13l/AJQPM/i/rscC1F2hXn8Tgj4Kblx7HgxTVzkw1nKd
-         oswyP4BIi4qesoyxaJOnivI1nnrckCmWzKifMEr7TezdIaHhLtt9agP23IP9zZpCRvb3
-         07KVV+//v+n0C5NiscVfeyW3iiV1HANE2MjQPb6KwKE/cSRDv2SCSJpfjUncmfsFOBhc
-         oCsqpuGTtPM7o/CQQMHKuUHpp9tgpj+MwrNavV8qEqqVxwgaFW7gzZ6mLXQjwWmH7sKf
-         PuYA==
-X-Forwarded-Encrypted: i=1; AL+hErEKF9PzxM/S1LRoWPTrkOnn9La5DivE67uEDmvKJRFHgCalSbiuaHSUXUgoxqH/x79JnAfJhKhkfKvZ@vger.kernel.org
-X-Gm-Message-State: AB4q+uFnhDFWQcK7dT83Rs8rJvOJTUHzHOGW02zb1TAa7vt8H312n3dx
-	PaT8mM+gUKP6ZWl+5+4vzZONEylLFJIzJiPLBy8eZvSc/CrjlRhph3U4
-X-Gm-Gg: AZFdTZf6zmG8MVwnuQ3Ev0a1Vheu+Hef29lLn4tfZoY1Tgfv7uH8TQhzQscZba9exLN
-	VN+h8JqohSjhZ0a+lBNabv6XHjt7whXiRdnjUQvlsEflbAcnrPv+7PnRZ0Ots6LZh4J4aM7Zg/m
-	V+uZWj73/KMt7WC9eCCA57/ldf2GdwIabcA1Debi3MqrXKtWmIHUb+lurYCbVEHQmo06SvYzhn6
-	PeCRWSr/OP05LP4XIYhBLsI+mqGK/k79m2OcPrbot89oQ4dM/YP/PSfB/aJg9xGW8TmyXBTvdUA
-	QqTBNzPSIV+9mB5wnJRebXbPkIMKPgpJ0FevL5dFUCtRdPvQH1PW/g1TRdVMkY02RhAoOfRscgm
-	D4XLyFxCEktcMgJ1S1AyFP1oEEswW+jUbaeZY0nMYiUhjrkbOOkHcHTsyLtCNW2tmHbEGm9KrUV
-	WozJRtC0Pejsp3F3N1OgM+3TMWZrTcFlKmy2H+huRoMnxjlmON4zjKfB25CU/HUdpIGyzP5+iTL
-	8XC8muVfDkZ4NkrgCpgHMUxK6dZsfIq5OQcmsdeM8J6k6AxxPP3+bqRPjP+Ar9++5VfCR5U0GKp
-	/1X9qM57Q+/hI50jbo4UmdVVr2UXfftPjRrzy9zvTQ==
-X-Received: by 2002:a05:7301:4281:b0:389:9ecb:135c with SMTP id 5a478bee46e88-389f4550378mr7649307eec.0.1797189426348;
-        Sun, 13 Dec 2026 11:17:06 -0800 (PST)
+        bh=Eh643SXwWWxx7lxWxdUIkilLmW+PnxiejVCW92S5H4Q=;
+        b=USF7ryWqMZ9p15i/Ku59sEKARIxm9OkQj9DjwJpOCjSaDgfUZjSTTEU7zMnSjHGZaI
+         hRDbJ6Gvho/acH9VSqiYH3mg/J7IkoAKz+eXefvwShPBbCPtN1WwEWGb3xMsme0/D/3C
+         sxuiyOFVOELdKyPHqykqePyBkCr8MEdIBtFQ4Nd2ruyV5cbvAcxS00A718HnWPTIqzR/
+         15Z2mWYwAVBD7s9ENl1fE41SqI6fSBrdg4kKmjLLq4cj8CEmMt8/Vh4cnDzOnCIqpGit
+         9YtpytQIsDu0oRHP83lIXpzbFzUDoPVg0/D1W9zHcpTWFFoWy22lhIum4Nc8VLwtRKiz
+         xJSg==
+X-Forwarded-Encrypted: i=1; AL+hErF7TbfRQbDQL6wcyiACVZW3NGmowrFYGklYD6okWMwEX5xrMlVvTWp8xMUGpgeoRKjJoVHroLgjMcMP@vger.kernel.org
+X-Gm-Message-State: AB4q+uEgy7Z3ANiiTiAYNyWiI9i/xJb2kZInmIMs/UV9qAYeGqGce0Gy
+	oC3FtEpZtJbJ5/52vkWbEVxGMmU2lSZIF6SZqdEOBdishfAuu+7LDfQV
+X-Gm-Gg: AZFdTZdG2XkGD4BcqDykXL1mKWR/tvnJf7g2qzLGLiAYD4hVPBzMLxhCJn566CeCl5k
+	guI3TI3bXZc4fZ6CTlHxx472eMCz6ioi/NmBwoEJ9n6sKL3Nc9QQ8QVOHnPtOZOmSHtYbfV957O
+	MiDu54nYusNCURUyFYctxBGUv7vwULBJHASenDxjqW4cdB66CfmXeyJlxzWosA1vNw0qiGjM4Jx
+	qv3rg8PkjsSZRBDH8wOaLcZC9fGPkIv7ERhjFLrUo4UKJNPeKhuph0DwKugxTS7AVC78tJ7xRUW
+	7Cf1/Sl6NIUyQ5El9wUPsAMzMB4ErDPoUfk34GYWN+lAEB5ocA8XNx0QYMnMdtOpCB1u/1mY3Sb
+	ltLjVq86FQLuiARHapq25hMdcbRSJ+qVwlbGjYm/XpVGwff1h7obCE1HkR2TTaUVO/1719qh+UL
+	N2/r5IS65TdARZr9z9dSF5GRh3ELYYgJfpGpJXv0cPRdtG/UTdNmtDx5RxqNfAFjPNq4+1MSlnw
+	Ff4SEz3rmufN7myLsOW3IuxWNtncfuAtA7fwSmfxewcz+91Ux9SuMHNJK5EP4VzRHHz8eghQec/
+	7/1ONFXe+UCPFMO6v/zbuXLalYfV/2g7Shjk4Rm9vnTrzYe9xBtCEEflkkdqyyzl
+X-Received: by 2002:a05:7300:7aa8:b0:35f:ea17:d171 with SMTP id 5a478bee46e88-389f484d154mr7530568eec.2.1797189437971;
+        Sun, 13 Dec 2026 11:17:17 -0800 (PST)
 Received: from [10.192.232.252] ([2409:40c2:5047:a832:160b:ae75:f668:e740])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f772f97asm22589134eec.28.2026.12.13.11.16.55
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f772f97asm22589134eec.28.2026.12.13.11.17.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 11:17:05 -0800 (PST)
+        Sun, 13 Dec 2026 11:17:17 -0800 (PST)
 From: Bhargav Joshi <j.bhargav.u@gmail.com>
-Date: Mon, 14 Dec 2026 00:45:44 +0530
-Subject: [PATCH v3 3/9] dt-bindings: arm: omap: document missing AM33xx
- boards and SoMs
+Date: Mon, 14 Dec 2026 00:45:45 +0530
+Subject: [PATCH v3 4/9] dt-bindings: arm: omap: document BeagleBone family
+ board compatibles
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-ti-omap-dts-fix-v3-3-9d26a909f619@gmail.com>
+Message-Id: <20261214-ti-omap-dts-fix-v3-4-9d26a909f619@gmail.com>
 References: <20261214-ti-omap-dts-fix-v3-0-9d26a909f619@gmail.com>
 In-Reply-To: <20261214-ti-omap-dts-fix-v3-0-9d26a909f619@gmail.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -108,71 +108,63 @@ Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
  Bhargav Joshi <j.bhargav.u@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797189380; l=2268;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797189380; l=2084;
  i=j.bhargav.u@gmail.com; h=from:subject:message-id;
- bh=gVmeb+HkgAakCJCksaynQNPhFlJbb9BuA5pJMNXn8Dg=;
- b=rEcNDGROStE7lI830p0stcIT+G72yT6oz118jHTHyzlRGjS45Hz+p24VZ1KiBvEjtWg5y07US
- it/IhEANsIbCtDZ+9j+9CweiTdA4ljIaQuG6irlY7GqvTvBFGeUDOjl
+ bh=yDy3qwhUbHNxqRrpYj3KgENvcONodi9TK8Q19eeqH4E=;
+ b=J+tssGAwhRIZXq0Vc/zVTVrl3LyCcynb10jx7z9OpvHT482GrEVEyIgd9+/Vozwf/H6V+D9d9
+ dDb8lmeF/z2AfxwN96+DF2qRf6uDZDAsZnIf9zb3Zgv4ea3vA7fXMq9
 X-Developer-Key: i=j.bhargav.u@gmail.com; a=ed25519;
  pk=IqNDwUZKECEA+n8wXctFLBbYL9NhFstZNbOznm/nX1k=
 
-Several AM33xx devicetrees trigger dtbs_check warnings because their
-compatibles are missing from omap.yaml.
+Several AM335x boards derive from the original BeagleBone or BeagleBone
+Black and chain multiple board compatibles before "ti,am33xx", causing
+dtbs_check warnings against omap.yaml.
 
-Document the missing AM33xx compatibles (Bosch Guardian, Gumstix Pepper,
-Moxa UC-2101, TCL SL50, BeagleBone Blue, AM335x EVM-SK, and VScom
-OnRISC), and for boards based on the MYiR MYC-AM335X and Grinn ChiliSOM
-modules.
+Document BeagleBone family boards (BeagleBone Black, PocketBeagle, Bosch
+SHC), BeagleBone Black variants (OSD3358-SM-RED, SanCloud BeagleBone
+Enhanced, BeagleBone Black Wireless, BeagleBone Green), and BeagleBone
+Green Wireless.
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Bhargav Joshi <j.bhargav.u@gmail.com>
 ---
- Documentation/devicetree/bindings/arm/ti/omap.yaml | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ Documentation/devicetree/bindings/arm/ti/omap.yaml | 28 ++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
 
 diff --git a/Documentation/devicetree/bindings/arm/ti/omap.yaml b/Documentation/devicetree/bindings/arm/ti/omap.yaml
-index 80fb9c3a95df5..c97eb4953ed25 100644
+index c97eb4953ed25..e0af554388669 100644
 --- a/Documentation/devicetree/bindings/arm/ti/omap.yaml
 +++ b/Documentation/devicetree/bindings/arm/ti/omap.yaml
-@@ -104,15 +104,22 @@ properties:
-       - description: TI AM33 based platform
-         items:
-           - enum:
-+              - bosch,am335x-guardian
-               - compulab,cm-t335
-               - eets,pdu001
-+              - gumstix,am335x-pepper
-+              - moxa,uc-2101
-               - moxa,uc-8100-me-t
-               - newflow,am335x-nanobone
-               - novatech,am335x-lxm
-               - seeed,am335x-bone-green-eco
-+              - tcl,am335x-sl50
-               - ti,am335x-bone
-+              - ti,am335x-bone-blue
-               - ti,am335x-evm
-+              - ti,am335x-evmsk
-               - ti,am3359-icev2
-+              - vscom,onrisc
+@@ -159,6 +159,34 @@ properties:
+           - const: grinn,am335x-chilisom
            - const: ti,am33xx
  
-       - description: Compulab board variants based on TI AM33
-@@ -138,6 +145,20 @@ properties:
-           - const: tq,tqma3359
-           - const: ti,am33xx
- 
-+      - description: MYiR MYC-AM335X SoM based boards
++      - description: BeagleBone family boards
 +        items:
 +          - enum:
-+              - myir,myd-am335x
-+          - const: myir,myc-am335x
++              - ti,am335x-bone-black
++              - ti,am335x-pocketbeagle
++              - ti,am335x-shc
++          - const: ti,am335x-bone
 +          - const: ti,am33xx
 +
-+      - description: Grinn ChiliSOM based boards
++      - description: BeagleBone Black based boards
 +        items:
 +          - enum:
-+              - grinn,am335x-chiliboard
-+          - const: grinn,am335x-chilisom
++              - oct,osd3358-sm-refdesign
++              - sancloud,am335x-boneenhanced
++              - ti,am335x-bone-black-wireless
++              - ti,am335x-bone-green
++          - const: ti,am335x-bone-black
++          - const: ti,am335x-bone
++          - const: ti,am33xx
++
++      - description: BeagleBone Green Wireless
++        items:
++          - const: ti,am335x-bone-green-wireless
++          - const: ti,am335x-bone-green
++          - const: ti,am335x-bone-black
++          - const: ti,am335x-bone
 +          - const: ti,am33xx
 +
        - description: TI OMAP4430 SoC based platforms
