@@ -1,64 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797183783;
-	b=xXeH3XowfJ/VOOOZoa6ZaZpv8ANhbp/FSwO+ol2zuVcO5G7hOITdplNfjLhFJQT6glzt
-	 /PjxItOU8rKJV2fwWzdUBoVTo32YfK+2wmlB+g4YKYiatXJX/JEYKXBTwBZgsXpPsBxmL
-	 8xEoIJ8JKqBG+LsIm2GJ1S8JIIGlvLeOdICCwIOWGTxfqvCsI7LVlP/OS08WCmPBfJiDG
-	 0xoypoZ/fiI17JDZzu/J2HZM+Zt9L7ShBc1wacmtY8e+/59ztLYaEUNM0Yd19sTwVvnaz
-	 3uniIVNVugHwHt8n+fsMv/F+kwTIqRVUDwRHfyKkQ11/KoLoum22eCBuS32koeRkbIg==
+	t=1797189392;
+	b=WCyHymuk8jlLLM1Dr1I0VtjCfsfYi+pCkWdExodvgpLRrIa7RQN/jqAZ4cx1lMZrHMh6
+	 f7c5z/Smy7BroEltEIGLalcgyNM9KNEo/bp1RmHXgEjhZOyLRfZ/2GeXZTGrsg08iAnym
+	 y+jh53o5XVg0gPJPL7LT4CnpepqijPuHZ8r5GK4jzD5qxe01WfO1y1J4EMgU+arYUalNY
+	 spEo9a5bpE6LF0Bh3kfvXOiPBE5fLSOfR4GJBafLOXxpA71b8CxMy+aSRfmBVPvOTekp0
+	 UtPDVHXMXCB6CRG6hDVUYrCPd5WkSHKzb7Nm+VcFgkjz2xfdi94+aeNO5fgQV+TK7mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797183783;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=V7RW22JUZSxMHPlV6dTz4CcjYcCsBZUsp0dVQpMZRR0=;
-	b=bHfZS48Hf7qnDn5tg5VDJRd3bT8VqAGmwsTl+dTGuyGfDbPoemkO1LiiGBvMTqT9TYiZ
-	 drAGDB5uCjnt4cqYJq6nS25cxO1MQSjXO80damQOEbvRlPXmUwOXyE45my1Zhd5BZ3HQw
-	 yD2FCt9jvyeqZrah0u+H+JLF89b/hDtJnWtNBSkzecjWKy3C9IkGaHvdTh9CQzg4t884R
-	 +Cg0DhWTI5ZDF0HIk7hXgS6s9cEbXwxxm8j5NvDS5Ft0hhazVJ1Ai3k4xHcCfg5gCwWVx
-	 hM05m1qwcQ/SbG8OLbnrRhnhM1DjqPJJ/r+k7yxPi8RG58En+f1r/1QrndT+AJWAJJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797189392;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=lEtQ3/b2w76hOoeNOaLD0rYpH3sbFprvh0j2/c66JVU=;
+	b=M8PqBIbDkLwQRpTypCuUXvXnYhFefEa7QgX/4iRw4xgFMgTxaOyNd72kAR5zb/Q5A1rb
+	 T/3WJMVbaEujO+hU2Vk3QbTAncTDxbBMm4QbG/jvcvaKzVLY2kTOtXIkDdvkyTz7lI4PC
+	 b88t9X8qNGplYEd+U2bo7cUd90iseL8yCRzB5eNjyYBLkFIVyRAYnmlMfYVF87uVMp1P1
+	 73ufH9gQyTUP369jVo4nIQE/W6XG1RlQ/CDJA3mkaloVxgr3RUnFvmJlTvbiywd1XZnvD
+	 0cWwgKtgqvGmf4EbWLmWUs7pMTfVgAke1uuEBXpdH2iQJwKTiC+pC/qs2TnvIQEm/fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KjW3eurV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DOozJt+8;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73088606A31D;
-	Sun, 13 Dec 2026 17:43:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A84E606A32D
+	for <linux-omap@vger.kernel.org>; Sun, 13 Dec 2026 19:16:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A84E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KjW3eurV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF6D91F01562;
-	Sun, 13 Dec 2026 17:43:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797183783;
-	bh=V7RW22JUZSxMHPlV6dTz4CcjYcCsBZUsp0dVQpMZRR0=;
-	h=From:To:Cc:Subject:Date;
-	b=KjW3eurVSy6Ns0VBUBPtIMNZMVXXqTSmSMwvH8PD3Qi5QQQ96Q/qwevh5bsO9vqyC
-	 6ndNTJnmAFlgHLRbviTTRryADJr7O36sBP6wCRFcv8u3upwaT/0N7HZkH+nnFvIiGf
-	 Ws2eJS/wafgGv3td5vwOsdlX03z6BBnEceQ410UKeifC5w2KG//rYm4BiNJ9W/aGxu
-	 lN7asellH8PivTokeF0KPSFOz/VwS7s6nNd80pO8eH30YOpqFk5LkN3T/H+F0SUHx5
-	 OhBbjwlYbXGn3TuGFn8RkIQVxXDSvek42kIAtU0CatdltNRpOhT5hPzY38GmfyjCrI
-	 l8jaMQA8fvFyQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Roger Quadros <rogerq@kernel.org>,
-	Tony Lindgren <tony@atomide.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Graeme Gregory <gg@slimlogic.co.uk>,
-	Eduardo Candelaria <jedu@slimlogic.co.uk>,
-	Markus Schneider-Pargmann <msp@baylibre.com>,
-	Laxman Dewangan <ldewangan@nvidia.com>,
-	linux-omap@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH v3] regulator: tps65910: Fix OOB read and bit shift in external sleep config
-Date: Sun, 13 Dec 2026 17:42:47 +0000
-Message-ID: <20261213174258.3583965-1-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DOozJt+8
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-387504e3f72so130401eec.2
+        for <linux-omap@vger.kernel.org>; Sun, 13 Dec 2026 11:16:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797189390; x=1797794190; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=lEtQ3/b2w76hOoeNOaLD0rYpH3sbFprvh0j2/c66JVU=;
+        b=DOozJt+845gNb3OgjvH6dsj+8+DrNp7K7PiqXiXm3r8Nmk0oDevK3mkP+uW1oupHAx
+         WhSs5MgjEqNDTHAyUFoLnttXxhtHo/WupL0i+c5ZKnyFLqwF8V9b01sPB7xOpT6xqPYR
+         5Pbd6DvzMzOuWvr+r2+PWbr7oEcJsLc6nsp4ej/u6FXko7EsOhTRTOFRDSo2YpmsnddM
+         R0PmwhVL1vNZVouVERFNU6+k5iNbWojlaIx6RcLFI+8iXTWorkpLjXoCvH+8GESs/b+c
+         2HxbYuwoVUFwumq/WA/fZ9hRk9fP/0EIxfEisUprY7OfgvUqLkjdBL+2QVvEGormrjar
+         eltA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797189390; x=1797794190;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=lEtQ3/b2w76hOoeNOaLD0rYpH3sbFprvh0j2/c66JVU=;
+        b=OFZJkTqGBHb+431omfjycx6xj5D/d/8CjeN39euElDLh+iNNo066CsdXMXXwt/0o1A
+         0rguGShTlpnKpJ+lhOSyGIhXQR+CRfiIc7Ef8vZMmTd5HmQQhW3OaKaBxTajRtgZue7N
+         SvphMQ5rw4wq2T2eSQnDYsab4Tr+MA/qtlvVM99b9ZIo6+g8ekgbUh9Em1cLORe/e6xm
+         ehiBwJAM/nfpZpkvcNvkLQaiUlMd5sxNxP4D3EwJVt1cb3G7g/CvvKbJY3rDST9Lfseo
+         /srK+HO2BElRI7kxruZ/YVpwYZ4FuwBwNlwpPxvsyJ7a6WGcmAYTTfMbGkzYYc7w0YfY
+         VUhA==
+X-Forwarded-Encrypted: i=1; AL+hErH3qLTie+jnBNn+v8rq3d+ce/nmHFthjm5rn3c2rzNvRdQjqTsnQpWEpq2tpN1gyNBsiKSQU/nnMRfU@vger.kernel.org
+X-Gm-Message-State: AB4q+uEeSYuAjgdjCWpIUCMvuqimOYNoXxfbBT6PpwV/RZIpCsMM38Pc
+	z9SjCOCgcZsInKYAPf9tcE+2pRjH+1IL5BLaPEWo7sPXoTsrBxAVzoA1
+X-Gm-Gg: AZFdTZcX/v1QmjcdN5CQCWcMtoVmTn9iK37O+QS3jFo3IBIeB4prDef1EKNoUOpyTHZ
+	lF5xqM24MGCbj9j5Tmye/PRyjO6TVackhB6R7Z96Jh5ZDoFLtuwpEqihatbN9iQqdqoo4kTlN48
+	r22M4C+eBDAo389NfjI0ZIQQ1MS87sh/irk7+ZVtVfEnSVzCeag3Yz1crk//5jznxq+5GqMoAtM
+	Ob9uFurLmqYtKkVUuYGDd7CutLHOsl7+n360U1lmHPz6z2QPcBOVB4pNlQfcrdALE6bI7VgS/3w
+	ii2n61B+2Ym6xuy9iEEeTmnjSik/Ts6OfKUr12yXWs/hxjG6IKngFLNl2LlD45an/Sb8Ie+7SC8
+	pOwruAg62PWc2t7gZHDo+Fkli1sgxCoQFMGu6cfsi4xWMJfMdzuHXnsbty9ok6cIrk2dW4B9IGS
+	N07T70ikhdPPHz0GxZq3pYVSJ73S3ErvEtzVf8+4vsUPVQJVhmJMrTB0hDD/5uTNg1P3AFaYJ5F
+	fQL80UB0RB9I5FtVeenwNmT9wPo49RBJEB0ino+ZhHH8ZvceatU4InnkyCW88Lzt5SyjDnZNCIo
+	wS91OuqjRrjXR6cUhoGqsccUhfL3WY86fy87Uzeqjsbec235RfEy6JtL9MJ7r+8E
+X-Received: by 2002:a05:7301:4281:b0:389:9ecb:135c with SMTP id 5a478bee46e88-389f4550378mr7647774eec.0.1797189390205;
+        Sun, 13 Dec 2026 11:16:30 -0800 (PST)
+Received: from [10.192.232.252] ([2409:40c2:5047:a832:160b:ae75:f668:e740])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f772f97asm22589134eec.28.2026.12.13.11.16.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 11:16:29 -0800 (PST)
+From: Bhargav Joshi <j.bhargav.u@gmail.com>
+Subject: [PATCH v3 0/9] ARM: dts: ti: omap: fix dtbs_check warnings for
+ omap binding
+Date: Mon, 14 Dec 2026 00:45:41 +0530
+Message-Id: <20261214-ti-omap-dts-fix-v3-0-9d26a909f619@gmail.com>
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -68,114 +93,98 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WNQQqDMBBFryJZd0pmDGK66j1KF9FEHaimJBJax
+ Ls3SqEFl+/De38R0QV2UVyKRQSXOLKfMpSnQrSDmXoHbDMLklQhSg0zgx/NE+wcoeMXmKo0Fp0
+ tSdciW8/g8rwXb/fMA8fZh/d+kHBbvy3EQyshSEAtiSx2nWrUtR8NP86tH8XWSvTzCeXRp+yrR
+ mqpWlXVdfPvr+v6AYOUvbTuAAAA
+X-Change-ID: 20261109-ti-omap-dts-fix-a63ad1ed3298
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Aaro Koskinen <aaro.koskinen@iki.fi>, 
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
+ Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
+ Mark Jackson <mpfj@newflow.co.uk>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-omap@vger.kernel.org, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Bhargav Joshi <j.bhargav.u@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797189380; l=3077;
+ i=j.bhargav.u@gmail.com; h=from:subject:message-id;
+ bh=VFTvBHAlsUSIoySuMn/TInhzhSoyYU+FjpVgRCpcTZk=;
+ b=/hjdeamffSNE9pU3pJMcTnrkkX2Qnvr8IW7d275W2kneLEuadoYaqwKoHFjXE1JOHaG0ysLIH
+ jx3Tqx8PawCAhGQTwdE56B0lbJUxRmaq6jyFIdQkjGQgjCKbVVjGkMz
+X-Developer-Key: i=j.bhargav.u@gmail.com; a=ed25519;
+ pk=IqNDwUZKECEA+n8wXctFLBbYL9NhFstZNbOznm/nX1k=
 
-tps65910_regs contains 14 regulators including VBB at index 13, whereas
-tps65910_ext_sleep_control has only 13 elements.  Both tps65910_probe()
-and tps65910_shutdown() iterate up to pmic->num_regulators and index
-pmic->ext_sleep_control[id] out of bounds for VBB.
+Several existing in-tree boards and SoM variants were never added to
+omap.yaml.
 
-In addition, unsupported rails such as VRTC use 0, which collides with
-VMMC and LDO6 (offset 0, bit 0), and computing
-(1 << pmic->ext_sleep_control[id] & 0xFF) shifts by more than 31 bits
-whenever regs_offs is non-zero because << binds tighter than &.
+Patches 3-6 document the missing compatibles to omap.yaml.
+Patches 8-9 remove redundant fallback compatibles from
+omap4-panda-es.dts and OMAP3430 devicetrees.
 
-Introduce EXT_CONTROL_REG_NONE as a distinct sentinel for rails without
-external sleep control (VRTC and VBB), add BUILD_BUG_ON() array-size
-checks, reject non-zero external sleep configurations on unsupported
-rails with -EINVAL while returning 0 when unset, and use
-BIT(pmic->ext_sleep_control[id] & 0xFF) for bit_pos.
+am335x-nano.dts and am335x-pdu001.dts only specify the SoC compatible
+"ti,am33xx", causing dtbs_check warnings. Add board specific
+"newflow,am335x-nanobone" for the Newflow NanoBone and "eets,pdu001" for
+the EETS PDU001.
+Patch 1 adds vendor prefixes "eets" and "newflow".
+Patch 2 add new compatible "eets,pdu001" and "newflow,am335x-nanobone"
+in omap binding.
+Patch 7 add board-specific compatibles to am335x-nano.dts and am335x-pdu001.dts.
 
-Fixes: 03746dcbde75 ("regulator: tps65910: Add backup battery regulator")
-Fixes: 1e0c66f49762 ("regulator: tps65910: Sleep control through external inputs")
-Closes: https://sashiko.dev/#/bug/linux-ed3bcc60-149e-497b-93aa-50138953c49a
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
 ---
+Changes in v3:
+- Split the CompuLab SBC-T3517 AM35 change with its explanation.
+- Link to v2: https://patch.msgid.link/20261210-ti-omap-dts-fix-v2-0-4b0904c4688b@gmail.com
 
-v2 => v3:
- - Return -EINVAL with an error message when a non-zero external sleep
-   configuration is requested for an unsupported rail, returning 0 only
-   when unset (matching shutdown), per Mark Brown
- - Add Fixes tag for the earlier external sleep control commit
- - Submit individually per Mark Brown
+Changes in v2:
+- Add "eets,pdu001" and "newflow,am335x-nanobone" compatibles in
+  separate patch with corrected commit msg.
+- Link to v1: https://lore.kernel.org/r/20261111-ti-omap-dts-fix-v1-0-19022d1ff4b4@gmail.com
 
- drivers/regulator/tps65910-regulator.c | 27 ++++++++++++++++++++++----
- 1 file changed, 23 insertions(+), 4 deletions(-)
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Aaro Koskinen <aaro.koskinen@iki.fi>
+To: Andreas Kemnade <andreas@kemnade.info>
+To: Kevin Hilman <khilman@baylibre.com>
+To: Roger Quadros <rogerq@kernel.org>
+To: Tony Lindgren <tony@atomide.com>
+To: Mark Jackson <mpfj@newflow.co.uk>
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-omap@vger.kernel.org
 
-diff --git a/drivers/regulator/tps65910-regulator.c b/drivers/regulator/tps65910-regulator.c
-index ed9628548e3c..6ae58dbace7e 100644
---- a/drivers/regulator/tps65910-regulator.c
-+++ b/drivers/regulator/tps65910-regulator.c
-@@ -271,9 +271,10 @@ static struct tps_info tps65911_regs[] = {
- 	},
- };
- 
-+#define EXT_CONTROL_REG_NONE			(~0U)
- #define EXT_CONTROL_REG_BITS(id, regs_offs, bits) (((regs_offs) << 8) | (bits))
- static unsigned int tps65910_ext_sleep_control[] = {
--	0,
-+	EXT_CONTROL_REG_NONE,
- 	EXT_CONTROL_REG_BITS(VIO,    1, 0),
- 	EXT_CONTROL_REG_BITS(VDD1,   1, 1),
- 	EXT_CONTROL_REG_BITS(VDD2,   1, 2),
-@@ -286,10 +287,11 @@ static unsigned int tps65910_ext_sleep_control[] = {
- 	EXT_CONTROL_REG_BITS(VAUX2,  0, 4),
- 	EXT_CONTROL_REG_BITS(VAUX33, 0, 5),
- 	EXT_CONTROL_REG_BITS(VMMC,   0, 0),
-+	EXT_CONTROL_REG_NONE,
- };
- 
- static unsigned int tps65911_ext_sleep_control[] = {
--	0,
-+	EXT_CONTROL_REG_NONE,
- 	EXT_CONTROL_REG_BITS(VIO,     1, 0),
- 	EXT_CONTROL_REG_BITS(VDD1,    1, 1),
- 	EXT_CONTROL_REG_BITS(VDD2,    1, 2),
-@@ -822,10 +824,23 @@ static int tps65910_set_ext_sleep_config(struct tps65910_reg *pmic,
- 		int id, int ext_sleep_config)
- {
- 	struct tps65910 *mfd = pmic->mfd;
--	u8 regoffs = (pmic->ext_sleep_control[id] >> 8) & 0xFF;
--	u8 bit_pos = (1 << pmic->ext_sleep_control[id] & 0xFF);
-+	u8 regoffs;
-+	u8 bit_pos;
- 	int ret;
- 
-+	if (pmic->ext_sleep_control[id] == EXT_CONTROL_REG_NONE) {
-+		if (!ext_sleep_config)
-+			return 0;
-+
-+		dev_err(mfd->dev,
-+			"External sleep control not supported for regulator %s\n",
-+			pmic->info[id]->name);
-+		return -EINVAL;
-+	}
-+
-+	regoffs = (pmic->ext_sleep_control[id] >> 8) & 0xFF;
-+	bit_pos = BIT(pmic->ext_sleep_control[id] & 0xFF);
-+
- 	/*
- 	 * Regulator can not be control from multiple external input EN1, EN2
- 	 * and EN3 together.
-@@ -1104,6 +1119,8 @@ static int tps65910_probe(struct platform_device *pdev)
- 	switch (tps65910_chip_id(tps65910)) {
- 	case TPS65910:
- 		BUILD_BUG_ON(TPS65910_NUM_REGS < ARRAY_SIZE(tps65910_regs));
-+		BUILD_BUG_ON(ARRAY_SIZE(tps65910_regs) !=
-+			     ARRAY_SIZE(tps65910_ext_sleep_control));
- 		pmic->get_ctrl_reg = &tps65910_get_ctrl_register;
- 		pmic->num_regulators = ARRAY_SIZE(tps65910_regs);
- 		pmic->ext_sleep_control = tps65910_ext_sleep_control;
-@@ -1117,6 +1134,8 @@ static int tps65910_probe(struct platform_device *pdev)
- 		break;
- 	case TPS65911:
- 		BUILD_BUG_ON(TPS65910_NUM_REGS < ARRAY_SIZE(tps65911_regs));
-+		BUILD_BUG_ON(ARRAY_SIZE(tps65911_regs) !=
-+			     ARRAY_SIZE(tps65911_ext_sleep_control));
- 		pmic->get_ctrl_reg = &tps65911_get_ctrl_register;
- 		pmic->num_regulators = ARRAY_SIZE(tps65911_regs);
- 		pmic->ext_sleep_control = tps65911_ext_sleep_control;
--- 
-2.56.1.987.g2ec0ab4260-goog
+---
+Bhargav Joshi (9):
+      dt-bindings: vendor-prefixes: add eets and newflow
+      dt-bindings: arm: ti: omap: add EETS PDU001 and Newflow NanoBone
+      dt-bindings: arm: omap: document missing AM33xx boards and SoMs
+      dt-bindings: arm: omap: document BeagleBone family board compatibles
+      dt-bindings: arm: omap: document missing OMAP3, AM35, and OMAP5 boards
+      dt-bindings: arm: omap: fix CompuLab SBC-T3517 compatible
+      ARM: dts: ti: omap: am335x: add board compatibles for nano and pdu001
+      ARM: dts: ti: omap: omap4-panda-es: drop redundant fallback compatibles
+      ARM: dts: ti: omap: omap3: drop redundant ti,omap34xx compatible
+
+ Documentation/devicetree/bindings/arm/ti/omap.yaml | 107 ++++++++++++++++++++-
+ .../devicetree/bindings/vendor-prefixes.yaml       |   4 +
+ arch/arm/boot/dts/ti/omap/am335x-nano.dts          |   2 +-
+ arch/arm/boot/dts/ti/omap/am335x-pdu001.dts        |   2 +-
+ arch/arm/boot/dts/ti/omap/omap3-cm-t3530.dts       |   2 +-
+ arch/arm/boot/dts/ti/omap/omap3-ha-lcd.dts         |   3 +-
+ arch/arm/boot/dts/ti/omap/omap3-ha.dts             |   3 +-
+ arch/arm/boot/dts/ti/omap/omap3-sbc-t3530.dts      |   3 +-
+ arch/arm/boot/dts/ti/omap/omap3-thunder.dts        |   3 +-
+ arch/arm/boot/dts/ti/omap/omap4-panda-es.dts       |   2 +-
+ 10 files changed, 122 insertions(+), 9 deletions(-)
+---
+base-commit: 65f4ccf74634be22d5e57d7159d667845e354c42
+change-id: 20261109-ti-omap-dts-fix-a63ad1ed3298
+
+Best regards,
+--  
+Bhargav
 
