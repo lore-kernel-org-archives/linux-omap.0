@@ -1,54 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239275;
-	b=M5UxrUquSM33H6TYrKAyv/VDLq0jEGxcAUejyA2b0k2ikSwFS4KdfjsF1tDUKoRrqa8X
-	 KEWpNqpnPXcbbl3qBg31zEYC9emrLc46+YlPNtHRe4GFhNL9LZ9cUf1HJYq8AICs3vP64
-	 bpB8tE/9twQn4jWZZCzMG5FA6dvedTgZ+bn+f/xIV007e7PmkECrm/ZUJMaslgOsBcAGs
-	 I4EmRMdjXuBApaRMFd69P713uZaP6r7gVobvxI1x5GbAgkTLVfJWAAaUIx22VGhNOqKoG
-	 hhaQwxb9FYsyQVgsyFN3Fizbwl2KGR8u5F2IH7LYIc4lctktFn8MncptZyP2r/eY2EQ==
+	t=1797239281;
+	b=HVLuWrQhRELoMEa2blmhutCI5jMqhlc6Oi+LcYBeiZAVIcc5j5PC+Whd6FcN2Gdl9tC/
+	 5jJn7SMv6pl5kbkwZDPDHSnKla641qzfIyn+NPA0xshQvZJafnkrP8/OXZztXsIVbtSRQ
+	 F+dIk1ebQhyQ20wvNm7Yq47jlmBMYunwRdxCXfF+M7kQMl1AgWUsDF3rOtXp+wg2PuQmI
+	 YiwazLlvDiZM3B3CskHzZ0nSOXyqNoBh1g0+aRZkLLzAs+cUZ6gJ4LIxOZ8PYVFueYVIQ
+	 oEfhOc37f5CTiZqY4LYm0JRyr6oqzpIK50dOsKnutA9SnxX0j4Lk5yOKDODH2cFGjnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239281;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KwwsTT+DBlgQCv8+D+tJZa4U7c2/8KQyqt4sN9pSrac=;
-	b=rjP4O5075fOYHannnGrWWTUv3vx+/0uZ1WNhT7SAEPOX4OLKOewUQnwpdPdaGd3ZY6Ot
-	 1EoJfg6DvF4ECOPV15kkbkkO1TShbGbaXZ5RskXM/6JIkbQkp+OA7tJm5B4z7mthNlzHQ
-	 xueR8l4ZxWROafzyO5+RP0XM9Bo3Gi7mqzGazchWQCy4oMvJw/9jy5hJ7Sc4Tuhl0x1j7
-	 hcHeNOa10W2fAa0eFhOOj8yfzNh/xFTo6YMBQXaLwt/obx8uP6vdhKfXxLjaY38lCkJNY
-	 6VE0aAVi7LJcbPV13+116Vgsfc98DIXVUbg0Mp/zRO6OjJOhLqwIhQxo/dfGNq/JTfg==
+	bh=THObr/mg8dNXxXVfH9H64ZPRYK2CXsW3AR0e/pZId4Y=;
+	b=1mee+bd5YlTPrl6Ka4rcG0VT4jRS8UjR0j6OxoZleJnu/hi08QUuQA3hyzWwxxd5Xdgu
+	 q4AA4VdEYYLeQFgw2fCEy4YG9TqEEDBcmaHe0nr/OuqBGaqhiSsPJ068e360qIYBKfEax
+	 k4sxJQL3HwAmKo6/DAXMgEfpPDE+5bDrcMve7ZgyxuKOfLGKU/v6vjbkqM3CX8H1Qn1Vp
+	 zfHU/D0LO7OJwdtIb9sEfHwD3TiOq+hsWPp570y3eRwU5F92tDtOLfcSTtVwD8JpGQlE6
+	 yS95HDALOZ7gEqdqarSR2RuIkUS9yP+9wRdM2YW5jlAST0DfBKK20C2pHQNktCQicrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MaQ44bC3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QjKYIScN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 288C9606DF30;
-	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E67266070409;
+	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MaQ44bC3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F4601F01806;
-	Mon, 14 Dec 2026 09:07:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QjKYIScN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23A5D1F01579;
+	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239275;
-	bh=KwwsTT+DBlgQCv8+D+tJZa4U7c2/8KQyqt4sN9pSrac=;
+	s=k20260515; t=1797239280;
+	bh=THObr/mg8dNXxXVfH9H64ZPRYK2CXsW3AR0e/pZId4Y=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MaQ44bC33zQQH/1SQK/ymDM7EET6zW6Hv/esVmQP/Fqo6EDPYdCjodi1lWDL9mgdj
-	 g10FewxaylBaOaQuTRJCiFYNNaPbDjGvCmWg8M/98Q2RR+Wea7InbemeTE3DQOOq3Y
-	 ri+MedeoxZUztGOSNmzBnTK2NsDbSwXEBGMDpevqI+HNNO7rQcDN5F/9Q6kUkoz2Lz
-	 6xloPLhBMbQTFDOJaKvlLR2aFgrIynpjUXEEYvUhmWbMNxFZJhwVJWpzog11BX5TnM
-	 VExP6sLpfyATY3td6GLFO2yPjd/WWQgcOTKUWYHjQXC5IuOSqLY74RCS3u913rMp0V
-	 +YHZOyb6MhNCA==
-Date: Mon, 14 Dec 2026 10:07:52 +0100
+	b=QjKYIScNcApQV/FN7zTJ9+fe7acuEwX9dDSYX9XkUcb2/WlDJ1JiFU5NPGFFyP0wl
+	 /EZ7IVnYSGbECHsNtmTiMnj1KJRCYRFgPcxVIHFBJG6lXKTryz42nXgVM6Bp0+rOOk
+	 20fSPvk5a+TdMdAVwRxrhgWI4sItlkuk8P3siTa1xyPAc7W6j1muvm7EnuPhnMbhp6
+	 /7N31o89OT9hK5f0H981Kq7UCvNAgay51ctkk+fCX5baR9hJUznoR1EAzQ6EYOe++C
+	 9RNtrZUNyDnuTKANbWdUeDKsENJezcVci7Mu732X03Iy5kr1GjoXOSBj41K1NrSYmy
+	 wrRm5lDWtGpvg==
+Date: Mon, 14 Dec 2026 10:07:58 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: tony@atomide.com, linux-sound@vger.kernel.org, lgirdwood@gmail.com, 
-	tiwai@suse.com, jarkko.nikula@bitmer.com, perex@perex.cz, 
-	linux-omap@vger.kernel.org, stable@vger.kernel.org, broonie@kernel.org, sen@ti.com
-Subject: Re: [PATCH] ASoC: ti: omap-mcbsp-st: init st_data before exposing
- st_taps
-Message-ID: <20261214-reasonable-herring-of-politeness-c9dab0@quoll>
-References: <20261212043949.2933745-1-yuanfuxie@stu.pku.edu.cn>
+To: Hao Jiang <haojiang@stu.pku.edu.cn>
+Cc: "David S. Miller" <davem@davemloft.net>, 
+	Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, linux-omap@vger.kernel.org, 
+	netdev@vger.kernel.org, Roger Quadros <rogerq@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
+	linux-kernel@vger.kernel.org, Siddharth Vadapalli <s-vadapalli@ti.com>, 
+	Eric Dumazet <edumazet@kernel.org>
+Subject: Re: [PATCH net] net: davinci_emac: unregister the netdev before DMA
+ teardown
+Message-ID: <20261214-furious-copperhead-of-wonder-d9eca4@quoll>
+References: <20261212093129.2754599-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -60,65 +63,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212043949.2933745-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212093129.2754599-1-haojiang@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 12:39:48 +0800, Yuanfu Xie wrote:
-> omap_mcbsp_st_init() publishes the sidetone attribute group (st_taps)
-> via devm_device_add_group() before assigning mcbsp->st_data.  sysfs
-> attribute callbacks are reachable as soon as the group is created and
-> do not take any lock held by the probing thread, so during that window
-> st_taps_show() and st_taps_store() dereference mcbsp->st_data, which is
-> still NULL.  Writing st_taps then memsets address 0x12 and stores 0 to
-> st_data->nr_taps at 0x114, causing a kernel oops (NULL pointer
-> dereference, Oops: 0002) in st_taps_store; reading it faults the same
-> way in st_taps_show().
+On Sat, 12 Dec 2026 17:31:29 +0800, Hao Jiang wrote:
+> davinci_emac_remove() destroys priv->txchan and priv->rxchan, destroys the
+> CPDMA controller, and only then calls unregister_netdev().  The net device
+> is still registered and up while its DMA channels are gone, so a packet
+> transmitted in that window reaches emac_dev_xmit() (ndo_start_xmit) and
+> cpdma_chan_submit(priv->txchan) takes the lock of a freed struct
+> cpdma_chan.  priv->txchan is not cleared and cpdma_chan_destroy() frees the
+> channel immediately with devm_kfree(), so the access is a use-after-free.
 > 
-> BUG: KASAN: null-ptr-deref in st_taps_store+0xbf/0x1c0 [snd_soc_omap_mcbsp]
-> Write of size 256 at addr 0000000000000012 by task sh/80
+> The driver is only usable on DaVinci/OMAP3 ARM platforms
+> (CONFIG_COMPILE_TEST builds it elsewhere but does not run it), and the
+> window requires a transmit to overlap an unbind, so ordinary testing does
+> not hit it.  Found by a static analysis of device removal ordering in
+> network drivers and validated by reproducing the use-after-free in QEMU on
+> 7.4-rc6 with the unmodified driver.  The kernel is not modified: the driver
+> is bound to a fake platform device created by a loadable module, and the
+> remove path is held open after cpdma_ctlr_destroy() from the test
+> environment so that the network stack can transmit inside that window.
 > 
-> Call Trace:
->  <TASK>
->  __asan_memset+0x24/0x50
->  st_taps_store+0xbf/0x1c0 [snd_soc_omap_mcbsp]
->  kernfs_fop_write_iter+0x1d7/0x280
->  vfs_write+0x602/0x7d0
->  ksys_write+0xc9/0x160
->  </TASK>
+> Call unregister_netdev() before the DMA channels and the controller are
+> destroyed.  unregister_netdev() closes the device synchronously:
+> dev_deactivate_many() stops the qdisc and synchronizes with outstanding
+> transmits, ndo_stop() stops the queues and frees the IRQs, and IFF_UP is
+> cleared before it returns.  After that no path can reach ndo_start_xmit()
+> and the channels can be destroyed.  The change only moves one statement,
+> adds no locking, and remove() runs in process context.
 > 
-> BUG: kernel NULL pointer dereference, address: 0000000000000114
-> Oops: 0002 [#1] SMP KASAN NOPTI
-> RIP: 0010:st_taps_store+0xd3/0x1c0 [snd_soc_omap_mcbsp]
-> 
-> Assign mcbsp->st_data before the attributes are published, and clear it
-> again if devm_device_add_group() fails, so the pointer is only non-NULL
-> while the attributes exist, matching the previous error semantics.
-> 
-> Fixes: d912fa925584 ("McBSP: OMAP3: Add sidetone feature")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Fixes: 3ef0fdb2342c ("net: davinci_emac: switch to new cpdma layer")
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
->  sound/soc/ti/omap-mcbsp-st.c | 8 +++++---
->  1 file changed, 5 insertions(+), 3 deletions(-)
+> Tested in QEMU on 7.4.0-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y) with a
+> fake davinci_emac platform device that supplies an MMIO window, a fixed
+> clock, one fake IRQ and a zero-descriptor CPDMA pool; the driver source and
+> the module under test were not changed, only the test environment was.  The
+> remove() path was held open after cpdma_ctlr_destroy() by a kretprobe in
+> the test environment only, and one packet was queued through
+> dev_queue_xmit() from another CPU inside that window.  Without this patch
+> the KASAN report below appears in 3 of 3 boots.  With the patch the same
+> run completes with no report in 2 of 2 boots: the netdev is already down
+> when the window opens (flags 0x1002) and dev_queue_xmit() returns
+> NET_XMIT_DROP without entering emac_dev_xmit().  A reproducer is available
+> privately on request.
 > 
-> Tested on Linux 7.3 with KASAN and LOCKDEP enabled, the driver built
-> out-of-tree for a 2-CPU x86_64 guest.  With the unmodified driver, a
-> write loop racing the McBSP probe hit the window - only a few
-> instructions wide in the in-tree code; the unwidened window was not
-> exercised - widened by a kretprobe that busy-waits 1 s after
-> devm_device_add_group() returns, on a platform-device stub registering
-> the "omap-mcbsp" driver - and faulted in 3/3 runs.  In a negative
-> control, the driver was rebuilt with only this change applied (the
-> kernel, the stub and the kretprobe module unchanged) and the same loop
-> ran 1241 times inside the same widened window with no fault (1/1
-> run).  The addresses and offsets above are from this x86_64 build.
-> No new build warnings with W=1 and with the default options.  The
-> patch was also applied to torvalds/master b83b037f934ea2bc and is
-> clean under checkpatch --strict; it was not runtime-tested there.
+> Frames marked [test_env] in the reports below are from the test helper
+> module that models the missing hardware; they are not part of the driver
+> under test.
 > 
-> A reproducer (the platform-device stub and the window-widening
-> kretprobe module) is available privately on request.
+> [    9.051143] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
+> [    9.051161] Read of size 1 at addr ffff88800a6d6c90 by task repro/83
+> [...]
+> [    9.051430]  cpdma_chan_submit+0x97/0x120 [ti_cpsw_common]
+> [    9.051563]  emac_dev_xmit+0xde/0x2f0 [davinci_emac]
+> [    9.051587]  dev_hard_start_xmit+0xd0/0x3a0
+> [    9.051607]  sch_direct_xmit+0x199/0x490
+> [    9.051706]  __dev_queue_xmit+0xabc/0x1ce0
+> [    9.051944]  trigger_fn+0x327/0x350 [test_env]
+> [    9.052538]  cpdma_chan_destroy+0xa6/0x100 [ti_cpsw_common]
+> [    9.052566]  davinci_emac_remove+0x61/0xe0 [davinci_emac]
 > 
+>  drivers/net/ethernet/ti/davinci_emac.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
