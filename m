@@ -1,101 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797269714;
-	b=yooMdHCR87MolRuruR5Jj25ppD2GqAseVW2IdI0rseM+jqHO8yKj53v14XxWb2tVSmf2
-	 qnTuSLZ8Dxhyot1Mjkh9mKD/899n4GwKJjr3NTCOVQBFc/Ftp6GZciH0SQOg0xBi9GrQc
-	 SApjHMk0IhjFGIszViTMv3RV5vN09epCoWlkNQ7xifweP4JxUbWlpS3Rg1wzgltvg3ixr
-	 aDVS97CCeZ/okIDr77v014sd9nzWQnIHdi4DB1ITBJs1EAhnWhVEYV4lBc0aB34JJ9P3J
-	 Qvtb4nbPd4gw0r935iFgpOultIJziNTopwXjLOQsHTn6452tArme8T0AA7bqaPr8wLQ==
+	t=1797270346;
+	b=Rgr2CN2Kbizf/YRELOFpNdF/FHv1R4gxaeJHmFz42SlyjM7R6uk8KCVLrKi1ZVMJCSOZ
+	 Uqxm5fjJfNlSCHXKcrQ/1HNH9gPnewouOTkhnMfZW+3tZUaaGmizVKqQn6r9LQEXEiXWK
+	 RMn5a1ltxfKcSBGPde1FbEQB/wA7LeKH/jRt9Bf0YlUq/mcyVyK3ihSy7lrrpHQnle8jb
+	 s1f5fIXkhsVRtibLOzs6fEfMCa1ov3zhCnPGEd0bSWSVu3fRxmAz6ARdgBye5S4ctN4gA
+	 h1i/iIPk892XlHc9TMaNEeEVcDS5c+liREJ8q7acg5jkx4pDYlYoNlU/lqGU/Gs+5sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269714;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=M4ywIaeBE32rDH+riwKySxgPsUcBxKm8yB2Zo1m1NGI=;
-	b=xTywB5/c5mUPI1SIL4shn0F6P2JjjfayqDrq1wSKSrk72ulrcWNsZ0bjXb/9V8DSDI76
-	 djf0JDaHvbYtOQb8m8MLJOnv6C2P7ZTqE9st3vv/gDPVfP0n8seiQt4IUQ7a+wd3rKdrK
-	 DiAemdm9tNol5jvwpucrc7Ej77i7eIYQsFFvS/ngVWElihvi1p3ExCL/JN/rUXxwJkIvx
-	 8fpU83JyMWa6qu8z8lgoFI/cq6SdE6wQIxkokCfxMf+SSuabUuq/Qh585P9CcJUAzro10
-	 Xm6Tiw0tjVfy1ebNpURlD6WdY5QDxz/sBYHepIU7OJzbvvSl6RyM1eErxFbHbV3UpYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270346;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=/PAM7+uXr813Fly4PGzd4XEI+7L7JXSNamKMS0jP9CI=;
+	b=T+FLuXzyZNimsbgh1tFHY5n2K8DAuFubKLKjLp456WSrZxyqzdxyq9FxNecQAvEOS+kW
+	 DwtHIOE2MsXEGygalHPdMm9RNMA24VIyqmQ+tS1lJBJzEl424pMkW9XxJ2839ytBSNFte
+	 AGg/MI+1MG0mCbgw/kAM8eEAC1UaGA7LhqpyKjb24ONfzh2JSgL5hh6FKJPjFuaM3R5ME
+	 xbtu/i3bHULB0mFL6jTdCotG5Iy4/b7JDYS+kcwhTdQpppJVHQ4xiCQSDNE4prV5PrVZP
+	 M/IIMivfGinKB9lU1nsiZ7S5XvnLf+5IiMuGqyIBrFh33ioGG0Mh8RXQzzszW8zu0tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U7XTylbu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kxzBTkg3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D660E606A31D;
-	Mon, 14 Dec 2026 17:35:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2FB5606A326;
+	Mon, 14 Dec 2026 17:45:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U7XTylbu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B64C91F01564;
-	Mon, 14 Dec 2026 17:35:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kxzBTkg3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C48B1F01566;
+	Mon, 14 Dec 2026 17:45:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797269714;
-	bh=M4ywIaeBE32rDH+riwKySxgPsUcBxKm8yB2Zo1m1NGI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=U7XTylbuesesrMk6fzBucvuLcPWpx8U332typXRihncCum+FaojsM+LQhe435D+dx
-	 DO1atLHrMj9rCQj4JZRhw+yvfhvFqonmyjl0goAm+cidWWMqJT/ILH3wBFrlAWJH0N
-	 M5tz43puVGT258zvAmegkxOpPNdNlvG2BPRg8GmGaUi3nww3SQqG6iNY8ysvwNXcBQ
-	 ZXTgv648HJ29UWf0Qs/MEYkuQW9spbxrsQyScDerhNJw736Wjx5dcOcOD1yIttYGw1
-	 cZUnPq7tD0U88ZE/F1C0zo+c88mc0SLQ7xyXBCv9YDp1sdap/TvPxI+Ob9WdQm+p9F
-	 qyUJCB7iqahSw==
-Date: Mon, 14 Dec 2026 17:35:02 +0000
-From: Lee Jones <lee@kernel.org>
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: linux-kernel@vger.kernel.org,
-	=?iso-8859-1?Q?Michal_Miroslaw?= <mirq-linux@rere.qmqm.pl>,
-	Niklas =?iso-8859-1?Q?S=F6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>,
-	Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Aidan MacDonald <aidanmacdonald.0x0@gmail.com>,
-	Al Cooper <alcooperx@gmail.com>, Alex Dubov <oakad@yahoo.com>,
-	Allen Pais <allen.lkml@gmail.com>,
-	Apelete Seketeli <apelete@seketeli.net>,
-	Aubin Constans <aubin.constans@microchip.com>,
-	Binbin Zhou <zhoubinbin@loongson.cn>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Cavium Inc <support@cavium.com>,
-	Christian Loehle <christian.loehle@arm.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Georgi Djakov <djakov@kernel.org>,
-	Guangshuo Li <lgs201920130244@gmail.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Hiroshi DOYU <Hiroshi.DOYU@nokia.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	Jaehoon Chung <jh80.chung@samsung.com>,
-	Jan Glauber <jan.glauber@gmail.com>,
-	Jarkko Lavinen <jarkko.lavinen@nokia.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Josua Mayer <josua@solid-run.com>,
-	Juha Yrjola <juha.yrjola@nokia.com>,
-	Kamal Dasu <kamal.dasu@broadcom.com>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
-	Lars-Peter Clausen <lars@metafoo.de>,
-	linux-amlogic@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-	linux-mips@vger.kernel.org, linux-mmc@vger.kernel.org,
-	linux-omap@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Paul Cercueil <paul@crapouillou.net>,
-	Phil Blundell <pb@handhelds.org>, Pierre Ossman <drzeus@drzeus.cx>,
-	Pramod Gurav <pramod.gurav@linaro.org>,
-	Ritesh Harjani <riteshh@codeaurora.org>,
-	Robert Richter <rric@kernel.org>,
-	Samuel Ortiz <sameo@openedhand.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	Tony Lindgren <tony@atomide.com>, Ulf Hansson <ulfh@kernel.org>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
-Subject: Re: [PATCH 00/13] mmc: Assorted bug fixes across MMC host drivers
-Message-ID: <20261214173502.GO4353@kernel.org>
-References: <20261123191703.179283-1-lee@kernel.org>
- <CAPx+jO84v7nKe7h+x00MiDw1ZC19Q7t9rjwTMuiOO63ZVSq-bw@mail.gmail.com>
+	s=k20260515; t=1797270346;
+	bh=/PAM7+uXr813Fly4PGzd4XEI+7L7JXSNamKMS0jP9CI=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=kxzBTkg3Y5miVrdDaOC34Dn7Y+B99B1zJvyXMRH3jVcn+QPQ7f1EWFLKIwWTTHZon
+	 0ZLLwn1JJvedmZlmwlr+gkYFHv7KJ0XWkZ4bzN/09/bg1FC+gC0UMNFjb82UcA0Ju7
+	 1K3k+zubZn+nfPX4R64YJHcH5C2GUiO32AB/WSldUpF8Ygi/n+IEBqTdYWt948d1lW
+	 C8poOCRJ0eAYP7ABiDtA+GQ6OUzVAevoOOvI2YCyA/kGiQr/KKIXH1pQ3zv9gj0aj/
+	 9sgX7PpRpkAbUsqTKB+TpcwaoRDwN3WKhG6E5AxJtcS25tFNFPk9miq9055fX8HmiH
+	 c3qq2qS3pVcbQ==
+From: Mark Brown <broonie@kernel.org>
+To: Markus Klotzbuecher <mk@mkio.de>
+Cc: linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-omap@vger.kernel.org, Vignesh Raghavendra <vigneshr@ti.com>, 
+ stable@vger.kernel.org
+In-Reply-To: <20261214114728.1410496-1-mk@mkio.de>
+References: <20261214114728.1410496-1-mk@mkio.de>
+Subject: Re: [PATCH] spi: omap2-mcspi: align the K3 DMA transfer limit
+Message-Id: <179726510250.34690.4066426528432145968.b4-ty@b4>
+Date: Mon, 14 Dec 2026 16:18:22 +0000
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -105,56 +59,46 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAPx+jO84v7nKe7h+x00MiDw1ZC19Q7t9rjwTMuiOO63ZVSq-bw@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1119; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=29vojL1eQPwPwy6/gvBHGKdB5Jz3TKGpR3oi+kg1GWU=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVtN1fCn9VELHcubhEeMHKK6+9d5QrZn+4t1rmoMWh7
+ Zv1kzUTOkpZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCReB1Ghh3at2/Lf92ypbzK
+ ctOEeWZVwm53L3K9M/qoOCt/BlfcCx9Ghv9CrRbnd2R4tf/ZNO1YQWnAZempi6KfM5xuqDh/7vi
+ JGh4A
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Mon, 14 Dec 2026, Ulf Hansson wrote:
+On Mon, 14 Dec 2026 12:47:28 +0100, Markus Klotzbuecher wrote:
+> spi: omap2-mcspi: align the K3 DMA transfer limit
 
-> On Mon, Nov 23, 2026 at 8:17 PM Lee Jones <lee@kernel.org> wrote:
-> >
-> > These issues were reported by Sashiko.
-> >
-> > None of these changes have been tested on physical hardware.
-> >
-> > Lee Jones (13):
-> >   mmc: cavium: Remove MMC slots before destroying slot platform devices
-> >   mmc: cavium: Prevent slot_pdev[] out-of-bounds write during probe
-> >   mmc: sdhci-msm: Resume runtime PM before accessing registers on remove
-> >   mmc: meson-gx: Fail request when descriptor chain DMA mapping fails
-> >   mmc: jz4740: Skip DMA cleanup in PIO mode during post_req
-> >   mmc: renesas_sdhi: Guard host->cmd access in internal DMAC issue work
-> >   mmc: tifm_sd: Synchronise timeout handler with request completion
-> >   mmc: omap: Shut down cover timer before disabling cover BH work
-> >   mmc: renesas_sdhi: Disable internal DMAC BH work items on release
-> >   mmc: jz4740: Apply DMA max_seg_size limit to unified tx-rx channel
-> >   mmc: dw_mmc: Disarm central watchdog when ending a request
-> >   mmc: renesas_sdhi: Fix SDIO manual tap correction in SDR104 mode
-> >   mmc: sdhci-brcmstb: Handle absent optional sdio_freq clock in probe
-> >
-> >  drivers/mmc/host/cavium-octeon.c              | 17 +++++++++++++----
-> >  drivers/mmc/host/cavium-thunderx.c            | 15 +++++++++++++--
-> >  drivers/mmc/host/dw_mmc.c                     | 14 +++++++++++---
-> >  drivers/mmc/host/jz4740_mmc.c                 |  6 +++++-
-> >  drivers/mmc/host/meson-gx-mmc.c               |  7 +++++++
-> >  drivers/mmc/host/omap.c                       |  8 ++++----
-> >  drivers/mmc/host/renesas_sdhi_core.c          |  9 ++++-----
-> >  drivers/mmc/host/renesas_sdhi_internal_dmac.c | 13 +++++++++++++
-> >  drivers/mmc/host/sdhci-brcmstb.c              |  6 ++++--
-> >  drivers/mmc/host/sdhci-msm.c                  |  8 ++++----
-> >  drivers/mmc/host/tifm_sd.c                    | 16 ++++++++++++++--
-> >  11 files changed, 92 insertions(+), 27 deletions(-)
-> >
-> > --
-> > 2.56.1.750.gf70dc682cf-goog
-> >
-> 
-> Patch 1-5, 7-11, 13 applied for next, thanks!
+Applied to
 
-Superstar!  Thanks buddy.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.4
 
-I hope all is well with you.
+Thanks!
 
--- 
-Lee Jones
+[1/1] spi: omap2-mcspi: align the K3 DMA transfer limit
+      https://git.kernel.org/broonie/spi/c/2b28314c89e8
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
