@@ -1,89 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797189498;
-	b=jofBuCrTR6zS5INAfA4aDkY3hlr5Z8QVWAUzBZMkTKeptk9EtqKR/bN2pgDGPbuJWFtK
-	 q/4waBubhi0ifZgOqOf3YQMaymPiA1wDBHkV6JwUap7rZDC5505Z6Ju5wR83aBTNCuhTg
-	 FmjuMcNnGk9gxmi+eBH2ujAVb2wQsxriQzTXytJsaUeLgHLqgcdciVtYR34+y0NmzU2/G
-	 1TUwV+g1LN7+jOvcwcXy8+jM1TqnAyeJW/ELrxcZC6GodjmMpc5HjEiqX5PfyaPLc8+Uq
-	 E+v0Aj3MJyj3kGSVxb4WcBNYV6GkatvPptQNPCB2Ib+8aJ9tjx7XoAwmNPhWNuAmirw==
+	t=1797239275;
+	b=M5UxrUquSM33H6TYrKAyv/VDLq0jEGxcAUejyA2b0k2ikSwFS4KdfjsF1tDUKoRrqa8X
+	 KEWpNqpnPXcbbl3qBg31zEYC9emrLc46+YlPNtHRe4GFhNL9LZ9cUf1HJYq8AICs3vP64
+	 bpB8tE/9twQn4jWZZCzMG5FA6dvedTgZ+bn+f/xIV007e7PmkECrm/ZUJMaslgOsBcAGs
+	 I4EmRMdjXuBApaRMFd69P713uZaP6r7gVobvxI1x5GbAgkTLVfJWAAaUIx22VGhNOqKoG
+	 hhaQwxb9FYsyQVgsyFN3Fizbwl2KGR8u5F2IH7LYIc4lctktFn8MncptZyP2r/eY2EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797189498;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=gsaAFBd3c7pwPnoRLxp6tHydOmsWOR7hhvgMMQXhxbM=;
-	b=z9Ahgqx2BHrnWFH0Rkk5prRQEWiuihQJtczKINnncXjxLoSA7dvfCRzbQcha7EHr1f6V
-	 xfVU9UBzUCRN5I9c4cy+ThApzvqR41kdmm0PZYvt1wa9Mgqx2PMQUWPLd3J2PxMbxCbFz
-	 4I3a63R/g8HxEknjK5Dh+HThLixBNGmekLpQ8+EAKDCvebG1sBLDKdCLWILx97taPdQAI
-	 RGYnl6TvYIW7sk9o1GFmp5QC1Gs+oy+NFSwi+VrVZ63K8IhV3v69TpZYQBvqgujZQQ/xt
-	 XnHGAt+IabOB4pZo1nhAlUIGvXLQGhhJ5ut7Rrmo5QIl9nmrMr+YWuAKutwu3f+9urA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239275;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=KwwsTT+DBlgQCv8+D+tJZa4U7c2/8KQyqt4sN9pSrac=;
+	b=rjP4O5075fOYHannnGrWWTUv3vx+/0uZ1WNhT7SAEPOX4OLKOewUQnwpdPdaGd3ZY6Ot
+	 1EoJfg6DvF4ECOPV15kkbkkO1TShbGbaXZ5RskXM/6JIkbQkp+OA7tJm5B4z7mthNlzHQ
+	 xueR8l4ZxWROafzyO5+RP0XM9Bo3Gi7mqzGazchWQCy4oMvJw/9jy5hJ7Sc4Tuhl0x1j7
+	 hcHeNOa10W2fAa0eFhOOj8yfzNh/xFTo6YMBQXaLwt/obx8uP6vdhKfXxLjaY38lCkJNY
+	 6VE0aAVi7LJcbPV13+116Vgsfc98DIXVUbg0Mp/zRO6OjJOhLqwIhQxo/dfGNq/JTfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TUnv0OL4;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MaQ44bC3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10F6D606A327
-	for <linux-omap@vger.kernel.org>; Sun, 13 Dec 2026 19:18:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10F6D606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 288C9606DF30;
+	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TUnv0OL4
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-386d822a548so209020eec.0
-        for <linux-omap@vger.kernel.org>; Sun, 13 Dec 2026 11:18:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797189497; x=1797794297; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gsaAFBd3c7pwPnoRLxp6tHydOmsWOR7hhvgMMQXhxbM=;
-        b=TUnv0OL4nx4HRmt1untpEz0KB49dAjUTQWBuv+we7KbVpF1dzw4i24dbX6twk3N972
-         6kXSWEQHlOGXAT4orchTs2eVR6oUWno+3EOJbcHzm8ycatv+YY1+O3r7gtEwDf31NNTH
-         Koh6CDMYjcPmYN6k6n/97eZRrGhFmALRPXlmrjCykF4nCvTS30Sn+wIFuWRwDPuMy52d
-         kOll7fd0OCE0R5Bk78efH0zqaYyeDceMHH5QXG4LIlVe8ZGj5sNRXFMvb3rITZOFNPUX
-         qMkiXWt2mRRzjqtwKeGRQ6xBhxrweOrV74UDDnYTYwaMvUKDqj/sDQWZW7bK4qucdjhl
-         Z/Yw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797189497; x=1797794297;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gsaAFBd3c7pwPnoRLxp6tHydOmsWOR7hhvgMMQXhxbM=;
-        b=ZZHID6zob0zwjWFMfhObFCDEU4pyHPoT740OzywAdf/Q4lZxXDXUbILV2WHhlNVwZL
-         ePBBfLHeAVecbGPb4QZN6YTxIGq4Q0F5akNumPKoTTgVmKlkjxwKX1yGztpryJUjn1hM
-         btlJeUS5CzS2p2/Xg1Ft9RlMH85xUZmQHjIQJbl0gg1VPLzvYbLCDHZcUKGmsHtTKoEn
-         1Opg1/udzQ3vA3aUqEdnteQ9Xd7Hvw287wQQkAI2D7Vwqy+7y4MPzTjwwHYfvC3r21WE
-         Um4Ae/UpQC6iezK2MQqma8k7tJHV/et1DPikwWDYZxMpCFAp1h61IYinjlvUKMsUg16k
-         mNcw==
-X-Forwarded-Encrypted: i=1; AL+hErENhHmQMc/yQdBRH4ntGqTinR84Kz+ELgNyh5d2SxeGkEG8bbzuihP2LqXaJh/C46mnYG3ooroFgeiG@vger.kernel.org
-X-Gm-Message-State: AB4q+uGpVw+2Ds69LJhjcs9qT/IrlnhTtPIEVfTiHVcquQnSiU3YDfzH
-	aB5HMjgLeszp9S84eYX94wB6j1F6HmTbK672KZWze9CM5ouFTbMUq+kQX15L+g==
-X-Gm-Gg: AZFdTZfgd2xZPFSkgISuQ6wPOHamdJpDxXbckOWLQ6XqcLfU0Le4rkNFQAaZJnoFcu/
-	if0R/8ajgkwTcm5UV9HrUipM3QQ1Vl14ChQN3v7m20nIMMr5FgJ2M1yV6DcS4X30+UQmXFeD0PB
-	ov4o7gRRqQ+KPCY0oQVUiD27wmQ19Q+LuiA6Qt63R/cyJHVOfMr8zsSrVXRcWvgr19901tCbrco
-	LhwKkg1IjNSEfy7AMoiOrTYddUpvFRZ7OA4F8QPgOBVRsZa/0XHcMVwmj7QO32JrirrQRjql/fq
-	Dkl6yKY8wjim/tfLwHRgCSadxLLa31hVb+fvKI5evUlvqkyFPAXC1USU21EFDSMFd0Cg+OPUb2+
-	mlwBiTg429A90PVzb1Fpzb2KDngs+efDrKeIg0bSk3JgtJW5sRNFEdJ4I4HiXL7qI0qcBg9y6mD
-	e/nYlp2dA0Ym2IrytCvakQkXK0BdwdxgLEzE35g5kSNbrtL4vcUKeEKx/qnHk76DWbt0AFpXtHY
-	v+WRdSEjYqtKk3/d05MxdJG0a0DYVlGDK3xktwXPMYsfBSC4JIOZonfXjqmAGLuhFiE67Uj6wkV
-	+8FzEwJvAcDTz6qqCsG99QmB8NeDYpASjSnG5Bvekg==
-X-Received: by 2002:a05:693c:a7d6:10b0:38a:3c9:cd18 with SMTP id 5a478bee46e88-38a03c9d106mr4695216eec.1.1797189497178;
-        Sun, 13 Dec 2026 11:18:17 -0800 (PST)
-Received: from [10.192.232.252] ([2409:40c2:5047:a832:160b:ae75:f668:e740])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f772f97asm22589134eec.28.2026.12.13.11.18.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 11:18:16 -0800 (PST)
-From: Bhargav Joshi <j.bhargav.u@gmail.com>
-Date: Mon, 14 Dec 2026 00:45:50 +0530
-Subject: [PATCH v3 9/9] ARM: dts: ti: omap: omap3: drop redundant
- ti,omap34xx compatible
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MaQ44bC3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F4601F01806;
+	Mon, 14 Dec 2026 09:07:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797239275;
+	bh=KwwsTT+DBlgQCv8+D+tJZa4U7c2/8KQyqt4sN9pSrac=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=MaQ44bC33zQQH/1SQK/ymDM7EET6zW6Hv/esVmQP/Fqo6EDPYdCjodi1lWDL9mgdj
+	 g10FewxaylBaOaQuTRJCiFYNNaPbDjGvCmWg8M/98Q2RR+Wea7InbemeTE3DQOOq3Y
+	 ri+MedeoxZUztGOSNmzBnTK2NsDbSwXEBGMDpevqI+HNNO7rQcDN5F/9Q6kUkoz2Lz
+	 6xloPLhBMbQTFDOJaKvlLR2aFgrIynpjUXEEYvUhmWbMNxFZJhwVJWpzog11BX5TnM
+	 VExP6sLpfyATY3td6GLFO2yPjd/WWQgcOTKUWYHjQXC5IuOSqLY74RCS3u913rMp0V
+	 +YHZOyb6MhNCA==
+Date: Mon, 14 Dec 2026 10:07:52 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: tony@atomide.com, linux-sound@vger.kernel.org, lgirdwood@gmail.com, 
+	tiwai@suse.com, jarkko.nikula@bitmer.com, perex@perex.cz, 
+	linux-omap@vger.kernel.org, stable@vger.kernel.org, broonie@kernel.org, sen@ti.com
+Subject: Re: [PATCH] ASoC: ti: omap-mcbsp-st: init st_data before exposing
+ st_taps
+Message-ID: <20261214-reasonable-herring-of-politeness-c9dab0@quoll>
+References: <20261212043949.2933745-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -93,110 +58,95 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-ti-omap-dts-fix-v3-9-9d26a909f619@gmail.com>
-References: <20261214-ti-omap-dts-fix-v3-0-9d26a909f619@gmail.com>
-In-Reply-To: <20261214-ti-omap-dts-fix-v3-0-9d26a909f619@gmail.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Aaro Koskinen <aaro.koskinen@iki.fi>, 
- Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
- Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
- Mark Jackson <mpfj@newflow.co.uk>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-omap@vger.kernel.org, Bhargav Joshi <j.bhargav.u@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797189380; l=3535;
- i=j.bhargav.u@gmail.com; h=from:subject:message-id;
- bh=jri6nBzGvo7WR0hrKsV9CTp3NHp+rQpMzDIfCM+mcUU=;
- b=1lS7PEFCOio5pZtVeK4cloYF1GMA4+9PVFgFZQCXlhz27euxBVf+Ll3rva6cY1BrWiXAnVKPX
- hcsoLH6KL86A2IwjK2UIgYdyJ8Ns5xKe6RtT2ccl4seOqbcIBFeydDT
-X-Developer-Key: i=j.bhargav.u@gmail.com; a=ed25519;
- pk=IqNDwUZKECEA+n8wXctFLBbYL9NhFstZNbOznm/nX1k=
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261212043949.2933745-1-yuanfuxie@stu.pku.edu.cn>
 
-Commit 6ddf6c91e6f8 ("ARM: dts: omap3: bulk convert compatible to be
-explicitly ti,omap3430 or ti,omap3630 or ti,am3517") added "ti,omap3430"
-to but left "ti,omap34xx" behind. Drop the redundant "ti,omap34xx".
 
-Signed-off-by: Bhargav Joshi <j.bhargav.u@gmail.com>
----
- arch/arm/boot/dts/ti/omap/omap3-cm-t3530.dts  | 2 +-
- arch/arm/boot/dts/ti/omap/omap3-ha-lcd.dts    | 3 ++-
- arch/arm/boot/dts/ti/omap/omap3-ha.dts        | 3 ++-
- arch/arm/boot/dts/ti/omap/omap3-sbc-t3530.dts | 3 ++-
- arch/arm/boot/dts/ti/omap/omap3-thunder.dts   | 3 ++-
- 5 files changed, 9 insertions(+), 5 deletions(-)
+On Sat, 12 Dec 2026 12:39:48 +0800, Yuanfu Xie wrote:
+> omap_mcbsp_st_init() publishes the sidetone attribute group (st_taps)
+> via devm_device_add_group() before assigning mcbsp->st_data.  sysfs
+> attribute callbacks are reachable as soon as the group is created and
+> do not take any lock held by the probing thread, so during that window
+> st_taps_show() and st_taps_store() dereference mcbsp->st_data, which is
+> still NULL.  Writing st_taps then memsets address 0x12 and stores 0 to
+> st_data->nr_taps at 0x114, causing a kernel oops (NULL pointer
+> dereference, Oops: 0002) in st_taps_store; reading it faults the same
+> way in st_taps_show().
+> 
+> BUG: KASAN: null-ptr-deref in st_taps_store+0xbf/0x1c0 [snd_soc_omap_mcbsp]
+> Write of size 256 at addr 0000000000000012 by task sh/80
+> 
+> Call Trace:
+>  <TASK>
+>  __asan_memset+0x24/0x50
+>  st_taps_store+0xbf/0x1c0 [snd_soc_omap_mcbsp]
+>  kernfs_fop_write_iter+0x1d7/0x280
+>  vfs_write+0x602/0x7d0
+>  ksys_write+0xc9/0x160
+>  </TASK>
+> 
+> BUG: kernel NULL pointer dereference, address: 0000000000000114
+> Oops: 0002 [#1] SMP KASAN NOPTI
+> RIP: 0010:st_taps_store+0xd3/0x1c0 [snd_soc_omap_mcbsp]
+> 
+> Assign mcbsp->st_data before the attributes are published, and clear it
+> again if devm_device_add_group() fails, so the pointer is only non-NULL
+> while the attributes exist, matching the previous error semantics.
+> 
+> Fixes: d912fa925584 ("McBSP: OMAP3: Add sidetone feature")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+>  sound/soc/ti/omap-mcbsp-st.c | 8 +++++---
+>  1 file changed, 5 insertions(+), 3 deletions(-)
+> 
+> Tested on Linux 7.3 with KASAN and LOCKDEP enabled, the driver built
+> out-of-tree for a 2-CPU x86_64 guest.  With the unmodified driver, a
+> write loop racing the McBSP probe hit the window - only a few
+> instructions wide in the in-tree code; the unwidened window was not
+> exercised - widened by a kretprobe that busy-waits 1 s after
+> devm_device_add_group() returns, on a platform-device stub registering
+> the "omap-mcbsp" driver - and faulted in 3/3 runs.  In a negative
+> control, the driver was rebuilt with only this change applied (the
+> kernel, the stub and the kretprobe module unchanged) and the same loop
+> ran 1241 times inside the same widened window with no fault (1/1
+> run).  The addresses and offsets above are from this x86_64 build.
+> No new build warnings with W=1 and with the default options.  The
+> patch was also applied to torvalds/master b83b037f934ea2bc and is
+> clean under checkpatch --strict; it was not runtime-tested there.
+> 
+> A reproducer (the platform-device stub and the window-widening
+> kretprobe module) is available privately on request.
+> 
 
-diff --git a/arch/arm/boot/dts/ti/omap/omap3-cm-t3530.dts b/arch/arm/boot/dts/ti/omap/omap3-cm-t3530.dts
-index 0c6f14963e5ea..0a32ccc84e932 100644
---- a/arch/arm/boot/dts/ti/omap/omap3-cm-t3530.dts
-+++ b/arch/arm/boot/dts/ti/omap/omap3-cm-t3530.dts
-@@ -9,7 +9,7 @@
- 
- / {
- 	model = "CompuLab CM-T3530";
--	compatible = "compulab,omap3-cm-t3530", "ti,omap3430", "ti,omap34xx", "ti,omap3";
-+	compatible = "compulab,omap3-cm-t3530", "ti,omap3430", "ti,omap3";
- 
- 	/* Regulator to trigger the reset signal of the Wifi module */
- 	mmc2_sdio_reset: regulator-mmc2-sdio-reset {
-diff --git a/arch/arm/boot/dts/ti/omap/omap3-ha-lcd.dts b/arch/arm/boot/dts/ti/omap/omap3-ha-lcd.dts
-index 94f6b7931e333..e231209be3a15 100644
---- a/arch/arm/boot/dts/ti/omap/omap3-ha-lcd.dts
-+++ b/arch/arm/boot/dts/ti/omap/omap3-ha-lcd.dts
-@@ -8,7 +8,8 @@
- 
- / {
- 	model = "TI OMAP3 HEAD acoustics LCD-baseboard with TAO3530 SOM";
--	compatible = "headacoustics,omap3-ha-lcd", "technexion,omap3-tao3530", "ti,omap3430", "ti,omap34xx", "ti,omap3";
-+	compatible = "headacoustics,omap3-ha-lcd", "technexion,omap3-tao3530",
-+		     "ti,omap3430", "ti,omap3";
- };
- 
- &omap3_pmx_core {
-diff --git a/arch/arm/boot/dts/ti/omap/omap3-ha.dts b/arch/arm/boot/dts/ti/omap/omap3-ha.dts
-index 19e471eb3b4e1..d4d883f588eca 100644
---- a/arch/arm/boot/dts/ti/omap/omap3-ha.dts
-+++ b/arch/arm/boot/dts/ti/omap/omap3-ha.dts
-@@ -8,7 +8,8 @@
- 
- / {
- 	model = "TI OMAP3 HEAD acoustics baseboard with TAO3530 SOM";
--	compatible = "headacoustics,omap3-ha", "technexion,omap3-tao3530", "ti,omap3430", "ti,omap34xx", "ti,omap3";
-+	compatible = "headacoustics,omap3-ha", "technexion,omap3-tao3530",
-+		     "ti,omap3430", "ti,omap3";
- };
- 
- &omap3_pmx_core {
-diff --git a/arch/arm/boot/dts/ti/omap/omap3-sbc-t3530.dts b/arch/arm/boot/dts/ti/omap/omap3-sbc-t3530.dts
-index 1beefc3194224..c2b4c707cd9e0 100644
---- a/arch/arm/boot/dts/ti/omap/omap3-sbc-t3530.dts
-+++ b/arch/arm/boot/dts/ti/omap/omap3-sbc-t3530.dts
-@@ -8,7 +8,8 @@
- 
- / {
- 	model = "CompuLab SBC-T3530 with CM-T3530";
--	compatible = "compulab,omap3-sbc-t3530", "compulab,omap3-cm-t3530", "ti,omap3430", "ti,omap34xx", "ti,omap3";
-+	compatible = "compulab,omap3-sbc-t3530", "compulab,omap3-cm-t3530",
-+		     "ti,omap3430", "ti,omap3";
- 
- 	aliases {
- 		display0 = &dvi0;
-diff --git a/arch/arm/boot/dts/ti/omap/omap3-thunder.dts b/arch/arm/boot/dts/ti/omap/omap3-thunder.dts
-index c87956c59b083..a0cd06d4e39ac 100644
---- a/arch/arm/boot/dts/ti/omap/omap3-thunder.dts
-+++ b/arch/arm/boot/dts/ti/omap/omap3-thunder.dts
-@@ -8,7 +8,8 @@
- 
- / {
- 	model = "TI OMAP3 Thunder baseboard with TAO3530 SOM";
--	compatible = "technexion,omap3-thunder", "technexion,omap3-tao3530", "ti,omap3430", "ti,omap34xx", "ti,omap3";
-+	compatible = "technexion,omap3-thunder", "technexion,omap3-tao3530",
-+		     "ti,omap3430", "ti,omap3";
- };
- 
- &omap3_pmx_core {
+You sent multiple independent patches, to multiple independent
+subsystems. The amount of these patches clearly suggest this was
+AI generated and most likely not tested.
 
--- 
-2.56.1
+More importantly, you sent all this work without properly organizing
+relevant patches into patchsets. This makes reviewing difficult
+and might cause multiple reviewers to address the same issue.
+Replying to the entire set is impossible and requires handling each
+patch independently, instead of applying or discarding the set.
+Maintainers also won't see the bigger picture of your work. Quite
+worrying.
+
+Please read kernel documentation BEFORE posting more work. It will
+explain you how to identify subsystems, how to organize your work per
+subsystem (so a patchset grouping multiple patches with a short cover
+letter), how to document the issue discovery method and what was
+or was not tested.
+
+It looks like you are doing the same approach as infamous last try from vulab.
+To remind: some maintainers marked everything from vulab as spam. Lesson to
+learn for you (my expectation was that you should NOT repeat known and obvious
+mistakes, but clearly doing any homework before posting thousands of emails is
+too much to ask).
+
+Best regards,
+Krzysztof
+
+
+
 
