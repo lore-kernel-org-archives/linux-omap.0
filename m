@@ -1,53 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239282;
-	b=vm4EKfjIxRDpER3r3kKRrbRP9VYyzWe9IKIxswIIHy/H6Ka/XwvGVPDYBs3NIWiIDVuC
-	 +baJn/iPN25gRowzBP3ellQdbwGI85aSPBxJaye98Fy1gjtDqcj6gnARf8+THKrprr8oA
-	 PUJ514HGOWFciz1A36AN4G/Wz8r8WRJhhOrD9DWT3QXLqtgk7QcaIB2zecYVlv1oBaLJR
-	 BhxqJDyKOSnfn72D4wZwJ4jFRBmtEMAGPkbrvgXv+fCTwZX4UUIYfcIWqKFFyPGapxwJ6
-	 EGxU6bnMJA6VvHii+srbce44xAnivgSdzPdF2wKaZUEblFnHa+yzWlZaOHBuU7xqixA==
+	t=1797240416;
+	b=P31Z/NqyujcNSwzN8TK5bmRxtBoc5CUiK3gu/eNPNFhL9F03eVDB74seFcwFu2qrOi6P
+	 t3H94dK0dNuJXmATdj8SZxsf76pBuCwqiSZL8Hzu3lO4/HF7RmIjny1m+ta6U3MzajY4W
+	 fWkQKoGkaKP4L6zjAtGBT3/BQLR02VNuc1YKGBiH5WvopMcBl2oVRf84oI8051IMJkLqt
+	 zYjnkU0jHx8P/uKOE0kh0HKqspnFu5Oio2x/gDiOwOHsVWCauJbCs0MTJlgtrz2c5YZdj
+	 +OwWwR1Bh1B23RWDW2UcQ/5bxa4KAcIUJGZWWfHU3Cw1oQsdR5Ad3j+YASew7p17lew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+dsiee7UNVogrd6x/mJSfRW1k57x8gV+JrmXQSxMh70=;
-	b=YStgJaBF3kkWRucG0R+RjKm7skKcT8XUFlBmhTAf9ZHxBP0/0Kzly21rJAE5AtBRB7RG
-	 QAGkTLbgiK8FCYlTbPLGHtSchmcIbxw6cH2tEgmycDSWI+85EIItK/ckmaD4zStpxIDOo
-	 g2N3HnOqFrPKwGHFhyHFxr9JT93r0ioTZPn+lWL6CsdwobRaE9wSLzOppm6vQ4mRLw8/B
-	 ExdMuFIgv7BbpFlbENfL2zsIPZIZTmQgfrjl58EGC5FMejR8qREAjYGlwzzye3sZEz4Do
-	 EFTy+NM6p9kEUPxWPL35VqP+230vu8EWNFrZ2uKZHLIS8cWO3PtyO028Pq4K+UIzaRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240416;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=H6JJvglRwlMfEUxkdOQmQza/jgLeNWyX2Obpdu7tlcU=;
+	b=YKo5qdzlBoUXEgqesaB6bHWHCca57hk0YaU7MEg6YB01Br9pS70CgtcUC2e4i16iZ15f
+	 +Po56rHYaD0cDN0KwlF2rUhi9CNNCd+JH2/fdA0Z/mds0ujhkojiJZ8r0cMfqatmBv1Ku
+	 2SQSDjmczStfJ/Fo5oiDxvGDiCd2jWkJ4FSV8by/zNSI2pRcfkSrb1WpFxARhwwkZRT/c
+	 8vwShk4/VwiVkj39daEngEFTsTitrtjJ1K6bmzzemvJ3xM+GvC54qMByhdGW4TOZ+fcLg
+	 8jLQyjBWQqnqGpK+fV7fPLyV0LcbbGwhHFOorIAb96beVruGE51Jv5jswh8GQiPTG3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkKlxaLp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="YGrYWwe/";
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCF856072387;
-	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EBC3606A330
+	for <linux-omap@vger.kernel.org>; Mon, 14 Dec 2026 09:26:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EBC3606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkKlxaLp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45A651F02836;
-	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239282;
-	bh=+dsiee7UNVogrd6x/mJSfRW1k57x8gV+JrmXQSxMh70=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JkKlxaLpXfmBRnze9Wzxi8Bdp6oEkHnft/olsRG5Q9xudXWlgjjq+LslNG86JbCyI
-	 uMohBKEldTWt1QpmQ8wXp8OY62afCHIaknPAxKN/0jzQDXwo8lkbxkXiUVWj7jZHK/
-	 9mB/j+Yjeg0yfRjM/RmQlfXZQubiy6HUBW0LeZBgXCKM6XWEfMxiXBTi2PNF4lNdeN
-	 +LBCdnqGnDuO2exhXHjX/qPeRghjbn3NjjUHSeLW0axZV/OHXcjaKQxE75Je9SNwR9
-	 TihrNkkY5dOLtj6msXjXxJkk8EI4PV+HpCjiTYWKrxogxK2J/N+C33VoWonseRIqkF
-	 mRHOTGAdTsuIA==
-Date: Mon, 14 Dec 2026 10:08:00 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, linux-omap@vger.kernel.org, 
-	linux-mmc@vger.kernel.org, stable@vger.kernel.org, Aaro Koskinen <aaro.koskinen@iki.fi>, 
-	Ulf Hansson <ulfh@kernel.org>
-Subject: Re: [PATCH] mmc: omap: use host->dev in the spurious IRQ message
-Message-ID: <20261214-adaptable-whispering-skylark-b3bac9@quoll>
-References: <20261212073427.3131600-1-yuanfuxie@stu.pku.edu.cn>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YGrYWwe/
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so2618549f8f.1
+        for <linux-omap@vger.kernel.org>; Mon, 14 Dec 2026 01:26:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797240414; x=1797845214; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=H6JJvglRwlMfEUxkdOQmQza/jgLeNWyX2Obpdu7tlcU=;
+        b=YGrYWwe/orESguR23hYYTtpbW0cxe9+wrKL24hVymzpGeZp6minAOza2yVuKGM5EVs
+         YYlkdkXARrNF7rccr/I+c4NNKhHWZLyNavhp8naiU6irmlhPjbu4QImL4b3QwAuKe3Wy
+         t4OnWqeCX2lkViH8x91PsvFP5mqbgTYfZBT59zP5I4+V61OMQO7c7/TP4aBzMJPEGuYG
+         GEep8Unxry1IyaT4fyKIickGNplOeuubZ7fmp+D8Q7GAOouJvlbBtJg4eek1DXDM85Vm
+         pAYgxpFNm9npR6KuP32Dl5bETrOh9+gYChUX1tXkzlE8Tcnn9wEHsmkyW1xNiJ8DOp8f
+         Eg1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797240414; x=1797845214;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=H6JJvglRwlMfEUxkdOQmQza/jgLeNWyX2Obpdu7tlcU=;
+        b=tdwb5VhI/EibWQaTkZ69vXJ0j0AoMEhvGyYEAtuVmOscKirKjPYskM+/mW/6Xp3pLA
+         d+JtH+6Hisq6X6Hi81at1WXZzExXH8v18Hbpuxzkh7RIveU/Itybq7SvaG97jhmokopG
+         rDqlU/DWdBJoUoiPSkWLryx/U2floMWpiwQfEPe3uMoJcmk13pXCG/zgqQdyE8kzUKbR
+         UyYP8PM5fmAqs74W+pTu69/Nuie+Rwc3uYkM6VM1k5fZ0LztISmtdjbGHyKF+qv95Ooa
+         jGd7wwRZ2LdFx50lHZFVvM6qGGHjy93ZZCNiObKGEXaU5ytPwTYdFdl1Rx5mBdpwwnfK
+         IV2w==
+X-Forwarded-Encrypted: i=1; AL+hErHOxzCQECbYjQBFDmrD+2bQMx2RpmJrh8oIlagvyW4jiiw71No0VSxPuM9FXm3X9z/G97dmjmdXgPjC@vger.kernel.org
+X-Gm-Message-State: AB4q+uHs5vVhbuqEkhHdHUsbUvgxAK6GN81jfpc1d/mUrfB8CXlnuwPz
+	PdqJkViVT2eBuTkqBi7P5/J8QuMoJMVxxNvF+rz+3V78Cw9PThrp0pjh
+X-Gm-Gg: AZFdTZe9BSgin9tQ3RiA7/s27zk53YqUTdIzxMXVLj9RXYD8GV0JqkbHzE8uyjOw7vv
+	cuFSFMD3ltxd3kd7bnqJHQ5bt9iCOuHD2G66qb9asNzv/1Ivj1P9Ilba0aOpcvwHHqSRyzI4I+h
+	xsRVJ06Vy/C5+DA+t/IEjb9qtNoxfQcXuMos/3X8ASi82g1dsYjXyDDdrKriKaxgVoSs4C5mOhR
+	N7NGLtZf/STPv4FoEP7yY1+MF4DAQwHpbX9Cfk/kk6/ucO4kLMseqCgM6RCh/j/ifJD8dKJAxUM
+	/JXUi+RFaH379fjjrkzi8rtI6up8BKZSN/RVCWQN6HeauFyPAzOYij6fJ831JrrdZ7J0ZBwMY6e
+	95RV+r+AugBishUu2ADaB+sAGnLrfEL3LjwXP/c5PC1TqwZTQxMqBU52A08TpitPOa+bzcbq6rX
+	ygDrIYBMfFXzER/6WVeYjhnkxNOR32uyKxhnPU985ScSoMsYiPT3X+e+laj1eQ3EBbWKz/366h2
+	949z9tAPJi+LZY2eoE13ct0CGGTltrM+tYNlu5wwvULSK+3kT2jCVfk3mPhV7Hd79dXoaeLJBNK
+	pL55UnD/7bS1hG1++4bhZZsidSLUqEZMxIyMukMBPBs4ogYiMajDeogfFWix7w3G2SoQDA==
+X-Received: by 2002:a05:6000:2c0c:b0:48b:1296:52ec with SMTP id ffacd0b85a97d-4e559b5b18emr9038092f8f.18.1797240413540;
+        Mon, 14 Dec 2026 01:26:53 -0800 (PST)
+Received: from localhost.localdomain ([2a04:ee41:4:b2de:1ac0:4dff:fe0f:3782])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d91cdsm9770465f8f.23.2026.12.14.01.26.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 01:26:52 -0800 (PST)
+From: Anton Protopopov <a.s.protopopov@gmail.com>
+To: Vignesh Raghavendra <vigneshr@ti.com>,
+	Siddharth Vadapalli <s-vadapalli@ti.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Rob Herring <robh@kernel.org>,
+	Aksh Garg <a-garg7@ti.com>,
+	linux-pci@vger.kernel.org,
+	linux-omap@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Cc: Anton Protopopov <a.s.protopopov@gmail.com>
+Subject: [PATCH v3] PCI: j721e: Check the error of the ACSPCIE syscon lookup
+Date: Mon, 14 Dec 2026 09:38:46 +0000
+Message-ID: <20261214093849.3877-1-a.s.protopopov@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -57,121 +104,50 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261212073427.3131600-1-yuanfuxie@stu.pku.edu.cn>
+Content-Transfer-Encoding: 8bit
 
+The syscon_regmap_lookup_by_phandle_optional() function returns NULL
+only when the property is missing (-ENODEV). On other errors it
+returns an error pointer. The j721e_pcie_ctrl_init() function checks
+only for NULL and passes an error pointer to j721e_enable_acspcie_refclk(),
+which uses it as a regmap. This leads to an oops.
 
-On Sat, 12 Dec 2026 15:34:26 +0800, Yuanfu Xie wrote:
-> mmc_omap_probe() requests the interrupt at drivers/mmc/host/omap.c:1466
-> before it creates any slot.  Line numbers are from master b3b75d4f18c4;
-> in v7.3 everything up to :1385 has the same numbering, but the
-> devm_kzalloc() call there spans two lines (:1386-1387), so every
-> statement after it sits one line lower (:1414, :1467, :1487).
-> request_irq() publishes mmc_omap_irq() and unmasks the line, and the
-> first slot is only allocated by mmc_omap_new_slot() at :1486, which sets
-> host->slots[id] at :1292.  host is the zeroed allocation at :1386
-> (devm_kzalloc_obj(); devm_kzalloc() in v7.3), so host->slots[0] is NULL
-> throughout that window.
-> 
-> An interrupt that arrives in the window, for example one left pending by
-> the bootloader or kexec, finds host->cmd and host->data NULL and takes
-> the spurious path at :733.  The dev_info() at :735 evaluates
-> mmc_dev(host->slots[0]->mmc) first, so it dereferences NULL before the
-> status check at :737.  The fault happens in hardirq context, where it is
-> reported as "Fatal exception in interrupt" and panics the machine.
-> The window is narrow: from request_irq() it spans pdata->init(), the
-> workqueue allocation and, inside mmc_omap_new_slot(), the mmc_host
-> allocation and three optional GPIO lookups before the host->slots[id]
-> store at :1292, so the interrupt has to be pending when request_irq()
-> unmasks the line and arrive before that store.
-> 
->   BUG: KASAN: null-ptr-deref in mmc_omap_irq+0x51f/0x640 [omap]
->   Read of size 8 at addr 00000000000000c8 by task swapper/0/0
->   Call Trace:
->    <IRQ>
->    mmc_omap_irq+0x51f/0x640 [omap]
->    __handle_irq_event_percpu+0x115/0x430
->    handle_irq_event+0x59/0xc0
->    handle_simple_irq+0xdf/0x100
->    handle_irq_desc+0x60/0x80
->    irq_work_single+0x94/0x110
->    irq_work_run_list+0x46/0x60
->    irq_work_run+0x18/0x30
->    __sysvec_irq_work+0x51/0x210
->    </IRQ>
->   BUG: kernel NULL pointer dereference, address: 00000000000000c8
->   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-> 
-> 0xc8 is the offset of mmc in struct mmc_omap_slot.
-> 
-> Report the message against host->dev instead.  It is set at :1413
-> (:1414 in v7.3), long before request_irq(), and a spurious interrupt is
-> a property of the controller rather than of a slot.  The interrupt still
-> has to be registered before the slots are created: mmc_omap_new_slot()
-> calls mmc_add_host(), which starts the host and issues commands that wait
-> for this interrupt.
-> 
-> Fixes: abfbe5f7854a083ca324282bf7e39f10bc438313 ("MMC: OMAP: Introduce new multislot structure and change driver to use it")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
->  drivers/mmc/host/omap.c | 3 +--
->  1 file changed, 1 insertion(+), 2 deletions(-)
-> 
-> Tested in a QEMU guest (2 CPUs) on a v7.3 kernel with KASAN and
-> lockdep, with omap.ko built out of tree on x86_64 from an unmodified
-> v7.3 drivers/mmc/host/omap.c (two ARM-only I/O helpers come from a
-> build-time -include header, so the driver source is byte-identical to
-> the tree).  The module was bound to a stub platform device "mmci-omap"
-> whose platform data is allocated by the stub (nr_slots = 1), whose
-> registers are a reserved 4 KiB page that reads zero, and whose interrupt
-> is a virtual irq_desc with dummy_irq_chip/handle_simple_irq, raised from
-> an hrtimer through irq_work, i.e. in hardirq context.  A kretprobe on
-> dma_request_chan() turns the -EPROBE_DEFER of a boardless boot into
-> -ENODEV, and pdata->init() returns -EIO, so probe tears the interrupt
-> down right after the window instead of driving the fake registers.  A
-> kretprobe on request_threaded_irq() then held probe for 1000 ms right
-> after request_irq() returned, and the interrupt was raised inside that
-> widened window: 5/5 runs on the unpatched module produced the report
-> above, each ending in "Kernel panic - not syncing: Fatal exception in
-> interrupt".  With this patch applied the same run raised the interrupt
-> in the same window, printed "Spurious IRQ 0x0000" and reached the end of
-> the script, 1/1 run.  The unmodified window without the kretprobe delay
-> was not measured.  checkpatch reports no style issue; its only complaint
-> is the missing Signed-off-by.  The order is the same on master
-> b3b75d4f18c4, where the patch applies.
-> 
-> A reproducer is available privately on request.
-> 
+The lookup may fail with a correct device tree too: it returns
+-EPROBE_DEFER when the hwspinlock of the syscon or the driver which
+registers its regmap is not probed yet. Propagate the error, so that
+the probe is retried.
 
-You sent multiple independent patches, to multiple independent
-subsystems. The amount of these patches clearly suggest this was
-AI generated and most likely not tested.
+Fixes: 82c4be4168e2 ("PCI: j721e: Enable ACSPCIE Refclk if "ti,syscon-acspcie-proxy-ctrl" exists")
+Reviewed-by: Aksh Garg <a-garg7@ti.com>
+Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
+---
+v2 -> v3:
+- Rebase on pci/next
+- Drop the second patch: pci/next has the same fix in commit
+  52aea5b45089 ("PCI: j721e: Fix OF node reference leaks in syscon
+  phandle parsing")
 
-More importantly, you sent all this work without properly organizing
-relevant patches into patchsets. This makes reviewing difficult
-and might cause multiple reviewers to address the same issue.
-Replying to the entire set is impossible and requires handling each
-patch independently, instead of applying or discarding the set.
-Maintainers also won't see the bigger picture of your work. Quite
-worrying.
+v1 -> v2:
+- Drop "Properly" from the subject
+- Say that the error pointer leads to an oops and that the lookup
+  may return -EPROBE_DEFER
 
-Please read kernel documentation BEFORE posting more work. It will
-explain you how to identify subsystems, how to organize your work per
-subsystem (so a patchset grouping multiple patches with a short cover
-letter), how to document the issue discovery method and what was
-or was not tested.
+v1: https://lore.kernel.org/linux-pci/20261127101915.1348807-1-a.s.protopopov@gmail.com/
+v2: https://lore.kernel.org/linux-arm-kernel/20261201113427.342670-1-a.s.protopopov@gmail.com/
 
-It looks like you are doing the same approach as infamous last try from vulab.
-To remind: some maintainers marked everything from vulab as spam. Lesson to
-learn for you (my expectation was that you should NOT repeat known and obvious
-mistakes, but clearly doing any homework before posting thousands of emails is
-too much to ask).
+ drivers/pci/controller/cadence/pci-j721e.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Best regards,
-Krzysztof
-
-
-
-
+diff --git a/drivers/pci/controller/cadence/pci-j721e.c b/drivers/pci/controller/cadence/pci-j721e.c
+index 25bab8c8bc12..ea17ca321d7b 100644
+--- a/drivers/pci/controller/cadence/pci-j721e.c
++++ b/drivers/pci/controller/cadence/pci-j721e.c
+@@ -337,6 +337,8 @@ static int j721e_pcie_ctrl_init(struct j721e_pcie *pcie)
+ 						"ti,syscon-acspcie-proxy-ctrl");
+ 	if (!syscon)
+ 		return 0;
++	if (IS_ERR(syscon))
++		return PTR_ERR(syscon);
+ 
+ 	return j721e_enable_acspcie_refclk(pcie, syscon);
+ 
