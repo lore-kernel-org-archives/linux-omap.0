@@ -1,57 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239281;
-	b=HVLuWrQhRELoMEa2blmhutCI5jMqhlc6Oi+LcYBeiZAVIcc5j5PC+Whd6FcN2Gdl9tC/
-	 5jJn7SMv6pl5kbkwZDPDHSnKla641qzfIyn+NPA0xshQvZJafnkrP8/OXZztXsIVbtSRQ
-	 F+dIk1ebQhyQ20wvNm7Yq47jlmBMYunwRdxCXfF+M7kQMl1AgWUsDF3rOtXp+wg2PuQmI
-	 YiwazLlvDiZM3B3CskHzZ0nSOXyqNoBh1g0+aRZkLLzAs+cUZ6gJ4LIxOZ8PYVFueYVIQ
-	 oEfhOc37f5CTiZqY4LYm0JRyr6oqzpIK50dOsKnutA9SnxX0j4Lk5yOKDODH2cFGjnA==
+	t=1797239282;
+	b=vm4EKfjIxRDpER3r3kKRrbRP9VYyzWe9IKIxswIIHy/H6Ka/XwvGVPDYBs3NIWiIDVuC
+	 +baJn/iPN25gRowzBP3ellQdbwGI85aSPBxJaye98Fy1gjtDqcj6gnARf8+THKrprr8oA
+	 PUJ514HGOWFciz1A36AN4G/Wz8r8WRJhhOrD9DWT3QXLqtgk7QcaIB2zecYVlv1oBaLJR
+	 BhxqJDyKOSnfn72D4wZwJ4jFRBmtEMAGPkbrvgXv+fCTwZX4UUIYfcIWqKFFyPGapxwJ6
+	 EGxU6bnMJA6VvHii+srbce44xAnivgSdzPdF2wKaZUEblFnHa+yzWlZaOHBuU7xqixA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=THObr/mg8dNXxXVfH9H64ZPRYK2CXsW3AR0e/pZId4Y=;
-	b=1mee+bd5YlTPrl6Ka4rcG0VT4jRS8UjR0j6OxoZleJnu/hi08QUuQA3hyzWwxxd5Xdgu
-	 q4AA4VdEYYLeQFgw2fCEy4YG9TqEEDBcmaHe0nr/OuqBGaqhiSsPJ068e360qIYBKfEax
-	 k4sxJQL3HwAmKo6/DAXMgEfpPDE+5bDrcMve7ZgyxuKOfLGKU/v6vjbkqM3CX8H1Qn1Vp
-	 zfHU/D0LO7OJwdtIb9sEfHwD3TiOq+hsWPp570y3eRwU5F92tDtOLfcSTtVwD8JpGQlE6
-	 yS95HDALOZ7gEqdqarSR2RuIkUS9yP+9wRdM2YW5jlAST0DfBKK20C2pHQNktCQicrA==
+	bh=+dsiee7UNVogrd6x/mJSfRW1k57x8gV+JrmXQSxMh70=;
+	b=YStgJaBF3kkWRucG0R+RjKm7skKcT8XUFlBmhTAf9ZHxBP0/0Kzly21rJAE5AtBRB7RG
+	 QAGkTLbgiK8FCYlTbPLGHtSchmcIbxw6cH2tEgmycDSWI+85EIItK/ckmaD4zStpxIDOo
+	 g2N3HnOqFrPKwGHFhyHFxr9JT93r0ioTZPn+lWL6CsdwobRaE9wSLzOppm6vQ4mRLw8/B
+	 ExdMuFIgv7BbpFlbENfL2zsIPZIZTmQgfrjl58EGC5FMejR8qREAjYGlwzzye3sZEz4Do
+	 EFTy+NM6p9kEUPxWPL35VqP+230vu8EWNFrZ2uKZHLIS8cWO3PtyO028Pq4K+UIzaRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QjKYIScN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkKlxaLp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E67266070409;
-	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCF856072387;
+	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QjKYIScN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23A5D1F01579;
-	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkKlxaLp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45A651F02836;
+	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239280;
-	bh=THObr/mg8dNXxXVfH9H64ZPRYK2CXsW3AR0e/pZId4Y=;
+	s=k20260515; t=1797239282;
+	bh=+dsiee7UNVogrd6x/mJSfRW1k57x8gV+JrmXQSxMh70=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QjKYIScNcApQV/FN7zTJ9+fe7acuEwX9dDSYX9XkUcb2/WlDJ1JiFU5NPGFFyP0wl
-	 /EZ7IVnYSGbECHsNtmTiMnj1KJRCYRFgPcxVIHFBJG6lXKTryz42nXgVM6Bp0+rOOk
-	 20fSPvk5a+TdMdAVwRxrhgWI4sItlkuk8P3siTa1xyPAc7W6j1muvm7EnuPhnMbhp6
-	 /7N31o89OT9hK5f0H981Kq7UCvNAgay51ctkk+fCX5baR9hJUznoR1EAzQ6EYOe++C
-	 9RNtrZUNyDnuTKANbWdUeDKsENJezcVci7Mu732X03Iy5kr1GjoXOSBj41K1NrSYmy
-	 wrRm5lDWtGpvg==
-Date: Mon, 14 Dec 2026 10:07:58 +0100
+	b=JkKlxaLpXfmBRnze9Wzxi8Bdp6oEkHnft/olsRG5Q9xudXWlgjjq+LslNG86JbCyI
+	 uMohBKEldTWt1QpmQ8wXp8OY62afCHIaknPAxKN/0jzQDXwo8lkbxkXiUVWj7jZHK/
+	 9mB/j+Yjeg0yfRjM/RmQlfXZQubiy6HUBW0LeZBgXCKM6XWEfMxiXBTi2PNF4lNdeN
+	 +LBCdnqGnDuO2exhXHjX/qPeRghjbn3NjjUHSeLW0axZV/OHXcjaKQxE75Je9SNwR9
+	 TihrNkkY5dOLtj6msXjXxJkk8EI4PV+HpCjiTYWKrxogxK2J/N+C33VoWonseRIqkF
+	 mRHOTGAdTsuIA==
+Date: Mon, 14 Dec 2026 10:08:00 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, linux-omap@vger.kernel.org, 
-	netdev@vger.kernel.org, Roger Quadros <rogerq@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
-	linux-kernel@vger.kernel.org, Siddharth Vadapalli <s-vadapalli@ti.com>, 
-	Eric Dumazet <edumazet@kernel.org>
-Subject: Re: [PATCH net] net: davinci_emac: unregister the netdev before DMA
- teardown
-Message-ID: <20261214-furious-copperhead-of-wonder-d9eca4@quoll>
-References: <20261212093129.2754599-1-haojiang@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, linux-omap@vger.kernel.org, 
+	linux-mmc@vger.kernel.org, stable@vger.kernel.org, Aaro Koskinen <aaro.koskinen@iki.fi>, 
+	Ulf Hansson <ulfh@kernel.org>
+Subject: Re: [PATCH] mmc: omap: use host->dev in the spurious IRQ message
+Message-ID: <20261214-adaptable-whispering-skylark-b3bac9@quoll>
+References: <20261212073427.3131600-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -63,71 +59,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212093129.2754599-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212073427.3131600-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:31:29 +0800, Hao Jiang wrote:
-> davinci_emac_remove() destroys priv->txchan and priv->rxchan, destroys the
-> CPDMA controller, and only then calls unregister_netdev().  The net device
-> is still registered and up while its DMA channels are gone, so a packet
-> transmitted in that window reaches emac_dev_xmit() (ndo_start_xmit) and
-> cpdma_chan_submit(priv->txchan) takes the lock of a freed struct
-> cpdma_chan.  priv->txchan is not cleared and cpdma_chan_destroy() frees the
-> channel immediately with devm_kfree(), so the access is a use-after-free.
+On Sat, 12 Dec 2026 15:34:26 +0800, Yuanfu Xie wrote:
+> mmc_omap_probe() requests the interrupt at drivers/mmc/host/omap.c:1466
+> before it creates any slot.  Line numbers are from master b3b75d4f18c4;
+> in v7.3 everything up to :1385 has the same numbering, but the
+> devm_kzalloc() call there spans two lines (:1386-1387), so every
+> statement after it sits one line lower (:1414, :1467, :1487).
+> request_irq() publishes mmc_omap_irq() and unmasks the line, and the
+> first slot is only allocated by mmc_omap_new_slot() at :1486, which sets
+> host->slots[id] at :1292.  host is the zeroed allocation at :1386
+> (devm_kzalloc_obj(); devm_kzalloc() in v7.3), so host->slots[0] is NULL
+> throughout that window.
 > 
-> The driver is only usable on DaVinci/OMAP3 ARM platforms
-> (CONFIG_COMPILE_TEST builds it elsewhere but does not run it), and the
-> window requires a transmit to overlap an unbind, so ordinary testing does
-> not hit it.  Found by a static analysis of device removal ordering in
-> network drivers and validated by reproducing the use-after-free in QEMU on
-> 7.4-rc6 with the unmodified driver.  The kernel is not modified: the driver
-> is bound to a fake platform device created by a loadable module, and the
-> remove path is held open after cpdma_ctlr_destroy() from the test
-> environment so that the network stack can transmit inside that window.
+> An interrupt that arrives in the window, for example one left pending by
+> the bootloader or kexec, finds host->cmd and host->data NULL and takes
+> the spurious path at :733.  The dev_info() at :735 evaluates
+> mmc_dev(host->slots[0]->mmc) first, so it dereferences NULL before the
+> status check at :737.  The fault happens in hardirq context, where it is
+> reported as "Fatal exception in interrupt" and panics the machine.
+> The window is narrow: from request_irq() it spans pdata->init(), the
+> workqueue allocation and, inside mmc_omap_new_slot(), the mmc_host
+> allocation and three optional GPIO lookups before the host->slots[id]
+> store at :1292, so the interrupt has to be pending when request_irq()
+> unmasks the line and arrive before that store.
 > 
-> Call unregister_netdev() before the DMA channels and the controller are
-> destroyed.  unregister_netdev() closes the device synchronously:
-> dev_deactivate_many() stops the qdisc and synchronizes with outstanding
-> transmits, ndo_stop() stops the queues and frees the IRQs, and IFF_UP is
-> cleared before it returns.  After that no path can reach ndo_start_xmit()
-> and the channels can be destroyed.  The change only moves one statement,
-> adds no locking, and remove() runs in process context.
+>   BUG: KASAN: null-ptr-deref in mmc_omap_irq+0x51f/0x640 [omap]
+>   Read of size 8 at addr 00000000000000c8 by task swapper/0/0
+>   Call Trace:
+>    <IRQ>
+>    mmc_omap_irq+0x51f/0x640 [omap]
+>    __handle_irq_event_percpu+0x115/0x430
+>    handle_irq_event+0x59/0xc0
+>    handle_simple_irq+0xdf/0x100
+>    handle_irq_desc+0x60/0x80
+>    irq_work_single+0x94/0x110
+>    irq_work_run_list+0x46/0x60
+>    irq_work_run+0x18/0x30
+>    __sysvec_irq_work+0x51/0x210
+>    </IRQ>
+>   BUG: kernel NULL pointer dereference, address: 00000000000000c8
+>   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 > 
-> Fixes: 3ef0fdb2342c ("net: davinci_emac: switch to new cpdma layer")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> 0xc8 is the offset of mmc in struct mmc_omap_slot.
+> 
+> Report the message against host->dev instead.  It is set at :1413
+> (:1414 in v7.3), long before request_irq(), and a spurious interrupt is
+> a property of the controller rather than of a slot.  The interrupt still
+> has to be registered before the slots are created: mmc_omap_new_slot()
+> calls mmc_add_host(), which starts the host and issues commands that wait
+> for this interrupt.
+> 
+> Fixes: abfbe5f7854a083ca324282bf7e39f10bc438313 ("MMC: OMAP: Introduce new multislot structure and change driver to use it")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on 7.4.0-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y) with a
-> fake davinci_emac platform device that supplies an MMIO window, a fixed
-> clock, one fake IRQ and a zero-descriptor CPDMA pool; the driver source and
-> the module under test were not changed, only the test environment was.  The
-> remove() path was held open after cpdma_ctlr_destroy() by a kretprobe in
-> the test environment only, and one packet was queued through
-> dev_queue_xmit() from another CPU inside that window.  Without this patch
-> the KASAN report below appears in 3 of 3 boots.  With the patch the same
-> run completes with no report in 2 of 2 boots: the netdev is already down
-> when the window opens (flags 0x1002) and dev_queue_xmit() returns
-> NET_XMIT_DROP without entering emac_dev_xmit().  A reproducer is available
-> privately on request.
+>  drivers/mmc/host/omap.c | 3 +--
+>  1 file changed, 1 insertion(+), 2 deletions(-)
 > 
-> Frames marked [test_env] in the reports below are from the test helper
-> module that models the missing hardware; they are not part of the driver
-> under test.
+> Tested in a QEMU guest (2 CPUs) on a v7.3 kernel with KASAN and
+> lockdep, with omap.ko built out of tree on x86_64 from an unmodified
+> v7.3 drivers/mmc/host/omap.c (two ARM-only I/O helpers come from a
+> build-time -include header, so the driver source is byte-identical to
+> the tree).  The module was bound to a stub platform device "mmci-omap"
+> whose platform data is allocated by the stub (nr_slots = 1), whose
+> registers are a reserved 4 KiB page that reads zero, and whose interrupt
+> is a virtual irq_desc with dummy_irq_chip/handle_simple_irq, raised from
+> an hrtimer through irq_work, i.e. in hardirq context.  A kretprobe on
+> dma_request_chan() turns the -EPROBE_DEFER of a boardless boot into
+> -ENODEV, and pdata->init() returns -EIO, so probe tears the interrupt
+> down right after the window instead of driving the fake registers.  A
+> kretprobe on request_threaded_irq() then held probe for 1000 ms right
+> after request_irq() returned, and the interrupt was raised inside that
+> widened window: 5/5 runs on the unpatched module produced the report
+> above, each ending in "Kernel panic - not syncing: Fatal exception in
+> interrupt".  With this patch applied the same run raised the interrupt
+> in the same window, printed "Spurious IRQ 0x0000" and reached the end of
+> the script, 1/1 run.  The unmodified window without the kretprobe delay
+> was not measured.  checkpatch reports no style issue; its only complaint
+> is the missing Signed-off-by.  The order is the same on master
+> b3b75d4f18c4, where the patch applies.
 > 
-> [    9.051143] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
-> [    9.051161] Read of size 1 at addr ffff88800a6d6c90 by task repro/83
-> [...]
-> [    9.051430]  cpdma_chan_submit+0x97/0x120 [ti_cpsw_common]
-> [    9.051563]  emac_dev_xmit+0xde/0x2f0 [davinci_emac]
-> [    9.051587]  dev_hard_start_xmit+0xd0/0x3a0
-> [    9.051607]  sch_direct_xmit+0x199/0x490
-> [    9.051706]  __dev_queue_xmit+0xabc/0x1ce0
-> [    9.051944]  trigger_fn+0x327/0x350 [test_env]
-> [    9.052538]  cpdma_chan_destroy+0xa6/0x100 [ti_cpsw_common]
-> [    9.052566]  davinci_emac_remove+0x61/0xe0 [davinci_emac]
+> A reproducer is available privately on request.
 > 
->  drivers/net/ethernet/ti/davinci_emac.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
