@@ -1,100 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.180.195.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240416;
-	b=P31Z/NqyujcNSwzN8TK5bmRxtBoc5CUiK3gu/eNPNFhL9F03eVDB74seFcwFu2qrOi6P
-	 t3H94dK0dNuJXmATdj8SZxsf76pBuCwqiSZL8Hzu3lO4/HF7RmIjny1m+ta6U3MzajY4W
-	 fWkQKoGkaKP4L6zjAtGBT3/BQLR02VNuc1YKGBiH5WvopMcBl2oVRf84oI8051IMJkLqt
-	 zYjnkU0jHx8P/uKOE0kh0HKqspnFu5Oio2x/gDiOwOHsVWCauJbCs0MTJlgtrz2c5YZdj
-	 +OwWwR1Bh1B23RWDW2UcQ/5bxa4KAcIUJGZWWfHU3Cw1oQsdR5Ad3j+YASew7p17lew==
+	t=1797248860;
+	b=fnnY8mva807XR+dVFN/k0UHRkvvhH9FtEgsaJKvsxJEbM3dx/ixH93Av2EH04auKEAEU
+	 Q+3WMBp4BawGmaLlsEH3fJjAjHG/q6L0Kqoj/LYM3mWbQnTWM5XQuQIeavOu3WSlMSniV
+	 6fu5zn3etGB49O70zEkXc+Lza/HKxGzCDCEwZEvgOC2BDbYpqoMobA6G1cAxDL+wZoMFL
+	 Wc4GpXsJX6vCB431UYrOSSATwR/8s2g/h3LftvF0A44yMclFN/w0m3dLNBoXxsgtkm6e9
+	 xK5N9ywUic16h7ElTpKnHgUYb9HAPM0q5M7Q1n8rdRqHLiNaCrePIzP0G6SLgx08+5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240416;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=H6JJvglRwlMfEUxkdOQmQza/jgLeNWyX2Obpdu7tlcU=;
-	b=YKo5qdzlBoUXEgqesaB6bHWHCca57hk0YaU7MEg6YB01Br9pS70CgtcUC2e4i16iZ15f
-	 +Po56rHYaD0cDN0KwlF2rUhi9CNNCd+JH2/fdA0Z/mds0ujhkojiJZ8r0cMfqatmBv1Ku
-	 2SQSDjmczStfJ/Fo5oiDxvGDiCd2jWkJ4FSV8by/zNSI2pRcfkSrb1WpFxARhwwkZRT/c
-	 8vwShk4/VwiVkj39daEngEFTsTitrtjJ1K6bmzzemvJ3xM+GvC54qMByhdGW4TOZ+fcLg
-	 8jLQyjBWQqnqGpK+fV7fPLyV0LcbbGwhHFOorIAb96beVruGE51Jv5jswh8GQiPTG3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248860;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-Get-Message-Sender-Via:
+	 X-Authenticated-Sender:X-Source:X-Source-Args:X-Source-Dir;
+	bh=ATV22lA6OYm4EVhDHGUTyMC/J2Opbfy0/yNw9w9YeJ8=;
+	b=b8Z100gra1YMOixtvR1c6HGlwsZyPnYqv4f45vqub/WUXSiJKYhUMQuGLtTleGGRCvWm
+	 YX7NpBwVidAhf9uV3S2645RPX7FnJTwEzKAqzK+iAUSc/a7B1hsUyA14b7LN/BZRU9cDl
+	 Qh8AMZRayTb1yBPwct2KdEfTrmaP/8rKSFxO32l2UOCh+LilcCUvms1mPQQ9Hu3H2J92B
+	 Rb+L/gSId8ViNDamVp9IxKVVnb8Oh31irAI7e3DFB8hBudc0InkWDI09ftH66+Q37mZlL
+	 pAb4TA4jR5aauZsuTzU/VdQXJgv1dciEFJAvC41xrMBb80YcX9eGXgFG5fHFRlvmPqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="YGrYWwe/";
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=mkio.de;
+	spf=pass smtp.mailfrom=mkio.de;
+	dkim=pass header.d=mkio.de header.i=@mkio.de header.a=rsa-sha256 header.s=default header.b=ROn1qOHx;
+	arc=none smtp.remote-ip=207.180.195.6
+Received: from mail-relay.contabo.net (mail-relay.contabo.net [207.180.195.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EBC3606A330
-	for <linux-omap@vger.kernel.org>; Mon, 14 Dec 2026 09:26:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EBC3606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB57F606A31D;
+	Mon, 14 Dec 2026 11:47:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB57F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mkio.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mkio.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YGrYWwe/
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so2618549f8f.1
-        for <linux-omap@vger.kernel.org>; Mon, 14 Dec 2026 01:26:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797240414; x=1797845214; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=H6JJvglRwlMfEUxkdOQmQza/jgLeNWyX2Obpdu7tlcU=;
-        b=YGrYWwe/orESguR23hYYTtpbW0cxe9+wrKL24hVymzpGeZp6minAOza2yVuKGM5EVs
-         YYlkdkXARrNF7rccr/I+c4NNKhHWZLyNavhp8naiU6irmlhPjbu4QImL4b3QwAuKe3Wy
-         t4OnWqeCX2lkViH8x91PsvFP5mqbgTYfZBT59zP5I4+V61OMQO7c7/TP4aBzMJPEGuYG
-         GEep8Unxry1IyaT4fyKIickGNplOeuubZ7fmp+D8Q7GAOouJvlbBtJg4eek1DXDM85Vm
-         pAYgxpFNm9npR6KuP32Dl5bETrOh9+gYChUX1tXkzlE8Tcnn9wEHsmkyW1xNiJ8DOp8f
-         Eg1w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797240414; x=1797845214;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=H6JJvglRwlMfEUxkdOQmQza/jgLeNWyX2Obpdu7tlcU=;
-        b=tdwb5VhI/EibWQaTkZ69vXJ0j0AoMEhvGyYEAtuVmOscKirKjPYskM+/mW/6Xp3pLA
-         d+JtH+6Hisq6X6Hi81at1WXZzExXH8v18Hbpuxzkh7RIveU/Itybq7SvaG97jhmokopG
-         rDqlU/DWdBJoUoiPSkWLryx/U2floMWpiwQfEPe3uMoJcmk13pXCG/zgqQdyE8kzUKbR
-         UyYP8PM5fmAqs74W+pTu69/Nuie+Rwc3uYkM6VM1k5fZ0LztISmtdjbGHyKF+qv95Ooa
-         jGd7wwRZ2LdFx50lHZFVvM6qGGHjy93ZZCNiObKGEXaU5ytPwTYdFdl1Rx5mBdpwwnfK
-         IV2w==
-X-Forwarded-Encrypted: i=1; AL+hErHOxzCQECbYjQBFDmrD+2bQMx2RpmJrh8oIlagvyW4jiiw71No0VSxPuM9FXm3X9z/G97dmjmdXgPjC@vger.kernel.org
-X-Gm-Message-State: AB4q+uHs5vVhbuqEkhHdHUsbUvgxAK6GN81jfpc1d/mUrfB8CXlnuwPz
-	PdqJkViVT2eBuTkqBi7P5/J8QuMoJMVxxNvF+rz+3V78Cw9PThrp0pjh
-X-Gm-Gg: AZFdTZe9BSgin9tQ3RiA7/s27zk53YqUTdIzxMXVLj9RXYD8GV0JqkbHzE8uyjOw7vv
-	cuFSFMD3ltxd3kd7bnqJHQ5bt9iCOuHD2G66qb9asNzv/1Ivj1P9Ilba0aOpcvwHHqSRyzI4I+h
-	xsRVJ06Vy/C5+DA+t/IEjb9qtNoxfQcXuMos/3X8ASi82g1dsYjXyDDdrKriKaxgVoSs4C5mOhR
-	N7NGLtZf/STPv4FoEP7yY1+MF4DAQwHpbX9Cfk/kk6/ucO4kLMseqCgM6RCh/j/ifJD8dKJAxUM
-	/JXUi+RFaH379fjjrkzi8rtI6up8BKZSN/RVCWQN6HeauFyPAzOYij6fJ831JrrdZ7J0ZBwMY6e
-	95RV+r+AugBishUu2ADaB+sAGnLrfEL3LjwXP/c5PC1TqwZTQxMqBU52A08TpitPOa+bzcbq6rX
-	ygDrIYBMfFXzER/6WVeYjhnkxNOR32uyKxhnPU985ScSoMsYiPT3X+e+laj1eQ3EBbWKz/366h2
-	949z9tAPJi+LZY2eoE13ct0CGGTltrM+tYNlu5wwvULSK+3kT2jCVfk3mPhV7Hd79dXoaeLJBNK
-	pL55UnD/7bS1hG1++4bhZZsidSLUqEZMxIyMukMBPBs4ogYiMajDeogfFWix7w3G2SoQDA==
-X-Received: by 2002:a05:6000:2c0c:b0:48b:1296:52ec with SMTP id ffacd0b85a97d-4e559b5b18emr9038092f8f.18.1797240413540;
-        Mon, 14 Dec 2026 01:26:53 -0800 (PST)
-Received: from localhost.localdomain ([2a04:ee41:4:b2de:1ac0:4dff:fe0f:3782])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d91cdsm9770465f8f.23.2026.12.14.01.26.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 01:26:52 -0800 (PST)
-From: Anton Protopopov <a.s.protopopov@gmail.com>
-To: Vignesh Raghavendra <vigneshr@ti.com>,
-	Siddharth Vadapalli <s-vadapalli@ti.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Rob Herring <robh@kernel.org>,
-	Aksh Garg <a-garg7@ti.com>,
-	linux-pci@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=mkio.de header.i=@mkio.de header.a=rsa-sha256 header.s=default header.b=ROn1qOHx
+Received: from pxmg2.contabo.net (localhost.localdomain [127.0.0.1])
+	by mail-relay.contabo.net (Proxmox) with ESMTP id 007917C302C;
+	Mon, 14 Dec 2026 12:47:30 +0100 (CET)
+Received: from m2731.contabo.net (m2731.contabo.net [193.34.145.203])
+	by mail-relay.contabo.net (Proxmox) with ESMTPS id C97B07C2F27;
+	Mon, 14 Dec 2026 12:47:30 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mkio.de;
+	s=default; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
+	Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=ATV22lA6OYm4EVhDHGUTyMC/J2Opbfy0/yNw9w9YeJ8=; b=ROn1qOHxUcLZB8/i6axoJs556g
+	17BQ6MDqHPbaLn/Fk5K0HiYuZxIWmT4J7ufcZR99CXMa6ti91db3BamxXNorx/kE1mn/MY1hn2W7S
+	1bR2FeVURVsyASZQFgBalkyhg9VGwmBtfpjH4JEn9vfmIs8g4FjtBNnFILzrW1KlHInyteM0VLb29
+	NRzfGaD/qF2cedNNGAUHrOsJ5qN5mVIBpay611xYxaBKl9IWE2Lf2ezlHpPzeN0ak2cACCU0cLEYy
+	KFDB85Z+wL2C8mujySBUTaxW93Q7DJV4fQgZkcCdLrT3KMDSvdo9ed+cb9OdZWjPTYxg9LqlHMZqr
+	UjUXixrA==;
+Received: from ip-078-042-120-089.um17.pools.vodafone-ip.de ([78.42.120.89]:64172 helo=p14s.int.kistler.com)
+	by m2731.contabo.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <mk@mkio.de>)
+	id 1xd4Wf-0000000Aav2-1hKj;
+	Mon, 14 Dec 2026 12:47:30 +0100
+From: Markus Klotzbuecher <mk@mkio.de>
+To: Mark Brown <broonie@kernel.org>
+Cc: linux-spi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	linux-omap@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Cc: Anton Protopopov <a.s.protopopov@gmail.com>
-Subject: [PATCH v3] PCI: j721e: Check the error of the ACSPCIE syscon lookup
-Date: Mon, 14 Dec 2026 09:38:46 +0000
-Message-ID: <20261214093849.3877-1-a.s.protopopov@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] spi: omap2-mcspi: align the K3 DMA transfer limit
+Date: Mon, 14 Dec 2026 12:47:28 +0100
+Message-ID: <20261214114728.1410496-1-mk@mkio.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -105,49 +80,60 @@ List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - m2731.contabo.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - mkio.de
+X-Get-Message-Sender-Via: m2731.contabo.net: authenticated_id: mk@mkio.de
+X-Authenticated-Sender: m2731.contabo.net: mk@mkio.de
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
 
-The syscon_regmap_lookup_by_phandle_optional() function returns NULL
-only when the property is missing (-ENODEV). On other errors it
-returns an error pointer. The j721e_pcie_ctrl_init() function checks
-only for NULL and passes an error pointer to j721e_enable_acspcie_refclk(),
-which uses it as a regmap. This leads to an oops.
+On K3 parts the driver limits transfers to SZ_4K - 1 bytes when DMA is
+available. Since commit 8d699ff95534 ("spi: Split transfers larger than
+max size") the SPI core splits longer transfers at that size, and it
+does not round the limit to the word size: with 16 or 32 bit words the
+split falls inside a word, so neither part is a whole number of words.
 
-The lookup may fail with a correct device tree too: it returns
--EPROBE_DEFER when the hwspinlock of the syscon or the driver which
-registers its regmap is not probed yet. Propagate the error, so that
-the probe is retried.
+On an AM625, McSPI2 with DMA, a 4096 byte transfer with 16 bit words
+is split into 4095 + 1 bytes and fails with -EIO after one second:
 
-Fixes: 82c4be4168e2 ("PCI: j721e: Enable ACSPCIE Refclk if "ti,syscon-acspcie-proxy-ctrl" exists")
-Reviewed-by: Aksh Garg <a-garg7@ti.com>
-Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
+  spidev spi2.1: DMA RX last word empty
+  spidev spi2.1: SPI transfer failed: -5
+
+Round the limit down to a multiple of 4 bytes, a whole number of words
+for every supported word size. With that, the same transfer is split
+into 4092 + 4 bytes and passes, with 16 and with 32 bit words.
+
+Fixes: e4e8276a4f65 ("spi: spi-omap2-mcspi: Handle DMA size restriction on AM65x")
+Cc: stable@vger.kernel.org
+Signed-off-by: Markus Klotzbuecher <mk@mkio.de>
 ---
-v2 -> v3:
-- Rebase on pci/next
-- Drop the second patch: pci/next has the same fix in commit
-  52aea5b45089 ("PCI: j721e: Fix OF node reference leaks in syscon
-  phandle parsing")
+Tested on that board (6.18.62, spidev, 10 MHz), before and after:
+16 bit 4096 bytes fails before and passes after, 32 bit 4096 bytes
+passes after, 8 bit 4096 bytes and 16 bit 4094/4092 bytes pass in
+both.
 
-v1 -> v2:
-- Drop "Properly" from the subject
-- Say that the error pointer leads to an oops and that the lookup
-  may return -EPROBE_DEFER
+ drivers/spi/spi-omap2-mcspi.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-v1: https://lore.kernel.org/linux-pci/20261127101915.1348807-1-a.s.protopopov@gmail.com/
-v2: https://lore.kernel.org/linux-arm-kernel/20261201113427.342670-1-a.s.protopopov@gmail.com/
-
- drivers/pci/controller/cadence/pci-j721e.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/pci/controller/cadence/pci-j721e.c b/drivers/pci/controller/cadence/pci-j721e.c
-index 25bab8c8bc12..ea17ca321d7b 100644
---- a/drivers/pci/controller/cadence/pci-j721e.c
-+++ b/drivers/pci/controller/cadence/pci-j721e.c
-@@ -337,6 +337,8 @@ static int j721e_pcie_ctrl_init(struct j721e_pcie *pcie)
- 						"ti,syscon-acspcie-proxy-ctrl");
- 	if (!syscon)
- 		return 0;
-+	if (IS_ERR(syscon))
-+		return PTR_ERR(syscon);
+diff --git a/drivers/spi/spi-omap2-mcspi.c b/drivers/spi/spi-omap2-mcspi.c
+index 916394cd3908..ab392f4125a0 100644
+--- a/drivers/spi/spi-omap2-mcspi.c
++++ b/drivers/spi/spi-omap2-mcspi.c
+@@ -1555,7 +1555,8 @@ static struct omap2_mcspi_platform_config omap4_pdata = {
  
- 	return j721e_enable_acspcie_refclk(pcie, syscon);
+ static struct omap2_mcspi_platform_config am654_pdata = {
+ 	.regs_offset = OMAP4_MCSPI_REG_OFFSET,
+-	.max_xfer_len = SZ_4K - 1,
++	/* AM65x PDMA RX takes at most 4K - 1 words; keep whole words of any size */
++	.max_xfer_len = SZ_4K - 4,
+ };
  
+ static const struct of_device_id omap_mcspi_of_match[] = {
+-- 
+2.53.0
+
+
