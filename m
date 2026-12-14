@@ -1,91 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259291;
-	b=JDvwZaU4sjnWh7WD+9NUxoVbwIBW0dp5QNkCe1YMrIgTYMixpE1fJzcwRlm2rVbqeSL0
-	 XGf/iEYAnSJqH4cCJYl9kK3Pe0UiJ7IgUn+Zdm5RAq2NfS4Nsf2MyUHk2FKoGmhJZBVEX
-	 /z+/71lC2jNm00cQI//sG6qva20ANXrvQJQRw2nxKFBUDkvw+wNKdCfSlM6TNKKX69pi7
-	 cHbhdIRjCxBoUeHRgRALrJFDJLyrgA8QG+Xzdq3yZe/HVh9sY8rOjHbuCGWuatmgtrPbI
-	 W9o33yT0YGGoYkQvtIaL3yux2v6xv7jHTt/WQQ26+6HcEeITfQ9GPVMkGqwohbi0SbQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259291;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=bFh8x0O48sbDY6XTcweZVHxXEFndulkFQ/8gowOUg5I=;
-	b=FGgqc7AqpryGw0RBe44opEpeTxldXqmnjVBwv6PiUoG2Kcy7beQo0dPm4+59X/G97Zqg
-	 YfqgFU0+XeqoUQYkgCtoKH2q8sqEeBaVuHh+AcAvQ/vPqiJVFupONhJ1eQcz6O6lM8j8B
-	 0/Bj9L9IvjUfwjgX2q8JZRmrkqeXSTbeMk2tUARNmsu920bxxgXrAFG9ipHIhubzrOf3q
-	 sGje+7g5kxf9CPm2wRLTAD6J+4SjupRehgy+aq2QRrNbCQQSImDEstsc/xIMzSFMp3DgG
-	 GKuEcUp0rnc1tf4HeltbOKTSXPMaeoWC5aGsHD+QB1Te9aLweCKb3cninCcpGczpgQA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="E0/3mBGK";
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797265056;
+	b=v42hJE6zEW6qCWcIgRZ5WM7MyODcjwZ0eEXU83ABL5GnnpTH2xBDDciNQp2D3+cdzBK5
+	 O4/3SPH27VLLEzrRC36W7qIpGDOs2/+enERXiQynnHiT1XUYBRaXiwXrjWAb9PaA/CU/F
+	 C2qNkrsuugMq7UEBF/U60vpX2F32DFYgfRGEbKRGNboRplDRWTByrAiCq6RJAcLAr50mn
+	 JX5dJX60XR+PwRPUp2wT61ewmXDJzmByFxdIHZBP0TQ9AuwwkznLExpwBSg/LFNYNPOSG
+	 /Dygh+cCmzODyJpYsy3cpT6Ic/3zA7Eq/c2cGIul2ZZhjjOFD1QWAIEqVs2UngLtluQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797265056;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=hbmgR3bTOGwNuWNua7kPzah8cEsmncfnakii20Y1c0E=;
+	b=y/jV7wlZ2mkj5A1KKQDFlNyvmi+fzROfeJd44vh9aI8NYC+1RQyEAnpSTI3q5fRtK3+q
+	 60HoMOVkO9nimMJJ73fumO2x5THFG8enZBnR93LeqjZYEMm2Sw5mBFH+zAxj2NYW7+D0X
+	 OkdjQFzgy3iwo+kR4L5NAaWJBPLrzeWCU97uYz44DkU+VA8gqkVXkaJIKRl7if1+8q30i
+	 yT/mULLxKrN2VK9awZxsiXQQO1rVPRGn0a5yc3axTNhIwR5r1r9NxjLgH1/KewBrzvdVA
+	 SI1PDFGQK6TC+1uY8fW1pvL4iijd0IufbDTvzvMW3l7RgJGDrHPrwIA9uc6oBzhYpBA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ukwiq0KC;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CatFgofk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EBC4606A330
-	for <linux-omap@vger.kernel.org>; Mon, 14 Dec 2026 14:41:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EBC4606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5ED0606A33C
+	for <linux-omap@vger.kernel.org>; Mon, 14 Dec 2026 16:17:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5ED0606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=E0/3mBGK
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso2301009f8f.0
-        for <linux-omap@vger.kernel.org>; Mon, 14 Dec 2026 06:41:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ukwiq0KC;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CatFgofk
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEGAwID1745094
+	for <linux-omap@vger.kernel.org>; Mon, 14 Dec 2026 16:17:35 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	hbmgR3bTOGwNuWNua7kPzah8cEsmncfnakii20Y1c0E=; b=Ukwiq0KCXAt4pL6y
+	Uo8greEcS+iOtsAYCTUm3FM7xlOswTghapCeeDbuS5EMo0rvW8dzksyp54Mq/rqZ
+	C8mc0sQgjmqmkyiCBtm6MGiX0w2p4bEtcJLNduXl0UjK2O40RMyYs/Q3rsAAqAEx
+	WDm3Oep5YKfzpAiqS4qJTwodaICzoPA7m9mR0YgRZxcWg9O93FUPAH9Vi/AobA19
+	+YACemFqFsZyRw9pryLHtWY/mnk34afTJK5QkhFu9Q7MmiZlKv68g57esB06eJ/c
+	eHLuw3Vdhgwz4NbuHrE+xhTTCLwHW+u2sGj4t39f7F+L1suX2MyyUWY063MvZ5at
+	U3oPjQ==
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjf8gs7ta-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-omap@vger.kernel.org>; Mon, 14 Dec 2026 16:17:34 +0000 (GMT)
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f20fbb4420so1864915ad.1
+        for <linux-omap@vger.kernel.org>; Mon, 14 Dec 2026 08:17:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797265054; cv=none;
+        d=google.com; s=arc-20260327;
+        b=WncIjVZo0JA41G5R0gxu4xxh2RoT32QbRRoc0JqxbV5azfFMXAn5Ob+k7PkRo0ORdR
+         AlEQkvckApyFp0ejULa2/SkYFXyKJVC7SKREM2+sZaDooa7JitABQAhAC1juYNCQbSDL
+         cNcrIcpwyn9Kv/foX1l/YNc0B/67fnKbQi6iMAGSNTFr/nA+jfaLBpvWOhW6SVE8VXcc
+         RMfThXsZ7etTeJMOIHfDwQYpnCu7Z/I5G4ShPKHpGb8YUuBIzL9dNMhavQ9Bz57eeF/T
+         6SoU8xHIAagKdzkEdaAixt2/5OCVh4xLZ5c0ZGXQDflJjmhJMO71fLUqgh/wx4Vf7riU
+         29Gg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=hbmgR3bTOGwNuWNua7kPzah8cEsmncfnakii20Y1c0E=;
+        fh=N0QVLzAc80vbzWJQQStX8A9mllEwn8nfqilPWpzo1FY=;
+        b=aNUNaCKJTo684QeEphmoanh2HStE/pRbe/nhBHIH4DF583HNQXHN4s0YBVVWilrhkk
+         VLjIE6yV254ymBdXnWaJKY4vMmaQdVpmKfWgvmJnuWOOh2ve+Y94iEdHRD+6YDBkvIVK
+         ZibS1odDwai05eJKukqB/fXF827HIyE1urfU/REDd7lSCK3q2VLG0GLQtKRlALlLpoAo
+         gGSJi1slSjSBbHULmHnRdFvCHYjZm0izEj0xI4Lub6Lryb+BQX3qt6vpvnCJUQ5HSKgr
+         BzLbDPRU1rmgqW22nbIViBbwyyQwP1buJuYnmgLWDr8wge3iMElLnwNA/xfsqvRuSLrQ
+         EI9Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797259290; x=1797864090; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bFh8x0O48sbDY6XTcweZVHxXEFndulkFQ/8gowOUg5I=;
-        b=E0/3mBGKmF3T/8JqW7xtD28S7RQqIG+hVlzkE7cEc3fYLE1DxXKZgw7qVozqZ1ylS3
-         j38mOwE6Il80ufh8GhXpGgC8loobsaNXQ2/auc1soElT/GP+4zHTTGhkA+4vlJNZSBiq
-         +lRHcMMy76Xx0hWETkWbL4ipqS8Garnh7/mN2upNYNFyM5MTGduB9nnkdI8SiyPq8pmo
-         t3sEsmpmsaSpoatCIJrhTiQ+MhSjoCf7ChVMFxA9lN818PXbLwFyQVd2kk/v8pvxad3x
-         ig25CroewkMPe4JXHKO9EVI1J2BeAwzmvx/JB+eOOsN2vLlhud4413VbxUmUrp1tcwC0
-         bBGA==
+        d=oss.qualcomm.com; s=google; t=1797265054; x=1797869854; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hbmgR3bTOGwNuWNua7kPzah8cEsmncfnakii20Y1c0E=;
+        b=CatFgofkizVaAuBjZAs/dSHmsn11+xPMq2/5vDGhWXYPtHkexrlOSPUefGmyeETKBr
+         iDCeEVvG2QryFSRtpWajX3vAoq4WKJ8r3FYH6eRpVpWq0Y4FzMKffxfZtrqGTZXP1GdO
+         d5lfAUxNg1unBMA5twNS7h6PtvsuKU1i7z9sf73FhvvDy4ZhiNhRc8WzCqhuxoPxEcYR
+         w5uChQoB6pCbNjoBYMkKzLxrVdG7BWbf+T+dQBZEiY7lIko3eWV2Zylteyz4zyKL7j3v
+         4rdTRcWFJl8/7R4KJJ1HMItH9xAkhPrsnPjOGUc9V0PdGVJJakZ1qprFHKQCsVh2YTps
+         GnQw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797259290; x=1797864090;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797265054; x=1797869854;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bFh8x0O48sbDY6XTcweZVHxXEFndulkFQ/8gowOUg5I=;
-        b=0VGctcfei/36rmntzlW9jFcQ9RiwZ91MCQtZI9S+e+DPyQ6UkEujHnmZPsYzfmTdQk
-         sC2sTsxarp4IFL5dQcUEk3w2GK+opDdMxCUBWJ3hAY3Oaa5bOmOA3Y2frvk4p0arUZ/w
-         JydrRJiuGgmE+HeRBifS4KyHLhrJLR1H0T+9O0qrAUj5n1DgFJaaSEsmxQnGIqhU5zFs
-         DbJGnpToulBLhOk19AwK0yb4zd5S4M3bOM5e3xFvD/Z+pqGVEXH/g4IsNkg/Wah7d6Ly
-         HOhsiKJX+Z80sFcTRpnJ5jnmTvwpUv69qF7UdTIZjLV4VONQw6MgopVf1IC0//DbO1G1
-         pTHA==
-X-Forwarded-Encrypted: i=1; AL+hErExZ8L1e5uZptECWS373rxlcHpA/DYguoJOFkfFv1ZNtYQLWRfxPuTAagKVcrQ00J47w7Hj93qcsfiJ@vger.kernel.org
-X-Gm-Message-State: AB4q+uFPngq9KlGVhO4YFF43oXpDJmwwLFZwoDa3HoDsaLU2ogGX5xbP
-	xR1zxwUDNswK6KkT5o3bj+sks2OCl4Yi5WbTmKeURjJ7y0qKrm0kRlnlKmOw47zH8NqJGFVQ6de
-	qH24C
-X-Gm-Gg: AZFdTZem7dsXrBOizWWB5CGtb1QPJbcYm9LLCBnfDgkvyMP5XGCcQ+UYU6CQ00dlwgC
-	DyCU1YO7wkgMf6FnTJkIsatCh98FYiy/2gsb2jDKTmNWQJAdkymIY77nK58Y7g7nSIKY7kHE33F
-	oaYOQhIrYdTQ9zO3q4wwQ4oV3V7OjVpDyswMXVIIsbN68TZ8SyY9x9VD9Djsr9OTgiISHwcw0Lf
-	kK+19LtOEwKROqVRpqv80Vwwxvhq2AcC+WIRDthRzwT5bgCK+WD0BUHPcUq/ElSwiKXySFkvvZT
-	1b24lEdrCNYTqKIijfp6OLVaR3Mu/f5+RJvi1GSqKpNTbp4YVy19I8Il+xUgIWG5NPUA2GeHBrW
-	wDwxi6+AXAiGRu/nrDLF0mmDv1zCXXkjwFDPRRQ7TlkrEu6oxz8Nwfr7PE4M0loha7dBRDB9GBX
-	5apj6lU01Vw/DUE9DwURnT/oagAx4U9zS2Mo9CSOEDkZ6k0A6q+8w9ViMdMVasJEQCLYYQWPONO
-	cmS3oeo4W/LGqCCs4QCYJ/D5grBfz9ivf9lRwM1nBjAnx4Si6J/Wgfsg4Uv0TVtQGq7zVoXGPF/
-	rnou1dz3iyAFEgQd2cp94AWoGhtkX5MrWAauTzzt+M2K6kzef4+zwMJvmcC4N/xekVXZf9abdUS
-	Pe4/7O4aK/m4J7M+6/lVltDePCcT5tR2bIbYxNg==
-X-Received: by 2002:a05:6000:2287:b0:4a6:8012:197 with SMTP id ffacd0b85a97d-4e55710033cmr11658471f8f.2.1797259289606;
-        Mon, 14 Dec 2026 06:41:29 -0800 (PST)
-Received: from [127.0.1.1] (2a02-842a-aa82-f701-f108-e3a8-38fb-79a8.rev.sfr.net. [2a02:842a:aa82:f701:f108:e3a8:38fb:79a8])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261772sm10951910f8f.51.2026.12.14.06.41.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 06:41:29 -0800 (PST)
-From: "Julien Panis (TI)" <jpanis@baylibre.com>
-Date: Mon, 14 Dec 2026 15:41:05 +0100
-Subject: [PATCH 10/10] docs: hwmon: lm25066: Document the LM5066H1 and
- LM5066H2
+        bh=hbmgR3bTOGwNuWNua7kPzah8cEsmncfnakii20Y1c0E=;
+        b=Yl5zIh6/yIGEPw3UAwFOu4fOF4TAaVvHMSqXUUD/FB42CSRhr8dM8O6gIQhJfCB1nX
+         Erua3rmFdPer5e3untWnsasBXTE/bEWesAG9tZYdfdjW2WHVLLcojcVeQqg33aBFjYxQ
+         Qb72uGbCxEjcmputcCXJkEKagKcm5hKInJDMBGVZzoCqSQiKZXAfIJR4llv/dDcb5vGZ
+         k5NvkcI6d1iBfFUbzVRi8nKgZzAVMkJVtzosHBBq7QgoORvuJesnOnbK49LPtz568cvM
+         woTpL901MYR+OYYYOsq1hzRyj+3ABJjoRzpf9TuPvGmuZ2N7HN3OAavnBGS26xNxJDtG
+         rnmg==
+X-Forwarded-Encrypted: i=1; AL+hErHoCMA0J35wZHJ3NLqVOecFDupuzpZQ1QbFBjIdEk+7vJaGFv7fUjrbSBdUrQwjW9851lipu4Tel9Kz@vger.kernel.org
+X-Gm-Message-State: APuU4Z++R+MRPbNdKi5RNDenSMY1BdAnBlTaFmeRMRukAfnFtK5T3Qw8
+	JxtBW6+G1+p9/PznHkkcE/XFX0T4BsyEwsG4kf/qML4HxHTL2BNprr7/IpZFcjuQigXGvnBbmzh
+	H3mW+W9UsqPEfBxv854NZOP3FPaKfRlt9DLxc8uwN+Kv1pJtPEq+0nZD4RzzmfosUzLhao3VwyK
+	vGTKTj0n776Z0kZCndonCrwZti7WhXdMn8KnylFaQ=
+X-Gm-Gg: AZFdTZddvnkZvCT80H5IXs+dD5F8qrgNDif3PPw5rqy14kvZF9aNeoT2W/2qPaLvAgQ
+	6Wn5Tv6jNmy7pPe4EAZPZHTomxprIn6JDxEhloT6S1vPHrQ36w3q1zB/MJYL1MVFX1bDGof+Ig/
+	mLduz8k6DjRk7yQ7BPmOpO0yjAxHi3jy78XDPK6B0HCZica38VGgx2xVKR6TyxNAG3dmxP
+X-Received: by 2002:a17:903:3846:b0:2f1:6bf0:af1f with SMTP id d9443c01a7336-2f4faf02b42mr4561665ad.12.1797265054158;
+        Mon, 14 Dec 2026 08:17:34 -0800 (PST)
+X-Received: by 2002:a17:903:3846:b0:2f1:6bf0:af1f with SMTP id
+ d9443c01a7336-2f4faf02b42mr4561455ad.12.1797265053691; Mon, 14 Dec 2026
+ 08:17:33 -0800 (PST)
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -95,179 +127,196 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-lm5066h-support-v1-10-d8d49ec150d3@baylibre.com>
-References: <20261214-lm5066h-support-v1-0-d8d49ec150d3@baylibre.com>
-In-Reply-To: <20261214-lm5066h-support-v1-0-d8d49ec150d3@baylibre.com>
-To: Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Zev Weiss <zev@bewilderbeest.net>, 
- Potin Lai <potin.lai.pt@gmail.com>, 
- Robert Coulson <robert.coulson@ericsson.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Aaro Koskinen <aaro.koskinen@iki.fi>, 
- Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
- Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>
-Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, 
- Guenter Roeck <guenter.roeck@ericsson.com>, linux-doc@vger.kernel.org, 
- linux-omap@vger.kernel.org, "Julien Panis (TI)" <jpanis@baylibre.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797259274; l=6335;
- i=jpanis@baylibre.com; s=20230526; h=from:subject:message-id;
- bh=WfDaxKq3eb2e/CKDKCuag7lpIjwLIqkBjl48aHH79ks=;
- b=U3GwMK37U/zJFxH0yYKInxkNWPcZiD0mtw37ChM4mSqv0mfilcoGePPgaoUvmTGdaOZAD/IKd
- fWfELv7KIuGCxVKJNaL2aFMyFxcKjaiixh1rUeVVXD4EzYC59HAXUXN
-X-Developer-Key: i=jpanis@baylibre.com; a=ed25519;
- pk=8eSM4/xkiHWz2M1Cw1U3m2/YfPbsUdEJPCWY3Mh9ekQ=
+References: <20261123191703.179283-1-lee@kernel.org>
+In-Reply-To: <20261123191703.179283-1-lee@kernel.org>
+From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 17:17:22 +0100
+X-Gm-Features: Aa3M54pgrvKZh94qZ-TGnUBvrX36Pqype1_VgVCXm-quitTEu3UIi3SgSycx_4A
+Message-ID: <CAPx+jO84v7nKe7h+x00MiDw1ZC19Q7t9rjwTMuiOO63ZVSq-bw@mail.gmail.com>
+Subject: Re: [PATCH 00/13] mmc: Assorted bug fixes across MMC host drivers
+To: Lee Jones <lee@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+        =?UTF-8?B?TWljaGHFgiBNaXJvc8WCYXc=?= <mirq-linux@rere.qmqm.pl>,
+        =?UTF-8?Q?Niklas_S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
+        =?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>,
+        Aaro Koskinen <aaro.koskinen@iki.fi>,
+        Adrian Hunter <adrian.hunter@intel.com>,
+        Aidan MacDonald <aidanmacdonald.0x0@gmail.com>,
+        Al Cooper <alcooperx@gmail.com>, Alex Dubov <oakad@yahoo.com>,
+        Allen Pais <allen.lkml@gmail.com>,
+        Apelete Seketeli <apelete@seketeli.net>,
+        Aubin Constans <aubin.constans@microchip.com>,
+        Binbin Zhou <zhoubinbin@loongson.cn>,
+        Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+        Cavium Inc <support@cavium.com>,
+        Christian Loehle <christian.loehle@arm.com>,
+        Florian Fainelli <florian.fainelli@broadcom.com>,
+        Geert Uytterhoeven <geert+renesas@glider.be>,
+        Georgi Djakov <djakov@kernel.org>,
+        Guangshuo Li <lgs201920130244@gmail.com>,
+        Heiner Kallweit <hkallweit1@gmail.com>,
+        Hiroshi DOYU <Hiroshi.DOYU@nokia.com>,
+        Huacai Chen <chenhuacai@kernel.org>,
+        Jaehoon Chung <jh80.chung@samsung.com>,
+        Jan Glauber <jan.glauber@gmail.com>,
+        Jarkko Lavinen <jarkko.lavinen@nokia.com>,
+        Jerome Brunet <jbrunet@baylibre.com>,
+        Josua Mayer <josua@solid-run.com>, Juha Yrjola <juha.yrjola@nokia.com>,
+        Kamal Dasu <kamal.dasu@broadcom.com>,
+        Kevin Hilman <khilman@baylibre.com>,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+        Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+        Lars-Peter Clausen <lars@metafoo.de>,
+        linux-amlogic@lists.infradead.org,
+        linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+        linux-mips@vger.kernel.org, linux-mmc@vger.kernel.org,
+        linux-omap@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+        Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+        Neil Armstrong <neil.armstrong@linaro.org>,
+        Paul Cercueil <paul@crapouillou.net>, Phil Blundell <pb@handhelds.org>,
+        Pierre Ossman <drzeus@drzeus.cx>,
+        Pramod Gurav <pramod.gurav@linaro.org>,
+        Ritesh Harjani <riteshh@codeaurora.org>,
+        Robert Richter <rric@kernel.org>, Samuel Ortiz <sameo@openedhand.com>,
+        Shawn Lin <shawn.lin@rock-chips.com>, Tony Lindgren <tony@atomide.com>,
+        Ulf Hansson <ulfh@kernel.org>,
+        Wolfram Sang <wsa+renesas@sang-engineering.com>,
+        Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA2NCBTYWx0ZWRfXyf7X1t37KQGE
+ tl3PqVs3we5EMDAz1a09Dr6UoHvAUbv40c4Btd5QCvT1kh/aYoupSpocJ64Ct9P5eBXwZhXK/Wt
+ RxcwKsJgRERKvgrpTfI59jooiEeP/FUJdZ7GyOay71Upo5R7NHI6H5cnj4s+vm3RRgebXy67Kp9
+ x96+diHvqVc9vEfqA1aRQvmaax7ety8okdoYMSgKs+t8afhoX9WL2NlxVMO+AMig53xmUx1Ttmu
+ F3kX5CFilwYO4ths26ZIk9HyE6wn/4ArWjPSgn9GnRnij1iSQSQNB2T3vmuK8UnsfpQ8DCjg59z
+ f9I4YJzkSi0uX9ZBaDQckQkoC7Sh2K9WVAmAysgoYNHHkH2kK8D+m5gnNdz8kkKsY4nXX8iFCUp
+ /UR8mjY46Yyiw4TUh6xCEIgrToYCsIpp3CA8btozDYGMWA6olKjehNAmf9/w/7D/aGMppKAFoqC
+ iKiqDN9i7LwPlBRVJwg==
+X-Proofpoint-GUID: YWaRf8O6XNalAzClKFC_4DumR0YGuYpI
+X-Proofpoint-ORIG-GUID: YWaRf8O6XNalAzClKFC_4DumR0YGuYpI
+X-Authority-Analysis: v=2.4 cv=L6eI0OT8 c=1 sm=1 tr=0 ts=6b20169e cx=c_pps
+ a=IZJwPbhc+fLeJZngyXXI0A==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=yOCtJkima9RkubShWh1s:22 a=VwQbUJbxAAAA:8 a=IpJZQVW2AAAA:8 a=QyXUC8HyAAAA:8
+ a=pGLkceISAAAA:8 a=CjxXgO3LAAAA:8 a=48XaioKIAAAA:8 a=XYAwZIGsAAAA:8
+ a=Q-fNiiVtAAAA:8 a=zAyngx5bAAAA:8 a=7CQSdrXTAAAA:8 a=9qxNCY_qAAAA:8
+ a=hD80L64hAAAA:8 a=7_-gzSzUAAAA:8 a=EUspDBNiAAAA:8 a=yC-0_ovQAAAA:8
+ a=JfrnYn6hAAAA:8 a=mK_AVkanAAAA:8 a=KKAkSRfTAAAA:8 a=ER_8r6IbAAAA:8
+ a=EVRWDX4zAAAA:8 a=LpQP-O61AAAA:8 a=Js0LpgGrAAAA:8 a=s8YR1HE3AAAA:8
+ a=2KMo9-giAAAA:8 a=LDBv8-xUAAAA:8 a=mWjMtPlkEEM1H6j_AV0A:9 a=QEXdDO2ut3YA:10
+ a=uG9DUKGECoFWVXl0Dc02:22 a=IawgGOuG5U0WyFbmm1f5:22 a=ZApkQu4vJy3rImj-Ra2O:22
+ a=E8ToXWR_bxluHZ7gmE-Z:22 a=4LA4qAFo6bo561LpWNDU:22 a=a-qgeE7W1pNrGK8U0ZQC:22
+ a=nDOtjJOgdVjDZ0Gs-Dcn:22 a=1CNFftbPRP8L7MoqJWF3:22 a=3gWm3jAn84ENXaBijsEo:22
+ a=cvBusfyB2V15izCimMoJ:22 a=9LHmKk7ezEChjTCyhBa9:22 a=IEsLV7pCC3do9GdgVQpQ:22
+ a=pioyyrs4ZptJ924tMmac:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA2NCBTYWx0ZWRfX5Ga2C/viCxuh
+ Lpsiyny7rBFpru9hnNVxfzQ+5bJcF9ioxeIp+O/oRaKpaNWwjWb+qOa8KtIefyGEcCDlU1+3eRt
+ Hd2vzJe9ah9BkOwU0pRUwxA30cu8GoQ=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_04,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 bulkscore=0 priorityscore=1501 spamscore=0 malwarescore=0
+ impostorscore=0 suspectscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140064
 
-Add the two new chips to the list of supported devices, describe the
-additional sysfs attributes they provide, and list the manufacturer
-specific registers and commands which are reachable through debugfs.
+On Mon, Nov 23, 2026 at 8:17=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
+>
+> These issues were reported by Sashiko.
+>
+> None of these changes have been tested on physical hardware.
+>
+> Cc: "Micha=C5=82 Miros=C5=82aw" <mirq-linux@rere.qmqm.pl>
+> Cc: "Niklas S=C3=B6derlund" <niklas.soderlund+renesas@ragnatech.se>
+> Cc: "Uwe Kleine-K=C3=B6nig (The Capable Hub)" <u.kleine-koenig@baylibre.c=
+om>
+> Cc: Aaro Koskinen <aaro.koskinen@iki.fi>
+> Cc: Adrian Hunter <adrian.hunter@intel.com>
+> Cc: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
+> Cc: Al Cooper <alcooperx@gmail.com>
+> Cc: Alex Dubov <oakad@yahoo.com>
+> Cc: Allen Pais <allen.lkml@gmail.com>
+> Cc: Apelete Seketeli <apelete@seketeli.net>
+> Cc: Aubin Constans <aubin.constans@microchip.com>
+> Cc: Binbin Zhou <zhoubinbin@loongson.cn>
+> Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadc=
+om.com>
+> Cc: Cavium Inc <support@cavium.com>
+> Cc: Christian Loehle <christian.loehle@arm.com>
+> Cc: Florian Fainelli <florian.fainelli@broadcom.com>
+> Cc: Geert Uytterhoeven <geert+renesas@glider.be>
+> Cc: Georgi Djakov <djakov@kernel.org>
+> Cc: Guangshuo Li <lgs201920130244@gmail.com>
+> Cc: Heiner Kallweit <hkallweit1@gmail.com>
+> Cc: Hiroshi DOYU <Hiroshi.DOYU@nokia.com>
+> Cc: Huacai Chen <chenhuacai@kernel.org>
+> Cc: Jaehoon Chung <jh80.chung@samsung.com>
+> Cc: Jan Glauber <jan.glauber@gmail.com>
+> Cc: Jarkko Lavinen <jarkko.lavinen@nokia.com>
+> Cc: Jerome Brunet <jbrunet@baylibre.com>
+> Cc: Josua Mayer <josua@solid-run.com>
+> Cc: Juha Yrjola <juha.yrjola@nokia.com>
+> Cc: Kamal Dasu <kamal.dasu@broadcom.com>
+> Cc: Kevin Hilman <khilman@baylibre.com>
+> Cc: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Cc: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+> Cc: Lars-Peter Clausen <lars@metafoo.de>
+> Cc: linux-amlogic@lists.infradead.org
+> Cc: linux-arm-kernel@lists.infradead.org
+> Cc: linux-arm-msm@vger.kernel.org
+> Cc: linux-mips@vger.kernel.org
+> Cc: linux-mmc@vger.kernel.org
+> Cc: linux-omap@vger.kernel.org
+> Cc: linux-renesas-soc@vger.kernel.org
+> Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+> Cc: Neil Armstrong <neil.armstrong@linaro.org>
+> Cc: Paul Cercueil <paul@crapouillou.net>
+> Cc: Phil Blundell <pb@handhelds.org>
+> Cc: Pierre Ossman <drzeus@drzeus.cx>
+> Cc: Pramod Gurav <pramod.gurav@linaro.org>
+> Cc: Ritesh Harjani <riteshh@codeaurora.org>
+> Cc: Robert Richter <rric@kernel.org>
+> Cc: Samuel Ortiz <sameo@openedhand.com>
+> Cc: Shawn Lin <shawn.lin@rock-chips.com>
+> Cc: Tony Lindgren <tony@atomide.com>
+> Cc: Ulf Hansson <ulfh@kernel.org>
+> Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>
+> Cc: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
+>
+> Lee Jones (13):
+>   mmc: cavium: Remove MMC slots before destroying slot platform devices
+>   mmc: cavium: Prevent slot_pdev[] out-of-bounds write during probe
+>   mmc: sdhci-msm: Resume runtime PM before accessing registers on remove
+>   mmc: meson-gx: Fail request when descriptor chain DMA mapping fails
+>   mmc: jz4740: Skip DMA cleanup in PIO mode during post_req
+>   mmc: renesas_sdhi: Guard host->cmd access in internal DMAC issue work
+>   mmc: tifm_sd: Synchronise timeout handler with request completion
+>   mmc: omap: Shut down cover timer before disabling cover BH work
+>   mmc: renesas_sdhi: Disable internal DMAC BH work items on release
+>   mmc: jz4740: Apply DMA max_seg_size limit to unified tx-rx channel
+>   mmc: dw_mmc: Disarm central watchdog when ending a request
+>   mmc: renesas_sdhi: Fix SDIO manual tap correction in SDR104 mode
+>   mmc: sdhci-brcmstb: Handle absent optional sdio_freq clock in probe
+>
+>  drivers/mmc/host/cavium-octeon.c              | 17 +++++++++++++----
+>  drivers/mmc/host/cavium-thunderx.c            | 15 +++++++++++++--
+>  drivers/mmc/host/dw_mmc.c                     | 14 +++++++++++---
+>  drivers/mmc/host/jz4740_mmc.c                 |  6 +++++-
+>  drivers/mmc/host/meson-gx-mmc.c               |  7 +++++++
+>  drivers/mmc/host/omap.c                       |  8 ++++----
+>  drivers/mmc/host/renesas_sdhi_core.c          |  9 ++++-----
+>  drivers/mmc/host/renesas_sdhi_internal_dmac.c | 13 +++++++++++++
+>  drivers/mmc/host/sdhci-brcmstb.c              |  6 ++++--
+>  drivers/mmc/host/sdhci-msm.c                  |  8 ++++----
+>  drivers/mmc/host/tifm_sd.c                    | 16 ++++++++++++++--
+>  11 files changed, 92 insertions(+), 27 deletions(-)
+>
+> --
+> 2.56.1.750.gf70dc682cf-goog
+>
 
-Also document that the driver assumes the default state of the CL pin
-when the current limit setting is not described in the device tree,
-since that selects the telemetry coefficients.
+Patch 1-5, 7-11, 13 applied for next, thanks!
 
-Assisted-by: LLM
-Signed-off-by: Julien Panis (TI) <jpanis@baylibre.com>
----
- Documentation/hwmon/lm25066.rst | 103 +++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 101 insertions(+), 2 deletions(-)
-
-diff --git a/Documentation/hwmon/lm25066.rst b/Documentation/hwmon/lm25066.rst
-index a2098eb24090..31720ff1cf26 100644
---- a/Documentation/hwmon/lm25066.rst
-+++ b/Documentation/hwmon/lm25066.rst
-@@ -57,6 +57,16 @@ Supported chips:
- 
-     https://www.ti.com/product/LM5066I
- 
-+  * Texas Instruments LM5066H1, LM5066H2
-+
-+    Prefix: 'lm5066h1', 'lm5066h2'
-+
-+    Addresses scanned: -
-+
-+    Datasheet:
-+
-+	https://www.ti.com/lit/ds/symlink/lm5066h.pdf
-+
- 
- Author: Guenter Roeck <linux@roeck-us.net>
- 
-@@ -65,8 +75,11 @@ Description
- -----------
- 
- This driver supports hardware monitoring for National Semiconductor / TI LM25056,
--LM25066, LM5064, and LM5066/LM5066I Power Management, Monitoring,
--Control, and Protection ICs.
-+LM25066, LM5064, LM5066/LM5066I, and LM5066H1/LM5066H2 Power Management,
-+Monitoring, Control, and Protection ICs.
-+
-+The LM5066H1 and LM5066H2 differ only in the number of gate drives and are
-+identical from a PMBus point of view. Both are referred to as LM5066Hx below.
- 
- The driver is a client driver to the core PMBus driver. Please see
- Documentation/hwmon/pmbus.rst for details on PMBus client drivers.
-@@ -82,6 +95,15 @@ details.
- The shunt (sense) resistor value can be configured by a device tree property;
- see Documentation/devicetree/bindings/hwmon/pmbus/ti,lm25066.yaml for details.
- 
-+The current limit setting selects the conversion coefficients used for the
-+current and power telemetry. It can be selected either by the CL pin or by the
-+DEVICE_SETUP registers, and the state of the CL pin can not be read back. If
-+the current limit is left to the CL pin, the driver assumes the default state
-+of that pin, which is 25 mV on the LM25066 and 50 mV on the LM5064, LM5066,
-+LM5066i and LM5066Hx. Boards which strap CL for the other setting have to
-+describe it with the 'ti,current-range' property ('ti,current-limit-microvolt'
-+on the LM5066Hx), otherwise the reported current and power values are wrong.
-+
- Platform data support
- ---------------------
- 
-@@ -137,3 +159,80 @@ temp1_crit		Critical high temperature.
- temp1_max_alarm		Chip temperature high alarm.
- temp1_crit_alarm	Chip temperature critical high alarm.
- ======================= =======================================================
-+
-+The LM5066Hx supports the following additional attributes.
-+
-+======================= =======================================================
-+in1_lowest		Historical minimum input voltage.
-+in1_highest		Historical maximum input voltage.
-+in1_reset_history	Write any value to reset the history.
-+
-+in2_average		Average measured voltage on VAUX pin.
-+
-+in3_lowest		Historical minimum output voltage.
-+in3_reset_history	Write any value to reset the history.
-+
-+curr1_highest		Historical maximum input current.
-+curr1_reset_history	Write any value to reset the history.
-+
-+curr2_label		"iout1"
-+curr2_input		Measured output current.
-+
-+power2_label		"pout1"
-+power2_input		Measured output power.
-+
-+temp1_average		Average measured temperature.
-+temp1_highest		Historical maximum temperature.
-+temp1_reset_history	Write any value to reset the history.
-+======================= =======================================================
-+
-+The chip clears the minimum, maximum and average registers of all channels in
-+a single operation, so writing to any of the reset_history attributes resets
-+the history of every channel.
-+
-+
-+Debugfs entries
-+---------------
-+
-+For the LM5066Hx, the manufacturer specific status, configuration and action
-+commands which have no hwmon equivalent are available below the debugfs
-+directory of the device. Register values are read and written in hexadecimal,
-+action commands execute on any value written to them, and block reads are
-+dumped as space separated hexadecimal bytes.
-+
-+======================== =======================================================
-+diagnostic_word          DIAGNOSTIC_WORD (E1h), read-only.
-+status_mfr_2             STATUS_MFR_SPECIFIC_2 (F3h), read-only.
-+
-+adc_config_1             ADC_CONFIG_1 (EDh).
-+adc_config_2             ADC_CONFIG_2 (EEh).
-+alert_mask               ALERT_MASK (D8h).
-+bb_config                BB_CONFIG (E4h).
-+delay_config             DELAY_CONFIG (E7h).
-+device_setup1            DEVICE_SETUP1 (CCh).
-+device_setup2            DEVICE_SETUP2 (EFh).
-+device_setup3            DEVICE_SETUP3 (F0h).
-+device_setup4            DEVICE_SETUP4 (CDh).
-+device_setup5            DEVICE_SETUP5 (CEh).
-+gate_mask                GATE_MASK (D7h).
-+iin_offset_calibration   IIN OFFSET CALIBRATION (F2h).
-+oc_blanking_timers       OC_BLANKING_TIMERS (E5h).
-+p2t_timer                P2t TIMER (EAh).
-+pmbus_addr               PMBUS_ADDR (F7h).
-+user_data                USER_DATA (BCh).
-+wd_plb_timer             WD_PLB_TIMER (E8h).
-+
-+bb_clear                 BB_CLEAR (E0h), write-only.
-+bb_erase                 BB_ERASE (E3h), write-only.
-+fetch_bb_eeprom          FETCH_BB_EEPROM (EBh), write-only.
-+power_cycle              POWER_CYCLE (CAh), write-only.
-+restore_factory_defaults RESTORE_FACTORY_DEFAULTS (12h), write-only.
-+restore_user_all         RESTORE_USER_ALL (16h), write-only.
-+store_user_all           STORE_USER_ALL (15h), write-only.
-+
-+bb_eeprom                READ_BB_EEPROM (F4h), read-only. Returns the black
-+                         box shadow registers, which FETCH_BB_EEPROM loads
-+                         from the internal EEPROM.
-+bb_ram                   READ_BB_RAM (ECh), read-only.
-+bb_timer                 BB_TIMER (F6h), read-only.
-+======================== =======================================================
-
--- 
-2.43.0
-
+Kind regards
+Uffe
