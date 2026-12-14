@@ -1,75 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.180.195.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797248860;
-	b=fnnY8mva807XR+dVFN/k0UHRkvvhH9FtEgsaJKvsxJEbM3dx/ixH93Av2EH04auKEAEU
-	 Q+3WMBp4BawGmaLlsEH3fJjAjHG/q6L0Kqoj/LYM3mWbQnTWM5XQuQIeavOu3WSlMSniV
-	 6fu5zn3etGB49O70zEkXc+Lza/HKxGzCDCEwZEvgOC2BDbYpqoMobA6G1cAxDL+wZoMFL
-	 Wc4GpXsJX6vCB431UYrOSSATwR/8s2g/h3LftvF0A44yMclFN/w0m3dLNBoXxsgtkm6e9
-	 xK5N9ywUic16h7ElTpKnHgUYb9HAPM0q5M7Q1n8rdRqHLiNaCrePIzP0G6SLgx08+5Q==
+	t=1797259279;
+	b=DVp2Ps4GpfMKrK1ZMmFMXRa9OCo9Ynx/3oigwJJjcNxzgY/vFv3ZNo9OaQNnDx1vwq4k
+	 CGk1Mat7Bf6UpdKaKFNVLBsuyZbiVKsVh8wH1RfAr8H4hTntzYWKVr34m9Z6O2jldRZMB
+	 kAjbEEzIYU2TI4VQfwWS8FU0VIyxD7+3CyJyBfaN5CuJbGDPPm8605GWsNl+S9Xj9BD5f
+	 CsABcNx0RwsOPjBoxROtOupK//ebXK78QEwMG/R83jPehUb5bra/vo9JfDEMOOm+70yy5
+	 l49lGAz6q7MUlKoMGcYywqB6jBX3Cx/ZkDn3G8bTmiyBEYCbpA5e+zwA8VE3mcjyZPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797248860;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-Get-Message-Sender-Via:
-	 X-Authenticated-Sender:X-Source:X-Source-Args:X-Source-Dir;
-	bh=ATV22lA6OYm4EVhDHGUTyMC/J2Opbfy0/yNw9w9YeJ8=;
-	b=b8Z100gra1YMOixtvR1c6HGlwsZyPnYqv4f45vqub/WUXSiJKYhUMQuGLtTleGGRCvWm
-	 YX7NpBwVidAhf9uV3S2645RPX7FnJTwEzKAqzK+iAUSc/a7B1hsUyA14b7LN/BZRU9cDl
-	 Qh8AMZRayTb1yBPwct2KdEfTrmaP/8rKSFxO32l2UOCh+LilcCUvms1mPQQ9Hu3H2J92B
-	 Rb+L/gSId8ViNDamVp9IxKVVnb8Oh31irAI7e3DFB8hBudc0InkWDI09ftH66+Q37mZlL
-	 pAb4TA4jR5aauZsuTzU/VdQXJgv1dciEFJAvC41xrMBb80YcX9eGXgFG5fHFRlvmPqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259279;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=M0cvfkkrn3bmpf4mHYuOk+whuD4w04eKq1S8+kkdMfs=;
+	b=sg/dU4UFB7LLgjBWWJZqawOPD5fEVKzvQFLGFgiGhioFXJGsSZXxbxI2huOLp8FB6E2i
+	 gAv/0+j6I/UssfR+X+wMcG3Wf5vvSjCAf7YXOIxaPgVIwOqPr+h18WxK8KCNGZvAFtQZL
+	 E12mCeiJ5tLA9BH6omqB9MtcWMVeS5IJZijRa18VXcpzXeMsO9VAlgxCEw4AbPVGzxRuz
+	 oLeE9IrRrTIGjxHlNqaMQhjfXsTTbuvV5XzagoWAX5OqK1nt3pN+0NW4H6PCzBYWDrm6c
+	 ctaPk+BupVVjs+nYWbdgNqwrL4T4pNHH160y80/jUlMi45Bst/3hlfy/Uq0/Rvq5d6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mkio.de;
-	spf=pass smtp.mailfrom=mkio.de;
-	dkim=pass header.d=mkio.de header.i=@mkio.de header.a=rsa-sha256 header.s=default header.b=ROn1qOHx;
-	arc=none smtp.remote-ip=207.180.195.6
-Received: from mail-relay.contabo.net (mail-relay.contabo.net [207.180.195.6])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=QLRoKuv5;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB57F606A31D;
-	Mon, 14 Dec 2026 11:47:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB57F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mkio.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mkio.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 326BA606A327
+	for <linux-omap@vger.kernel.org>; Mon, 14 Dec 2026 14:41:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 326BA606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mkio.de header.i=@mkio.de header.a=rsa-sha256 header.s=default header.b=ROn1qOHx
-Received: from pxmg2.contabo.net (localhost.localdomain [127.0.0.1])
-	by mail-relay.contabo.net (Proxmox) with ESMTP id 007917C302C;
-	Mon, 14 Dec 2026 12:47:30 +0100 (CET)
-Received: from m2731.contabo.net (m2731.contabo.net [193.34.145.203])
-	by mail-relay.contabo.net (Proxmox) with ESMTPS id C97B07C2F27;
-	Mon, 14 Dec 2026 12:47:30 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mkio.de;
-	s=default; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
-	Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=ATV22lA6OYm4EVhDHGUTyMC/J2Opbfy0/yNw9w9YeJ8=; b=ROn1qOHxUcLZB8/i6axoJs556g
-	17BQ6MDqHPbaLn/Fk5K0HiYuZxIWmT4J7ufcZR99CXMa6ti91db3BamxXNorx/kE1mn/MY1hn2W7S
-	1bR2FeVURVsyASZQFgBalkyhg9VGwmBtfpjH4JEn9vfmIs8g4FjtBNnFILzrW1KlHInyteM0VLb29
-	NRzfGaD/qF2cedNNGAUHrOsJ5qN5mVIBpay611xYxaBKl9IWE2Lf2ezlHpPzeN0ak2cACCU0cLEYy
-	KFDB85Z+wL2C8mujySBUTaxW93Q7DJV4fQgZkcCdLrT3KMDSvdo9ed+cb9OdZWjPTYxg9LqlHMZqr
-	UjUXixrA==;
-Received: from ip-078-042-120-089.um17.pools.vodafone-ip.de ([78.42.120.89]:64172 helo=p14s.int.kistler.com)
-	by m2731.contabo.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <mk@mkio.de>)
-	id 1xd4Wf-0000000Aav2-1hKj;
-	Mon, 14 Dec 2026 12:47:30 +0100
-From: Markus Klotzbuecher <mk@mkio.de>
-To: Mark Brown <broonie@kernel.org>
-Cc: linux-spi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-omap@vger.kernel.org,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] spi: omap2-mcspi: align the K3 DMA transfer limit
-Date: Mon, 14 Dec 2026 12:47:28 +0100
-Message-ID: <20261214114728.1410496-1-mk@mkio.de>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=QLRoKuv5
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so2422514f8f.3
+        for <linux-omap@vger.kernel.org>; Mon, 14 Dec 2026 06:41:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797259276; x=1797864076; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=M0cvfkkrn3bmpf4mHYuOk+whuD4w04eKq1S8+kkdMfs=;
+        b=QLRoKuv56vcofbVwwkoS6XVv1xK5il5QemtnY/9/9qBhBvtlxLm6Rmn+p4xTQeP2/0
+         K/xQrDFtfdu2SttRRSLfVpjaqdEjl0T0u2GcrMjPF4/UkJuS5vhuiXtZJJXf5hxSvSbZ
+         gCVWuk0S21qRlrFdpJLCOGVkyjOeVeLcBBhLp/6njoofxJh+UMAanqbfQp7sFfg/Dfwu
+         lWPn+ZIRKGTPpawcZPEePaZpS2qDG5MoOqJmDgOjmY1fAxlEjaOFya4DhFnf7s+dVcqq
+         8ps0j4Lg03k6ZqNJwesaW1BhsuV4V8+8ZRZlIIut0USuumWJnsU42tCFnGmFPcHtbmzq
+         wt+g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797259276; x=1797864076;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=M0cvfkkrn3bmpf4mHYuOk+whuD4w04eKq1S8+kkdMfs=;
+        b=TA5uguhOi8oE2UMqHYvoFkRZPIl8h5i+8aRQH2rwm/cTeMnzwszn9S8ejPZbMYP67f
+         57a04HwFQ6UJL4jt5nWP/Cb5TxH+HKun6ms1II9oSOdayhbb4SRZEUcP2p+NAfUxt0Or
+         PJEXiZoiEawqnQHnizBrW5tylw3Zi1DpXWxz53CstIrMq/ZrxbdnMVuVKHHtW0UJw2DG
+         T4YEw56GFsjTOfLbRTNA+H94O8VuYN0qxUHE6UmI01kOK1MvAxU3sK/6vlndEcS+b3sF
+         HL7VbOf0TRa52a+X+HkHLTc2T8MlknjNNfcdxSELqhDDEjd2qaMQwpxk+CKlSnZdIRTB
+         KydA==
+X-Forwarded-Encrypted: i=1; AL+hErEDCRFezQs0bqBPs6DUTGsIxT7ddrLOy8eFqGqMkrmj3wkZAcrMZx7iQheEQoZbhL4w/1GYOLMWq///@vger.kernel.org
+X-Gm-Message-State: AB4q+uHGnUjnVkQIZBmcFlEwlCjZB+MoDiP3oWaTDnYX6Hkfynx4kwXK
+	BD62CRgHqSZ2/NutlAKSoU9mC27pjBb6sqVPPFPvOvshonVcuEa4Q9wRwskOjKq04Fk6rGg/d/F
+	gvkmJ
+X-Gm-Gg: AZFdTZdg0E/fEq366zJFQ0TpnmwwXA5sjwLfLpakQIsNDdIvYeVfpJ9mRNTL0ys+zOk
+	jCf6BpiCcEMl0qypz0EvmNBdQ9J6spf3CSRlLmFK30utTnwDP7GisFrS1EZEae62oxsufB7aGLQ
+	XukqL1qCJ9wEe63uaK0V2jlgTTWqTnsM5cy5d0VZKHTgMYmm+8S7ghMAtdjPqqYUHWuHNQXNmq2
+	swmYJ9AeWpsT+2rGvtq0Ab1lCTlJNtz+d+HLZS3dgJQKVUui67Q/hLo30BD82RYrHm0Hx/eG0Ra
+	Rgzg322HL3FJbJ0noF+ZRIsCT/u8zabaRE9YnNOeGPkj0DwWSm8SrLx8YLgbuKHIqR+6LoTMs0S
+	+Rf1kaBQX0cokkleD6nFxD1xUxNqd5YGRP3xmV1EcN0UrcIbKsJMswWouN3hbX+0ejDZRL0lnGE
+	N9lTkAnKzjbvKAIxBsz+nW8PgaReCXQlOgPlgkTKTMYyQRtT79eHjR5Oodq4owY+thvdJoGnIP/
+	/VYE1/JJcr6xymx/Uc/EksXdwxEsrrFUpplH/EST+/KCH/XX8E5Ow//8JGTGRok0G5iKq7k7Wlv
+	/AfFJY81uh+FACAZSPOQl6iFPGbhW5vl+EpYJTNW7whszA/PYRyKp8QzhkDqpr1nC8Y9EwHCh9q
+	5QyVszXUKIs92jmK0Qpcfx09Y7R6ugql6ZiXJYjSUC3tXGIgUZyX2zMQy76g=
+X-Received: by 2002:a05:6000:4207:b0:4e5:3ff8:83fd with SMTP id ffacd0b85a97d-4e55a21269amr10629255f8f.28.1797259276265;
+        Mon, 14 Dec 2026 06:41:16 -0800 (PST)
+Received: from [127.0.1.1] (2a02-842a-aa82-f701-f108-e3a8-38fb-79a8.rev.sfr.net. [2a02:842a:aa82:f701:f108:e3a8:38fb:79a8])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261772sm10951910f8f.51.2026.12.14.06.41.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 06:41:15 -0800 (PST)
+From: "Julien Panis (TI)" <jpanis@baylibre.com>
+Subject: [PATCH 00/10] LM5066Hx hotswap controller support
+Date: Mon, 14 Dec 2026 15:40:55 +0100
+Message-Id: <20261214-lm5066h-support-v1-0-d8d49ec150d3@baylibre.com>
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -79,61 +94,89 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - m2731.contabo.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - mkio.de
-X-Get-Message-Sender-Via: m2731.contabo.net: authenticated_id: mk@mkio.de
-X-Authenticated-Sender: m2731.contabo.net: mk@mkio.de
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAPf/H2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDQyNT3ZxcUwMzswzd4tKCgvyiEl3ztMSUREsDyyRDM0MloK6CotS0zAq
+ widGxtbUAkiCZT2EAAAA=
+To: Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Zev Weiss <zev@bewilderbeest.net>, 
+ Potin Lai <potin.lai.pt@gmail.com>, 
+ Robert Coulson <robert.coulson@ericsson.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Aaro Koskinen <aaro.koskinen@iki.fi>, 
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
+ Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>
+Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, 
+ Guenter Roeck <guenter.roeck@ericsson.com>, linux-doc@vger.kernel.org, 
+ linux-omap@vger.kernel.org, "Julien Panis (TI)" <jpanis@baylibre.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797259274; l=3236;
+ i=jpanis@baylibre.com; s=20230526; h=from:subject:message-id;
+ bh=N80/AsuZpOK0IFSgw/N+gzgw0H18OOuW3xPWxHRy7/Q=;
+ b=kcpjslJCaevjcIt/vJTR73MpyCIMoXHxyfhWNSO1QK2GnvvSghh+PpJZ/9juHH+fWUJwVP+6l
+ OipHEloS9+0DXYlsqCJhkRtniJEvZYOQva9xECPT2AhiRWrbJzOu4zt
+X-Developer-Key: i=jpanis@baylibre.com; a=ed25519;
+ pk=8eSM4/xkiHWz2M1Cw1U3m2/YfPbsUdEJPCWY3Mh9ekQ=
 
-On K3 parts the driver limits transfers to SZ_4K - 1 bytes when DMA is
-available. Since commit 8d699ff95534 ("spi: Split transfers larger than
-max size") the SPI core splits longer transfers at that size, and it
-does not round the limit to the word size: with 16 or 32 bit words the
-split falls inside a word, so neither part is a whole number of words.
+This series extends the lm25066 hwmon/PMBus driver with support for the TI
+LM5066H1 and LM5066H2 hot-swap controllers, and fixes two telemetry scaling
+bugs found in the existing driver along the way.
 
-On an AM625, McSPI2 with DMA, a 4096 byte transfer with 16 bit words
-is split into 4095 + 1 bytes and fails with -EIO after one second:
+Patches 1 and 2 fix the current limit coefficient selection. DEVICE_SETUP
+bit 4 (current limit setting) is only in effect when bit 2 (current limit
+configuration) puts the register in charge of the current limit; otherwise
+the CL pin selects it and bit 4 is a don't care. The driver picks the
+current and power coefficients from bit 4 unconditionally, which scales
+current and power by roughly a factor of two on boards that leave the
+current limit to the CL pin with bit 4 left set.
 
-  spidev spi2.1: DMA RX last word empty
-  spidev spi2.1: SPI transfer failed: -5
+Patch 3 fixes the VAUX to VIN rescaling of the vmon channel. The hard coded
+LSB ratios use a VIN LSB of 2.18 mV and 4.53 mV for the LM5064, LM5066 and
+LM5066i, where the datasheets say 21.7 mV, so in2_input reports about ten
+times the actual voltage on those chips. The conversion is replaced by one
+derived from the VAUX and VIN coefficients, which also takes the offset
+coefficients into account.
 
-Round the limit down to a multiple of 4 bytes, a whole number of words
-for every supported word size. With that, the same transfer is split
-into 4092 + 4 bytes and passes, with 16 and with 32 bit words.
+Patch 4 adds PMBUS_VIRT_READ_VMON_AVG to the PMBus core, so a chip driver
+can export the average of an auxiliary voltage input.
 
-Fixes: e4e8276a4f65 ("spi: spi-omap2-mcspi: Handle DMA size restriction on AM65x")
-Cc: stable@vger.kernel.org
-Signed-off-by: Markus Klotzbuecher <mk@mkio.de>
+Patches 5 to 10 add the LM5066H1 and LM5066H2. Both are the same die from a
+PMBus point of view and share a chip id. Compared to the LM5066 they add
+output current and output power measurements, minimum, peak and average
+registers for most channels, an auxiliary voltage average, eight current
+limit thresholds instead of two, and a selectable current sense ADC full
+scale range. The last two select the conversion coefficients and are
+described by two new device tree properties. The manufacturer specific
+status, configuration and action commands that have no hwmon equivalent are
+exported through debugfs, including the black box fault recorder.
+
+Signed-off-by: Julien Panis (TI) <jpanis@baylibre.com>
 ---
-Tested on that board (6.18.62, spidev, 10 MHz), before and after:
-16 bit 4096 bytes fails before and passes after, 32 bit 4096 bytes
-passes after, 8 bit 4096 bytes and 16 bit 4094/4092 bytes pass in
-both.
+Julien Panis (TI) (10):
+      dt-bindings: hwmon: ti,lm25066: Describe the CL pin fallback
+      hwmon: (pmbus/lm25066) Do not scale telemetry with a don't care bit
+      hwmon: (pmbus/lm25066) Fix VAUX to VIN telemetry conversion
+      hwmon: (pmbus) Add virtual register for the VMON average value
+      dt-bindings: hwmon: ti,lm25066: Add LM5066H1 and LM5066H2
+      hwmon: (pmbus/lm25066) Move chip specific setup out of probe
+      hwmon: (pmbus/lm25066) Add support for LM5066H1 and LM5066H2
+      hwmon: (pmbus/lm25066) Export LM5066Hx status registers to debugfs
+      hwmon: (pmbus/lm25066) Export LM5066Hx config and actions to debugfs
+      docs: hwmon: lm25066: Document the LM5066H1 and LM5066H2
 
- drivers/spi/spi-omap2-mcspi.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../bindings/hwmon/pmbus/ti,lm25066.yaml           |  62 ++
+ Documentation/hwmon/lm25066.rst                    | 103 ++-
+ drivers/hwmon/pmbus/lm25066.c                      | 928 +++++++++++++++++++--
+ drivers/hwmon/pmbus/pmbus.h                        |   1 +
+ drivers/hwmon/pmbus/pmbus_core.c                   |   5 +
+ 5 files changed, 1017 insertions(+), 82 deletions(-)
+---
+base-commit: 4dce97c6c265544342e716e62fd24bbb232590c5
+change-id: 20261125-lm5066h-support-7fada909b161
 
-diff --git a/drivers/spi/spi-omap2-mcspi.c b/drivers/spi/spi-omap2-mcspi.c
-index 916394cd3908..ab392f4125a0 100644
---- a/drivers/spi/spi-omap2-mcspi.c
-+++ b/drivers/spi/spi-omap2-mcspi.c
-@@ -1555,7 +1555,8 @@ static struct omap2_mcspi_platform_config omap4_pdata = {
- 
- static struct omap2_mcspi_platform_config am654_pdata = {
- 	.regs_offset = OMAP4_MCSPI_REG_OFFSET,
--	.max_xfer_len = SZ_4K - 1,
-+	/* AM65x PDMA RX takes at most 4K - 1 words; keep whole words of any size */
-+	.max_xfer_len = SZ_4K - 4,
- };
- 
- static const struct of_device_id omap_mcspi_of_match[] = {
+Best regards,
 -- 
-2.53.0
-
+Julien Panis (TI) <jpanis@baylibre.com>
 
