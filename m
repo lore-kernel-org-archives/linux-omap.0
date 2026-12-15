@@ -1,57 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338841;
-	b=00yuWUAt3cIBCIoP7ZtLlv5EEzUgrvRuncz3AdaF/9T80umE7ivU1jNfw1MvIPfTg84z
-	 IRXJgabU7YRhigyyJiDJtmfIepb1Fygiz+n69awruaPhczfd71QN1glJR94SDj/nS3qLF
-	 zZoMdmge25fhlLFt17dA65iu0ffYitSjhrpRffYQ5Z1DPoNJ4jJOXZ7bbSwjsbay/Qc7F
-	 L29Dxpl1nOjgjosLvXonSv3+cyItLlcCD7AdqKAzt1etu/OALO2A6nDJBgssHDeKwJ6z+
-	 dCEiVMEQmgH8XcGOt+uE1ZGymBs4jhvkTCux46ZjM3ZeOjBgm3z7jzB29WID3nKrm2g==
+	t=1797348689;
+	b=t4j+qogBvr871mkbAnZDjx48uDa2usgzUvuExVTNSYPUdR2bBjID9oLxZzjZ1MzI4pRx
+	 /KybgZneT1K/gGy6PufMZWi3Q1bXPHvQdX6K6Ijb0FWB9wkLANNT+OUM4pVNxLRFlKzR3
+	 3j3ibxnrtI+l7sajjtarOQdyu0GiaxM1SWBeOR5AFGsXcnL5NF7jXYEqYwCvLoPF17mj0
+	 TuJjz60D4wTONdAQibCy8u0O02Tp5SH3RlNJtvQ383qT19gU+q13BbpO0zU3ghN1oQaAN
+	 6347gXi7OagU4sFNHg5YMYOGYvTYahM//JialttTUihtJc6bJFmvYa7mvcL0V5afiNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338841;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=ies8yjJJwoAuGncuTZzipKZBQvFIhCYJJROT4o0J53U=;
-	b=S4r9mFfz7EEi4PGQ8/Vx1IBlAmDHLwMAFnkoU2ryM33eNLt5v0irbQzszOHR3aTEk1NI
-	 EDmomt92NKh9oXnvFJmnCQilnStmzZ4L/eapxuBo77jhH8UifIDEXdJRc1lyq97OAvDFz
-	 rs4vVUaGKFKBU1mrokwSfE28tbvaezkWOz6XMza9GMfLdTWM6ZqCK9keVQEAjxJTqxw2n
-	 fViMXb7q2tzqjPCE++/YES8fn9iFPU3wxPdogdpPYhuCmkzVZcCITReX4yShdwMUxkLw6
-	 B6cZcqQoteZhttcIu8cdaUvz+RdIYa/p7hiqJKrBF5YanhX0+U/i88OILDglNmPqEyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348689;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=UI/IOZqT2WvoLepf1Wiyx8VFKe6no6+z0kUias/YToc=;
+	b=LSqTS8FYs/6GL1YOYdmnjHYL+s6vbu0fyZ+bS7WGtnEI2HevHEO/lRzGtPAlaNH4XXtU
+	 X8vEURaMVmtTTp18jnjkvmnYPhyeM+Q/hhhm7s58G19VsM//qZzE1uR0+EVseFeoIATbS
+	 U5lhaYnZN+ke38cGv7oQsvXELWyjuGsAZnWvfIoqSD6Ote89wUoiqaHkjFz4xDY/lL5/f
+	 S7Bc3h+gJkNVLMUtQV5L4ED1Pnqnuf6IayuIyr1ojR/Ocb5F+NqlJMJWBr4Q/YHfCOiOJ
+	 XdsjxqOu5aZm6RvVyUL/1u8TZxQgFytz08Iftwf5AbzWCQ7EglW/lTpnB7bGlM0fPbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WLFC6ccT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YnJn/N18";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90CED606A31D;
-	Tue, 15 Dec 2026 12:47:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0B3D606A31D;
+	Tue, 15 Dec 2026 15:31:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WLFC6ccT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B9FB1F01569;
-	Tue, 15 Dec 2026 12:47:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YnJn/N18
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E73A01F01564;
+	Tue, 15 Dec 2026 15:31:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797338841;
-	bh=ies8yjJJwoAuGncuTZzipKZBQvFIhCYJJROT4o0J53U=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=WLFC6ccTOE30RpBVP1lHTbCOAeaMkXHiWTCSusQ6Z812oojJAg2sgZR95ql4ZZowQ
-	 t2IStgf2I8liKWKp6PeXr/IbegyjO6FAd12DRwXck/bpDtR+ZAYqaWUdEj0zNrTOzL
-	 /ZOxIrv0cy6KI/P3pRXD7QM+l6+efQhD0oQRKbymsNjyMMDbostJu6AJ8LZMXxG/tW
-	 TmlEVYEXEy+VoREslAzdO5/6GyaaYKhNRTkmI5Ei2GX6INw1tgUE+PcXl/5Kh4vkFv
-	 sbeyAjFErf2+dhU13fRkFoULDABcr5WMtRxTh1LSvRFRMGQIddOoMBfSPBkawhItLT
-	 nVEGruzBW/tUA==
+	s=k20260515; t=1797348688;
+	bh=UI/IOZqT2WvoLepf1Wiyx8VFKe6no6+z0kUias/YToc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YnJn/N18HURqKFZQwMfuuSEQxBVRSdM5OuxjkYKJkswy+gQ00pkgYa4OZmiaYOirq
+	 nTXwqevBIhY/QU5ZHJJusUvZ8fRF/S1Q0MUQfV/g+qSWiwVofywLKxKFpSZM+eHWX0
+	 i9s/8bVVoyczFitBBvoB3c+30QbKW17R8vzLlk0fdnMci+2lx16fkLnWDx9L77Z80l
+	 Ag2aUtad6AHzSCGldxmXspauYkZ/YbZP+ZLGMx0ovC0cZwT0dmHA0rDhgfwg9prurf
+	 aKsA0KiNLnpzmLrqnj3EkkPpPDmIsCGns5+Lg/iB+S8pNvV83vB3T86y/64xcNVSUH
+	 zcqxeC3+vV7kA==
+Date: Tue, 15 Dec 2026 15:31:24 +0000
 From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org, aaro.koskinen@iki.fi, andreas@kemnade.info, 
- khilman@baylibre.com, rogerq@kernel.org, tony@atomide.com, j-keerthy@ti.com, 
- Tian Xuechen <202300460064@mail.sdu.edu.cn>
-Cc: mfd@lists.linux.dev, linux-omap@vger.kernel.org, 
- liguangshuo@mail.sdu.edu.cn
-In-Reply-To: <20261203061919.586692-1-202300460064@mail.sdu.edu.cn>
-References: <20261203061919.586692-1-202300460064@mail.sdu.edu.cn>
-Subject: Re: [PATCH v2 0/2] mfd: Remove LP873x and TPS65218 child devices
- on teardown
-Message-Id: <179733883711.61910.7610002721577338309.b4-ty@b4>
-Date: Tue, 15 Dec 2026 12:47:17 +0000
+To: Julian Braha <julianbraha@gmail.com>
+Cc: aaro.koskinen@iki.fi, andreas@kemnade.info, khilman@baylibre.com,
+	rogerq@kernel.org, tony@atomide.com, linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev, linux-omap@vger.kernel.org
+Subject: Re: [PATCH] mfd: remove unused tps65911 comparator driver
+Message-ID: <20261215153124.GA87716@kernel.org>
+References: <20261206230239.3574694-1-julianbraha@gmail.com>
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -61,23 +57,35 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev-80538
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261206230239.3574694-1-julianbraha@gmail.com>
 
-On Thu, 03 Dec 2026 14:19:17 +0800, Tian Xuechen wrote:
-> From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+On Sun, 06 Dec 2026, Julian Braha wrote:
+
+> tps65911-comparator.c has been dead since it was merged in v3.0 with
+> commit 6851ad3ab346 ("TPS65911: Comparator: Add comparator driver").
 > 
-> Pair child device registration with removal in the LP873x and TPS65218
-> drivers.
+> In reviews to add the Kconfig and Makefile entries, it was expected that
+> its config option TPS65911_COMPARATOR would later be selected [1], but
+> this has never happened.
+> 
+> Let's remove this dead code.
+> 
+> Link: https://lore.kernel.org/all/BANLkTik7kNzrCs9yv2DxTZykWGLw_QDDnw@mail.gmail.com/ [1]
+> Signed-off-by: Julian Braha <julianbraha@gmail.com>
+> ---
+>  drivers/mfd/Kconfig               |   3 -
+>  drivers/mfd/Makefile              |   1 -
+>  drivers/mfd/tps65910.c            |   9 --
+>  drivers/mfd/tps65911-comparator.c | 175 ------------------------------
+>  include/linux/mfd/tps65910.h      |   2 -
+>  5 files changed, 190 deletions(-)
+>  delete mode 100644 drivers/mfd/tps65911-comparator.c
 
-Applied, thanks!
+We'll need some time for people to complain about this.
 
-[1/2] mfd: lp873x: Remove the child devices on unbind
-      https://git.kernel.org/lee/mfd/c/6fa0fb19cee8
-[2/2] mfd: tps65218: Fix potential use-after-free by child devices
-      https://git.kernel.org/lee/mfd/c/b00b61cf34b7
+I'll take this after the merge-window.
 
---
-Lee Jones [李琼斯]
-
+-- 
+Lee Jones
