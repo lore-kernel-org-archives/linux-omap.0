@@ -1,95 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797361872;
-	b=W2uqlcdzuXUp/XOV4hQXBz8pDt/nCvJYUklXsPnUhA2OEzuAYrKl8ehOEpNejePU6r4Y
-	 InjlUMp5DMPBsfWsZbBYoO9Ue9Hq35iQDR2fwyjgKs6wY2rp2ktMTqitPFvMAAJcnsLNC
-	 8u7METTlrj+6HNsiaEwcvWkIrYJD+b3mDyR2AMrWFuJ8DlWFCtR4kDe2ix00ozNxaxAyp
-	 sE6KcIXDz3eumGFi22BDOpTIiLla3Av3mBaMQmpz2m8+HDouq1hDjJeUkTHkiniEhZhhY
-	 5kQ/9Zd+QbwupgGl6qXLc9tenF2/82MEd0uLDWWLnfgmwpWBMVt39HcNaFhFDKFBuNQ==
+	t=1797361929;
+	b=EkR7eXwJzk1ZCH6zwl0x2vkmD31t1I6jM+mo4npML0TGEqdwPMcy+fjpjCWuWUTclF7Z
+	 yllKtFM20IQnhCHvIHqP05n4Lmmk9gi1Bjh3Lcx+22V0PwFIqfNuTG7hEbb8HcriBH1MW
+	 QiLshQcO1opNtEGjvslwESFszawqbGO+rYnEpcmBt+ZggIBjNW1d1ei8UF53hPEG91doh
+	 +gmnun7zFEQGTyxIbY4e1lia6+fhOknlqB8xk+LAXkoQBr6BowSAFBbSNNfCYC0nBG7Bz
+	 d7egA+4jnrbJRYzDg8hkpGGPdTyZT+tfJPIzEu1yqf23+Nf5LaTbP5Nw1Gqqr+2jpZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797361872;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797361929;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=lrY9wtegiMLWWhmaYnssWDSRzClG09N3WYpKl7wARwo=;
-	b=ThsF/WHqLk4cc76FT+LQPgW1wesdTzGIU6X0XzSbQcr1E6hy9yEDF/o8I5Kx6YtG7XxR
-	 73LgQi/2ompuUhiK/IS1Rfl1DhiOIbz6w562Kaep1uriRMqsQRakdJVZRoO19Ag2gwn9I
-	 uiSTxV7FjY9PoRTsVodn/ZZ/dHAXUzROwpo5Zyfcr0sixBYnGgmAVfi/Ig8R13cERgFEG
-	 xZ9xUtRUMRYPxVDbLVKrgVjNkR3XJIlIkyRu59GANkaeVsF4qxrN0BiR4AEw4LQB0UVfl
-	 UWKU5j4hBj9H+D9D/osLNlLcx23ChT+UEAgiVytVYylBYBGiPPWu8yJNsGLsojRMbxg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=HLdRzH1OxAt55qIeJSjWf7KFrgA69rmdt0h1fuSUhcc=;
+	b=4FoUghsHcU3QsPIg2TGytQHmtC94J/K1OTNCR010Bi1r3s7YJrTLJD83K5vzswZQjSCV
+	 O9wLyKgodv9a3y8wlQZdsN/71b/eCs6vfsRUzlyhDmeOYH4bmc8LZcda5faUdO6vWqAG3
+	 NAt/QSk82qXkMpAVTUgu0lGO6vpbNhaPXuZtpDASQ8kPGyilLxmqXApW+OdvGIHeAIp4o
+	 qv4hIcTk17nrmND28nKpj+uM43FRZ6+Ty0uO4hrkVDln1EWy2ZW1CTNzglzgn2rU+1IbL
+	 oYSueMS/NxiHaDkmSsohlXoBl1vaO4b2Y6UZGJricGAsTfUnO5lggC4HcQa6Y2/DBHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=A8ftpMUs;
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=hYcKMeZz;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92520606A31F
-	for <linux-omap@vger.kernel.org>; Tue, 15 Dec 2026 19:11:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92520606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6218606A31D
+	for <linux-omap@vger.kernel.org>; Tue, 15 Dec 2026 19:12:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6218606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=A8ftpMUs
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8e8f515955eso807995b3a.1
-        for <linux-omap@vger.kernel.org>; Tue, 15 Dec 2026 11:11:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=hYcKMeZz
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f1d18fbb98so8817645ad.3
+        for <linux-omap@vger.kernel.org>; Tue, 15 Dec 2026 11:12:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797361871; x=1797966671; darn=vger.kernel.org;
+        d=baylibre.com; s=google; t=1797361928; x=1797966728; darn=vger.kernel.org;
         h=content-type:mime-version:message-id:date:references:in-reply-to
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=lrY9wtegiMLWWhmaYnssWDSRzClG09N3WYpKl7wARwo=;
-        b=A8ftpMUscN1+Q7LYuljiWoMPOZOESxx2Jg/vwQWZIE0KsGObYsYfVOcG8Twj8YFx9K
-         lkLN3NCqB46WSlRPru+SvLkgU6CjZApGPzcYE2zJbqVQM0LhSNFh4Owkv6X17jp7Sndf
-         d+Dlwyz4qhJ6xR57mZQ/np089oeqgpcb6RPVoE7K0wKNYqrIPlG6M1IoR8WcDE3ScDS8
-         OH3OsgOB2jStUUbIxVmr0HbPmHy9x7ZCPiEWKMUB68G65ER8FCXI0ZeBz3CvREgZdZC5
-         9zuDgAkam4hvQMnc9C2Kt1SQwPcuimuUwzgNfxfM4gH1y2xhd2wDYoWSvFWc/vXNM3UP
-         wbQA==
+        bh=HLdRzH1OxAt55qIeJSjWf7KFrgA69rmdt0h1fuSUhcc=;
+        b=hYcKMeZzNiakimvS9O4eH2ywCG1uMYMhnNNPnbM5XAGp3wQzPJS6TkjTrLo0kDITUq
+         pHbBMDUcvwBFYwORM6hRtZ5x/kDnx9GMEm5/Sm1OybqKBfNgdIuu5wbrcclwdM3gIuNb
+         IyeirEsWS3WaLFv41PviWJr3EFebnTieTA75FBiL8Dey1nnjK6zT+phRTIL0Ath3HiWS
+         2AbUIfXRD+Mqubs6OcsEorlApwiLxxaorH5ebJDBQG08een2JlOWgJCX+BVfmx4g3Xc7
+         0hqUGUYb8NZYLzIlHaAKSgEqKxiGrITxK6U2zquFDZDY7gegQZKIyL1QDX6ZT7WQCOgH
+         JcaQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797361871; x=1797966671;
+        d=1e100.net; s=20260707; t=1797361928; x=1797966728;
         h=content-type:mime-version:message-id:date:references:in-reply-to
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=lrY9wtegiMLWWhmaYnssWDSRzClG09N3WYpKl7wARwo=;
-        b=CGEoTk11fi7Awfqg/EBfiIowKkg3+I+Xw56qU5+WkpOF9bqZLCLrk7ZPyulgqOjJC9
-         +OVIqzkXnA22qDDD608PASr1opnWbSNZzA9p/Ng29PWs868B4PvWD0b+c69pZnNQrdb4
-         byEtVZKDbuUiTozVdgMymSXFaw1tx8T3QZIDo4FJCFJW+JyDragjJoP/kNV8J2CYagzh
-         Tv9L1nYKOVah/sDJSDR/9wZaLzMjGxMNQ1Q+WewCWXtd8hkR0xMXv/sy3kLRvwZDuaXo
-         0Y0y4pyRlPzykJmcnY9ZG8O2wIhKtm4dXQpY6hdCC/0F6LN0I2o9qhykl+wtNktjOMMo
-         4JNw==
-X-Gm-Message-State: AB4q+uFrstDipuC/RLHNF6SarD3K2k485seuVeryPwq0ULSH8iCLyaUM
-	o98wJ6uaMllpmBVgJHoxiDTxfbFaB6HA1T0Rx2fqPMXV+PpUNsvqngmBZ9Bs3vdC99g=
-X-Gm-Gg: AZFdTZcKNA2n+p3Yu5f8T6OfNXYn8dAM4QGGvBKNCBcHFK5BbL6UgiikZSrlXOuled7
-	8aZko6iRILY7SX3m8ePakSTvsrbYwBimL+j9nc3n2EXQEiY91iUYtlemxt6QOvoQk9TC1yJWx40
-	iKHbTeIHiT2T4ImmOIz1MMPBlY8VmNqzo7iOBpYi1UjdGwHyC11oKEc8CNLvyvoAphXJ3fchy9+
-	lFHdYUQY6AuHHxBqF0MGl4FW02HcIcFlLsmrvaxnKRzA78tJMZ/oqB/ZJsB2OD4RcRcoCY7Zf8v
-	LjnQ5/PWimOhs+pptv8dE9kxxoIPBnVXm9oo1Eb51XbQkcY5R6aabiZNcXvCtPdHhS/kMyzmmsF
-	4JyvYq2QH8PKJAvyw9ar3HAtWBEHMzMlMg1SOz80JZ7WOxZH73pUQlhA9zBD40yttgi4+4G2RRS
-	0C4SVGXcOtATsyo8A2yA65lvGjHNNg+PKLchN2V74fV3kYpwm1gyqgHXNqIN7g6cthutV/CCQGI
-	lt00LlhaqaCAlIEdKB1A/Dg2EGmVhLGs7pMwyA4LzxE7aMCQF52tV8qEAnLRundU1ykjltOtAmw
-	S8L1aqx3j9ltHQPgNLvbkZ1lKoo20dqt1+W4Kx5cT9yRm18=
-X-Received: by 2002:a05:6a00:4511:b0:8e7:9bd8:5b2a with SMTP id d2e1a72fcca58-8f08c546f11mr30608b3a.12.1797361870937;
-        Tue, 15 Dec 2026 11:11:10 -0800 (PST)
+        bh=HLdRzH1OxAt55qIeJSjWf7KFrgA69rmdt0h1fuSUhcc=;
+        b=Zr69DovnGEOxUOFK/2Ax9jDrRwt3S/xMYA0fLKQv7PayVMlfgMnm/0KNK/xzudokz9
+         1RPZEAd+hiuwLJb3rVBhFgSyMuSLJ9jZNdCb21wrilz/LGPxn1m9IK2X8816QyxQmTHw
+         t9tPXZT9WxQ7/oZhZQatcQGAFJPRrLUVj01rUgaiaqHOxa/ETTnupfokQFqRnGg6Yc8Z
+         mCP0SQMio9KptYfMKTOdAn1H3fbLGyXP4I1ialU9vfL6S1jj3fUiCTwLEmKzblpK+K9O
+         3MWsUgUa7q5PBCKN7ZKN6f/aCYP54GudHHddbiU6PA0/XSwPvPuxrQKc2NpbM8fghWfJ
+         O/tw==
+X-Forwarded-Encrypted: i=1; AL+hErEyNg4mcw7vOudSab4mjbUtByr3prUmS5WHTZUDFrvfc0TEyY6+gB8leb4oWBZQAt/o6d0jI78aG3IX@vger.kernel.org
+X-Gm-Message-State: AB4q+uFvCAGdGhPOfu7fm70WltEjyzWjkSjeJYsALCo7h2xjKT7BE+YC
+	ttSHcJ+aJPpT5xsGFuPN+IIVgnHHAW03ihwCIin3YLeorJfz8FzjifVwO2j4PCgZiPs=
+X-Gm-Gg: AZFdTZd1btf0F2juS4pacFtDprOsYPayyxIq3gzXFGtvXpxRrSKINdIdPyQj7fUqSzs
+	oADiWwwFqZFPEE5uW71agHZXUutUkXTcViziAzsF46ipgCqF4tvrO0UYzrU5hAlXxFFCaPaAEwq
+	t1Dr72simkpedZZ3R0Qh92F935dctnumE/mlVQ1vW63+LEDKvjS8QNtISraHOR4DeZfiSvXwOGf
+	G6BLEbTojjzCdO6+/0BdKK22QUt1ou1vlbYQ4FQE4yONah8izZf46kKYVUq19KybLieh93gc8ja
+	sbt3F+CcQrg8xVGCSvY3lOWUP1qUQ3wZjkoWpypGj5xfGJRyEis9zSehgZHcki8RzM6hN+Xz+CN
+	HDynIGEzTRCiBoEFvapKZHx6OumOlGVR+IVlTOiAGzxs3zzBpQXd9RciYQU/7egurJUrAabTLqV
+	RfFw4AORKlz6rSzYAc0y20CEk+LvekT82RNuaJHkWxO3NC7FZ3S7kDJa9Aq61f3ghkqLxCB2zU4
+	uXA4izy4UNsDt4Eb6etsLtmgIU/dpE0kIAveqaxytaaPR+6Aq5TPuGtSmYyhRxxp+8vvUiQwVTt
+	6HNxRO4wHf3TMiOZNUQ73U3l/6MsySyc6Z6zhECf8kcYz0I=
+X-Received: by 2002:a17:902:ea0f:b0:2f1:7129:3222 with SMTP id d9443c01a7336-2f51f3545fcmr2439425ad.62.1797361928192;
+        Tue, 15 Dec 2026 11:12:08 -0800 (PST)
 Received: from localhost ([71.212.200.170])
-        by smtp.gmail.com with UTF8SMTPSA id d2e1a72fcca58-8ef79703654sm3011335b3a.19.2026.12.15.11.11.10
+        by smtp.gmail.com with UTF8SMTPSA id d9443c01a7336-2f509cfc028sm26561235ad.74.2026.12.15.11.12.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 11:11:10 -0800 (PST)
+        Tue, 15 Dec 2026 11:12:07 -0800 (PST)
 From: Kevin Hilman <khilman@baylibre.com>
-To: Yaohan Li <shunsheng1218@gmail.com>,
+To: "A. Sverdlin" <alexander.sverdlin@siemens.com>,
+	Tony Lindgren <tony@atomide.com>,
+	linux-omap@vger.kernel.org
+Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
 	Aaro Koskinen <aaro.koskinen@iki.fi>,
 	Andreas Kemnade <andreas@kemnade.info>,
 	Roger Quadros <rogerq@kernel.org>,
-	Tony Lindgren <tony@atomide.com>
-Cc: linux-omap@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] bus: ti-sysc: remove device from restored_modules on
- remove
-In-Reply-To: <20261207070130.2593802-1-shunsheng1218@gmail.com>
-References: <20261207070130.2593802-1-shunsheng1218@gmail.com>
-Date: Tue, 15 Dec 2026 11:11:09 -0800
-Message-ID: <7hjylal5pu.fsf@baylibre.com>
+	Diogo Ivo <diogo.ivo@bootlin.com>
+Subject: Re: [PATCH] bus: ti-sysc: Express the deferred init idle delay in
+ milliseconds
+In-Reply-To: <20261207193452.2234511-1-alexander.sverdlin@siemens.com>
+References: <20261207193452.2234511-1-alexander.sverdlin@siemens.com>
+Date: Tue, 15 Dec 2026 11:12:07 -0800
+Message-ID: <7hik0ul5o8.fsf@baylibre.com>
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -101,22 +104,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-On Sun, 06 Dec 2026, Yaohan Li <shunsheng1218@gmail.com> wrote:
-> For devices with SYSC_QUIRK_REINIT_ON_CTX_LOST, sysc_probe() allocates a
-> struct sysc_module pointing to the devm-allocated ddata and adds it to
-> sysc_soc->restored_modules, which sysc_reinit_modules() walks on
-> CPU_CLUSTER_PM_EXIT.  sysc_remove() never unlinks or frees this entry,
-> leaking the node and leaving a dangling ddata pointer once the device is
-> unbound.
+On Mon, 07 Dec 2026, "A. Sverdlin" <alexander.sverdlin@siemens.com> wrote:
+> From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 >
-> Since sysc_context_notifier() runs under cpu_pm_notify() RCU read lock,
-> convert sysc_soc->restored_modules to RCU list helpers and call a new
-> sysc_del_restored() at the start of sysc_remove(), waiting for
-> synchronize_rcu() before freeing the entry and tearing down the device.
+> Modules tagged ti,no-reset-on-init, ti,no-idle-on-init or ti,no-idle
+> (and the stdout-path UART, which gets the first two quirks implicitly)
+> keep their init-time runtime PM reference until a delayed work drops it.
+> Since commit 76f0f772e469 ("bus: ti-sysc: Improve handling for
+> no-reset-on-init and no-idle-on-init") the delay has been passed as a
+> raw 3000, which is in jiffies.
+>
+> ARM leaves the "Timer frequency" choice without a default, so it falls
+> to HZ_100, and neither omap2plus_defconfig nor multi_v7_defconfig has
+> ever set CONFIG_HZ. The effective delay has thus been 30 s for in-tree
+> configurations. With a different HZ it varies, down to 3 s at HZ=1000.
+>
+> The delay only postpones pm_runtime_put(), so for most modules it is a
+> power matter. It is user visible for the watchdog, though: the WDT
+> module_disable quirk stops a bootloader-started watchdog when the
+> module idles, so for a watchdog not reset on init and not claimed by
+> omap_wdt this delay is how long the bootloader timeout keeps running.
+>
+> Keep the established 30 s and make it independent of HZ.
 
-Boot tested on top of omap/for-next (v7.4-rc1-34-g7f8780639fd8),
-(omap2plus_defconfig and multi_v7_defconfig), booting to a buildroot
-(armel) initramfs on:
+Boot tested on top of omap/for-next (v7.4-rc1-34-g7f8780639fd8), booting
+to a buildroot (armel) initramfs on:
 
   - TI AM335x BeagleBone Black
   - TI AM437x GP EVM
