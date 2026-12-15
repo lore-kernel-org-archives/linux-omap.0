@@ -1,49 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797308890;
-	b=j0nnMdTKCIpjHzjrp9DE/9UHqI5XeBIDN+MQm9R5C7cFsgBFR6uNGgeHDCTxJSyIF6bP
-	 vxNc3maOeiNf7/QQ3iBbpDoqI9kxAX6xuhd21A3cFEsp2HB0YSglkKIjnUyT6Oil0G1fQ
-	 46XOdrvkqnavWi83TBy1bvtNogUTayggMF35ORlc4tqcMQVFd22xrq8k6Elq8+44evHNc
-	 30/iizEJXx8p87HLc0+L27VpvxKDyn/uHR4fl9WHmuRKjPV9XmGV4ln6gs4uY2oZ95/FA
-	 GYL6tWCGIOoGlNazuef8LGL52EE2dxCGb/qKmKgAiVg10Ead5vUQaHturZ6+TdnNzgQ==
+	t=1797312861;
+	b=ZyBpCVSDSKUJcfNc5i/9DgIQo4GqieFOgu09wytsS7CbphECvEsB+AQvUbt45N4WYj32
+	 RBVwGBFQay8vJqVd3prFlql1K/RjBI58u8rRK/rPpgPDfrEtA/RUTQHeu7pOrSVjoOxPX
+	 ufW+u3O4KWoIKAkLRXelQONfkbZ6ZvuS0zbBOKfr1g2geh2ou6Iu2mBULV+26xKqZNHQY
+	 dLiEYKx9mNRm5ThBbMCLWCFHNi8NGW9GZdl12Zg8FY+G6sAwxEjS0F2WuKPS8ApYiqv7O
+	 jTFI9OjDll/kAbx+9YUTvNKuGL95wY3CA0mOM6fEvAT+qvAlZTVRYojKlh6gcFARIng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797308890;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=EkUa/J+I5O1zFStTsMh8R+PXHNhRxCQtWTg9owgsbI4=;
-	b=rqpEya3uQIHsIdMvs5ATsea2F9MCPy9QD5zkqNQRQwqT0KZy3e2oPeXJaWRnq0IMG7pR
-	 /yUPJqMNqgPWPVOcmRGqXr1ekbCao3Nn+loB2SSqemiaOU8LHJIM/l2aPQMSTjMapKNf6
-	 mO8YQvf50QdDq3DULZ1xgOo13RcUFInumPQyJm08jryGLhiwXMSwXFjrhC6r7Sd9HZV0Q
-	 oDGWeLNw7Q1em1KAQEB56ZYoxcqJ+1S5vqKw+MNYPOPtnxSJnC3R8XkzmM1FTQYjihN6/
-	 GD2Ass/zq4v9hj5t/5MWHOn0CU4DF7HHWYbqJz3RC7CQoOzhFSL7DRv4LdgArpesycg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797312861;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=MELeGSXpfLylp9KrVaOSnTovf0O21zgKsZKDAB7tUEw=;
+	b=h67BrT7gX8SmE+mAPd48R2PCl7yV1qZbabrrdqREhsu7wcW9i4hZsZFwJxvn3yLyC/Ff
+	 j/DsYXg0Fkcr2rdE7RdtYmT504ai4Ygh5+9NRybchRNoyywN9RPI07hyolR6xoT2lEqIb
+	 jr1gedMoy4t01G0bQ7JXusG0+LTYzeUh8g5FWlru635ZEwji9i77dpnH6DGzhy2e3T0O+
+	 BOe6tLc4vsHhkIUNQ4qXqyT5PzEinK8z3uQLxTKBnYyI8KNZ3qc45f6NSfEex6zwpoR9l
+	 5TXPfRyG7roCfVLEVcUzAXUxfb59gW8axWzn0q+OIm/YbjglrwJzoU49rmd0n+31d6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DUyAV0ih;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxqV0hmV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95051606A687;
-	Tue, 15 Dec 2026 04:28:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5D6D606A31D;
+	Tue, 15 Dec 2026 05:34:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DUyAV0ih
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 676011F0156B;
-	Tue, 15 Dec 2026 04:28:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxqV0hmV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 433C11F00936;
+	Tue, 15 Dec 2026 05:34:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797308890;
-	bh=EkUa/J+I5O1zFStTsMh8R+PXHNhRxCQtWTg9owgsbI4=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=DUyAV0ihZeeRM485gVB3hstmu+281V6w0PsjJMTG8L9ibhTJ/wq4fYE9TLJRYrcQs
-	 uWpgXbAao611ybyH/pAtoJLz1apQwL2aVZUARtSlGnZ6ZgD8qw92FE0KWwPMnn95//
-	 feNbNVVMb1RaQmln+SypNddh6EAuzc0RYt/8r+OH0XlFHbOq1VvFCvErBCxi4wJZdu
-	 M2cl1KUVpA/NtVqDowAtVNjrkG6HyK9mWtcytNLU8iSA+PJkY3rUFUWAaZ1JPAQzr4
-	 BDbBb9A6Qw6dkNRWaXTuajCOCs6UIge0GDzELmFmMW+Yy7EW7zNF0TIZE64Prz6g2P
-	 xCIyP4DfV5Zrg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59A9C3805CF3;
-	Tue, 15 Dec 2026 04:28:10 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797312861;
+	bh=MELeGSXpfLylp9KrVaOSnTovf0O21zgKsZKDAB7tUEw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TxqV0hmVsYwx8+jolcjSOX028aD5s626r9+SUpCq/TUxWyky+RIc45wADmCeGCAym
+	 SBjlwUbsB5rtZPA/aMKfq46u/OnYJZgrfBM5B0HxeQBZR6eiyVmBluwnLu1HAiY7SD
+	 ZHG0uMyJLu40ENOfeA/AFtG4BIkP3Zx+zTwt5lktmJFjH9GUFE9YczjHVoEZ4Zh8qc
+	 LU/AmSyJzRVUWZRQfpvgOF+ElTy0yRDX0n4etgJUuvskNRnwk/Mg46cV8AV6Ly0vyU
+	 9oYFKaCohzdqeV6UEoHiF2AcGJA0UE57iT8M4/mRMuIJIwionLvOMgAHPhG8/lRM4V
+	 E6GQfX1RIXwRA==
+Date: Tue, 15 Dec 2026 06:34:17 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Bhargav Joshi <j.bhargav.u@gmail.com>
+Cc: Kevin Hilman <khilman@baylibre.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Mark Jackson <mpfj@newflow.co.uk>, 
+	Andreas Kemnade <andreas@kemnade.info>, Tony Lindgren <tony@atomide.com>, devicetree@vger.kernel.org, 
+	linux-omap@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Aaro Koskinen <aaro.koskinen@iki.fi>, Roger Quadros <rogerq@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>
+Subject: Re: [PATCH v3 5/9] dt-bindings: arm: omap: document missing OMAP3,
+ AM35, and OMAP5 boards
+Message-ID: <20261215-foamy-tuscan-ferret-f8f1be@quoll>
+References: <20261214-ti-omap-dts-fix-v3-0-9d26a909f619@gmail.com>
+ <20261214-ti-omap-dts-fix-v3-5-9d26a909f619@gmail.com>
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -53,44 +62,31 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: cpsw: don't disable NAPI on early open errors
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179730888890.3852554.2655615248512077050.git-patchwork-notify@kernel.org>
-Date: Tue, 15 Dec 2026 04:28:08 +0000
-References: <20261209-cpsw-open-v1-1-f73f2d064cae@gmail.com>
-In-Reply-To: <20261209-cpsw-open-v1-1-f73f2d064cae@gmail.com>
-To: Wong Steve <shyckless@gmail.com>
-Cc: davem@davemloft.net, edumazet@kernel.org, andrew+netdev@lunn.ch,
- kuba@kernel.org, pabeni@redhat.com, shaozhengchao@huawei.com,
- linux-kernel@vger.kernel.org, linux-omap@vger.kernel.org,
- netdev@vger.kernel.org, s-vadapalli@ti.com, rogerq@kernel.org
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261214-ti-omap-dts-fix-v3-5-9d26a909f619@gmail.com>
 
-Hello:
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Wed, 09 Dec 2026 11:48:13 +0000 you wrote:
-> From: Suyuan Wang <stevewong@hust.edu.cn>
+On Mon, 14 Dec 2026 00:45:46 +0530, Bhargav Joshi wrote:
+> Several in-tree OMAP3, AM3517, and OMAP5 devicetrees fail dtbs_check
+> root node validation because their compatible tuples are missing or
+> incomplete in omap.yaml.
+> - Add missing "ti,omap3" const to the Gumstix Overo block.
+> - Document the IGEP OMAP3630 boards.
+> - Document CompuLab (SBC-T3530, SBC-T3730, CM-T3517, SBC-T54),
+>   TechNexion TAO3530 and Incostartec LILLY-A83X based platforms.
 > 
-> cpsw_ndo_open() sets the real number of TX and RX queues first. If
-> either call fails, it jumps to err_cleanup. When no other port is open
-> (cpsw->usage_count is 0), err_cleanup does:
+> Signed-off-by: Bhargav Joshi <j.bhargav.u@gmail.com>
+> ---
+>  Documentation/devicetree/bindings/arm/ti/omap.yaml | 47 ++++++++++++++++++++++
+>  1 file changed, 47 insertions(+)
 > 
-> 	napi_disable(&cpsw->napi_rx);
-> 	napi_disable(&cpsw->napi_tx);
-> 
-> [...]
 
-Here is the summary with links:
-  - [net] net: cpsw: don't disable NAPI on early open errors
-    https://git.kernel.org/netdev/net-next/c/078098e3d3c7
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Best regards,
+Krzysztof
+
+
 
 
