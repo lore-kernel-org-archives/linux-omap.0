@@ -1,95 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.180.195.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441028;
-	b=YmiviLHaotB5cYooNiV+WQ2tMPa8xkDLUKDuyXuYF/2o6fSMDDdW8TOcl6XI2f5R7YF+
-	 4q+a9KeKsFhGAZUbKmD9U4nboVA7xT0RVhNm+8kq1A76cRfNddpdUrUcCmTJUzbvlSw5o
-	 OTapbxBfLKlaPzHfWXuVNT1zSKi9VnrY6yLEYeHpcW1G4pnXvkTUDJPOwZU5HjDF2ON9N
-	 FXGTo5FUPqWT2EHmEs5vsziI3SuhTmiWWQ+3iHxRt9lTpHmBdCyM3q06OQ3vDapaqwRn4
-	 o07fnBJMkIjryj9jUWmZhyXM9Bbte1rBu0JaV0D8H+OZW9BE7Lxu/BXOkGXaKDwuD/w==
+	t=1797442467;
+	b=ECXCyA1jyIaweiWd/PiMw8yIzwSfbLwrjP9ZESrLCv6YV+m8nYo2BE6hei74dD91B+UU
+	 081lKE1elWZYI2eIqz9Pk3niIG6qGEQsC2ESHl4vFTo+zMitXat9h1b2rSRBnYsdNO81o
+	 e9GQBPCLU1+bH+0BPFvHwONWDQCQiKzpyL+tNHuK0wMpKSDKx3wyU6vTQiCEQ5w5k8t4E
+	 b7pKSaHm5JQU65UxLY9Jjnbd7RCYKYVvOgTe/UXziTSmeAH2w7bNX/CHIYgXvyGFZBqgv
+	 fiqYAezAwvZ2JrL1C55bAsnKtJE9G9Q1IYZGrYqrXkMi1CtaO62EP7hkM5D5OobrV4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441028;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=WY9aYcXOrZHZ4clX6RR9sICYnuwv8vwX/dN8KwASSDs=;
-	b=Wtj42zoMRtfJFZKN7dDI0Qr+eaeflS816idbhyv5uJUSn4HpXk1erI0T8IfoWR2pH3Lq
-	 qeMhNpiF3+IrWkTydju0802S9OtJ69Nr87gujbDpXd2Eye0hTYrTYfZky+p+NUfoBrKOR
-	 sGIsCbNwwS0u7OErpsi2Z6kLa9JYKOPYGtafSOBXSU69l7pzfgVHvXPOcqsG/k40HZAQx
-	 W/mVpc9yRKyfdKdbX1P+6t3Yf3muqppFU8Z6iY9MrKWzi1xtDRS/3shHMgylHNYn8CDEG
-	 Im20kzOq7AlaN3gG5HF+N0MQOdSQ1pRTlJkRv+VgJTgjAIuTW9pwOAx/pYRBQN6j3/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442467;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-Get-Message-Sender-Via:
+	 X-Authenticated-Sender:X-Source:X-Source-Args:X-Source-Dir;
+	bh=r9Kl9vvlqYw9kspXVHjtNicJD3CwrwGnxjzjeKPc0Jw=;
+	b=kcLL1tvCQ49g2B2PC633zXFuhmHP/HnGwL6b/HplZaD7Gbr5qUfvsx2yVXHQ1E4PNfOl
+	 E7MZeE73FiVF3u3fKFJZfxJJh2cRAzrPa8A3TRfCLjNeyVuKf9y/NUz5sv0t1FF8Kt0OR
+	 qRTCzCQfRbnXhnlnnCp6nW7aOh3QGMHg/ih0XYiyeIZgQ4EJ4HpbAdrjtvbxCcUwkjqR/
+	 4+nTow8Sbd2lk4m16WZfcju3mG1d1o/wT5epEOxI3rRIiJ8PYLIXajj4CqbOP+2YOwRv7
+	 38YpJiJlFFcAx9iSENuSFac0qwi8P0uAHvNqirux6y0C8AUMvIJkvVvAXAoEoTZ1MeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GetYmoJb;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=mkio.de;
+	spf=pass smtp.mailfrom=mkio.de;
+	dkim=pass header.d=mkio.de header.i=@mkio.de header.a=rsa-sha256 header.s=default header.b="h/SUyidH";
+	arc=none smtp.remote-ip=207.180.195.6
+Received: from mail-relay.contabo.net (mail-relay.contabo.net [207.180.195.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64C17606A321
-	for <linux-omap@vger.kernel.org>; Wed, 16 Dec 2026 17:10:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64C17606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5954606A320;
+	Wed, 16 Dec 2026 17:34:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5954606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mkio.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mkio.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GetYmoJb
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38431138772so2925832eec.1
-        for <linux-omap@vger.kernel.org>; Wed, 16 Dec 2026 09:10:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797441027; x=1798045827; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WY9aYcXOrZHZ4clX6RR9sICYnuwv8vwX/dN8KwASSDs=;
-        b=GetYmoJbhknz1MwASkTm08cVqnoBENjHrLNjDC9iEyJaq+eX/zzqyKuIhyu2N8blog
-         HfyEdwUtTIY3oHgpTDmFzDoRKSEIQMPgbToz4Qm1PBV6BLFPyWEC3dDUG2a2I6eWk/SU
-         EF1QmHhcX4Oygw56rpPx/fsKvhkACdIWKFM3JEPnhboQaSOdr9ufXTtDVnd9y6U1Fgid
-         AHqg0wwaP2gB1XVBlFdDa6P2NSkMud0Ax2Tr14+E/Sjm/BYcsM3WwMVqOUN2/dJ0PYV3
-         YJdWdKqjmcS4AWXhP5ogkJHaUezrL5ro5wP9CKoEps/dJbdKAOo2k6iZ/CGIN3PgtMye
-         dBBg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797441027; x=1798045827;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WY9aYcXOrZHZ4clX6RR9sICYnuwv8vwX/dN8KwASSDs=;
-        b=0R1VOqGJoZbY/f/5M8BYFPcqA2EGpEYXjyMyNbBXhB+Oi/3fPX4bbOpd/Pn0ED7HZQ
-         W7SvI+RUyf+kAMjHzS3PQ+95dKq42poqyTteut9KIkleWw1k9z02dK5OPaXW5h9vKFhP
-         qdlaoSrnskZ6aSLnguHnd3SuEGsD6DW9ZvXPRiMkDrIBr0J80DeRhQ5r0mNbkeUA+HsV
-         0SmTuvT3bXZ5TOkXCTCuKgU9Y8eceZJpJJcChHp9xcspILZR1mZmJh9eP+3FOzBruzJj
-         9SknG1n94dXb9aBe+QdBHeVgnvqUoJoOxLQdV4KeAwTVXgfNW957uo9MgKK2g26Am0kN
-         JDGQ==
-X-Forwarded-Encrypted: i=1; AL+hErF45Mcj61hX1Qd1JzBfXmP1mAl9WjRUXz7AI11seKoYZrVMrvGQpcdaTd5ZUz/AFfHtD58lO6x3aamV@vger.kernel.org
-X-Gm-Message-State: AB4q+uFUenLBddvu8/7Rcma9Ll2DgpheuiWboZxbDfodkq/W5KN/Oxyk
-	lI9lz2tfNLAMflM4IN8JSccGswVLqb26AKFA0Y6sm0FW+ozOUpo6iKAs0Zno
-X-Gm-Gg: AZFdTZe3atqD97rfeik9vo68Aw/U5ojBP7b8yDuh1CUKtmgFx2TDnytPOvEmBPegl4w
-	7xE2rxkJh/CHbnaJwAxKxuNM0h25NL42IzdocceZD3tGzj3xIty2KuHqhsQoqc/fOPMoQIKxRAa
-	Clop4SrCpXy+I6MsXPk0oMBmBZcbyV7cCwZB0nInXUVvy0+SeDc/acoTlQxeW7IK0N2sZclLp7n
-	AbJyklFRf7xZI+gQh8cCz0vq4eaDcg989XqOPvQ2pz6HP/UOHqaz4nauTdn8rNUPdlHHRQK6IJQ
-	4ZLmputGvPzPRVaT5ib0kkLYpmGB/G9PDwNAWeT631Tgy3MsUAbXgZL1AXV2qsIie4Gw08omNP8
-	Sq5YtoL6ZvlYD3lgxe9FEnN0a9wyStCaz2R4lfSMEsivhQ3vbsp7ICe/EuKYvMFzk2ZVNSkQnTJ
-	4vEd4yeUIJlqW0WXSTXie1orBthkbuJV7YMkpJZE1OTIltOfNZEI3MC/zpI0KQmZg8LmeW5+tAV
-	kj6J4067xLbqFutogy50ITjwXhX8Ymltc+X/wgDF67KqiVAaGnEF+X2CkGyWNM5tT1BjPpAlGBT
-	k4Tk7Uf6TI6Mtup32WhBxt7+yAx7C6CR1BbhcF7eYzN9QFzKlla8XLfh+o4yYt24jDdm9CnnJV5
-	Q8IetFvzVIcq4EEPJTEcuAX0SOQFtHna+Zn8=
-X-Received: by 2002:a05:7301:9c84:b0:387:2e08:8085 with SMTP id 5a478bee46e88-38a54356fccmr4323911eec.31.1797441027145;
-        Wed, 16 Dec 2026 09:10:27 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:f436:49d7:b03e:eb57])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a66bd1sm13703597eec.26.2026.12.16.09.10.25
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 09:10:26 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Nishanth Menon <nm@ti.com>,
-	Santosh Shilimkar <ssantosh@kernel.org>
-Cc: Yige Jiang <yigejiang86@gmail.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-omap@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=mkio.de header.i=@mkio.de header.a=rsa-sha256 header.s=default header.b=h/SUyidH
+Received: from pxmg2.contabo.net (localhost.localdomain [127.0.0.1])
+	by mail-relay.contabo.net (Proxmox) with ESMTP id 6B5F87C232A;
+	Wed, 16 Dec 2026 18:34:16 +0100 (CET)
+Received: from m2731.contabo.net (m2731.contabo.net [193.34.145.203])
+	by mail-relay.contabo.net (Proxmox) with ESMTPS id 450717C2242;
+	Wed, 16 Dec 2026 18:34:16 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mkio.de;
+	s=default; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
+	Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=r9Kl9vvlqYw9kspXVHjtNicJD3CwrwGnxjzjeKPc0Jw=; b=h/SUyidHdygG0MhrKzLlDYjFAk
+	pNd3386uWn0aJJ7MSEyFx8+A0jGWQFvvb44HZhpOBY0YQIfTUKRjT92OayU7zTXwOb3EFwRBp6ryk
+	rixyPZBCsmrt1JE5SjvNMzQWagLlitVJgIUeGELuLh3ZENTzVgVxNZnMlu7hye+GhvZHjLW3qJNln
+	m4RI4wKtQ2UcjgsZMSJDmsUa/B7nCyybjShGAmbEO5j0HIuTvtcr9353k/PAWiHhVYs9g7L1clx89
+	hH7xy/Z+AVD82wIPQDQDnByg3UOs7V3a7tokP8Toj/zQz/pTy0iNJDNofPMREoCrr7DAJWXqVeHRg
+	WYc8KAuw==;
+Received: from ip-078-042-120-089.um17.pools.vodafone-ip.de ([78.42.120.89]:61854 helo=p14s.int.kistler.com)
+	by m2731.contabo.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <mk@mkio.de>)
+	id 1xdstI-0000000013B-0sMc;
+	Wed, 16 Dec 2026 18:34:16 +0100
+From: Markus Klotzbuecher <mk@mkio.de>
+To: Mark Brown <broonie@kernel.org>
+Cc: linux-spi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
+	linux-omap@vger.kernel.org,
+	Michael Welling <mwelling@ieee.org>,
 	stable@vger.kernel.org
-Subject: [PATCH] soc: ti: pm33xx: Fix nvmem reference leak on every suspend
-Date: Thu, 17 Dec 2026 01:10:20 +0800
-Message-ID: <rc-300c-20261202-vc-291-a46a1ec08f4f@gmail.com>
-X-Mailer: git-send-email 2.50.1
+Subject: [PATCH] spi: omap2-mcspi: fix DMA array size with cs-gpios
+Date: Wed, 16 Dec 2026 18:34:11 +0100
+Message-ID: <20261216173411.2793772-1-mk@mkio.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -100,87 +80,99 @@ List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - m2731.contabo.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - mkio.de
+X-Get-Message-Sender-Via: m2731.contabo.net: authenticated_id: mk@mkio.de
+X-Authenticated-Sender: m2731.contabo.net: mk@mkio.de
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
 
-am33xx_pm_end() calls devm_nvmem_device_get() on the RTC class device
-(&omap_rtc->dev) on every suspend attempt, am33xx_pm_begin() does the
-same for suspend-to-RAM with off-mode enabled, and am33xx_pm_rtc_setup()
-does it once per probe. Each call takes a reference on the nvmem device
-and on the rtc-omap module and adds a devres entry to the RTC device,
-which pm33xx does not own, and nothing in pm33xx puts them. They are
-only dropped when the RTC device is deleted, so every system suspend,
-which root or a user allowed to suspend can repeat, adds one more set
-until rtc-omap is unbound.
+The per chip select DMA state is allocated for ti,spi-num-cs entries
+(default 1), but spi_register_controller() then raises num_chipselect
+to the number of cs-gpios entries. omap2_mcspi_transfer_one(),
+omap2_mcspi_can_dma() and omap2_mcspi_max_xfer_size() index the array
+by chip select and read past its end for every GPIO chip select above
+ti,spi-num-cs. On remove, omap2_mcspi_release_dma() also releases and
+clears whatever non-NULL pointers it finds there.
 
-Use nvmem_device_get() instead and put the nvmem device after the last
-access to the scratch registers in each function. A failed lookup takes
-no reference, so the error paths are unchanged.
+KASAN on AM625 with three cs-gpios, no ti,spi-num-cs and a transfer on
+chip select 2:
 
-Fixes: 5a99ae0092fe ("soc: ti: pm33xx: AM437X: Add rtc_only with ddr in self-refresh support")
+  BUG: KASAN: slab-out-of-bounds in omap2_mcspi_max_xfer_size+0x6c/0xa8
+  Read of size 8 at addr ffff3b874886a168 by task xfer/739
+  ...
+  The buggy address is located 104 bytes to the right of
+   allocated 256-byte region [ffff3b874886a000, ffff3b874886a100)
+
+k3-am62-verdin-ivy.dtsi has this setup on main_spi1, with a FRAM on
+chip select 2.
+
+Allocate the array for the larger of both counts. The added entries
+stay zeroed, so these chip selects keep using PIO.
+
+Fixes: bc7f9bbc80bc ("spi: omap2-mcspi: Add gpio_request and init CS")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+Signed-off-by: Markus Klotzbuecher <mk@mkio.de>
 ---
-Compile-tested: arm (omap2plus_defconfig), GCC 14.2, W=1, CONFIG_SOC_AM33XX=y CONFIG_AMX3_PM=m (object only, no new warnings).
-Not runtime-tested.
-Trigger: every system suspend (echo mem > /sys/power/state, rtcwake) on an AM335x/AM437x board where pm33xx has probed with the on-chip RTC; root, or a local user allowed to suspend through logind, controls it.
-Found by our LLM-integrated static analysis tool under development.
+Tested on a BeaglePlay (AM625) with KASAN, 6.12.57-ti plus the
+devm_kcalloc() variant of this change, main_spi2 with three cs-gpios
+and three spidev children: the report above without the fix; with it,
+transfers on all three chip selects and an unbind/bind cycle are
+KASAN clean.
 
- drivers/soc/ti/pm33xx.c | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+The hunk context differs in stable trees (devm_kcalloc() instead of
+devm_kzalloc_objs()); the change itself is the same.
 
-diff --git a/drivers/soc/ti/pm33xx.c b/drivers/soc/ti/pm33xx.c
-index 82979122417d..fa5cf828a091 100644
---- a/drivers/soc/ti/pm33xx.c
-+++ b/drivers/soc/ti/pm33xx.c
-@@ -276,11 +276,12 @@ static int am33xx_pm_begin(suspend_state_t state)
- 	struct nvmem_device *nvmem;
- 
- 	if (state == PM_SUSPEND_MEM && pm_ops->check_off_mode_enable()) {
--		nvmem = devm_nvmem_device_get(&omap_rtc->dev,
--					      "omap_rtc_scratch0");
--		if (!IS_ERR(nvmem))
-+		nvmem = nvmem_device_get(&omap_rtc->dev, "omap_rtc_scratch0");
-+		if (!IS_ERR(nvmem)) {
- 			nvmem_device_write(nvmem, RTC_SCRATCH_MAGIC_REG * 4, 4,
- 					   (void *)&rtc_magic_val);
-+			nvmem_device_put(nvmem);
-+		}
- 		rtc_only_idle = 1;
- 	} else {
- 		rtc_only_idle = 0;
-@@ -305,7 +306,7 @@ static void am33xx_pm_end(void)
- 	u32 val = 0;
- 	struct nvmem_device *nvmem;
- 
--	nvmem = devm_nvmem_device_get(&omap_rtc->dev, "omap_rtc_scratch0");
-+	nvmem = nvmem_device_get(&omap_rtc->dev, "omap_rtc_scratch0");
- 	if (IS_ERR(nvmem))
- 		return;
- 
-@@ -328,6 +329,7 @@ static void am33xx_pm_end(void)
- 				   (void *)&val);
- 	}
- 
-+	nvmem_device_put(nvmem);
- 	rtc_only_idle = 0;
- 
- 	pm_ops->finish_suspend();
-@@ -452,8 +454,7 @@ static int am33xx_pm_rtc_setup(void)
- 			goto err_iounmap;
- 		}
- 
--		nvmem = devm_nvmem_device_get(&omap_rtc->dev,
--					      "omap_rtc_scratch0");
-+		nvmem = nvmem_device_get(&omap_rtc->dev, "omap_rtc_scratch0");
- 		if (!IS_ERR(nvmem)) {
- 			nvmem_device_read(nvmem, RTC_SCRATCH_MAGIC_REG * 4,
- 					  4, (void *)&rtc_magic_val);
-@@ -465,6 +466,7 @@ static int am33xx_pm_rtc_setup(void)
- 			val = pm_sram->resume_address;
- 			nvmem_device_write(nvmem, RTC_SCRATCH_RESUME_REG * 4,
- 					   4, (void *)&val);
-+			nvmem_device_put(nvmem);
- 		}
- 	} else {
- 		pr_warn("PM: no-rtc available, rtc-only mode disabled.\n");
+Not addressed here: omap2_mcspi_setup() still maps chip select N to the
+channel registers at N * 0x14, so a GPIO chip select at or above the
+number of hardware channels programs unrelated registers.
 
-base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+ drivers/spi/spi-omap2-mcspi.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/spi/spi-omap2-mcspi.c b/drivers/spi/spi-omap2-mcspi.c
+index e228323f80c6..ddcbe76cc763 100644
+--- a/drivers/spi/spi-omap2-mcspi.c
++++ b/drivers/spi/spi-omap2-mcspi.c
+@@ -14,6 +14,7 @@
+ #include <linux/delay.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/dmaengine.h>
++#include <linux/gpio/consumer.h>
+ #include <linux/pinctrl/consumer.h>
+ #include <linux/platform_device.h>
+ #include <linux/err.h>
+@@ -1606,7 +1607,7 @@ static int omap2_mcspi_probe(struct platform_device *pdev)
+ 	const struct omap2_mcspi_platform_config *pdata;
+ 	struct omap2_mcspi	*mcspi;
+ 	struct resource		*r;
+-	int			status = 0, i;
++	int			status = 0, i, num_dma;
+ 	u32			regs_offset = 0;
+ 	struct device_node	*node = pdev->dev.of_node;
+ 
+@@ -1667,9 +1668,15 @@ static int omap2_mcspi_probe(struct platform_device *pdev)
+ 
+ 	INIT_LIST_HEAD(&mcspi->ctx.cs);
+ 
++	/*
++	 * spi_register_controller() raises num_chipselect to the number of
++	 * cs-gpios entries, and the DMA state is indexed by chip select
++	 */
++	num_dma = max_t(int, ctlr->num_chipselect,
++			gpiod_count(&pdev->dev, "cs"));
+ 	mcspi->dma_channels = devm_kzalloc_objs(&pdev->dev,
+ 						struct omap2_mcspi_dma,
+-						ctlr->num_chipselect);
++						num_dma);
+ 	if (mcspi->dma_channels == NULL)
+ 		return -ENOMEM;
+ 
+-- 
+2.53.0
+
+
