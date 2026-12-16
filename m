@@ -1,62 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420110;
-	b=Oz2jk3LpTGP7N8VxQ8k1a2XKUKCARqyTtzja+yOTEH+rK0sPq57J73wuBnNe8ul2kMuY
-	 Lm8JnUi34OkJ3N6MoP23BmQvSTyTL7Q82K8xsZZJ2QSUW+mgSkvn6scEu8Zg5oYry40yK
-	 Zmoq2jTZfWYY9QAqkGwJU3OeCacUyp2vUQf7Y9F0trdLR/aZghGbcnu//tOqqBe+G4b21
-	 9LSa6lauMcimnXQtLgtk2dAKM3X/WT9HMwv8XcKO8wqpM84OSTSyW9jCBVsLM7wrN12oh
-	 Q1kyz7LB9pMrcqo/ET/z1ATGSI1cPIOsNBm0YIKGIHkZGa7LJoHMP3Qh0gRgGv/VpZA==
+	t=1797421487;
+	b=jmtz1ysS73W1G6+N04GV3gsDZtN56KRaFM3duXBRDOes1goHFXXg+bQ+Ech8fmOa1+Nc
+	 Mv5X0eYzdnTFfflbMtP2Mv5tMYv/bL9aKTG11zOognxmWQeC9lIj4JBkfKMLzQJjoBH1S
+	 N+WJwK1VcqOlMFPeXolRCEK3ZXvQgw56zc0H3DAQhwey1PlIShRobQEEikYZqQhdTRHsI
+	 iQyXZSSzls3wZyUF7zPENwOb7kCQp9oYu1SSclE5RBjccu6meSgJEZIJwIWZ1cNwud/Fm
+	 VyUHdC5ZAkF0d8nZ26w446j19sdw6mtbYnRa1mYleXackDsFbTrz0JVovIIfC2OK/Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420110;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=F4NA23Tfnze614UFDYsNcyTbon125xG+9Qr1fuztjs4=;
-	b=zsfAD8Hp9u9sD7xsDKboqkqa5DKdxgN1vk43S2r8I3aRS1ry+s+oTzSLVZWsnNl5K7Va
-	 4VGiCHn/sdki0sDWdhMVNYQ3/rEYOLWPUfQRv0GbRTZsNVeV/JT9v55jbdYNO5KU0uDse
-	 P4kQctAVDecRPAaBEt6wdbCK8bTZOJZoe8p2QX+7LXrp6TEhZhCbRNsujZUOJ5jZAij4F
-	 UhQDvZhaNNhMmnufjEqOXEJHmg/QMdKNcKckGTKX2rBunV9Pz97THHSuc/w0cerUc5jE7
-	 vD9EMT3RqyR3LXlZQPwMt3d7mFwMqictTutervP43aY3IzqIPeWfqghJqO/Ij9Yj1iA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797421487;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=/WFHm08t0kvvm+Ta6Jolia6HrL/uo2G2DLBOyZssAhg=;
+	b=XTypeUvN/69Faf1F/CFsFz/UunDKt1eZbcf/Neb5y2XTbELCfdCYqJTDK84giqlrXqPV
+	 JAI0kO+jnOFXG0xCJ/Ea9Ox0luFedD3g/4QPg25H4GZJuI0vcragDkyyz3FEVmhMki5tj
+	 IRYLzuT9pRmXlSFY2DX9J8oCPYK/KJiSJCZJzdPyplFCYeVbspOmipJSM0rTOoAuH7zyE
+	 8C5DY0ytgP1ROu7t0o56mTXIY72SqGx7hlKljW5ovZzWfQ4lO3biJFAJax+FFPeL0XNYC
+	 /FgbhALZ4hLdYyh+aZwLaiNhNJI/YKfQSX41ZklUGW9ezm6aS3xcGIOzCe/4CFhjpIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b="tcc/yYm+";
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QWPPPXnk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73463606A31D
-	for <linux-omap@vger.kernel.org>; Wed, 16 Dec 2026 11:21:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73463606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31DEB606A31D;
+	Wed, 16 Dec 2026 11:44:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=tcc/yYm+
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=F4NA23Tfnze614UFDYsNcyTbon125xG+9Qr1fuztjs4=; t=1797420110; x=1798629710; 
-	b=tcc/yYm+ytNHDRr232GAVfrWsdLikb5AR8pv0PtBdPBYsZbzcOogSlhCtMyn9+pvxN1BAUVG3Ol
-	pAUc7dG7p72dd5eKzbRylXLdYzEPx46VNsUhIDyPRaILvJAepFtnVIYWIDHKjo5tkqR2oh/hHYy2Z
-	i7q3TDruhR/+0serei+nskGgVn+GLjpEdovOq+r6rkgT63FeDEd/FiferZgUmP6dVUNcxjCrkyR4r
-	63uY63T419Zf77SqROO3UGe1sNKBJPLv5ZEkVDK4A4OBT/zP3hNRvwE5THXnVZ1aLANkWWhrvqM+n
-	+nhBBelHh5Ahpllei2y+EXYMcstaQk2vvR4A==;
-Date: Wed, 16 Dec 2026 12:21:44 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Kevin Hilman <khilman@baylibre.com>
-Cc: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
- dri-devel@lists.freedesktop.org, linux-omap@vger.kernel.org, Maarten
- Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
- <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, bparrot@ti.com
-Subject: Re: [PATCH] drm/omap: reassign hw overlays left stale by
- suspend/resume
-Message-ID: <20261216122144.30285440@kemnade.info>
-In-Reply-To: <7hld5ql626.fsf@baylibre.com>
-References: <20261111224015.2003c9ba@kemnade.info>
-	<7hld5ql626.fsf@baylibre.com>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QWPPPXnk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 909231F01562;
+	Wed, 16 Dec 2026 11:44:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797421487;
+	bh=/WFHm08t0kvvm+Ta6Jolia6HrL/uo2G2DLBOyZssAhg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QWPPPXnkPDxIBndqM01zSTEDEvZT+V1cOajI2jkWN1Pbttagsvb6YainVTE8XV/Xw
+	 SV63E3PTy4hOmem7AvmaxL+ZZv3XnbAGO3aUkrbrVEB13obRmIrYPDDECsdEG/7+oO
+	 rwF2nPDuHfS4lSUa1KCWlzZK0q9TvLSW611CAGmoUpQaD7Tiw/+IN7b+8SNwhCpEKQ
+	 hdJSZJrdjXzq2SGS7SrsEeHGqGpl0R4Z9lYPoQL8Eb5W1hF4ZNOZVp2znPSKEBGx99
+	 s0r/m0NgqcFRuW7Iu3c97RWRRyfQeOEDntpRk9th4KmY0zdli2l4sDi/taqLK0VKjA
+	 TRRAP4oxGHkVw==
+Date: Wed, 16 Dec 2026 11:44:34 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Lee Jones <lee@kernel.org>
+Cc: Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Graeme Gregory <gg@slimlogic.co.uk>,
+	Eduardo Candelaria <jedu@slimlogic.co.uk>,
+	Markus Schneider-Pargmann <msp@baylibre.com>,
+	Laxman Dewangan <ldewangan@nvidia.com>, linux-omap@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3] regulator: tps65910: Fix OOB read and bit shift in
+ external sleep config
+Message-ID: <868cbc9c-5039-4657-a466-652e541e992a@sirena.org.uk>
+References: <20261213174258.3583965-1-lee@kernel.org>
+ <179727868471.34690.10297018807437620157.b4-ty@b4>
+ <20261216091406.GJ87716@kernel.org>
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -66,29 +68,44 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="yEaHDLsAfUKaajIm"
+Content-Disposition: inline
+In-Reply-To: <20261216091406.GJ87716@kernel.org>
+X-Cookie: Auction:
 
-On Tue, 15 Dec 2026 11:03:45 -0800
-Kevin Hilman <khilman@baylibre.com> wrote:
 
-> drm_atomic_helper_suspend() saves the plane, CRTC and connector states,
-> but not omapdrm's global state.  Suspend's disable commit releases the
-> planes' hw overlays from the global overlay map; resume restores the
-> saved plane states, which still point at those overlays, and
-> omap_plane_atomic_check() keeps them since nothing seems to have
-> changed.  The map now says the overlays are free while planes use them,
-> and the next suspend warns when it releases them again:
-> 
->   WARNING: drivers/gpu/drm/omapdrm/omap_overlay.c:123 at omap_plane_atomic_check+0x3c4/0x470 [omapdrm]
-> 
-> Drop a plane's overlays in atomic_check when the global map doesn't
-> assign them to the plane, so that a visible plane gets overlays assigned
-> again.
-> 
-> Fixes: 2e54ff0e5430 ("drm/omap: dynamically assign hw overlays to planes")
-> Reported-by: Andreas Kemnade <andreas@kemnade.info>
-> Closes: https://lore.kernel.org/r/20261111224015.2003c9ba@kemnade.info
-> Signed-off-by: Kevin Hilman (TI) <khilman@baylibre.com>
+--yEaHDLsAfUKaajIm
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Tested-by: Andreas Kemnade <andreas@kemnade.info> # TD028TTEC1/DM3730
+On Wed, Dec 16, 2026 at 09:14:06AM +0000, Lee Jones wrote:
+> On Mon, 14 Dec 2026, Mark Brown wrote:
+
+> > > regulator: tps65910: Fix OOB read and bit shift in external sleep config
+
+> > Applied to
+
+> >    https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-7.5
+
+> Did you mean to apply this?  I thought you had review comments?
+
+I did, you should fix the binding too but a change there is not going to
+change the code.
+
+--yEaHDLsAfUKaajIm
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsieaEACgkQJNaLcl1U
+h9Ax7gf/dYky8Zq4DhnTcLulFSv3G1a1isIw8ajwmTNFcKJotGYo/+aCkw/MUVkt
+g4rQpaO2FVDCnllLZAmpNUNK4p62ApXiQCq9ba2ujpbOL4fSs09nsdhlRxF3FV1K
+VTC+l3AfLwr6prd3MmWyymvtMLKHZazr2DPIhLAOXeUbh6FVeVqvSKJWecO1E8Br
+mLg673bOKTO8q1D/h2hkogFTEDUaymEZpO3iC56hngUGLBZuQnUZWH9y0wAzk9qs
+Huu9X6Mkd8xZsP5nzU7EVqSLavsx3CrpfGaWPlmDejPTGmaMkQ26EH6CVUczSLjm
+GYbzXQso6Dc6mD3HyZh8BixzeKyLlw==
+=TSKp
+-----END PGP SIGNATURE-----
+
+--yEaHDLsAfUKaajIm--
