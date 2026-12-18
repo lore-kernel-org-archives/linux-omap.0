@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797616131;
-	b=JjHfpIjvVsOTvA3O8LqtYOpcOzaSQLEgh2EVekJ/eekFP3d8Y6pQWOVJoHc1IwvWoIo/
-	 6IbxzWa1kBC3Wy8jkvOaAVGpmlOKd2S9nA4Y8Yb9uqA/eEcJ5hgE8eHaa9bX6LuKaiKKK
-	 MyilL6RRGqSDbcAg5sTZ5lh1pusqqg9QBZvAySanVsJJ7yKqEPLPotfVHoRmdnQjXO5Gp
-	 tA474m3MRE6cuhFK3wHSAi94FGZGguoviXTkcrq0ef7kk/t46P74GEUQ41TSuwiJByuhL
-	 8D7pkp3zKm1GKejNVqELFIIP7uPPP2Eq7JGI7CB1cG8Mht6i5nuseG/fKKNEGrgDbXw==
+	t=1797616132;
+	b=mMTJgLUtUBcy3R053a9FrKmvEE16fLj2obOrIVisysL0LZXohKOCwMQlvOTruZP9ZuFn
+	 U1MoHKlLDXxz4kjhbCVlSVKwlubEASa46S44AYJCKE6p0MB5SnhE5YYHlMNy11YMbgise
+	 fx5uTSGPfC2EdOkyd0m64wsellu9qVzQM52FBGQoPNfzjHSk++XHqMObBppQe1nL4eqT2
+	 xXQ1rH7OL2KCuD6PiXLP6E/bmBJJDSP42oTvCAcmFWYqHl9RrmBhBQF1VPUJl6R3JU0T0
+	 h31MxaTDx1uzzcRs87S6WMtSOlr410JulffsLwyzMFeF6VnN2KPm35SOG98J1r+QAyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797616131;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797616132;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=i+1NGFSDLMQijDWmGgNGDYndvTXh0fBALRqSnNOMIM0=;
-	b=jvC0bO3R7NhnxjrB1X0665SYiAbTPHG598Co4IgUscufHywSUZe1RIsUV/DaSJ4fIoEa
-	 OIYA2JThgElY1ejg4fS7QjEp19+fRY5O/jIsKxVFtem3PKLW55DExlRDQpNfzebkY2KUh
-	 fyQxhBaTgqU27lnrpLgz1yLnpsty0ynZclWWZOoWoTNuyabNATOs9h8NoS6FyUBA9XIWR
-	 G50RZB09pcs8kzF6qinS11cMxxCTVHFFld+uJ2ASbuofnWVMqwMLeqyodpm1yvf+kQbml
-	 3VSLWZdaO9THbbEBwOzAS3wUqzX3Xf8Wi4hZnHYqO75cI8n4UZmoGfP2+QTsNljFA2Q==
+	bh=IRvy7Ddu62uVV7MCgi/EpFP1GybGxWrfKgGtOZAj4G0=;
+	b=SZTVPr0uUCB9ePEtOLasGTJEZVJp4CSMhtL/7YDMUxp+5abaTsH2ZT5/pLTpdThkTZd+
+	 UpFtg6oC/AN2geLAXyuHxaCFQynff1MCrfdM3eaVVpV+1bd6Rtqvm43X+Sy8/AIbh/rr/
+	 UVMTzKMfipBhaTZ72d8IBspAw/RLO6PPJxfjYe2SRdeWZHlIGZY0JAEgJA9yVxv/7Cv28
+	 ohCoboGDLA8cGzt1lLkKFLWUm6+8rY/lZygFy6Y3myDqgzdB5vvbUYOFh+BHFz2T+kxvk
+	 KF6RydWnK3ndRG5fm6DKYrLacav9Ab2rvd/z0mqgPimdtZGVmnUCxIBpLMCXkrXj9GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=aJQdt+mC;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ZyE8r3Sa;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B731606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED640606A336
 	for <linux-omap@vger.kernel.org>; Fri, 18 Dec 2026 17:48:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B731606A32F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED640606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=aJQdt+mC
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8eeedbd7ae3so970329b3a.2
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ZyE8r3Sa
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce3fbd1c7a1so961563a12.0
         for <linux-omap@vger.kernel.org>; Fri, 18 Dec 2026 09:48:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=baylibre.com; s=google; t=1797616130; x=1798220930; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=i+1NGFSDLMQijDWmGgNGDYndvTXh0fBALRqSnNOMIM0=;
-        b=aJQdt+mCxWVmCN3CHS14tyOqJwhKZ6U0tyHNL/mxCtpKSZcFE3+st7CHJcMQMLP0Ha
-         Ra0F27VJYtf+t1K7i3unxkqWQoyZv9ROuSexiwa8AB8Mpg5CVBJDprKog9yw30ux+KRq
-         VwK0bjHS7+JNG6FKnoqL3UX0OeCFqgoAhT916PXfXIjPdVW3AFSswhYeNbJAPufuN1Kr
-         mi8r5Wy6K4r2y9NKeHelAJJjmaPgDPTKMKmEJKyfA/sirlNjICy3YYff3odWsbSM1CJA
-         3IvECh+qAN5paFrmP3Hs2eN5sl32goLeoWMCtMrfaQEh8jl8NS9h6ZO5IVW6ZJPD/2G0
-         /QUw==
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IRvy7Ddu62uVV7MCgi/EpFP1GybGxWrfKgGtOZAj4G0=;
+        b=ZyE8r3SavFzKdazlglPimDmlRVam2BOeypUrbFDBQKGbNp1KBEXw95LmjjzJIlkzsT
+         c7KlVmQKa9LB8okDH6Jt8KRpfpnvqgpVW7DFkBtmv60F6D8sKUaKc/tYFPPii9xyo9OU
+         Vm/wAdiJBQrBWAHY18m/lb6OVUAGlZqjw5R+V6edORuAy0sbyNFvbQlR2EGBbYHYaDMp
+         HvCGmoofgMarzhsIYMrG6HUXmJZxQ6CSXShFHMlCrQHl+KZfdPEKniXFI47FU4TCfRKy
+         pjV5Mfhf7aT/KT7RdNyL5qlmZ5J2d13nOKBl3cilDtzUp/0/y77MqhYtn4jwSD0DFnwa
+         eZ8g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797616130; x=1798220930;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=i+1NGFSDLMQijDWmGgNGDYndvTXh0fBALRqSnNOMIM0=;
-        b=AGmWEv/yeV29DUrND6e9yuDIO9okpdUZoTfUQPnJe2Nim2535efn7FEndIKA/FhTs2
-         qgHEf6o8vzZji0dCFTjYrWbXhrmPC4tmM5hq5C5F6+OzJEuPh6CiuXHRxVj6AfwhRvAM
-         niyJleOxfX86B8XTK+DssCqJHC7+D/TSsdxzRfSDaBKclr9kaWxjhUAj0lg+MWjX6I3m
-         M48V0YEYONe63ebLiOvwd1D4rDf5cyQH8+3lGBS2iZlQgiOIvGY5prjiy4Ze60Gmwvsv
-         VLaudrkdotwkElGdyaWk+s4x4eZfEnYXLRdoChq/l2a9lm41yt/T/QDyCis2ksHq4zAk
-         T3dw==
-X-Forwarded-Encrypted: i=1; AL+hErGOifbMkp4ceSptfRQHbHV9XtKk7anpqoytRNQIA9RqdbiP3UHECJ1M6ITJVKJnvmypbKOwjhtz/vMT@vger.kernel.org
-X-Gm-Message-State: AB4q+uHpPf5z5vpS3hC/Xtlok56ma86PibGB47+WR1I1vTcltwL4VulW
-	00IeRtXj2z/cu2B+9/zyDIHzeVJpBkextNwHk6EM5gpvO4zJt9LXEYKikCeQPLjWiEQ=
-X-Gm-Gg: AZFdTZc2hoPwtakh8GDZBVpIKNxhZT0hdxKRaXqhUpPM0rn7DwuPQTfqpeiKBCrLmcv
-	1vo3FKAN8eWsg2UdTDY7p1MD/fw+xubglxc9UqQT512DX2C4iheTUkVAXFGvSLN9P1WBwB9JADJ
-	8oQ/fEAHRmcnjs9OjtYHNNBia91kToN7uHHTGMqwqf+anaKeFfb8pqiWLs+qN17jAWOuJ4EF8ek
-	bAhQ8tLweogZHgFWjRu+XX8yWSRZuJjI7T88EYER7hGSO/koatzLZziFBzjHvlxNzAxIOSeudzw
-	3iR4PjxeLgxiCcuCd65lHnshRPPABeFau+dGWx6Z6gV+yatS4lrfKA3PWK1xjy5SuLD97fH9mGt
-	7fz47II1KP+3A3+6wR79nurQu6iJChQcIlnT5u48RTm4VNOUPmy7sPgrJkL+CyHUqhXrByIBGer
-	MFYERbTzcz8M2YnbfrRn75Uf8lfzNFybZoxkjFscVRCupI+jC58w35bpfI13S9fK+/M6Y9mCHJ8
-	1w4d01Hw4HRZaufU8Y5NDO6/+RRKT6+JDYUbSgItOjflJ3ilVeu6hvxoe/iDwPmq4u6pZXdPq1q
-	Qk4EuKRdGnCF9qr8/TJ94pXEusnPtxgISafDgOAM4AZG0bGG
-X-Received: by 2002:a05:6a00:b8f:b0:8e2:89a4:d2f1 with SMTP id d2e1a72fcca58-8f22c5a86b5mr2317688b3a.60.1797616129543;
-        Fri, 18 Dec 2026 09:48:49 -0800 (PST)
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IRvy7Ddu62uVV7MCgi/EpFP1GybGxWrfKgGtOZAj4G0=;
+        b=196BxmKeb8iMYGvPZteFu3yFA8m3r2/Nl0qyTGZyvitUk4Hrip/IfFzijTd5QpxADg
+         7CNenq0ofQ340/NCUv8QFjBNQFHP0cIeqgh+HX8zbLZciOR3GS2Ca9FJ+Tra5IDGFxxF
+         y/oibEo5tLyaAiPHZUz25ZMayX7nly2B/woZdWptK4AuCFDEYvFRAbwCtqCt4KwuNCCW
+         2a9dElFRs6ZkSZva4ypjP9ebqwyBSVgNPeiEI8/v9nO/4+Y0iayt2MU191fjZcGiWXr4
+         JWjvTVtw0cTc+BE7XsVTix+NqOZ9JAv2G/qtXNWyVz7HwU0YAEZinPOoESvIpTJaDJen
+         imWw==
+X-Forwarded-Encrypted: i=1; AL+hErEnKf5doLCzcKj8NrVZb+sM6Gmp3RRjGn3jD3G+ps9sBD5vmBZ8Zg+PeM/UWy59qywF8H2594N5vihi@vger.kernel.org
+X-Gm-Message-State: AB4q+uGT4qq1oW/9gqLRURewhVQMuWElNlIrswDRlkL/I4IExTNcO8re
+	fwBbE4/XoRCVEFUVrIgezEyWT8Zur+SlQq6Fj1QjTt1hCkkb+T3KP2iA+kQ/ngw80bw=
+X-Gm-Gg: AZFdTZcERBrzSLP9OD/Im8fVNvwsw23tUgNnpU7odwlxKZmtxyvnAbDOAU80vRhy7TB
+	qkyD08aK3N9n0XaMV73z5fhQaphyaW+hjmIgRi/XJzi4JY/seWxOcVZ4/LxZah8omGOmttpmNP4
+	wMJ7uuQg9tj5jCPdtj62v86PaQ+2OTCVmmvvrf7Corqz22lW7DdkE4ujvbgoNki7UUu7+aij49K
+	h+S9fikDPOv3RKo9UTGprFeuqRLcZOOYdVTjeOH+XBelnO/D9mWiXACJ2icDiUUAPkyPy64Cn84
+	uiFDQF7inHJL/7OqJMfAtLt5IdJ9wv8roAAikR++u6jzdeYXUVezXl3ukIFQergMYqUCGCOfMgA
+	0g6LRQXU9lGJJpspWm4i8zYEdQ4tvXLZjPrkMSAHXZzsvxgGSGtipBIKdf82x2jb+CWFpAROXqm
+	Vsa4fcK2pYQjuFq3MbGIZHW98rJuGgPA17vPKKIUcYzjnBsERmzPnRoP1BZRW10cwuJuWHITLbK
+	Ra2dCPxznSpiP4qAndJM3WjU8UnTOsblnViY87QPSCqG8Hse754axd48pcbS2ewKhZ439+IgJvv
+	rbZDZxAcfnEzoadzIUxG1jd3n3/Ed8x0WrkALo0lT72+5gE=
+X-Received: by 2002:a05:6a20:7d99:b0:422:f2a1:eb12 with SMTP id adf61e73a8af0-429e9fa2f78mr6704741637.69.1797616130378;
+        Fri, 18 Dec 2026 09:48:50 -0800 (PST)
 Received: from localhost ([71.212.200.170])
-        by smtp.gmail.com with UTF8SMTPSA id d2e1a72fcca58-8ef7a1b61f2sm11527735b3a.40.2026.12.18.09.48.49
+        by smtp.gmail.com with UTF8SMTPSA id 41be03b00d2f7-ce414feb059sm570181a12.10.2026.12.18.09.48.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 09:48:49 -0800 (PST)
+        Fri, 18 Dec 2026 09:48:50 -0800 (PST)
 From: "Kevin Hilman (TI)" <khilman@baylibre.com>
-Subject: [PATCH 0/2] MAINTAINERS: OMAP2+ tree and AM33xx/AM43xx PM drivers
-Date: Fri, 18 Dec 2026 09:48:39 -0800
-Message-Id: <20261218-omap-maintainers-v1-0-a422a3e440cc@baylibre.com>
+Date: Fri, 18 Dec 2026 09:48:40 -0800
+Subject: [PATCH 1/2] MAINTAINERS: update the OMAP2+ git tree
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -94,10 +94,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAPdxJWsC/y2NwQ7CIBBEf6XZs2sKNpb0V0wPgIuuCVCBNk2a/
- rtoPczhJTNvNsiUmDIMzQaJFs4cQwVxasA+dXgQ8r0yyFZehRQKo9cTes2h1FDKqFzbXzpyymg
- HdTYlcrz+lLfx4DybF9ny9fwbid5z/SpHDYzOhDZ6z2Volv7cYbICxn3/AEpzv8KgAAAA
-X-Change-ID: 20261218-omap-maintainers-8f0734ef8baf
+Message-Id: <20261218-omap-maintainers-v1-1-a422a3e440cc@baylibre.com>
+References: <20261218-omap-maintainers-v1-0-a422a3e440cc@baylibre.com>
+In-Reply-To: <20261218-omap-maintainers-v1-0-a422a3e440cc@baylibre.com>
 To: soc@lists.linux.dev
 Cc: Nishanth Menon <nm@ti.com>, Santosh Shilimkar <ssantosh@kernel.org>, 
  Tony Lindgren <tony@atomide.com>, Aaro Koskinen <aaro.koskinen@iki.fi>, 
@@ -105,42 +104,45 @@ Cc: Nishanth Menon <nm@ti.com>, Santosh Shilimkar <ssantosh@kernel.org>,
  linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=769; i=khilman@baylibre.com;
- h=from:subject:message-id; bh=vI/jrNse1NLL3CNFL87XSxq8SZS/JgoiOTUX94OfxMM=;
- b=owEBbQKS/ZANAwAIAVk3GJrT+8ZlAcsmYgBrJXIAQ1c0nTIqaQEb0H3PB0nvFZiwWhVEXUisJ
- xIJu3hORW+JAjMEAAEIAB0WIQR7h0YOFpJ/qfW/8QxZNxia0/vGZQUCayVyAAAKCRBZNxia0/vG
- ZZ5FD/9ePWDFWCttRFZms3DxYn68Z3F4pVETZkd97ndrLClyFJvxFaVKu+IHK7EZfC7pLlwtyiH
- pIkU5Q/qyVKYjhJyCZRZu0KBPKQQBVYFxFGLlCn+phv4IjhbLV9ISvkN4mbqF5Ynazo8q6GKbkP
- wDwFDppE3M4vzHlfDCaa1+pT1yWw8fG2MggIJlqfXcV3kla+IsuR+MsbVr3g6c0f8BPTbYBBC9Z
- QbjuwCWJRoG8CukAMh8nWQ68MNwND3aRGEB7nhq/X3ePVZuP2nFHSjmqC+iidl5Hy9CkHVl9MjL
- 24iYYUTW5lILJJrzRvBp2wVvKp7k0vYfHHxpZBrO8EyWEYuwMKV9ZkX09yEcUJ2RbiivCz+xs48
- JjF2KrWdsDRBqCCV07OBXeSLTtU0SKiOVO1DmmZCJ53g1R/YoUNA4N0y9tfhNRTXjDiLh3gV1Wm
- Em1f/qLSCqz7JDGkE458Na0Jb1oUIk/G5Nj+oE195Cvviz2onnFjhzVkq+lSx5l0BhqWKBZBqSv
- 3hlDRzxqUmRYHxyE/Q+VwqlhyQ6KV+NzVYXglClIAa75xjo7Qw2o6rsq0do9AO1nOx+B0rPJLzQ
- B8mDQSDlK1rMMqpmtUmdDe887qLscgUb1bUn5TzPF2+0CiXmZ0z98uQIsB+gKSN3+B4hJ8YkwzG
- s/43yr9oi4q3jMw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=791; i=khilman@baylibre.com;
+ h=from:subject:message-id; bh=M6fy+lM0nGkxG913jtMqkyQoG8fCO6TCKFvLBC+qexU=;
+ b=owEBbQKS/ZANAwAIAVk3GJrT+8ZlAcsmYgBrJXIAFOHmBtSnNVAmMyY54WQOdSDqQCALAbXSw
+ dYJZxm7QriJAjMEAAEIAB0WIQR7h0YOFpJ/qfW/8QxZNxia0/vGZQUCayVyAAAKCRBZNxia0/vG
+ ZSnEEACSrcpD7NTDwSP22NiMPL7WC5NvhIf3U+0sPExBQBZcKiFIVrn97LPI/52X6zTj584Kp8O
+ wKslvYv5z2FClPVoUQukNuf8uv/bJTe4+3UpqNrxk2wCtJcw09DWxugyrVrjITX8Ir6pIBTYQUG
+ 6OtLssE1MQOFsg/o7q3tg4Rqxl9Kad/vikE54rWyEd4NzOz3Q/LorMgMHuamlVKmvTosXnV0SMM
+ SiphJoH9J7fg7/TyBNiJ5tixl0MfmstnStG/ZaOYU5SMapujASly0ubEZ8hVsQ6LcW8H5L3WZlS
+ YRLa5710Gj5DciLQJAksJOwz+pJ43cqKabzRl52g3e+8J+M3rtLQnhrf2wn/FDPamzqpJQ0oghb
+ vlgydYujr/uyyHwJTzo8yum2WQAMhteh5WwBzy8uo95+AZnnYmPMksWSJNcaqgupUBxuWVgnTzo
+ XaP8crGqa252tzgfKF7575fSYJdBdqspGVveOqokJz5LKaQh7uGOeSZoXp7ehjwx/edSfNgiYIU
+ I0kd3rKjudvevBkJaA4d+C96m/MJwFTpj6MM3e0pSejOPkXextpV+rxgjNeJ12XWfUwFB6Se1Hi
+ 5Lpi1NKHQy+GMv3Z3t3pig2TkpcklXJdJWUImE/pS/bGkpY44CdK5qF/uILkfDDx8+GMhrJFvSu
+ f7k8M+iN79NsLew==
 X-Developer-Key: i=khilman@baylibre.com; a=openpgp;
  fpr=7B87460E16927FA9F5BFF10C5937189AD3FBC665
 
-Two updates to the OMAP2+ SUPPORT entry: point it at the tree where
-OMAP2+ patches are now queued since I took over from Tony, and add the
-AM335x/AM437x suspend drivers under drivers/soc/ti (pm33xx,
-wkup_m3_ipc), which until now only the drivers/soc/ti/* wildcard
-covered.  Nishanth agreed to the second one:
-https://lore.kernel.org/r/20261217204730.iw4clkc47tqdfdox@unsent
+OMAP2+ patches are now queued in khilman/linux-omap.git, not
+tmlind/linux-omap.git.
 
+Signed-off-by: Kevin Hilman (TI) <khilman@baylibre.com>
 ---
-Kevin Hilman (TI) (2):
-      MAINTAINERS: update the OMAP2+ git tree
-      MAINTAINERS: add AM33xx/AM43xx PM drivers to OMAP2+
+ MAINTAINERS | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- MAINTAINERS | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
----
-base-commit: bc71431221f5ba8bb33918399552636e059c2c45
-change-id: 20261218-omap-maintainers-8f0734ef8baf
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 93abbb315065..6e70c18357f1 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -20542,7 +20542,7 @@ L:	linux-omap@vger.kernel.org
+ S:	Maintained
+ W:	http://linux.omap.com/
+ Q:	http://patchwork.kernel.org/project/linux-omap/list/
+-T:	git git://git.kernel.org/pub/scm/linux/kernel/git/tmlind/linux-omap.git
++T:	git git://git.kernel.org/pub/scm/linux/kernel/git/khilman/linux-omap.git
+ F:	Documentation/devicetree/bindings/arm/ti/omap.yaml
+ F:	arch/arm/configs/omap2plus_defconfig
+ F:	arch/arm/mach-omap2/
 
-Best regards,
---  
-Kevin Hilman (TI) <khilman@baylibre.com>
+-- 
+2.47.3
 
