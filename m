@@ -1,73 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.64.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797601817;
-	b=CqCKlgXLO/fRsG5xWk/XLONBkoEWkeuIm8bXW10a9MMt6V0OiNc8xSy7RyQpLksyVIpb
-	 TqR8K10ggPDW7RM2BV6RS7ttkIoT3TlRWptzZ6QkO8luq7kZrc+L09uKoaG20ya76D9QZ
-	 3FiYhGNnfeUahGQCpPr1iW3umTG/5D/en4YqoOath3BYReHQ3Y0up9M8WMJkiKCrrRbDc
-	 RgmtjvheUSrqTzzjSvDqaydMzouhUZpsdj/aqxgPPluWV3e+UistINy4gA/aL5PhpzUaA
-	 FpIZEGM/cONPPaXQvXjO8P+llQ8OW6HsZST/vywcCW8V3eV4DdoZ6HaOeUFBw4gk9gw==
+	t=1797605874;
+	b=QzI7g+/ToNpeKb8RMpwK48XkzJg/iHh+0X50KzRI84GtC+e708n7zK3rEdSlxzxohpo4
+	 YuO/d0InpS13A9SRpUGbVk1Vgn8W7c9Wpxdmi4cH6l2pFjb1Kcjn/VBOnbHf+7pKsD1Dz
+	 nkASDyFqkQtOvOSQVUXVKMLg1AeeUaWftJEwpZ3nqZplfZ2WmKTVz7SFY7a/WbjZ798Dk
+	 h9q1Wkrne/S2bu5vy+gNjzx8KU4LjRKkObiwBeLw5JhifQBDp7YhY2bRjgqGSRSgh9h7I
+	 GHfG4CDurR02X15ZlEFcuoztpf8wGXruxyy7VM3cpcbroLZcgdR/941CERR/qldoTfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797601817;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Flowmailer-Platform:Feedback-ID;
-	bh=/erMyeTvUzY8qITKPh05uu+N3GukowAIu+VDoMVIUDw=;
-	b=FUCwkAdAfhnsKsv+hZAGyt2QppZcvE0sizgDJ6kvij3llIbdH8l6N9dtvMcP/aMyAHHZ
-	 WY9OkeYgeOM0NkV0F8/BCVIl/IS/eE73eFIrrp3kPUPxb4aRbGpfFkM5ak6zozfUXqjFM
-	 NMIBJX82UpoTmHMIbVbidu6xgfCvkD2BFswvZ9VHpVuvloJv9q+8S8TfImivN1ZYUPs+t
-	 9ayuOgtiMjiftV2kJMFu42W+o8hbzsoXRX0U2wSnuUlrNVGDCZCHfhIVRPKOLxLhwFP0m
-	 t+/EE+fby1fzLMoKILV10teB5zCHP8abhQC/R8dMcKJ+DUmjsDsRtT4gLE6HX8faeDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605874;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=h3lKYrAav2yeb5ExDpxLLdINVbW8OKQxEwnqWuTj5iw=;
+	b=u7k91ogA3nyfPmtTQiepcKymUTVa0f8dKmrsNCnSEL3mqko6HQqwMf/aRkidasUs/0nH
+	 UsNgcD6DTurETvKm4FpXXbVQYcIG9fIz9Xoyfd6L2bOsnPCLDHQUUzUNT+ppFp+DwB5r7
+	 D4yH+RqWmvKgnJjsOUKY0DvPKEjMSqxJYyTPKc6akbDqhEDKreBUmm/NiVx+4LYDET+1I
+	 AMIZITelf7YRAdUMmaS56kZwWkqSA2+YM2GEopb3Jd77FcVQdB2IAqdx65MRw5CzBfNX1
+	 G/m0rsCQZ/c5xE8lzAYCS8WR+atEr6LEda6somxzHW+tTHqGU+7ZZ03gf4GU42kHJuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=siemens.com;
-	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
-	dkim=pass header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=FDsxGBbp;
-	arc=none smtp.remote-ip=185.136.64.225
-Received: from mta-64-225.siemens.flowmailer.net (mta-64-225.siemens.flowmailer.net [185.136.64.225])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kCdarQc5;
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B1DA606A32D
-	for <linux-omap@vger.kernel.org>; Fri, 18 Dec 2026 13:50:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B1DA606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70D02606A32E
+	for <linux-omap@vger.kernel.org>; Fri, 18 Dec 2026 14:57:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70D02606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=FDsxGBbp
-Received: by mta-64-225.siemens.flowmailer.net with ESMTPSA id 2026121813495990cc78614f00020769
-        for <linux-omap@vger.kernel.org>;
-        Fri, 18 Dec 2026 14:49:59 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
- d=siemens.com; i=alexander.sverdlin@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=/erMyeTvUzY8qITKPh05uu+N3GukowAIu+VDoMVIUDw=;
- b=FDsxGBbpeB/OJSkzOTKTdWOvDFlP8E+T95gr0asd2D2YdzfxysuE2BqVsu3MHJecyza16Y
- RKmPe3bv89BTTQF0RuyczyWJohRwjFjFm+lQonAbC9EMaw57YvqjvTxpvAc4eCgnjA3j8kx7
- tde+SVWVLoNMlvU5xaI1wJ91GpBCecg3sEIwFPyaCe2J3Cb39kKt3fHZjJWR5d2w3+B13zO0
- ZDyLScTLunmWpsMe+7Fqdhvja7jr2vRBhedH2IA0/xpEdz0IHW0scSSIbgMYij6PuwIQdIWf
- BH70mFqc7r0daqW4wqSPW31jC86M1bAmzG0j3fiWqCjShEuz4XuNUB4Q==;
-From: "A. Sverdlin" <alexander.sverdlin@siemens.com>
-To: linux-i2c@vger.kernel.org
-Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
-	Vignesh R <vigneshr@ti.com>,
-	Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
-	Tony Lindgren <tony@atomide.com>,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Roger Quadros <rogerq@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Shubhrajyoti D <shubhrajyoti@ti.com>,
-	Felipe Balbi <balbi@ti.com>,
-	Wolfram Sang <wsa@kernel.org>,
-	Alexander Kochetkov <al.kochet@gmail.com>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kCdarQc5
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so595990a91.1
+        for <linux-omap@vger.kernel.org>; Fri, 18 Dec 2026 06:57:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797605874; x=1798210674; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=h3lKYrAav2yeb5ExDpxLLdINVbW8OKQxEwnqWuTj5iw=;
+        b=kCdarQc5n2hvjeXnfnkIwKWO8vy5w0e2L23W8KRVrO/xv8ia0EO6x7lrG0m5s89ZFd
+         OV8iMxmAyvF4HS70qXXIruP64spf4LYhgzsrirez7aHoiCo7oR28P/jcek+kmTLPbW8M
+         qphvcTzm2izBbHFQfCIEm6vAd7ZnQr10j1JeCQPNi4TMLEj51fJTCYkbZwZW67ZKLv/2
+         SGMV81LMrKVu0GDRf6Mk15yqjdfxaO2OYqhAKHbn6lxeJUG1Nf41GvJC/+9fJ1mARN1R
+         Jpc189KhF0J/6zsWcsVHSPqYBkXTd8iTqD2Wq41aomzsimLkS99kOKmhz/NULKvLIS0f
+         BoPg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797605874; x=1798210674;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=h3lKYrAav2yeb5ExDpxLLdINVbW8OKQxEwnqWuTj5iw=;
+        b=oLcCO0Wgw6Vd0nMtTEyd+4Svk36o5enHsLmQTqbbGexC43XIZx2HDqhYB60dxVySCs
+         bWQ+VCrwk/vQBZEd+h6k84h477TqQIWndirjhd9OzWUomo2PkxCEp5Qg0SRVYBI91uAX
+         saeTja8RxCQLPRWlwKO4ZrizyP46OenbRj1rHAeF2ZbfzfxpLlCJkVx2KsDDPAHxBmPS
+         8dv098WdxHNFiNXcc2JlFJy8kSvxGnFdM3miDN7oQSwPtj03ya7WkjEWY0J2zG1eXUrE
+         k9OZdNXC9KWigi4EclRVz7/M/y4fJT2Ane6WJXnNApupwDRPzKEEm5VULeh3F3Jplw5+
+         f8Iw==
+X-Forwarded-Encrypted: i=1; AL+hErEIXet0c7LLqJBPdz4bsje6xKdb+/4SS4nMsvVH9Wx+2dHidTc1Y01RrCqXq8ZIJkjjeA7FN46KcPS8@vger.kernel.org
+X-Gm-Message-State: AB4q+uGyFfgHVAFzZNJy7tASdbd4H2OokELuKQMy0dEVtoTfbixeyut+
+	JTHDQTzxDTe6TdMYDPkFoTWgX+JnX2+WAOoELyb7ZAgXYcpO57MP80LR
+X-Gm-Gg: AZFdTZdpHOCjnf0lxKJI2XD3kuKmEZkBR621FkzNuS/V0DOzxUZG7TfJDRfi+G+wquc
+	634muH91IA8r47a1lGYfOugcX4pTUU8X/YCyBbhuRLvD2Eaytp5SokA5BbM3HW2j6iEGjXV1Lkj
+	8K8yyTD+OmY9AxauJcAmv5gG+CLrcgRC9hcyVFs6gd5LBiz1TSn8D6nWOkUczfSNPnC1PYILVYW
+	3065rydgyI6zPbGqRrvEpFCszXzEhUAyKtZlPvA+h1skJhzEjGGRV3gxD7XSESJFhDw+VgppybE
+	qinU8gj3wMf4BPl3vd/9dmW17o4FvqGYkccxj+matqK1f/hWQ3pwsOr6s0b2YnlCOFHoJpm3uZE
+	0uFiFrekbVfYIvkp+3ubvtntn5K87xajdVUcCxP1ImJbyJAFgQDlxMYI210gltl8kaL88BX+CwW
+	wGqStE3blr8DKnAExynuW+jWbO0zGRKXbDRWqf3hqQRbaf4/1s56XJrvCSg5Xk7w30eJMEXbOrn
+	/TKAwWFclZzy0XDvg/cTsvx6K/7i/zHLhmUArh9usU8zVjjD4nbOAvwLGl+4IcBcDc3Cos8onP4
+	ox3ieeUH1o7+bYVFUxCrVRwcqn7NbnOpQr6ujPz8F7x2+kPeZ3ucc0pOfrISEPz1sQKoXWaCX27
+	tb20s4809h5D8tQRnGn0AE5iUesxVAr6sxXe7rGrvRhowecT8fFOzziWB9f3z7sbd
+X-Received: by 2002:a17:90b:1a82:b0:3a9:79b4:d85 with SMTP id 98e67ed59e1d1-3b9a65c51c4mr73068a91.32.1797605873635;
+        Fri, 18 Dec 2026 06:57:53 -0800 (PST)
+Received: from NV-9MNJ414.nvidia.com (2001-b011-2019-19df-e520-541d-525d-362e.dynamic-ip6.hinet.net. [2001:b011:2019:19df:e520:541d:525d:362e])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f01bef44e6sm9555382b3a.9.2026.12.18.06.57.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 06:57:53 -0800 (PST)
+From: Yiwei Lin <s921975628@gmail.com>
+To: Vignesh Raghavendra <vigneshr@ti.com>,
+	Siddharth Vadapalli <s-vadapalli@ti.com>,
+	Aksh Garg <a-garg7@ti.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>
+Cc: linux-pci@vger.kernel.org,
 	linux-omap@vger.kernel.org,
-	Lukas Stockmann <lukas.stockmann@siemens.com>,
-	Antoni Pokusinski <apokusinski01@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v3 3/5] i2c: omap: Never move more bytes than the message has
-Date: Fri, 18 Dec 2026 14:49:51 +0100
-Message-ID: <20261218134956.2170858-4-alexander.sverdlin@siemens.com>
-In-Reply-To: <20261218134956.2170858-1-alexander.sverdlin@siemens.com>
-References: <20261218134956.2170858-1-alexander.sverdlin@siemens.com>
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] PCI: j721e: Fix runtime PM usage counter underflow in ctrl_init
+Date: Fri, 18 Dec 2026 22:57:47 +0800
+Message-Id: <20261218145747.13760-1-s921975628@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -78,207 +104,69 @@ List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Flowmailer-Platform: Siemens
-Feedback-ID: 519:519-456497:519-21489:flowmailer
 
-From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+j721e_pcie_ctrl_init() drops the runtime PM reference before programming
+the strap settings and takes it back afterwards. The error paths in
+between return without retaking it, so the caller's put underflows the
+usage counter.
 
-omap_i2c_receive_data() and omap_i2c_transmit_data() trust the caller's
-byte count and don't look at buf_len. On RDR the remaining buf_len bytes
-are read regardless of how many the FIFO holds. After a disturbance on the
-bus this was observed on AM335x when a 128 byte read timed out:
+Retake the reference on these error paths.
 
-  CON=8402 RAW=0180 (AERR, BF) CNT=001c receiver=1 buf_len=0
-
-The driver had consumed all 128 bytes while the controller still had 28 to
-receive: 28 reads hit the empty FIFO (AERR), and any further RRDY would
-have written past the end of the buffer. On XDR the remaining buf_len bytes
-are written in the same way, truncated to the u8 count, even if the
-controller only takes fewer.
-
-Both were done right once. The FIFO support read the RDR and XDR byte
-counts from BUFSTAT.RXSTAT and TXSTAT on all IPs, until commit 6d9939f65141
-("i2c: omap: split out [XR]DR and [XR]RDY") replaced them with buf_len,
-assuming that buf_len "will always contain the correct amount of data to be
-transferred". Commit ccfc86635667 ("i2c: omap: fix i207 errata handling")
-brought RXSTAT back for the i207 affected OMAP2430/OMAP3 only. The buf_len
-checks in the data movers were dropped by commit dd74548ddece
-("i2c: omap: resize fifos before each message") for the same reason.
-Restoring them was proposed in 2014 [1], but the RFC was never resent. The
-trace above shows that the assumption doesn't hold on AM335x either, which
-is not affected by i207.
-
-- On RDR and XDR, move the number of bytes the controller reports in
-  BUFSTAT.RXSTAT and TXSTAT on all IPs with a FIFO.
-- Stop at the end of the message in both directions. If the controller asks
-  for more, disable its interrupts, which would otherwise keep firing, and
-  fail the message with -EIO after resetting the controller.
-- Don't report success if a message completes with bytes outstanding: in
-  that case the read buffer was not completely filled.
-
-Link: https://lore.kernel.org/all/1417294803-14729-2-git-send-email-al.kochet@gmail.com/ [1]
-Fixes: 6d9939f65141 ("i2c: omap: split out [XR]DR and [XR]RDY")
-Fixes: dd74548ddece ("i2c: omap: resize fifos before each message")
-Cc: stable@vger.kernel.org
-Cc: Alexander Kochetkov <al.kochet@gmail.com>
-Reported-by: Lukas Stockmann <lukas.stockmann@siemens.com>
-Tested-by: Lukas Stockmann <lukas.stockmann@siemens.com>
-Co-developed-by: Lukas Stockmann <lukas.stockmann@siemens.com>
-Signed-off-by: Lukas Stockmann <lukas.stockmann@siemens.com>
-Signed-off-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+Fixes: f842d3313ba1 ("PCI: j721e: Fix programming sequence of "strap" settings")
+Signed-off-by: Yiwei Lin <s921975628@gmail.com>
 ---
-Changelog:
-v3:
-- reset and fail a message ending short right away, instead of
-  setting cmd_err outside of the IRQ thread
-v2:
-- only transfer BUFSTAT.TXSTAT bytes on XDR
+Found with a Coccinelle script that checks runtime PM get/put balance on
+error paths. The patch was prepared with the help of an AI coding
+assistant (Claude).
 
- drivers/i2c/busses/i2c-omap.c | 65 +++++++++++++++++++++++++++--------
- 1 file changed, 51 insertions(+), 14 deletions(-)
+ drivers/pci/controller/cadence/pci-j721e.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/i2c/busses/i2c-omap.c b/drivers/i2c/busses/i2c-omap.c
-index f7d26c4649969..af186d2b674af 100644
---- a/drivers/i2c/busses/i2c-omap.c
-+++ b/drivers/i2c/busses/i2c-omap.c
-@@ -1037,8 +1037,16 @@ static int omap_i2c_xfer_msg(struct i2c_adapter *adap,
- 		return -ETIMEDOUT;
+diff --git a/drivers/pci/controller/cadence/pci-j721e.c b/drivers/pci/controller/cadence/pci-j721e.c
+index ae29ab4194d41..78bfd5f843f32 100644
+--- a/drivers/pci/controller/cadence/pci-j721e.c
++++ b/drivers/pci/controller/cadence/pci-j721e.c
+@@ -302,25 +302,25 @@ static int j721e_pcie_ctrl_init(struct j721e_pcie *pcie)
+ 	ret = pm_runtime_put_sync(dev);
+ 	if (ret < 0) {
+ 		dev_err(dev, "Failed to power off PCIe Controller\n");
+-		return ret;
++		goto err_get;
  	}
  
--	if (likely(!omap->cmd_err))
--		return 0;
-+	if (likely(!omap->cmd_err)) {
-+		/* buf_len only counts down in PIO mode */
-+		if (likely(use_dma || !omap->buf_len))
-+			return 0;
-+
-+		dev_err(omap->dev, "Transfer ended %zu bytes short\n",
-+			omap->buf_len);
-+		omap_i2c_reinit(omap, polling);
-+		return -EIO;
-+	}
- 
- 	/* We have an error */
- 	if (omap->cmd_err & (OMAP_I2C_STAT_ROVR | OMAP_I2C_STAT_XUDF |
-@@ -1297,12 +1305,25 @@ static int errata_omap3_i462(struct omap_i2c_dev *omap)
- 	return 0;
- }
- 
--static void omap_i2c_receive_data(struct omap_i2c_dev *omap, u8 num_bytes,
--		bool is_rdr)
-+/* The controller wants to move more data than the message has */
-+static int omap_i2c_data_mismatch(struct omap_i2c_dev *omap)
-+{
-+	dev_err(omap->dev, "%s beyond the end of the message\n",
-+		omap->receiver ? "Receiving" : "Transmitting");
-+	omap_i2c_abort(omap);
-+
-+	return -EIO;
-+}
-+
-+static int omap_i2c_receive_data(struct omap_i2c_dev *omap, u8 num_bytes,
-+				 bool is_rdr)
- {
- 	u16		w;
- 
- 	while (num_bytes--) {
-+		if (!omap->buf_len)
-+			return omap_i2c_data_mismatch(omap);
-+
- 		w = omap_i2c_read_reg(omap, OMAP_I2C_DATA_REG);
- 		*omap->buf++ = w;
- 		omap->buf_len--;
-@@ -1311,11 +1332,14 @@ static void omap_i2c_receive_data(struct omap_i2c_dev *omap, u8 num_bytes,
- 		 * Data reg in 2430, omap3 and
- 		 * omap4 is 8 bit wide
- 		 */
--		if (omap->flags & OMAP_I2C_FLAG_16BIT_DATA_REG) {
-+		if ((omap->flags & OMAP_I2C_FLAG_16BIT_DATA_REG) &&
-+		    omap->buf_len) {
- 			*omap->buf++ = w >> 8;
- 			omap->buf_len--;
- 		}
+ 	ret = j721e_pcie_set_mode(pcie, syscon, offset);
+ 	if (ret < 0) {
+ 		dev_err(dev, "Failed to set pci mode\n");
+-		return ret;
++		goto err_get;
  	}
+ 
+ 	ret = j721e_pcie_set_link_speed(pcie, syscon, offset);
+ 	if (ret < 0) {
+ 		dev_err(dev, "Failed to set link speed\n");
+-		return ret;
++		goto err_get;
+ 	}
+ 
+ 	ret = j721e_pcie_set_lane_count(pcie, syscon, offset);
+ 	if (ret < 0) {
+ 		dev_err(dev, "Failed to set num-lanes\n");
+-		return ret;
++		goto err_get;
+ 	}
+ 
+ 	ret = pm_runtime_get_sync(dev);
+@@ -336,6 +336,10 @@ static int j721e_pcie_ctrl_init(struct j721e_pcie *pcie)
+ 		return 0;
+ 
+ 	return j721e_enable_acspcie_refclk(pcie, syscon);
 +
-+	return 0;
++err_get:
++	pm_runtime_get_noresume(dev);
++	return ret;
  }
  
- static int omap_i2c_transmit_data(struct omap_i2c_dev *omap, u8 num_bytes,
-@@ -1324,6 +1348,9 @@ static int omap_i2c_transmit_data(struct omap_i2c_dev *omap, u8 num_bytes,
- 	u16		w;
- 
- 	while (num_bytes--) {
-+		if (!omap->buf_len)
-+			return omap_i2c_data_mismatch(omap);
-+
- 		w = *omap->buf++;
- 		omap->buf_len--;
- 
-@@ -1331,7 +1358,8 @@ static int omap_i2c_transmit_data(struct omap_i2c_dev *omap, u8 num_bytes,
- 		 * Data reg in 2430, omap3 and
- 		 * omap4 is 8 bit wide
- 		 */
--		if (omap->flags & OMAP_I2C_FLAG_16BIT_DATA_REG) {
-+		if ((omap->flags & OMAP_I2C_FLAG_16BIT_DATA_REG) &&
-+		    omap->buf_len) {
- 			w |= *omap->buf++ << 8;
- 			omap->buf_len--;
- 		}
-@@ -1440,28 +1468,35 @@ static int omap_i2c_xfer_data(struct omap_i2c_dev *omap)
- 
- 		if (stat & OMAP_I2C_STAT_RDR) {
- 			u8 num_bytes = 1;
-+			int ret;
- 
--			if (omap->fifo_size)
--				num_bytes = omap->buf_len;
--
--			if (omap->errata & I2C_OMAP_ERRATA_I207) {
-+			if (omap->errata & I2C_OMAP_ERRATA_I207)
- 				i2c_omap_errata_i207(omap, stat);
-+
-+			/* Drain what is in the FIFO, not what we expect */
-+			if (omap->fifo_size)
- 				num_bytes = (omap_i2c_read_reg(omap,
- 					OMAP_I2C_BUFSTAT_REG) >> 8) & 0x3F;
--			}
- 
--			omap_i2c_receive_data(omap, num_bytes, true);
-+			ret = omap_i2c_receive_data(omap, num_bytes, true);
-+			if (ret < 0)
-+				break;
-+
- 			omap_i2c_ack_stat(omap, OMAP_I2C_STAT_RDR);
- 			continue;
- 		}
- 
- 		if (stat & OMAP_I2C_STAT_RRDY) {
- 			u8 num_bytes = 1;
-+			int ret;
- 
- 			if (omap->threshold)
- 				num_bytes = omap->threshold;
- 
--			omap_i2c_receive_data(omap, num_bytes, false);
-+			ret = omap_i2c_receive_data(omap, num_bytes, false);
-+			if (ret < 0)
-+				break;
-+
- 			omap_i2c_ack_stat(omap, OMAP_I2C_STAT_RRDY);
- 			continue;
- 		}
-@@ -1470,8 +1505,10 @@ static int omap_i2c_xfer_data(struct omap_i2c_dev *omap)
- 			u8 num_bytes = 1;
- 			int ret;
- 
-+			/* Fill in what the FIFO asks for, not what we have */
- 			if (omap->fifo_size)
--				num_bytes = omap->buf_len;
-+				num_bytes = omap_i2c_read_reg(omap,
-+							      OMAP_I2C_BUFSTAT_REG) & 0x3F;
- 
- 			ret = omap_i2c_transmit_data(omap, num_bytes, true);
- 			if (ret < 0)
+ static int cdns_ti_pcie_config_read(struct pci_bus *bus, unsigned int devfn,
 -- 
-2.56.1
+2.34.1
 
