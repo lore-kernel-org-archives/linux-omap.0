@@ -1,98 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797686445;
-	b=tZZ7F/0qaiu0bfQGH66t9fp1eiGILBcd6omwaYtOmHvV6NgJ0XZVZ41RDRs5i99Y3S9V
-	 WlM38TvlbzN8VlaZBXtTdDb7MrzQH70lr8gtOQ7fgufgFnq4iJzqCHWZxa2foMIsmrQpY
-	 hqhullL7EWZEkvpPJ5qDJr1rCSvjokiUxY/GhwgXde3frLTGqnJplF8a8n34r0Z/Ij2j+
-	 BLe181OwFT+QrJ1rtN0Y7YNNSYx4dmFBCDpP0Ihtwt0vhMiaRT5Txe9Q+88FosDRybJVy
-	 ZgUUfRNCPHKjG5CZfI5Vv0xa6kTcGkYmLBIFq0DZJRbMWEA5cMNAG2276JD2ShFv8mA==
+	t=1797727968;
+	b=nYwc1oT+m+6xFx4bFD/rymM3DcLc4ObTAhCgRayl1yruC7mX7LhCKcSi6+QkWZYdZM9p
+	 J/eVwufxv1F2fpalqdHI806RDvSr+5TeWlAD2hghuKPL2VDheeV0LpCA83k47fwaJ007n
+	 NxNHvV7BD8Oo1mkfqMNyNLikOIJ46xFyz0VSumYPQN+LdWCa3lcBQKYhgFmaJ2grT5reJ
+	 swOFtAY7mBLIpICKeUZqJO4a92ivg81UrQIrJsOAD5k40leo80GdbeEuKBlJJIauPBD2e
+	 pkTH2K8hsDYjr4UnzPERi9CaEpFigXHMpwzxAYjjxVH6ZnIlC6FepgzFqKDVvOjrTFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797686445;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=yWnFCX91KvwFpU9rq54p3G9pL2jU0z5mW/kWPk3an5Q=;
-	b=Pj0OI+mdSrWIFnMRinQE5u7eq2+IQQE8WehKO79kN4Q9Ap3QkEHYTX10UuNNJaikKA7g
-	 0bGNuDPJgK9q3YmL+4C0y8+lfIm+jgYPGFga1S4iaf2Zy4QsU3IWiuS/lfHLvaBH1bHsj
-	 60lP7XYGngLL8D6a8yuTfvJM/+va4YJ6sWpqLAT+RDGVZmNNozXLKhPqK1WR+dTnpIaeK
-	 PV+1yKSqca8/ok7HQKEToOPB/8aotmD8XWAkaPCA0GoHLU71IOwMtdPO0pMpDxEIRJGSg
-	 ed/Z7Ld1fNPaIbtiYZlKEeNdCWz38TaMoUQwNQbfUkx3KiBxgj46dGJ7Ssh2CmzxcdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727968;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Rx3XITn+VPeIjiybd1UU86BRkU2SiGTU77pJ9UYF3+4=;
+	b=ZzgPUcUhSVEndvPvISVigjmfQNVvea4u1ne3HkUA+vsFAPgrwT8boKcyho+eLuvH1NNW
+	 /wsMFf8JVybCOqe5LxdcivhZrrKrbt0C3tqVNlkNchORvoE38Rzow7r1WzSacvwCAW8vw
+	 7iBZNNST7J3L0D1vwW+5RQB/FV11tQ7pTNdSKmk9QPbe29RsbHu+YPH18ey2TB7p6e8xX
+	 btKMi0GXEcG7MJ7FCKpTj3jycJWRPIFMMupORomqeiCTbvtZy0Hoqva2yevjtTY3nbgmy
+	 6vJnb+q9x2Gpl3deCOt6V4EIxzmvYkH1jFPntd3yIhQcscxlUDU2DUQD3Sr5WdvFGkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Buotd/61";
-	arc=none smtp.remote-ip=74.125.227.198
-Received: from mail-pi2-f6.google.com (mail-pi2-f6.google.com [74.125.227.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m9iKlF7h;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7969606A332
-	for <linux-omap@vger.kernel.org>; Sat, 19 Dec 2026 13:20:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7969606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4414606A332;
+	Sun, 20 Dec 2026 00:52:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Buotd/61
-Received: by mail-pi2-f6.google.com with SMTP id 41be03b00d2f7-ce3ef831928so1501212a12.0
-        for <linux-omap@vger.kernel.org>; Sat, 19 Dec 2026 05:20:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797686444; x=1798291244; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yWnFCX91KvwFpU9rq54p3G9pL2jU0z5mW/kWPk3an5Q=;
-        b=Buotd/61HnQHzl8NyFyBWIS9zc01gwnTTvMvQIBh7wjlibZIn4/leEelBI4F4zawIQ
-         7RTFtr8GMJbLPHt3LiFPiX8I4nQhfQi3By3hB2LRU+ajOLmrTFo8xU315qtNN5ngWlSF
-         wHhOFgkWiP330o+Y5od5ASTcl4JK1Fn4tAPuSqJGNeBYwAbdGGZZY0THC4IyhzDFHybY
-         qM3wVYPa0+kBdgQ47sQjYyliMtsFUSW+ByJFpmaTJSGNNAvhwQt9AFFacXMsMdeIEnPu
-         1VoLu8DwP45Wvu16LiDF7xrOvKWAUNtJEZLbRHVLvPznpCR8UJRnhxsnwDOZv/0CygYC
-         aqdg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797686444; x=1798291244;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yWnFCX91KvwFpU9rq54p3G9pL2jU0z5mW/kWPk3an5Q=;
-        b=zxVSCYcmHuFrrddlEG008xOrJ9EP2K10j6+EJbazBFH+f/aPz46D3sIJKRG5xmVm1y
-         PStD0ddU74lmzE1RSZDKCSjJzfq3xD7o0q+nyJYw1lsSWO93uQY0GR8EvQysvxDR8owk
-         OqpCiWAqTXErJHyIjrzNhIVQwmzp4b9SJ1SWY/v+nytJ5S0C6QRD6pUE9ktYLAYE82Q3
-         7aK5Jbi1eBXm2Fgprkij79t9i65zUsyAosTklUZ/d+CNxVsP5BQIeBPlh3waWwnEBN2N
-         6dhBbg+7qSF39RJLuCUhadxPOy2Be+oMKrUo3zxHEjg+qoTNz7nR8RRe0N3RTrUdpQxY
-         n18Q==
-X-Forwarded-Encrypted: i=1; AL+hErF0pDr55MejAF7rIyRBRISG9maHSpOgCDLuWSm/N1BK7MqZmNWIcMItKOYGAsaNhNwKJhjO13ul9vTa@vger.kernel.org
-X-Gm-Message-State: AB4q+uEyOVZK+ktEzsANViWFsfDlYPFQdcVVGWZhNHR99DF32aKh2DgK
-	jSrgCUbOvJtJd5H5JTLJQgISCrE0Pc0kp/6H2p1BDb8qtCbZyqdu+0MPmEAaeaxP0Y9q4z2jitO
-	9Cg==
-X-Gm-Gg: AZFdTZcmm8AKJXErGwmP19VWJ4yATvr3qLlCSpqO+J/4m2qz6v9d67UEA+qAC4JGA0V
-	GL6cm6dYtHFbJYbTxq6QRNvfIlZCz1iFit9OcjOeee97nSOjeeYuU8j1R+tiHUYVjFiKc8Jj0MC
-	u6RClT6BqVkLSN5edotWtWyQxPv/P+rDLI6Y/xOW6CLiLUlA78yIgf71FIPIWw23vOMrvQ1e8lk
-	daclEFAQx20Ja0ipkmFSXgjCbeKicmuT0JAvPakwxcWFnuJBY1wxxtFMLxdp8lu6PY4taaqzsXE
-	ckUZrlyAJ9n6i+6cc79UQzIGlk+kMmX514rHZcGV/2y1Wsw+7DsMXS/4At5kHXH1zkTWcqel1gn
-	fYExy4AFXex6wyDxOfNMhOmNNY0EqRIxPQ41a9Mt2PJhlG2ZA5NtJXPm52DzYYk2obDWUkcEgJG
-	U70M9QBM2WONUGu/SyXqgcU+ZHI/SSPF6k7s9MnpuFuIbCelidoH1J7N0hynj+HVBm9tPEV+H3h
-	USbM40KCUdFInkkYxOCzjbOhQQndZRFP1MLrvRvxemZRTevDoXE2Q11grchR2cGF/Qh4ckVN8hM
-	wwHu8LRHhePp5lQu62aFuCPR+i07WCRLoGPEAGjTWPMlx2B11Ceqund52Ic=
-X-Received: by 2002:a05:6a21:ed0d:b0:42a:36fe:7377 with SMTP id adf61e73a8af0-42cd19959c9mr1524007637.27.1797686443941;
-        Sat, 19 Dec 2026 05:20:43 -0800 (PST)
-Received: from amax.cluster.local ([115.233.223.43])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d34aec5sm1540019a12.22.2026.12.19.05.20.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 05:20:43 -0800 (PST)
-From: l1za0.sec@gmail.com
-To: deller@gmx.de
-Cc: zenghongling@kylinos.cn,
-	kees@kernel.org,
-	linux-omap@vger.kernel.org,
-	linux-fbdev@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Haocheng Yu <l1za0.sec@gmail.com>,
-	Yihe Zhang <l1zao@zju.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH] fbdev: omapfb: account each mmap only once
-Date: Sat, 19 Dec 2026 21:20:35 +0800
-Message-Id: <20261219132035.2168821-1-l1za0.sec@gmail.com>
-X-Mailer: git-send-email 2.30.2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m9iKlF7h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8078B1F000DA;
+	Sun, 20 Dec 2026 00:52:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797727968;
+	bh=Rx3XITn+VPeIjiybd1UU86BRkU2SiGTU77pJ9UYF3+4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=m9iKlF7h1A53PHegkOp8t48MeSthlQMihAN4rvAQrCD0XgYwgH4JyFh/APOSAAIB+
+	 ec/G/06tgSaP9d4eNNpNaeyXYWHM0M3Qjglh7I7aUH/aD2EZVG+1CPTPLoqG4gs7K3
+	 6B+SgNi7gvJIglhBraKVTPEEP5zWsazzzW/m05Nqqn7oYapS8IlD3BHNEfcW626MXu
+	 xRk72RumQPwXw/ZNXzPZuhPR2Vp6MQdleYs66KgHphLN8PP+24HpN7nxqgwk9JezRG
+	 SQMftWJiJ1OnsHYdTfznRo0K67UlIGYml2xqxg14aCN8rLpsBuDSiStZjwdmtCkxfg
+	 LymQQ66JBEQJg==
+Subject: Re: [PATCH net-next v2 1/2] net: ethernet: ti: cpsw_new: pass unknown
+ VLANs to host in promiscuous mode
+From: netdev-bot+sashiko@kernel.org
+To: alexander.sverdlin@siemens.com
+Cc: netdev@vger.kernel.org, s-vadapalli@ti.com, rogerq@kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, kmehltretter@gmail.com,
+ haokexin@gmail.com, lgs201920130244@gmail.com, aleksandr.loktionov@intel.com,
+ ilias.apalodimas@linaro.org, m-karicheri2@ti.com, grygorii.strashko@ti.com,
+ mugunthanvnm@ti.com, linux-omap@vger.kernel.org, linux-doc@vger.kernel.org
+Date: Sun, 20 Dec 2026 00:52:47 +0000
+Message-ID: <179772796706.3147.11821781796429475636@kernel.org>
+In-Reply-To: <20261218171001.2678600-2-alexander.sverdlin@siemens.com>
+References: <20261218171001.2678600-2-alexander.sverdlin@siemens.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -102,43 +66,275 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Haocheng Yu <l1za0.sec@gmail.com>
+Thank you for your contribution! Sashiko AI review found 6 potential
+issue(s) to consider.
 
-The region is already pinned before vm_iomap_memory(). The second
-increment on success is never balanced by VMA close, leaving the region
-permanently busy. Remove the duplicate increment.
+Critical: 0 · High: 2 · Medium: 2 · Low: 2
 
-This issue was identified by a tool developed by our research group,
-which combines static analysis with LLM-based analysis to identify
-potential bugs in the Linux kernel.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The issue was identified through analysis only and has not been
-triggered or reproduced at runtime. The described failure scenario
-and impact are theoretical; we have no observed runtime symptoms or
-corresponding kernel logs to report.
+- [High] The new Unknown VLAN member state is lost after suspend/resume.
+- [High] The patch breaks the hardware port isolation of dual-MAC mode.
+- [Medium] The commit message names LAN9303 as the motivating case, but
+  the patch only helps VIDs that have no ALE VLAN entry.
+- [Medium] Speculative, needs TRM confirmation.
+- [Low] The commit message describes a user-visible breakage ("This
+  breaks DSA switches with VLAN-based tagging protocols ...") but has no…
+- [Low] The new comments contradict the documentation added by the same
+  patch: - cpsw_init_host_port_dual_mac() says "Unknown VLANs never…
 
-Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-Fixes: 7958e67375aa ("fbdev: omap2: fix use-after-free in omapfb_mmap")
-Cc: stable@vger.kernel.org
-Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
----
+--
 
-diff --git a/drivers/video/fbdev/omap2/omapfb/omapfb-main.c b/drivers/video/fbdev/omap2/omapfb/omapfb-main.c
---- a/drivers/video/fbdev/omap2/omapfb/omapfb-main.c
-+++ b/drivers/video/fbdev/omap2/omapfb/omapfb-main.c
-@@ -1119,9 +1119,6 @@
- 	if (r)
- 		goto error;
- 
--	/* vm_ops.open won't be called for mmap itself. */
--	atomic_inc(&rg->map_count);
--
- 	omapfb_put_mem_region(rg);
- 
- 	return 0;
+net: ethernet: ti: cpsw_new: pass unknown VLANs to host in promiscuous mode
 
-base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+In dual-MAC mode, this patch makes the ALE Unknown VLAN member list follow
+the promiscuous slave ports. Frames with VIDs unknown to the ALE then reach
+the host, which DSA taggers such as LAN9303 rely on. It also limits the
+Unknown VLAN multicast flood masks to the host port, clears these registers
+in switch mode, and re-applies rx mode after a devlink switch mode change.
+
+> diff --git a/Documentation/networking/device_drivers/ethernet/ti/cpsw_switchdev.rst b/Documentation/networking/device_drivers/ethernet/ti/cpsw_switchdev.rst
+> index 2f3c43a32bfc2..aa5e6ef78e6bf 100644
+> --- a/Documentation/networking/device_drivers/ethernet/ti/cpsw_switchdev.rst
+> +++ b/Documentation/networking/device_drivers/ethernet/ti/cpsw_switchdev.rst
+> @@ -32,7 +32,11 @@ Dual mac mode
+>     So, Ports in promiscuous mode will keep possibility of mcast and vlan
+>     filtering, which is provides significant benefits when ports are joined
+>     to the same bridge, but without enabling "switch" mode, or to different
+> -   bridges.
+> +   bridges. Frames of VLANs not known to the ALE are still passed to the
+> +   Host on ports in promiscuous mode, which is required e.g. by DSA tagging
+> +   protocols encoding the source port in the VID. If both ports are in
+> +   promiscuous mode, unknown unicast of such VLANs can be forwarded between
+> +   them.
+
+[Severity: Medium]
+Does this work for LAN9303 on most boards? lan9303_rcv() in
+net/dsa/tag_lan9303.c takes the source port from VID bits 0-1. Frames from
+the switch therefore carry VID 1 or 2, optionally with BIT(3) or BIT(4)
+set.
+
+In dual-MAC mode, cpsw_port_add_dual_emac_def_ale_entries() makes each
+slave's port_vlan a known VLAN. Its members are the host plus that slave,
+and the host is in the untag list:
+
+    cpsw_ale_add_vlan(cpsw->ale, slave->port_vlan, port_mask,
+                      port_mask, port_mask, 0);
+
+port_vlan comes from ti,dual-emac-pvid. Without that property,
+cpsw_probe_dt() falls back to port_id, which is 1 or 2. Most in-tree
+am335x/am437x/dra7 board DTs that use ti,cpsw-switch set pvids 1 and 2.
+
+If the VID equals the other slave's pvid, the VLAN is known and the conduit
+port is not a member. VID_INGRESS_CHECK still drops the frame, because the
+Unknown VLAN member list doesn't apply to known VLANs.
+
+If the VID equals the conduit's own pvid, the frame is accepted. However,
+cpsw_rx_vlan_encap() sees p0_untag set for that VID and strips the tag
+without setting a hwaccel tag, so lan9303_rcv() can't recover the source
+port.
+
+The same applies to any VID that becomes known through ndo_vlan_rx_add_vid
+on the other slave.
+
+Should the documentation and the commit message say that the dual-EMAC
+reserved VLANs must not collide with the VIDs used by the tagger?
+
+>   - learning disabled on ports as it make not too much sense for
+>     segregated ports - no forwarding in HW.
+>   - enabled basic support for devlink.
+> diff --git a/drivers/net/ethernet/ti/cpsw_new.c b/drivers/net/ethernet/ti/cpsw_new.c
+> index 9ea7b6ffc992b..908f418c58720 100644
+> --- a/drivers/net/ethernet/ti/cpsw_new.c
+> +++ b/drivers/net/ethernet/ti/cpsw_new.c
+
+[ ... ]
+
+> @@ -91,8 +92,10 @@ static void cpsw_set_promiscious(struct net_device *ndev, bool enable)
+>  	 */
+>  	for (i = 0; i < cpsw->data.slaves; i++)
+>  		if (cpsw->slaves[i].ndev &&
+> -		    (cpsw->slaves[i].ndev->flags & IFF_PROMISC))
+> +		    (cpsw->slaves[i].ndev->flags & IFF_PROMISC)) {
+>  			enable_uni = true;
+> +			unknown_vlan_member |= BIT(i + 1);
+> +		}
+
+[Severity: High]
+With both slaves in IFF_PROMISC, the Unknown VLAN member list becomes 0x7
+(host plus both slave ports). Can this create a hardware forwarding path
+between the two slave ports?
+
+cpsw_init_host_port_dual_mac() limits only the unregistered and registered
+multicast flood masks to ALE_PORT_HOST, and the ALE has no unknown-unicast
+flood mask. Learning is disabled, and unicast entries are tied to the
+reserved VLANs.
+
+So a unicast frame that arrives on one port with any VID unknown to the ALE
+passes VID_INGRESS_CHECK and is flooded in hardware to the other slave.
+ALE_PORT_UNTAGGED_EGRESS stays 0, so the frame leaves with the sender's
+802.1Q tag.
+
+Both slaves are usually promiscuous in the setups cpsw_switchdev.rst
+recommends dual-MAC mode for:
+
+  - both ports in one bridge without switch mode
+  - each port in its own bridge
+  - both ports used as DSA conduits
+  - tcpdump running on both ports
+
+In that case, could an L2-adjacent sender on one segment inject tagged
+frames into the other segment without the host seeing them? That would
+bypass netfilter, ebtables and bridge VLAN filtering.
+
+With both ports in one bridge, the host also receives a copy because
+P0_UNI_FLOOD=1, and it may forward that copy again, so frames get
+duplicated.
+
+Hardware forwarding also ignores the bridge's STP port state, so a
+redundant link isn't blocked for these frames. Learning never makes them
+known, so can they loop indefinitely?
+
+Before this patch the member list was 0 and these frames were dropped. The
+new documentation mentions this in one sentence, but the same section still
+says "segregated ports - no forwarding in HW", and users can't opt in or
+out.
+
+Is it intended that dual-MAC mode loses port isolation whenever both ports
+are promiscuous?
+
+>  
+>  	if (!enable && enable_uni) {
+>  		enable = enable_uni;
+> @@ -104,6 +107,11 @@ static void cpsw_set_promiscious(struct net_device *ndev, bool enable)
+>  		cpsw_ale_control_set(cpsw->ale, HOST_PORT_NUM,
+>  				     ALE_P0_UNI_FLOOD, 1);
+>  
+> +		/* Let frames of unknown VLANs pass the ingress check of
+> +		 * the promiscuous ports, the flood masks keep them to the host
+> +		 */
+
+[Severity: Low]
+This isn't a bug, but this comment and the one added to
+cpsw_init_host_port_dual_mac() contradict the documentation and commit
+message from the same patch:
+
+    /* Unknown VLANs never reach the slave ports, see cpsw_set_promiscious() */
+
+The documentation and commit message both say unknown unicast of unknown
+VLANs can be forwarded between two promiscuous ports. Only the multicast
+flood masks are limited to the host, and unknown_vlan_member includes every
+IFF_PROMISC slave port.
+
+The unchanged "segregated ports - no forwarding in HW" line in
+cpsw_switchdev.rst also stops being true in that case.
+
+Could these comments and that line be updated?
+
+> +		unknown_vlan_member |= ALE_PORT_HOST;
+> +
+>  		dev_dbg(cpsw->dev, "promiscuity enabled\n");
+>  	} else {
+>  		/* Disable unknown unicast */
+> @@ -111,6 +119,9 @@ static void cpsw_set_promiscious(struct net_device *ndev, bool enable)
+>  				     ALE_P0_UNI_FLOOD, 0);
+>  		dev_dbg(cpsw->dev, "promiscuity disabled\n");
+>  	}
+> +
+> +	cpsw_ale_control_set(cpsw->ale, HOST_PORT_NUM,
+> +			     ALE_PORT_UNKNOWN_VLAN_MEMBER, unknown_vlan_member);
+
+[Severity: Medium]
+This needs checking against the TRM: does the ALE_VLAN_AWARE bit interact
+with this register? cpsw_init_host_port() always sets it:
+
+	cpsw_ale_control_set(cpsw->ale, HOST_PORT_NUM, ALE_VLAN_AWARE,
+			     CPSW_ALE_VLAN_AWARE);
+
+Some CPSW TRMs describe ALE_CONTROL bit 2 roughly as the action taken when
+a VLAN is not found: 0 = flood, 1 = drop.
+
+Suppose the hardware applies that drop before, or independently of, the
+Unknown VLAN member list and VID_INGRESS_CHECK. Would setting
+ALE_PORT_UNKNOWN_VLAN_MEMBER here still let unknown-VID frames reach the
+host?
+
+The only other in-tree user of these registers, netcp_ethss.c, programs the
+unknown-VLAN fields without setting ALE_VLAN_AWARE, so it doesn't answer
+the question. The commit message blames the drop only on VID_INGRESS_CHECK
+with a zero member list.
+
+Was this tested on AM335x/AM437x/DRA7 with ALE_VLAN_AWARE set?
+
+>  }
+>  
+>  /**
+
+[ ... ]
+
+> @@ -1769,6 +1795,14 @@ static int cpsw_dl_switch_mode_set(struct devlink *dl, u32 id,
+>  		cpsw_ale_control_set(cpsw->ale, 0, ALE_BYPASS, 0);
+>  		cpsw->data.dual_emac = true;
+>  	}
+> +
+> +	/* The ALE has been reset above, restore the promiscuous state */
+> +	for (i = 0; i < cpsw->data.slaves; i++) {
+> +		struct net_device *sl_ndev = cpsw->slaves[i].ndev;
+> +
+> +		if (sl_ndev && netif_running(sl_ndev))
+> +			cpsw_ndo_set_rx_mode(sl_ndev);
+> +	}
+
+[Severity: High]
+This restores the promiscuous state after a devlink mode switch. Does the
+suspend/resume path need the same restore?
+
+cpsw_suspend() calls cpsw_ndo_stop() for every running ndev, so
+usage_count drops to 0. cpsw_resume() then calls cpsw_ndo_open() directly
+instead of dev_open(), so dev_set_rx_mode() never runs:
+
+cpsw_resume()
+  cpsw_ndo_open()
+    cpsw_init_host_port()            /* !cpsw->usage_count */
+      cpsw_init_host_port_dual_mac()
+        ALE_PORT_UNKNOWN_VLAN_MEMBER = 0
+        ALE_P0_UNI_FLOOD = 0
+    cpsw_restore()                   /* vlans, mqprio, cbs, flower only */
+
+cpsw_port_add_dual_emac_def_ale_entries() sets ALE_PORT_DROP_UNKNOWN_VLAN
+on the slave again. A conduit that is still IFF_PROMISC, such as a LAN9303
+DSA conduit, would then drop every unknown-VID frame after resume. This
+lasts until something else triggers ndo_set_rx_mode.
+
+P0_UNI_FLOOD was already lost on this path before the patch, and the new
+Unknown VLAN member state is lost the same way.
+
+Should rx mode also be re-applied on the resume/open path after
+cpsw_init_host_port()?
+
+[Severity: Low]
+This isn't a bug, but the commit message describes user-visible breakage
+("This breaks DSA switches with VLAN-based tagging protocols ...") and has
+no Fixes: tag.
+
+This loop also fixes an older issue that the message doesn't mention.
+Before this patch, a devlink switch to dual-MAC transition ran ALE_CLEAR and
+then cpsw_init_host_port_dual_mac(), which forces ALE_P0_UNI_FLOOD to 0.
+Nothing re-applied rx mode afterwards, so a running IFF_PROMISC port
+silently lost unknown-unicast flooding.
+
+Should this carry Fixes: tags, and should the commit message mention the
+rx mode restore as a fix, so that stable backporters and the choice
+between net and net-next are clear?
+
+>  exit:
+>  	rtnl_unlock();
+>
+
 -- 
-2.43.0
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218171001.2678600-1-alexander.sverdlin%40siemens.com
