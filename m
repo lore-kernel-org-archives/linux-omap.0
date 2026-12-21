@@ -1,64 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797785016;
-	b=uQQJ65eCpkjNJ/8dDTCH+jcdsEC4ihK7e8Djn0wv+0cf/gM2gjWHeadb82bmt64lLuE6
-	 fVgtuAnz7AyZno4WCFvr6W/VxHx1wOuqyz6+dDjkOSwkqxEIAPWwdozHxa1GRCjQS3mY1
-	 XD8dwVoH1mYdObHucLITh5LB8dvE3fE9JND/NMkfCBjTVTOahxpuDl7NUojWPOMxjcamt
-	 v4hg+olqQxZJSa13a2XBa3E8PouZGvFo6897LwX0t6f+I+3myz0NgV5sfbVzEKtYSAmht
-	 5fWhMP/m345UlqlwiFrO0v4Gtad3k93+SlOixPNRKVptXbeV6OxtW747VrfHYDdR5RQ==
+	t=1797844161;
+	b=aSCTjmZrrzaHI0g2n0HuR/cOhY9dQ88bv3qyTDK7UtyscrYKcgfM2P6Sq+iL71YmLZaR
+	 RhInZ07QQ1GIV3Bd+W5LfcbRuZqFEqqMd1TuXUeUlHy0iJBzWWNUp6nLVOCyG/+VE7tjb
+	 1kf6Nz1AbOavbcvcEzRi2e6xGSCO05rT+Mo8w+UNnJzAW6awIuFDwqM+RE2N3DvMMobIR
+	 l84NLGAcTaB5AYioHR8Qht0RvvVC1HWF4DmBP1VcSCkVJUwS7r8Pfd2V5FuVRJ2fJRT3s
+	 hOHbotBthJ6UpGmpzndg4se6VZFB5inZGmS/tFfjx/1XgFhDy4culBb5dWiVEvPgvZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797785016;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/hQYzV2gHkx8px8haL5ezrbDU5LtMCuywPrP/h1GJzI=;
-	b=d5wklpKALkGW7FSBC50H/NmUIwxNP7Gi/Dvw51Tapg4bFgwrYoOQsRRMqRQPc62fAUeM
-	 4plMJ5bCG1N9bT1yx4i0tMn56Kpru4aSRoZaEszoNQHpYQ+bUjeF6/V4hj9OPaxIUCTzY
-	 HkX6Kd1suk+UBZdIRs0uTaBb+FQRMgR/zFXj3zBchNQ8aDnNX1rlrCyO1jBJqqpNoka0o
-	 5uLFO0SOl/vX8HDM5XDZKtiOij61uQzeD2ODySJpcgt8Uc67MCNHaatXEZGZtYF/DflWI
-	 zswnyCXwmRFdc9O7EXDCbDj6ZM/9hdVV55eHzkx3QoDSfWgYMKyb8KAZfhmZ5nFh/Bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797844161;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=nx3T7T0qbHapBaKZoyj4Q9OdpJX6d2X+n3iebpK6XWY=;
+	b=5i44CUbBM0z22anneMWUmXBl3AxsoqQy5bAyJ7wFM8faO0OGdUAHLdq1Li9eBQwo0TGf
+	 zBwRiRHpdSDhEyQGPO+4q/npk23XwgPGUAy9AJpxcBJjPKCTwEmWkxvdQQAvmCL1wlJ99
+	 PxP602x786EQ4XSezdB0qJUQo9qrxXnQKEXtAzM+Ns72FZwNhFDR4FEIhSt5EjnBxFJjs
+	 tkHwd7nmlLN2LS8xAlg7u/A9sMw6n6yMxeDaGBBALHCJCzHtINdLfNpL8kS5vNs9QMwXK
+	 +j5mo1mfxLxgHOgh8ytQaY4YG4ZECpJQMQq7ckgA9LCC/LBj99h8l7OZwBTm42/tEEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAS5QBal;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Sv7FJRQH;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3882606A31A;
-	Sun, 20 Dec 2026 16:43:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2582606A31A
+	for <linux-omap@vger.kernel.org>; Mon, 21 Dec 2026 09:09:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2582606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAS5QBal
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 157141F000D9;
-	Sun, 20 Dec 2026 16:43:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797785016;
-	bh=/hQYzV2gHkx8px8haL5ezrbDU5LtMCuywPrP/h1GJzI=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=GAS5QBal5uzFm89jpiTsmqtI9NHCsOmcH4YSZ2Hc+gYFOFZOLaw+YyCbzbTU7GXG5
-	 bYW/CgnnkpT+bbqG1OEV5s5E+K8fayH4PkiewNoxrSBp5YMypSaWu+4UNXupf0dCYs
-	 3+i7/GlZ2C1gNUMEqxvoj4KyCqn9ZHX7WLN+QdbZE1pSFRERh2cVe7lEJMAhLt8M75
-	 usRQ7dfooxFCNdM2OTCSao2b2JDcqYI/xG0jKPIVF9Cw813NCGoapCdbCO4pIq2t8r
-	 VuY8aAgXC04HXsVwSy3zf1v5U/s63fwuqfLF+j0vSupj2yY5j9I3pCbARU6LGOPtXU
-	 J7gcHuFnjKp2Q==
-Date: Sun, 20 Dec 2026 08:43:35 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: "A. Sverdlin" <alexander.sverdlin@siemens.com>
-Cc: netdev@vger.kernel.org, Siddharth Vadapalli <s-vadapalli@ti.com>, Roger
- Quadros <rogerq@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Karl
- Mehltretter <kmehltretter@gmail.com>, Kevin Hao <haokexin@gmail.com>,
- Guangshuo Li <lgs201920130244@gmail.com>, Aleksandr Loktionov
- <aleksandr.loktionov@intel.com>, Ilias Apalodimas
- <ilias.apalodimas@linaro.org>, Murali Karicheri <m-karicheri2@ti.com>,
- Grygorii Strashko <grygorii.strashko@ti.com>, Mugunthan V N
- <mugunthanvnm@ti.com>, linux-omap@vger.kernel.org,
- linux-doc@vger.kernel.org
-Subject: Re: [PATCH net-next v2 0/2] net: ethernet: ti: cpsw: Support
- cascaded switches
-Message-ID: <20261220084335.750dbbc5@kernel.org>
-In-Reply-To: <20261218171001.2678600-1-alexander.sverdlin@siemens.com>
-References: <20261218171001.2678600-1-alexander.sverdlin@siemens.com>
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Sv7FJRQH
+Received: from [192.168.88.20] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 67A1A2C6;
+	Mon, 21 Dec 2026 10:06:24 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797843985;
+	bh=/3PCZ9uEJOl5RoHYz1ZbpsVNJyNyDBnoW2VrQsSrKC8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Sv7FJRQHRORez4+vBtyzPF+wTY8IzUibiMKspXYoAjh+FfVtZuPTXuB2uEnWIMUgA
+	 A6W6eor7pnwiaznWQunB5PK9EB636h0pEG3akwHaGvFBQ2sCXZ9thkGV7rNJjrBf+0
+	 L/HlMvjM+ptef+caQ2GwQrpAlZqwnACkxxLAXgOU=
+Message-ID: <c682f298-3017-4f72-98c4-1da8b583004a@ideasonboard.com>
+Date: Mon, 21 Dec 2026 11:09:14 +0200
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -68,16 +54,100 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] drm/omap: reassign hw overlays left stale by
+ suspend/resume
+To: "Kevin Hilman (TI)" <khilman@baylibre.com>,
+ Andreas Kemnade <andreas@kemnade.info>
+Cc: dri-devel@lists.freedesktop.org, linux-omap@vger.kernel.org,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Benoit Parrot <bparrot@ti.com>
+References: <20261218-omapdrm-overlay-resume-v2-1-5a2ed1d7f3da@baylibre.com>
+Content-Language: en-US
+From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Autocrypt: addr=tomi.valkeinen@ideasonboard.com; keydata=
+ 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
+In-Reply-To: <20261218-omapdrm-overlay-resume-v2-1-5a2ed1d7f3da@baylibre.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On Fri, 18 Dec 2026 18:09:57 +0100 A. Sverdlin wrote:
-> A DSA switch with a VLAN-based tagging protocol, like LAN9303, doesn't work
-> behind CPSW: the tagger encodes the source port in the VID, but the
-> VLAN-aware ALE drops frames with VIDs it doesn't know, even on a
-> promiscuous interface.
+Hi,
 
-Sorry but this series didn't make it to the tree in time for the 7.5
-pull request. Please resend in 3 weeks (after net-next reopens).
--- 
-pw-bot: defer
+On 18/12/2026 18:45, Kevin Hilman (TI) wrote:
+> drm_atomic_helper_suspend() saves the plane, CRTC and connector states,
+> but not omapdrm's global state.  Suspend's disable commit releases the
+> planes' hw overlays from the global overlay map; resume restores the
+> saved plane states, which still point at those overlays, and
+> omap_plane_atomic_check() keeps them since nothing seems to have
+> changed.  The map now says the overlays are free while planes use them,
+> and the next suspend warns when it releases them again:
+> 
+>    WARNING: drivers/gpu/drm/omapdrm/omap_overlay.c:123 at omap_plane_atomic_check+0x3c4/0x470 [omapdrm]
+> 
+> Drop the hw overlays from the saved plane states before resuming, so
+> that the resume commit assigns overlays to the visible planes again.
+> 
+> Fixes: 2e54ff0e5430 ("drm/omap: dynamically assign hw overlays to planes")
+> Reported-by: Andreas Kemnade <andreas@kemnade.info>
+> Closes: https://lore.kernel.org/r/20261111224015.2003c9ba@kemnade.info
+> ---
+> Changes in v2:
+> - Drop the stale overlays from the saved suspend state in
+>    omap_drm_resume() instead of in omap_plane_atomic_check(), as Tomi
+>    suggested; normal commits are unchanged.
+> - Link to v1: https://lore.kernel.org/r/7hld5ql626.fsf@baylibre.com
+> 
+> Tomi: resume now reassigns every visible plane's overlays from an empty
+> map, so with several planes a plane can get a different overlay than it
+> had before suspend.  Is that acceptable, or should omapdrm also restore
+> its global state?
+
+I don't see an issue with that.
+
+Looks good to me. Andreas, can you test this?
+
+  Tomi
+
