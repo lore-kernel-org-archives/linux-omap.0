@@ -1,99 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797853733;
-	b=s0aDLveHPlOPqK0erJunLDlMAsbp1T1YaGe4JmqwPuJqgWq9T0W4IujByF83x7tLfhR5
-	 jhcCHcKON8BsEn/0J46VOpXA4uN8g8+pVf3sjpJmCWycQYwHgB7ejgpODzmCUHq4qRMiu
-	 AQxn6wIPexO0g0zzfwLus8u9q0/6hrC8U2rB8xnWNsrqyMT/wUxe/tBa4D+yL6cTPO19B
-	 BzdelMDtXDaQIJDWjwuo1/zmi6TmeMoqTEv9I1/1PIQgSmXgARoPxXlHJ+xmXmE7GumTS
-	 NJifmh/hRYxXwDX2Qk1nXWbeHS64/8JUzSx5eGL0fbXVwT/PZlue+WhhS3mCNGErfFg==
+	t=1797858172;
+	b=ruaSP2gPy6Mdt9wGnswkHx+mm3rOYO6DM1fhBY0inrphrYjlE+IYt7OrankfLRiRrnU1
+	 uGCO+X55hw4brVlxIu8E3CH+q5dRyvt3B9nojUcOxZAVmOg5cUmm5NM+jwzMf1aRrzpnR
+	 IadhREUGnVNYuJza8cyk3UgB6X4GGU+GpwM/N5Yi7QnKCSQc47JVjLaV1QWGfVDb/tVcZ
+	 0PFV3WQWXacNoU/rtsLSzux1UxigSySboGLGipAVoghEfmLhZEaEL0ZATLMzJLnybsLzx
+	 rKtzCmGD7nyyWHyEsQqpgdK90j1kDz8POYQcES+b3dDdDpzFf28e2trZwnIGAOBXcDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797853733;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797858172;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=mQapT6Xc41Z+8UshLGYHg+HUe5OFbvYbUKoHpFV1DrY=;
-	b=SYRl6aEM4nW7lYz6POruUeldZHL9iPU9q8rXtvHLCCvyoEWBMs5rhoSKeIhvYHz1qOlQ
-	 E0tZFLTktoqdm1SqgvBfxMZ2tB2/vlomeuFkJEK44fR++zVTMhrezXmJHOHf3TK9XkXyU
-	 3sF4DGFEIcyzHAEgT/bKYxwmiETZdk5XClA9KdRaBKP98Y/AlpnnqcKFtyZY7NFD7VABz
-	 VlFPATkx9uskmbTPffQ0ixsKBGfdRut4XcMFzLYGYzCCd+XeazTsg+IPkBeP0h0aUQdid
-	 EufNSRMnvs2CuuRAqf/fcV4rvL1t19MkmM5uhrgo2a+jCjTwv2W/JIxPVSwJ4zopDTA==
+	bh=u0vd7RIT7KzZ2tST+b0zntfAxNfTu40shEwvJAtmTIc=;
+	b=IG4n1XmhfL3FWHiLidVNz7O3n0aJB/8fZwgJOVLOhJdBDPPCBtM7alfuYMaCzP0dwC4b
+	 +6I1cKZrHTKzgBoZ5/u955FmCcCUvx6DC79APdteJOk1jWTS50gygUZ1Qp7d9N73NkQhh
+	 DOpJC8EXi7GapeIuGocbUunhx5t+R6R1/7UZ2T8RwZd5uWb5ZupdQaKoKwP9D14frrDbK
+	 iuueL5CUdcTXVM0dyPDmisarGcpfiyxDI+kqRr41lXXCGtKuwLaCrvZJoHZSs8Pmwiapr
+	 CUXBx7zhGJUENlaRnO3l9zT8hAcnLPnZFtoUXwi+hgqSExwjEckA68gUq8L1/2EPyKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="nsczE/Ue";
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=uB1fHEpC;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7937606A335
-	for <linux-omap@vger.kernel.org>; Mon, 21 Dec 2026 11:48:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7937606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EAC4606A31A
+	for <linux-omap@vger.kernel.org>; Mon, 21 Dec 2026 13:02:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EAC4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nsczE/Ue
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce1d6df6071so1915795a12.3
-        for <linux-omap@vger.kernel.org>; Mon, 21 Dec 2026 03:48:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797853732; x=1798458532; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mQapT6Xc41Z+8UshLGYHg+HUe5OFbvYbUKoHpFV1DrY=;
-        b=nsczE/UefO0qIrZiHuTJHHjMaZzsdg+hjiGVz4KwP0yd3lDGyX8j4WCnorNjR4ICf7
-         2wM0vIkZX1+fNINZGvR08FfedSseymcbQe/nbb+uoNtjM42keZqaMS+qAlOgMhpC6WO/
-         yCk1ECGmGKPi6aGxwt7oqGqxm1D7ldmbBRYl9S5ovhqxqi40fgLKuhWGyQx/r/1YptbA
-         4UlAcW5PF6RjdoBUIabZRWZ8a2BSj0GSLI/G/n2D6u/3fmBLJG6oWEF8rufWjH4VbYr6
-         OwEdENucGdsiTCNxHEyPoG+49IxhAfciKcyHAfarX0JRxsH2mq+g7UCScCtutEJw0Xr8
-         B03A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797853732; x=1798458532;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mQapT6Xc41Z+8UshLGYHg+HUe5OFbvYbUKoHpFV1DrY=;
-        b=knrf+R5sb+f7I6sBgB+KMoPkr1Ytc0q/GADVYt12nY6cW/o31Cd0tBRpCInMpYAGtP
-         jN/GyD1fzJRUNQ+j3yt/aM/BAVQt6hJbiH4TamCTElYkD5J7Yu2qpsMBxPuPSAhGZshw
-         RkkmggBeM7YM3tMF9TdtcoMywwtrmkLeA91cSPA6tVrlCuR/ZB+C9sWcgnhiUVGETzAi
-         IL/TKF5Je9KTOnwG177FrUd+0IgFzjjQWTgbhhMBuQvX0ZZ6HZChSPqMGl+YQh4fcRb9
-         MnarlIaJpCB+3bfH5TFSltTJnFOT+3XpRttWqmfEqjk78v9Q7Y1i8nf1eD1RbrbOoS8E
-         /o7w==
-X-Forwarded-Encrypted: i=1; AL+hErEr0rcVag56YKiFkV8oU+b8WvRlH4fl9SzVOSIDiaLQHN/6578JQ3M58mA0WIF2EHGXgf6vMmLuOB2l@vger.kernel.org
-X-Gm-Message-State: AB4q+uEaepIVl7E60ncDBVK/Vv332T9ejtrt36gvmU+gkQBxFF5ksQkP
-	mJQQ+fglR1FkZorLH1GEobrWcqwSF5Nmqqv//NpkTw3kUct+/jWk3E4=
-X-Gm-Gg: AZFdTZezTm49tnKEklmZnezPrvj4GQXR2b55hoZvPKD0EThoyIHdY8m3yN2fDgZc/BP
-	MAEbvdPPmbMbnl32Y3YjtaN1JupBr9ujXsoJFcbD6tDfzlWi8MiACC0oV8/Gztoe+/E5DutnSOL
-	nfdQYcRwOOE2aI277rw5YO1qQtYblhWt29f+NCiEVHf2uu1vsdN82ajyyqP/JjaZo2rpLi6FW2K
-	RAoKR26eArVvhss0mobY9UB5NpmTaYTUchfdKXcQFXBL2ViNirhBpSy0WIWaqp3mgvdVBFuZdkc
-	ozHMdfsAAQsUjfh+UdJVo1KVRDdRJQ1mwMBKKsLuz5ClA+oAO1asJ1RElIYbKLCW9ZXKSER6DcR
-	3GtHwRzxYNdl/DXPJRmK8VqpKnExbAzhWbp8PLEM/UUc52czKQUYQZi7cJbgG8jcGD4HcsuMDSQ
-	1IhGhvalduTB7SvcKP/yhb/5jHWniKtXxNJIWCTR05f3B97kZgjeNFzblA7AwK/IkDdidX2jZXJ
-	b9hjnry8VLNu1PDGp5lf3ZMi+bE7IWrWEKBcrfJ/xbGHTGR2r+1PLdT2qyrkwYR3xT6+n46G7VG
-	lLhyYiC9WHutCTxaN7lm06/P9UODCAxEFquQdR1XrwS57tfDfsuiT86Y/vcd4Mg5oPTMXvWloaS
-	weJr10XOfC1vxyaLngYRmDYSyqlMZ1xq8HCk=
-X-Received: by 2002:a05:6a20:7f9e:b0:41c:2370:1961 with SMTP id adf61e73a8af0-42cb797ea14mr5334097637.75.1797853731900;
-        Mon, 21 Dec 2026 03:48:51 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:896f:a0a7:24c0:52b7])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d34fbcfsm5604312a12.25.2026.12.21.03.48.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 03:48:51 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Jarkko Nikula <jarkko.nikula@bitmer.com>,
-	Sen Wang <sen@ti.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>
-Cc: Yige Jiang <yigejiang86@gmail.com>,
-	linux-sound@vger.kernel.org,
-	linux-omap@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] ASoC: ti: omap-dmic: Don't put the clock returned by clk_get_parent()
-Date: Mon, 21 Dec 2026 19:48:45 +0800
-Message-ID: <rc-900-20261201-vc-412-4fdd91e4168d@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=uB1fHEpC
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=u0vd7RIT7KzZ2tST+b0zntfAxNfTu40shEwvJAtmTIc=; t=1797858171; x=1799067771; 
+	b=uB1fHEpC90cTD7JNJPKDOWyPB1WJ/dmlt94gaQaQn00f66lv4IYYXfoZ6roNpaEDHzpXQjPoUzF
+	qsdCdnW7LRMUTgdFxnF6DshGIKza2V+jek8RaojBlK6q8uXWAAftPMzs1/D1Lu9Z3P9hfvYWmYIf9
+	ecAmAf8RpZveFKgPG0MRdyw8su4KG/xwkjjUisqgG2r2du4tT3nzHugiFemV7dMVOiDEfk2Ww1PAV
+	CzreT2Gu6Pcjoj8VLRZhgAuPtVwjCkgdiPQzHYS6613qlvsQeGTAm0HrL4dgLHhkctv7Vdy3L8p9W
+	8eV3hl9uIZUkiIZjQRtBhrWTjQdzAmJmjTqw==;
+Date: Mon, 21 Dec 2026 14:02:42 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Cc: "Kevin Hilman (TI)" <khilman@baylibre.com>,
+ dri-devel@lists.freedesktop.org, linux-omap@vger.kernel.org, Maarten
+ Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+ <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Neil Armstrong
+ <neil.armstrong@linaro.org>, Benoit Parrot <bparrot@ti.com>
+Subject: Re: [PATCH v2] drm/omap: reassign hw overlays left stale by
+ suspend/resume
+Message-ID: <20261221140242.6508c9aa@kemnade.info>
+In-Reply-To: <c682f298-3017-4f72-98c4-1da8b583004a@ideasonboard.com>
+References: <20261218-omapdrm-overlay-resume-v2-1-5a2ed1d7f3da@baylibre.com>
+	<c682f298-3017-4f72-98c4-1da8b583004a@ideasonboard.com>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -103,44 +67,52 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-omap_dmic_select_fclk() gets the fck mux with clk_get_parent(), which
-takes no reference and returns the parent's own struct clk, and then
-calls clk_put() on it. This drops a clk_core reference the driver never
-took and frees the struct clk that the mux's clk_hw still points to.
-It happens on the first DMIC capture after probe on omap-abe-twl6040
-boards, which any user who can open the capture PCM can start. After
-root unbinds and rebinds omap-dmic, the next re-parent passes the freed
-clk to clk_set_parent() and puts it again: a use-after-free and a
-double free.
+On Mon, 21 Dec 2026 11:09:14 +0200
+Tomi Valkeinen <tomi.valkeinen@ideasonboard.com> wrote:
 
-Remove the clk_put(mux). The mux is only borrowed for clk_set_parent(),
-and the !mux error path already does not put it.
+> Hi,
+> 
+> On 18/12/2026 18:45, Kevin Hilman (TI) wrote:
+> > drm_atomic_helper_suspend() saves the plane, CRTC and connector states,
+> > but not omapdrm's global state.  Suspend's disable commit releases the
+> > planes' hw overlays from the global overlay map; resume restores the
+> > saved plane states, which still point at those overlays, and
+> > omap_plane_atomic_check() keeps them since nothing seems to have
+> > changed.  The map now says the overlays are free while planes use them,
+> > and the next suspend warns when it releases them again:
+> > 
+> >    WARNING: drivers/gpu/drm/omapdrm/omap_overlay.c:123 at omap_plane_atomic_check+0x3c4/0x470 [omapdrm]
+> > 
+> > Drop the hw overlays from the saved plane states before resuming, so
+> > that the resume commit assigns overlays to the visible planes again.
+> > 
+> > Fixes: 2e54ff0e5430 ("drm/omap: dynamically assign hw overlays to planes")
+> > Reported-by: Andreas Kemnade <andreas@kemnade.info>
+> > Closes: https://lore.kernel.org/r/20261111224015.2003c9ba@kemnade.info
+> > ---
+> > Changes in v2:
+> > - Drop the stale overlays from the saved suspend state in
+> >    omap_drm_resume() instead of in omap_plane_atomic_check(), as Tomi
+> >    suggested; normal commits are unchanged.
+> > - Link to v1: https://lore.kernel.org/r/7hld5ql626.fsf@baylibre.com
+> > 
+> > Tomi: resume now reassigns every visible plane's overlays from an empty
+> > map, so with several planes a plane can get a different overlay than it
+> > had before suspend.  Is that acceptable, or should omapdrm also restore
+> > its global state?  
+> 
+> I don't see an issue with that.
+> 
+> Looks good to me. Andreas, can you test this?
+> 
+Nothing odd with it here,
 
-Fixes: 573eda59c772 ("ASoC: dmic: Fix clock parenting")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
----
-Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y CONFIG_SND_SOC_OMAP_DMIC=m (object only, no new warnings).
-Not runtime-tested.
-Trigger: the first DMIC capture hw_params() after probe on an OMAP4 omap-abe-twl6040 board (any user who can open the capture PCM); the use-after-free needs a second re-parent after root unbinds and rebinds omap-dmic.
-Found by our LLM-integrated static analysis tool under development.
+Tested-by: Andreas Kemnade <andreas@kemnade.info> # TD028TTEC1/DM3730
 
- sound/soc/ti/omap-dmic.c | 1 -
- 1 file changed, 1 deletion(-)
+Do we need any more multi-output testing?
 
-diff --git a/sound/soc/ti/omap-dmic.c b/sound/soc/ti/omap-dmic.c
-index dc54162f2d6b..12ac311ee970 100644
---- a/sound/soc/ti/omap-dmic.c
-+++ b/sound/soc/ti/omap-dmic.c
-@@ -345,7 +345,6 @@ static int omap_dmic_select_fclk(struct omap_dmic *dmic, int clk_id,
- 		dmic->fclk_freq = freq;
- 	}
- 
--	clk_put(mux);
- 	clk_put(parent_clk);
- 
- 	return ret;
-
-base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+Regards,
+Andreas
