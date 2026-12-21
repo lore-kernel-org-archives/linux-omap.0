@@ -1,50 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797844161;
-	b=aSCTjmZrrzaHI0g2n0HuR/cOhY9dQ88bv3qyTDK7UtyscrYKcgfM2P6Sq+iL71YmLZaR
-	 RhInZ07QQ1GIV3Bd+W5LfcbRuZqFEqqMd1TuXUeUlHy0iJBzWWNUp6nLVOCyG/+VE7tjb
-	 1kf6Nz1AbOavbcvcEzRi2e6xGSCO05rT+Mo8w+UNnJzAW6awIuFDwqM+RE2N3DvMMobIR
-	 l84NLGAcTaB5AYioHR8Qht0RvvVC1HWF4DmBP1VcSCkVJUwS7r8Pfd2V5FuVRJ2fJRT3s
-	 hOHbotBthJ6UpGmpzndg4se6VZFB5inZGmS/tFfjx/1XgFhDy4culBb5dWiVEvPgvZQ==
+	t=1797853733;
+	b=s0aDLveHPlOPqK0erJunLDlMAsbp1T1YaGe4JmqwPuJqgWq9T0W4IujByF83x7tLfhR5
+	 jhcCHcKON8BsEn/0J46VOpXA4uN8g8+pVf3sjpJmCWycQYwHgB7ejgpODzmCUHq4qRMiu
+	 AQxn6wIPexO0g0zzfwLus8u9q0/6hrC8U2rB8xnWNsrqyMT/wUxe/tBa4D+yL6cTPO19B
+	 BzdelMDtXDaQIJDWjwuo1/zmi6TmeMoqTEv9I1/1PIQgSmXgARoPxXlHJ+xmXmE7GumTS
+	 NJifmh/hRYxXwDX2Qk1nXWbeHS64/8JUzSx5eGL0fbXVwT/PZlue+WhhS3mCNGErfFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797844161;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=nx3T7T0qbHapBaKZoyj4Q9OdpJX6d2X+n3iebpK6XWY=;
-	b=5i44CUbBM0z22anneMWUmXBl3AxsoqQy5bAyJ7wFM8faO0OGdUAHLdq1Li9eBQwo0TGf
-	 zBwRiRHpdSDhEyQGPO+4q/npk23XwgPGUAy9AJpxcBJjPKCTwEmWkxvdQQAvmCL1wlJ99
-	 PxP602x786EQ4XSezdB0qJUQo9qrxXnQKEXtAzM+Ns72FZwNhFDR4FEIhSt5EjnBxFJjs
-	 tkHwd7nmlLN2LS8xAlg7u/A9sMw6n6yMxeDaGBBALHCJCzHtINdLfNpL8kS5vNs9QMwXK
-	 +j5mo1mfxLxgHOgh8ytQaY4YG4ZECpJQMQq7ckgA9LCC/LBj99h8l7OZwBTm42/tEEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797853733;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mQapT6Xc41Z+8UshLGYHg+HUe5OFbvYbUKoHpFV1DrY=;
+	b=SYRl6aEM4nW7lYz6POruUeldZHL9iPU9q8rXtvHLCCvyoEWBMs5rhoSKeIhvYHz1qOlQ
+	 E0tZFLTktoqdm1SqgvBfxMZ2tB2/vlomeuFkJEK44fR++zVTMhrezXmJHOHf3TK9XkXyU
+	 3sF4DGFEIcyzHAEgT/bKYxwmiETZdk5XClA9KdRaBKP98Y/AlpnnqcKFtyZY7NFD7VABz
+	 VlFPATkx9uskmbTPffQ0ixsKBGfdRut4XcMFzLYGYzCCd+XeazTsg+IPkBeP0h0aUQdid
+	 EufNSRMnvs2CuuRAqf/fcV4rvL1t19MkmM5uhrgo2a+jCjTwv2W/JIxPVSwJ4zopDTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Sv7FJRQH;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="nsczE/Ue";
+	arc=none smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2582606A31A
-	for <linux-omap@vger.kernel.org>; Mon, 21 Dec 2026 09:09:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2582606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7937606A335
+	for <linux-omap@vger.kernel.org>; Mon, 21 Dec 2026 11:48:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7937606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Sv7FJRQH
-Received: from [192.168.88.20] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 67A1A2C6;
-	Mon, 21 Dec 2026 10:06:24 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797843985;
-	bh=/3PCZ9uEJOl5RoHYz1ZbpsVNJyNyDBnoW2VrQsSrKC8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Sv7FJRQHRORez4+vBtyzPF+wTY8IzUibiMKspXYoAjh+FfVtZuPTXuB2uEnWIMUgA
-	 A6W6eor7pnwiaznWQunB5PK9EB636h0pEG3akwHaGvFBQ2sCXZ9thkGV7rNJjrBf+0
-	 L/HlMvjM+ptef+caQ2GwQrpAlZqwnACkxxLAXgOU=
-Message-ID: <c682f298-3017-4f72-98c4-1da8b583004a@ideasonboard.com>
-Date: Mon, 21 Dec 2026 11:09:14 +0200
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nsczE/Ue
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce1d6df6071so1915795a12.3
+        for <linux-omap@vger.kernel.org>; Mon, 21 Dec 2026 03:48:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797853732; x=1798458532; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mQapT6Xc41Z+8UshLGYHg+HUe5OFbvYbUKoHpFV1DrY=;
+        b=nsczE/UefO0qIrZiHuTJHHjMaZzsdg+hjiGVz4KwP0yd3lDGyX8j4WCnorNjR4ICf7
+         2wM0vIkZX1+fNINZGvR08FfedSseymcbQe/nbb+uoNtjM42keZqaMS+qAlOgMhpC6WO/
+         yCk1ECGmGKPi6aGxwt7oqGqxm1D7ldmbBRYl9S5ovhqxqi40fgLKuhWGyQx/r/1YptbA
+         4UlAcW5PF6RjdoBUIabZRWZ8a2BSj0GSLI/G/n2D6u/3fmBLJG6oWEF8rufWjH4VbYr6
+         OwEdENucGdsiTCNxHEyPoG+49IxhAfciKcyHAfarX0JRxsH2mq+g7UCScCtutEJw0Xr8
+         B03A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797853732; x=1798458532;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mQapT6Xc41Z+8UshLGYHg+HUe5OFbvYbUKoHpFV1DrY=;
+        b=knrf+R5sb+f7I6sBgB+KMoPkr1Ytc0q/GADVYt12nY6cW/o31Cd0tBRpCInMpYAGtP
+         jN/GyD1fzJRUNQ+j3yt/aM/BAVQt6hJbiH4TamCTElYkD5J7Yu2qpsMBxPuPSAhGZshw
+         RkkmggBeM7YM3tMF9TdtcoMywwtrmkLeA91cSPA6tVrlCuR/ZB+C9sWcgnhiUVGETzAi
+         IL/TKF5Je9KTOnwG177FrUd+0IgFzjjQWTgbhhMBuQvX0ZZ6HZChSPqMGl+YQh4fcRb9
+         MnarlIaJpCB+3bfH5TFSltTJnFOT+3XpRttWqmfEqjk78v9Q7Y1i8nf1eD1RbrbOoS8E
+         /o7w==
+X-Forwarded-Encrypted: i=1; AL+hErEr0rcVag56YKiFkV8oU+b8WvRlH4fl9SzVOSIDiaLQHN/6578JQ3M58mA0WIF2EHGXgf6vMmLuOB2l@vger.kernel.org
+X-Gm-Message-State: AB4q+uEaepIVl7E60ncDBVK/Vv332T9ejtrt36gvmU+gkQBxFF5ksQkP
+	mJQQ+fglR1FkZorLH1GEobrWcqwSF5Nmqqv//NpkTw3kUct+/jWk3E4=
+X-Gm-Gg: AZFdTZezTm49tnKEklmZnezPrvj4GQXR2b55hoZvPKD0EThoyIHdY8m3yN2fDgZc/BP
+	MAEbvdPPmbMbnl32Y3YjtaN1JupBr9ujXsoJFcbD6tDfzlWi8MiACC0oV8/Gztoe+/E5DutnSOL
+	nfdQYcRwOOE2aI277rw5YO1qQtYblhWt29f+NCiEVHf2uu1vsdN82ajyyqP/JjaZo2rpLi6FW2K
+	RAoKR26eArVvhss0mobY9UB5NpmTaYTUchfdKXcQFXBL2ViNirhBpSy0WIWaqp3mgvdVBFuZdkc
+	ozHMdfsAAQsUjfh+UdJVo1KVRDdRJQ1mwMBKKsLuz5ClA+oAO1asJ1RElIYbKLCW9ZXKSER6DcR
+	3GtHwRzxYNdl/DXPJRmK8VqpKnExbAzhWbp8PLEM/UUc52czKQUYQZi7cJbgG8jcGD4HcsuMDSQ
+	1IhGhvalduTB7SvcKP/yhb/5jHWniKtXxNJIWCTR05f3B97kZgjeNFzblA7AwK/IkDdidX2jZXJ
+	b9hjnry8VLNu1PDGp5lf3ZMi+bE7IWrWEKBcrfJ/xbGHTGR2r+1PLdT2qyrkwYR3xT6+n46G7VG
+	lLhyYiC9WHutCTxaN7lm06/P9UODCAxEFquQdR1XrwS57tfDfsuiT86Y/vcd4Mg5oPTMXvWloaS
+	weJr10XOfC1vxyaLngYRmDYSyqlMZ1xq8HCk=
+X-Received: by 2002:a05:6a20:7f9e:b0:41c:2370:1961 with SMTP id adf61e73a8af0-42cb797ea14mr5334097637.75.1797853731900;
+        Mon, 21 Dec 2026 03:48:51 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:896f:a0a7:24c0:52b7])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d34fbcfsm5604312a12.25.2026.12.21.03.48.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 03:48:51 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Jarkko Nikula <jarkko.nikula@bitmer.com>,
+	Sen Wang <sen@ti.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	linux-sound@vger.kernel.org,
+	linux-omap@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] ASoC: ti: omap-dmic: Don't put the clock returned by clk_get_parent()
+Date: Mon, 21 Dec 2026 19:48:45 +0800
+Message-ID: <rc-900-20261201-vc-412-4fdd91e4168d@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -54,100 +103,44 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] drm/omap: reassign hw overlays left stale by
- suspend/resume
-To: "Kevin Hilman (TI)" <khilman@baylibre.com>,
- Andreas Kemnade <andreas@kemnade.info>
-Cc: dri-devel@lists.freedesktop.org, linux-omap@vger.kernel.org,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Neil Armstrong <neil.armstrong@linaro.org>, Benoit Parrot <bparrot@ti.com>
-References: <20261218-omapdrm-overlay-resume-v2-1-5a2ed1d7f3da@baylibre.com>
-Content-Language: en-US
-From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Autocrypt: addr=tomi.valkeinen@ideasonboard.com; keydata=
- xsFNBE6ms0cBEACyizowecZqXfMZtnBniOieTuFdErHAUyxVgtmr0f5ZfIi9Z4l+uUN4Zdw2
- wCEZjx3o0Z34diXBaMRJ3rAk9yB90UJAnLtb8A97Oq64DskLF81GCYB2P1i0qrG7UjpASgCA
- Ru0lVvxsWyIwSfoYoLrazbT1wkWRs8YBkkXQFfL7Mn3ZMoGPcpfwYH9O7bV1NslbmyJzRCMO
- eYV258gjCcwYlrkyIratlHCek4GrwV8Z9NQcjD5iLzrONjfafrWPwj6yn2RlL0mQEwt1lOvn
- LnI7QRtB3zxA3yB+FLsT1hx0va6xCHpX3QO2gBsyHCyVafFMrg3c/7IIWkDLngJxFgz6DLiA
- G4ld1QK/jsYqfP2GIMH1mFdjY+iagG4DqOsjip479HCWAptpNxSOCL6z3qxCU8MCz8iNOtZk
- DYXQWVscM5qgYSn+fmMM2qN+eoWlnCGVURZZLDjg387S2E1jT/dNTOsM/IqQj+ZROUZuRcF7
- 0RTtuU5q1HnbRNwy+23xeoSGuwmLQ2UsUk7Q5CnrjYfiPo3wHze8avK95JBoSd+WIRmV3uoO
- rXCoYOIRlDhg9XJTrbnQ3Ot5zOa0Y9c4IpyAlut6mDtxtKXr4+8OzjSVFww7tIwadTK3wDQv
- Bus4jxHjS6dz1g2ypT65qnHen6mUUH63lhzewqO9peAHJ0SLrQARAQABzTBUb21pIFZhbGtl
- aW5lbiA8dG9taS52YWxrZWluZW5AaWRlYXNvbmJvYXJkLmNvbT7CwY4EEwEIADgWIQTEOAw+
- ll79gQef86f6PaqMvJYe9QUCX/HruAIbAwULCQgHAgYVCgkICwIEFgIDAQIeAQIXgAAKCRD6
- PaqMvJYe9WmFD/99NGoD5lBJhlFDHMZvO+Op8vCwnIRZdTsyrtGl72rVh9xRfcSgYPZUvBuT
- VDxE53mY9HaZyu1eGMccYRBaTLJSfCXl/g317CrMNdY0k40b9YeIX10feiRYEWoDIPQ3tMmA
- 0nHDygzcnuPiPT68JYZ6tUOvAt7r6OX/litM+m2/E9mtp8xCoWOo/kYO4mOAIoMNvLB8vufi
- uBB4e/AvAjtny4ScuNV5c5q8MkfNIiOyag9QCiQ/JfoAqzXRjVb4VZG72AKaElwipiKCWEcU
- R4+Bu5Qbaxj7Cd36M/bI54OrbWWETJkVVSV1i0tghCd6HHyquTdFl7wYcz6cL1hn/6byVnD+
- sR3BLvSBHYp8WSwv0TCuf6tLiNgHAO1hWiQ1pOoXyMEsxZlgPXT+wb4dbNVunckwqFjGxRbl
- Rz7apFT/ZRwbazEzEzNyrBOfB55xdipG/2+SmFn0oMFqFOBEszXLQVslh64lI0CMJm2OYYe3
- PxHqYaztyeXsx13Bfnq9+bUynAQ4uW1P5DJ3OIRZWKmbQd/Me3Fq6TU57LsvwRgE0Le9PFQs
- dcP2071rMTpqTUteEgODJS4VDf4lXJfY91u32BJkiqM7/62Cqatcz5UWWHq5xeF03MIUTqdE
- qHWk3RJEoWHWQRzQfcx6Fn2fDAUKhAddvoopfcjAHfpAWJ+ENc7BTQROprNHARAAx0aat8GU
- hsusCLc4MIxOQwidecCTRc9Dz/7U2goUwhw2O5j9TPqLtp57VITmHILnvZf6q3QAho2QMQyE
- DDvHubrdtEoqaaSKxKkFie1uhWNNvXPhwkKLYieyL9m2JdU+b88HaDnpzdyTTR4uH7wk0bBa
- KbTSgIFDDe5lXInypewPO30TmYNkFSexnnM3n1PBCqiJXsJahE4ZQ+WnV5FbPUj8T2zXS2xk
- 0LZ0+DwKmZ0ZDovvdEWRWrz3UzJ8DLHb7blPpGhmqj3ANXQXC7mb9qJ6J/VSl61GbxIO2Dwb
- xPNkHk8fwnxlUBCOyBti/uD2uSTgKHNdabhVm2dgFNVuS1y3bBHbI/qjC3J7rWE0WiaHWEqy
- UVPk8rsph4rqITsj2RiY70vEW0SKePrChvET7D8P1UPqmveBNNtSS7In+DdZ5kUqLV7rJnM9
- /4cwy+uZUt8cuCZlcA5u8IsBCNJudxEqBG10GHg1B6h1RZIz9Q9XfiBdaqa5+CjyFs8ua01c
- 9HmyfkuhXG2OLjfQuK+Ygd56mV3lq0aFdwbaX16DG22c6flkkBSjyWXYepFtHz9KsBS0DaZb
- 4IkLmZwEXpZcIOQjQ71fqlpiXkXSIaQ6YMEs8WjBbpP81h7QxWIfWtp+VnwNGc6nq5IQDESH
- mvQcsFS7d3eGVI6eyjCFdcAO8eMAEQEAAcLBXwQYAQIACQUCTqazRwIbDAAKCRD6PaqMvJYe
- 9fA7EACS6exUedsBKmt4pT7nqXBcRsqm6YzT6DeCM8PWMTeaVGHiR4TnNFiT3otD5UpYQI7S
- suYxoTdHrrrBzdlKe5rUWpzoZkVK6p0s9OIvGzLT0lrb0HC9iNDWT3JgpYDnk4Z2mFi6tTbq
- xKMtpVFRA6FjviGDRsfkfoURZI51nf2RSAk/A8BEDDZ7lgJHskYoklSpwyrXhkp9FHGMaYII
- m9EKuUTX9JPDG2FTthCBrdsgWYPdJQvM+zscq09vFMQ9Fykbx5N8z/oFEUy3ACyPqW2oyfvU
- CH5WDpWBG0s5BALp1gBJPytIAd/pY/5ZdNoi0Cx3+Z7jaBFEyYJdWy1hGddpkgnMjyOfLI7B
- CFrdecTZbR5upjNSDvQ7RG85SnpYJTIin+SAUazAeA2nS6gTZzumgtdw8XmVXZwdBfF+ICof
- 92UkbYcYNbzWO/GHgsNT1WnM4sa9lwCSWH8Fw1o/3bX1VVPEsnESOfxkNdu+gAF5S6+I6n3a
- ueeIlwJl5CpT5l8RpoZXEOVtXYn8zzOJ7oGZYINRV9Pf8qKGLf3Dft7zKBP832I3PQjeok7F
- yjt+9S+KgSFSHP3Pa4E7lsSdWhSlHYNdG/czhoUkSCN09C0rEK93wxACx3vtxPLjXu6RptBw
- 3dRq7n+mQChEB1am0BueV1JZaBboIL0AGlSJkm23kw==
-In-Reply-To: <20261218-omapdrm-overlay-resume-v2-1-5a2ed1d7f3da@baylibre.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi,
+omap_dmic_select_fclk() gets the fck mux with clk_get_parent(), which
+takes no reference and returns the parent's own struct clk, and then
+calls clk_put() on it. This drops a clk_core reference the driver never
+took and frees the struct clk that the mux's clk_hw still points to.
+It happens on the first DMIC capture after probe on omap-abe-twl6040
+boards, which any user who can open the capture PCM can start. After
+root unbinds and rebinds omap-dmic, the next re-parent passes the freed
+clk to clk_set_parent() and puts it again: a use-after-free and a
+double free.
 
-On 18/12/2026 18:45, Kevin Hilman (TI) wrote:
-> drm_atomic_helper_suspend() saves the plane, CRTC and connector states,
-> but not omapdrm's global state.  Suspend's disable commit releases the
-> planes' hw overlays from the global overlay map; resume restores the
-> saved plane states, which still point at those overlays, and
-> omap_plane_atomic_check() keeps them since nothing seems to have
-> changed.  The map now says the overlays are free while planes use them,
-> and the next suspend warns when it releases them again:
-> 
->    WARNING: drivers/gpu/drm/omapdrm/omap_overlay.c:123 at omap_plane_atomic_check+0x3c4/0x470 [omapdrm]
-> 
-> Drop the hw overlays from the saved plane states before resuming, so
-> that the resume commit assigns overlays to the visible planes again.
-> 
-> Fixes: 2e54ff0e5430 ("drm/omap: dynamically assign hw overlays to planes")
-> Reported-by: Andreas Kemnade <andreas@kemnade.info>
-> Closes: https://lore.kernel.org/r/20261111224015.2003c9ba@kemnade.info
-> ---
-> Changes in v2:
-> - Drop the stale overlays from the saved suspend state in
->    omap_drm_resume() instead of in omap_plane_atomic_check(), as Tomi
->    suggested; normal commits are unchanged.
-> - Link to v1: https://lore.kernel.org/r/7hld5ql626.fsf@baylibre.com
-> 
-> Tomi: resume now reassigns every visible plane's overlays from an empty
-> map, so with several planes a plane can get a different overlay than it
-> had before suspend.  Is that acceptable, or should omapdrm also restore
-> its global state?
+Remove the clk_put(mux). The mux is only borrowed for clk_set_parent(),
+and the !mux error path already does not put it.
 
-I don't see an issue with that.
+Fixes: 573eda59c772 ("ASoC: dmic: Fix clock parenting")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+---
+Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y CONFIG_SND_SOC_OMAP_DMIC=m (object only, no new warnings).
+Not runtime-tested.
+Trigger: the first DMIC capture hw_params() after probe on an OMAP4 omap-abe-twl6040 board (any user who can open the capture PCM); the use-after-free needs a second re-parent after root unbinds and rebinds omap-dmic.
+Found by our LLM-integrated static analysis tool under development.
 
-Looks good to me. Andreas, can you test this?
+ sound/soc/ti/omap-dmic.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-  Tomi
+diff --git a/sound/soc/ti/omap-dmic.c b/sound/soc/ti/omap-dmic.c
+index dc54162f2d6b..12ac311ee970 100644
+--- a/sound/soc/ti/omap-dmic.c
++++ b/sound/soc/ti/omap-dmic.c
+@@ -345,7 +345,6 @@ static int omap_dmic_select_fclk(struct omap_dmic *dmic, int clk_id,
+ 		dmic->fclk_freq = freq;
+ 	}
+ 
+-	clk_put(mux);
+ 	clk_put(parent_clk);
+ 
+ 	return ret;
 
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
