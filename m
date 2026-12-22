@@ -1,65 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797932673;
-	b=RDFKrc33b0pZl8hRtAxLTA1yNKKhHDo4I0TmiXI0URPgFTR6z7wV5zgPo8r+TUxcJuAB
-	 QY82jKCzjNRIyoEZv91R08GpuLj3xgcYvKE6TZqdtIR/Wssmc+WRq0VKshPJow0Q1Q32a
-	 inmm+mZYagA8RFIAygV7D2B09muSHaf7F5k7VPXv7kVaG1daaW8ShGMaJ0HHgO7kmAYCs
-	 YNfQWFrDLoHM3NlGP7f5w7pezuxadxHt2lQMcn7mW/T9y9T5ZTA9CrXHS+PXA/U0nY1K4
-	 S/dXw88T3oiqTou9s6FuWEl183NtkbZgqb0arnIuZlWqO9GbiKoI55Dwi7z9NzSX++w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797932673;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=4XLVBB1Pmz0ur34gG+OzSSgqVxF+VJc7vXe0tkM5ZnA=;
-	b=Ct6g/63RiQkDPUobsVBsLIKHGAbfXMp+nL22oqysnyKNBqLkkW8A7tGJuQPdmjNAM+I1
-	 pv1XwcVhpRYDAv3ev0GM9KoPfawTs4BO78U0V0q3cP2wH5sX1xObZAD/ixQqZSsaGNHRp
-	 s+0GmGHLQ5LNMO0EcAkt+74g+S+RIayZyFBWQU+axoaxRnoJMkT8dYOEFSpkgmlbmQh5/
-	 XencE8TP86EY93vIBST6EmJIyxOrGBzodWKp1ON02ViRTYdkUqmiDQWHR5ovbyzkbn4ss
-	 2skNjHZWc5MQrp+y37buIzDAge+WNRnqB6Z+N2zbpKsMClHqRIjCJP4ol13Y1AUiQGg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=g1odkGNK;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797939963;
+	b=TvU2azntRDAEOnEnOfpCQ7Ht3l3Zn5UlJoGP6O8WuVLt98TKJEzqK7ysCEl1xcHFQDPr
+	 s4k+Ymv7K14PDDBGOUalfSdZj8/iWaQeqIikH+waEy6D8hrZ6dM6RiEiYeMghP92pg6Kd
+	 MWYGvJe75Qlbw2czK+9CyLBltkhEWZTEdlseSS8Dl+fugodXAIPEOYsZw6FZUdbB7bklV
+	 5RTls21oz9ewn7rdAKE5Vya3a9fS4Tl/bmABnwJXJvwzuzEc/HzjOkKd+cp6EoRS5Lv/1
+	 qqIYzaQLnMygBo6cA4Xgjgqn4TAhRD9EpFg4WRBJ/TKk7Kl56ZO3ZgjyM/BMv7H44Og==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797939963;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=CAQa/ZbhHJ8i1goWoxzbSFib74jx10EwHTJhmkfyZvg=;
+	b=maMLoNspJGx2TrpUvcnjo3f/YG6JqUCK8zdLl2LGQjJYfvyEhuOhivDwP8tuvaDLsCoD
+	 4YNqTg1to1PLb/Y2Gn7TWJEjamc/pzJ0DMntSeza42j/QUMkiIKwRd3BRdkDPxWrAOmeI
+	 tHYVdB0y0iXAJVQOAlcwogmtFyeSee7u076tjBYW9pUIAAS1MtsnAcSvBtzVlnA8p/VmR
+	 b7HxVO5sZbWn+K9mh3fjzPN9xJ1AIe1LLE8wOSc72OxO7FNht8EVV/6slfAl39bRpZlC8
+	 SNXY0prNQdeh0KY9rpIg59Hhs5/MxbjmlAr/Vh+bYMMTE6ie8D/CHykzDRKp6u9AzgQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JX64fP8V;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.48
+Received: from mail-vs1-f48.google.com (mail-vs1-f48.google.com [209.85.217.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32AEA606A31A
-	for <linux-omap@vger.kernel.org>; Tue, 22 Dec 2026 09:44:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32AEA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20BE9606A688
+	for <linux-omap@vger.kernel.org>; Tue, 22 Dec 2026 11:46:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20BE9606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=g1odkGNK
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=4XLVBB1Pmz0ur34gG+OzSSgqVxF+VJc7vXe0tkM5ZnA=; t=1797932672; x=1799142272; 
-	b=g1odkGNKrtAbdSLNCtSJ1SMzlXy72fkwXoNkzor1k36d6bPDJhBWuPDL5MOgk3UukjDeRBVBkwm
-	IUXG8zrceDoB7s4tHYtNnpsorOjY3bcXNtAG6ZV7ck6n69QTGN3ghaTMjBZ2cZeFTvmTx0DFTdHTK
-	/jvPKZOxG/0hEYOU9SjlJiQwFTtv2QZG80d/gjpH1QH7LLnitDr+9exzTbPXiQPJGKgPP8ktddMGc
-	+IF3Pl0w2welXRU7TEGp73h5hN19xeHK3q7smQ1MGoPDWmXKhav2q2csiN1ok9beQvQ8kAv/iG4WX
-	nkFGV01KOmVYQJ3aj3QNDrbuf6LUhGEDMuSw==;
-Date: Tue, 22 Dec 2026 10:44:25 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Cc: "Kevin Hilman (TI)" <khilman@baylibre.com>,
- dri-devel@lists.freedesktop.org, linux-omap@vger.kernel.org, Maarten
- Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
- <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Neil Armstrong
- <neil.armstrong@linaro.org>, Benoit Parrot <bparrot@ti.com>
-Subject: Re: [PATCH v2] drm/omap: reassign hw overlays left stale by
- suspend/resume
-Message-ID: <20261222104425.4825d7a1@kemnade.info>
-In-Reply-To: <1e70a231-c263-45a9-8950-1775a9bc4ffd@ideasonboard.com>
-References: <20261218-omapdrm-overlay-resume-v2-1-5a2ed1d7f3da@baylibre.com>
-	<c682f298-3017-4f72-98c4-1da8b583004a@ideasonboard.com>
-	<20261221140242.6508c9aa@kemnade.info>
-	<1e70a231-c263-45a9-8950-1775a9bc4ffd@ideasonboard.com>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JX64fP8V
+Received: by mail-vs1-f48.google.com with SMTP id ada2fe7eead31-74ab99038afso497270137.3
+        for <linux-omap@vger.kernel.org>; Tue, 22 Dec 2026 03:45:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797939959; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JLRu9Q9zgMxuKsiBTMRz1mw3dYXbuKRJ/yYSBHGm1VxoAPN4324vgaDconVcaIvd8+
+         USILRlteGlLShX7EoVp/HQkzKekK5sz5bDI3Mhz6b/YUu+vOBADOxSMLlm9xSZCMCt/o
+         ALaG54U2z04RoAtjliCDAyXBwqbpvnk5XemI73Eu2reH8OvGcz0EBPYqhbu2FjuiiUAb
+         xVv0SZl6e7VSfOgfXbl7ENU/CjZ9nkYLpsfKmi9eJfeHJqkMlRjJqw800aPkD7C1FPBP
+         VMBQZFthwT//HXIpAuS5ksXWLM1QNsPE6Diu+6BuWXow8HWGY+62TJaO0unmjWxczUb9
+         maHQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=CAQa/ZbhHJ8i1goWoxzbSFib74jx10EwHTJhmkfyZvg=;
+        fh=sq8xqtECPl4TBjqW+hR9Lz9iQ1sNoZAUmpo+TxqzwiI=;
+        b=XV7uju8QXH+voiOvoAI4Yqwv0x/esaBMIX3mX9MXMuSRqDTEr99RF0ax0edvXUX+Bj
+         KD4EnipRX6uzS10l8umPzutVBcnXUjZaNv16b6kjj7nY6c//JwqbqfawQToOCRO6gqFB
+         G9Zo/VH2GRXKX9m6H0yb/f0UmgCwkBqPawl1m68eBv5ZJ9k25S2DMGBF4YxoW9kJWK4h
+         l44BtVxowMPVnhPCOQDdqgsXz33kR0WZ3Kid/TAdAarPx56mRybx1ph4RCLxBj+yJpDR
+         2aqHC8o7YBE8cJut9WE+yZMYw2G2Fr3up/2edOLX87jCPIfmbBRfSFb2HFIgre4hVjuy
+         SHgA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797939959; x=1798544759; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=CAQa/ZbhHJ8i1goWoxzbSFib74jx10EwHTJhmkfyZvg=;
+        b=JX64fP8VNCe/MonZfWJ9v6877v8n5uH4o7tyP1zdoqo3PxF9taQsBjNepvcaPDL3P1
+         Z6YFHgZzERBINmw7hl9SS8+qJaf4Wzn9XU9RQ5X/VETpVy8QEuf0e7JwdSrKUJUEh60J
+         IZWdOhCWz8Rj+Tw1BxsxBA35Qyq8ereRly1F7Cl/jLAMYygaNzbQvldbOwE52JAfknfc
+         QDBmzO02sCKtPSlPifde+5GvWdWlZ+vz2LD46byAX4q/FyyySNkp+UUB5DIB8ODT7f3G
+         gWxZKVP1soViHGnS1u8agyijAtf6lasPu4FnhAyMngwufW7QWeluCzlkCoBSQ8e7G/i/
+         PJtw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797939959; x=1798544759;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CAQa/ZbhHJ8i1goWoxzbSFib74jx10EwHTJhmkfyZvg=;
+        b=ZBqkT7VupH+vf9Xlqlk54sgs4Ddx0gE54hxEygduHWl0hPWLr+jWExAZbM7eqGlzAa
+         zgE6Ge39VTR31p7HLcea9BPh2Hv8S1MIUUIY/nGVwDq33jiNOut6U8Zz3XLjli0jhviz
+         TDx9XSzItzdGFmeNTi348Wp5tvR+7sHASUglfeCPkP4TOUSrpyw+PTMEtY3y2C8UMtZ8
+         JFI5Z1EO94FLkQBrFCbouvMdzZTBraj/6XVK0eWvQSR+AuKprfQRM1++QEg7Ue8drFd8
+         ZSLbvetu9wdZ00w5Vy4vmx6m9MqljLZFmftHp2W0GPpF2dp4BFi7HzjS/CkWf6MsJkdl
+         ZS7Q==
+X-Forwarded-Encrypted: i=1; AL+hErFmBxs+eFQ/1s/LXHF3vx2EBYKvVNMsukeiPWN79rxwuYikmlF0wecpeGgtgo6YUWxlC59Z/js7w726@vger.kernel.org
+X-Gm-Message-State: AB4q+uH/+tF8qnopxfH+frG0PqJCshvI6Shj9/+OPqyUn6ve1BSBVtLc
+	NV6KuZ59CNHO1IkdyOJMg+It91A8VOZijtwMsvREDqgnkjRabXedgEUpq3gHO0O6LD0FtUHOXyx
+	ar8haukx7aLlKOz1Hd+jl30Y7pQPVF18=
+X-Gm-Gg: AZFdTZecCT7xcVhH5YLfAdceOx89FH2s8OlxkKOLRFiTC8BCoVTfnrDkkcUVd/V4d3a
+	PS44p6VnEgYl08SEXsuT1HQova32hEKsKrqiBwCcb+uO6uTSCC6jzqz2KaCnjlCXzqqxxbsMQXG
+	iJWhwSWIzwY9qhJXtsVeQNaTDwId19gEI3BiKcQjFaYhiH9zzuuboHpeNJK63GFR2502+EMW0Mr
+	RUZjz31EVJAmIU4sqfHvBNjQri6WbzSNC1KsYSr6I2tDQMJlhBFAYnwhctQdCHkE3yDBX8v9Pj4
+	qfsNaRPBxeKrE/yRN+09Iw1yk6FwWDCRefty3IDbvpOlDbh7pOtE6Xw6yvtOc/MXLrAvddQZvdz
+	OjGJyL7NcR0Oi4ZT3dHo8/xMX0lIdLj3VeDsRDtV/WoxZUjhyH/jy68EGOXAjo9qNzPtn4YSumk
+	Zri6Jp6P0=
+X-Received: by 2002:a05:6102:3fa1:b0:7db:320c:8f3a with SMTP id
+ ada2fe7eead31-7ddc003d907mr468544137.27.1797939959104; Tue, 22 Dec 2026
+ 03:45:59 -0800 (PST)
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -69,67 +105,86 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <20261221-overo-fixes-v1-0-7de627965441@gmail.com>
+ <20261221-overo-fixes-v1-1-7de627965441@gmail.com> <20261222094753.57ece96e@kemnade.info>
+In-Reply-To: <20261222094753.57ece96e@kemnade.info>
+From: Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
+Date: Tue, 22 Dec 2026 04:45:47 -0700
+X-Gm-Features: Aa3M54quMg0BWcBmNqPYyr_gGiWrAzWVEpvi8D5sJBX5yFyRGP8sYHoqrfzluy8
+Message-ID: <CAKs2nDffpopJnFXzw8-CGsbc7xvNR35rjOV6iTx2gfaaN0Oe3w@mail.gmail.com>
+Subject: Re: [PATCH 1/2] ARM: dts: ti: omap: overo: fix polarity of the WiFi
+ nReset regulator
+To: Andreas Kemnade <andreas@kemnade.info>
+Cc: Andrey Vyetchnost via B4 Relay <devnull+andrey.vyetchnost.gmail.com@kernel.org>, 
+	Aaro Koskinen <aaro.koskinen@iki.fi>, Kevin Hilman <khilman@baylibre.com>, 
+	Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-omap@vger.kernel.org, 
+	devicetree@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, 21 Dec 2026 15:06:01 +0200
-Tomi Valkeinen <tomi.valkeinen@ideasonboard.com> wrote:
+On Tue, Dec 22, 2026 at 1:49=E2=80=AFAM Andreas Kemnade <andreas@kemnade.in=
+fo> wrote:
+>
+> On Mon, 21 Dec 2026 15:41:33 -0700
+> Andrey Vyetchnost via B4 Relay <devnull+andrey.vyetchnost.gmail.com@kerne=
+l.org> wrote:
+>
+> > From: Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
+> >
+> > The W3CBW003C WiFi module's nReset line (gpio_16) is dscribed as a
+> > fixed regulator, used as the vqmmc-supply of mmc2, but without the
+> > enable-active-high property. A fixed regulator without it is active
+> > low, so when the MMC core enables vqmmc to power up the card, it drives
+> > nReset low and holds the module in reset during initialisation:
+> >
+> >   mmc1: Failed to initialize a non-removable card
+> >
+> > Enabling the regulator has to release the module from reset, so the
+> > line must be driven high. Add enable-active-high, which also matches
+> > the GPIO_ACTIVE_HIGH flag already in the gpio property. With it, the
+> > SDIO card is detected, libertas_sdio loads its firmware and wlan0
+> > comes up.
+> >
+> > Tested on a Gumstix Overo FE (OMAP3530 ES3.1) on a Tobi with
+> > Linux 6.18.67.
+> >
+> > Fixes: 94647a30124e ("ARM: dts: omap3-overo: Enable WiFi/BT combo")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
+> > ---
+> >  arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi | 1 +
+> >  1 file changed, 1 insertion(+)
+> >
+> > diff --git a/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi b/arch/arm=
+/boot/dts/ti/omap/omap3-overo-base.dtsi
+> > index 2793821b2..dde53b9eb 100644
+> > --- a/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi
+> > +++ b/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi
+> > @@ -70,6 +70,7 @@ w3cbw003c_wifi_nreset: regulator-w3cbw003c-wifi-nrese=
+t {
+>
+> so why it is a regulator in the first place? If you want to fix anything =
+about the reset line,
+> you should use mmc-pwrseq-simple.
+>
+Good point. It has been a regulator since the WiFi/BT support was added
+in 2014. v2 replaces it with an mmc-pwrseq-simple node (reset-gpios =3D
+<&gpio1 16 GPIO_ACTIVE_LOW>, post-power-on-delay-ms =3D <10>) and drops
+the vqmmc-supply of mmc2.
+>
+> And while you are on it, you might check whether whether you want a
+> wakeup irq (some extended-interrupts with &omap3_pmx_core)
+>
+I tried that: interrupts-extended =3D <&intc 86 &omap3_pmx_core 0x12e>
+(sdmmc2_dat1). The wake IRQ is registered, but with the 4-bit bus it
+never fires: the SD8686 predates SDIO 3.0 and signals its interrupt on
+DAT1 only while the clock runs, so after runtime suspend the controller
+misses it and libertas times out ("command 0x0006 timed out"). With
+bus-width =3D <1> it does wake and works, but iperf3 drops from about 8.5
+to 5.5-6.5 Mbit/s, so I left it out of this series. Locally I keep mmc2
+out of runtime suspend instead. Happy to send the 1-bit variant as a
+separate patch if you think it is the better default.
 
-> Hi,
-> 
-> On 21/12/2026 15:02, Andreas Kemnade wrote:
-> > On Mon, 21 Dec 2026 11:09:14 +0200
-> > Tomi Valkeinen <tomi.valkeinen@ideasonboard.com> wrote:
-> >   
-> >> Hi,
-> >>
-> >> On 18/12/2026 18:45, Kevin Hilman (TI) wrote:  
-> >>> drm_atomic_helper_suspend() saves the plane, CRTC and connector states,
-> >>> but not omapdrm's global state.  Suspend's disable commit releases the
-> >>> planes' hw overlays from the global overlay map; resume restores the
-> >>> saved plane states, which still point at those overlays, and
-> >>> omap_plane_atomic_check() keeps them since nothing seems to have
-> >>> changed.  The map now says the overlays are free while planes use them,
-> >>> and the next suspend warns when it releases them again:
-> >>>
-> >>>     WARNING: drivers/gpu/drm/omapdrm/omap_overlay.c:123 at omap_plane_atomic_check+0x3c4/0x470 [omapdrm]
-> >>>
-> >>> Drop the hw overlays from the saved plane states before resuming, so
-> >>> that the resume commit assigns overlays to the visible planes again.
-> >>>
-> >>> Fixes: 2e54ff0e5430 ("drm/omap: dynamically assign hw overlays to planes")
-> >>> Reported-by: Andreas Kemnade <andreas@kemnade.info>
-> >>> Closes: https://lore.kernel.org/r/20261111224015.2003c9ba@kemnade.info
-> >>> ---
-> >>> Changes in v2:
-> >>> - Drop the stale overlays from the saved suspend state in
-> >>>     omap_drm_resume() instead of in omap_plane_atomic_check(), as Tomi
-> >>>     suggested; normal commits are unchanged.
-> >>> - Link to v1: https://lore.kernel.org/r/7hld5ql626.fsf@baylibre.com
-> >>>
-> >>> Tomi: resume now reassigns every visible plane's overlays from an empty
-> >>> map, so with several planes a plane can get a different overlay than it
-> >>> had before suspend.  Is that acceptable, or should omapdrm also restore
-> >>> its global state?  
-> >>
-> >> I don't see an issue with that.
-> >>
-> >> Looks good to me. Andreas, can you test this?
-> >>  
-> > Nothing odd with it here,
-> > 
-> > Tested-by: Andreas Kemnade <andreas@kemnade.info> # TD028TTEC1/DM3730
-> > 
-> > Do we need any more multi-output testing?  
-> More testing never hurts, but I don't see anything here that 
-> specifically would be affected by multiple displays. But if you have a 
-> board with two displays and can test it there, I don't mind =).
-> 
-Basically same observations, issue with 2nd suspend, solved by this patch.
-
-But I ran into some other issue while testing that, dss powerdomain did not
-enter target state in suspend when doing dsi writes in a dsi panel unprepare
-function, but that is another unrelated issue.
-
-Regards,
-Andreas
+Thanks for the review,
+Andrey
