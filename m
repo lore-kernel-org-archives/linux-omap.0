@@ -1,101 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797939963;
-	b=TvU2azntRDAEOnEnOfpCQ7Ht3l3Zn5UlJoGP6O8WuVLt98TKJEzqK7ysCEl1xcHFQDPr
-	 s4k+Ymv7K14PDDBGOUalfSdZj8/iWaQeqIikH+waEy6D8hrZ6dM6RiEiYeMghP92pg6Kd
-	 MWYGvJe75Qlbw2czK+9CyLBltkhEWZTEdlseSS8Dl+fugodXAIPEOYsZw6FZUdbB7bklV
-	 5RTls21oz9ewn7rdAKE5Vya3a9fS4Tl/bmABnwJXJvwzuzEc/HzjOkKd+cp6EoRS5Lv/1
-	 qqIYzaQLnMygBo6cA4Xgjgqn4TAhRD9EpFg4WRBJ/TKk7Kl56ZO3ZgjyM/BMv7H44Og==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797940207;
+	b=iKyGp+wUEL07bqZ+rlvncKr5IL5weiXykd5uEJEv+ppjx+++LCA8N/d1IRL3NJpN1SeC
+	 beRQlmq485iHIarUksHJaYW8zLuorqDUcAVPeJXVLzbUIbOeDqtbfBtJDAOA2u59tKFm3
+	 v63dvuxujX8pDX0+58XlT4tAUVd4BUq+BPCZ5ZJmfhmlbq/I33fXnHnubqByM0eySvF2h
+	 VtjV1xeDYxQpaKWLaxY+4TDtKn5H/7NnkivD3ccwQszTjtzNXeL1K9vKm6GgtdDyfTbtp
+	 AinUBeGm/3zun8Q5d5GmBDHDkv7oThavfpq+3hT7ABJyqPDh+AALDDy5w8yF95IP6uQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797939963;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=CAQa/ZbhHJ8i1goWoxzbSFib74jx10EwHTJhmkfyZvg=;
-	b=maMLoNspJGx2TrpUvcnjo3f/YG6JqUCK8zdLl2LGQjJYfvyEhuOhivDwP8tuvaDLsCoD
-	 4YNqTg1to1PLb/Y2Gn7TWJEjamc/pzJ0DMntSeza42j/QUMkiIKwRd3BRdkDPxWrAOmeI
-	 tHYVdB0y0iXAJVQOAlcwogmtFyeSee7u076tjBYW9pUIAAS1MtsnAcSvBtzVlnA8p/VmR
-	 b7HxVO5sZbWn+K9mh3fjzPN9xJ1AIe1LLE8wOSc72OxO7FNht8EVV/6slfAl39bRpZlC8
-	 SNXY0prNQdeh0KY9rpIg59Hhs5/MxbjmlAr/Vh+bYMMTE6ie8D/CHykzDRKp6u9AzgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797940207;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Ct2zgAbNYtEVKwTQvLbM48l5n0jxlDcWQkhgtvSvMrg=;
+	b=luysc22ZNw5m3xvED/qcRJmhPy1DHxcixX8CYKqC8NTTbirJSqSNr9EmikmaIH8Eq/JX
+	 nRiXOkmjiAQHBNAOVV4FXJ/9XH5TrWRfhtFmqPz/8HnGJLLYLsrxMJH2CsxZEldoQFBb8
+	 3eT/EU8FLJJTLzYCWfDicGum+/1fox7fdN2tlTtrOMIjnXThOHzTvE0iXhJxSBuMNFgbo
+	 7ywuoVWoo1/ov0+u9l7jvFLYo+Upeg2/baw2jt0ZkyUE1Q9te2sNg6HaMX/qVCSPUQEcH
+	 TGnW/KJmwfTXK5AnRUsaJH9TmHsAf6cXteFcdBFSG/bxwwkYlWKlQbv0O3Nf113rTpQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JX64fP8V;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.48
-Received: from mail-vs1-f48.google.com (mail-vs1-f48.google.com [209.85.217.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4siJfrA;
+	arc=fail smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B93B606A686;
+	Tue, 22 Dec 2026 11:50:07 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4siJfrA
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797940207;
+	b=VkVbopuNr7mB0O2QKGYif9N5vGXc4IIzSZs8dZub2Q0f9dNqp1ZOn1QdtmbE2jf2uKBh
+	 A+7nZHdae47njlzBVwfE3vLgiUmwmNqQV7uEh/+TwM74f5FeM/zd+maHjSqOezO4w+t4L
+	 bzt9PjZMMrTVHMmmodNIJsb27KrPrwb6y1gz3nYnUtaYvbCFbnfOp0gV2o8KmHVxLIsvj
+	 9k1JkNcohN+wDVelNjEusKh0st11L0Wn2E5Dr/4uJkZPaHscSPuKgg2fP/RCcfXFudQkE
+	 e4pAfXdIGjgBJI18iEDaQi2uq3atzBQu0eqK3dtATSCNAhzLbaMvMsX0Bx2WOZCAGrg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797940207;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Ct2zgAbNYtEVKwTQvLbM48l5n0jxlDcWQkhgtvSvMrg=;
+	b=WmT8v8CqnIFYxFp4LSz/enspdH1NbqSGwy1eVMC56ioolxjkBkxJSR8JiPYN2Ms+t/1E
+	 qSnK2+E9QPrMOA/aiZNkWg1Wn7VqVq6vjy/eUNwmJOqB6h/6kvTi2d8DiNEj4x+rwQoNW
+	 x8ozJ6uxWtyZi/2ktjEorL5d92+fd7hfkw7iUPsQokS0fBpCp2puZLQBgEQYSGPd5Yt5X
+	 7KtS9t46eVMTl57wVW8i1DB2YICY3gTVGXjTcDeKM7kD2W4Nr+2mRIRYVhrQ7kiwlCzmB
+	 m61ekcd4Wg6hxF9tkMsyZXrGWXK33Vatbl4BybayAwKKM/eS/cOvmiN00pcADcYsk8w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20BE9606A688
-	for <linux-omap@vger.kernel.org>; Tue, 22 Dec 2026 11:46:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20BE9606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JX64fP8V
-Received: by mail-vs1-f48.google.com with SMTP id ada2fe7eead31-74ab99038afso497270137.3
-        for <linux-omap@vger.kernel.org>; Tue, 22 Dec 2026 03:45:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797939959; cv=none;
-        d=google.com; s=arc-20260327;
-        b=JLRu9Q9zgMxuKsiBTMRz1mw3dYXbuKRJ/yYSBHGm1VxoAPN4324vgaDconVcaIvd8+
-         USILRlteGlLShX7EoVp/HQkzKekK5sz5bDI3Mhz6b/YUu+vOBADOxSMLlm9xSZCMCt/o
-         ALaG54U2z04RoAtjliCDAyXBwqbpvnk5XemI73Eu2reH8OvGcz0EBPYqhbu2FjuiiUAb
-         xVv0SZl6e7VSfOgfXbl7ENU/CjZ9nkYLpsfKmi9eJfeHJqkMlRjJqw800aPkD7C1FPBP
-         VMBQZFthwT//HXIpAuS5ksXWLM1QNsPE6Diu+6BuWXow8HWGY+62TJaO0unmjWxczUb9
-         maHQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=CAQa/ZbhHJ8i1goWoxzbSFib74jx10EwHTJhmkfyZvg=;
-        fh=sq8xqtECPl4TBjqW+hR9Lz9iQ1sNoZAUmpo+TxqzwiI=;
-        b=XV7uju8QXH+voiOvoAI4Yqwv0x/esaBMIX3mX9MXMuSRqDTEr99RF0ax0edvXUX+Bj
-         KD4EnipRX6uzS10l8umPzutVBcnXUjZaNv16b6kjj7nY6c//JwqbqfawQToOCRO6gqFB
-         G9Zo/VH2GRXKX9m6H0yb/f0UmgCwkBqPawl1m68eBv5ZJ9k25S2DMGBF4YxoW9kJWK4h
-         l44BtVxowMPVnhPCOQDdqgsXz33kR0WZ3Kid/TAdAarPx56mRybx1ph4RCLxBj+yJpDR
-         2aqHC8o7YBE8cJut9WE+yZMYw2G2Fr3up/2edOLX87jCPIfmbBRfSFb2HFIgre4hVjuy
-         SHgA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797939959; x=1798544759; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=CAQa/ZbhHJ8i1goWoxzbSFib74jx10EwHTJhmkfyZvg=;
-        b=JX64fP8VNCe/MonZfWJ9v6877v8n5uH4o7tyP1zdoqo3PxF9taQsBjNepvcaPDL3P1
-         Z6YFHgZzERBINmw7hl9SS8+qJaf4Wzn9XU9RQ5X/VETpVy8QEuf0e7JwdSrKUJUEh60J
-         IZWdOhCWz8Rj+Tw1BxsxBA35Qyq8ereRly1F7Cl/jLAMYygaNzbQvldbOwE52JAfknfc
-         QDBmzO02sCKtPSlPifde+5GvWdWlZ+vz2LD46byAX4q/FyyySNkp+UUB5DIB8ODT7f3G
-         gWxZKVP1soViHGnS1u8agyijAtf6lasPu4FnhAyMngwufW7QWeluCzlkCoBSQ8e7G/i/
-         PJtw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797939959; x=1798544759;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CAQa/ZbhHJ8i1goWoxzbSFib74jx10EwHTJhmkfyZvg=;
-        b=ZBqkT7VupH+vf9Xlqlk54sgs4Ddx0gE54hxEygduHWl0hPWLr+jWExAZbM7eqGlzAa
-         zgE6Ge39VTR31p7HLcea9BPh2Hv8S1MIUUIY/nGVwDq33jiNOut6U8Zz3XLjli0jhviz
-         TDx9XSzItzdGFmeNTi348Wp5tvR+7sHASUglfeCPkP4TOUSrpyw+PTMEtY3y2C8UMtZ8
-         JFI5Z1EO94FLkQBrFCbouvMdzZTBraj/6XVK0eWvQSR+AuKprfQRM1++QEg7Ue8drFd8
-         ZSLbvetu9wdZ00w5Vy4vmx6m9MqljLZFmftHp2W0GPpF2dp4BFi7HzjS/CkWf6MsJkdl
-         ZS7Q==
-X-Forwarded-Encrypted: i=1; AL+hErFmBxs+eFQ/1s/LXHF3vx2EBYKvVNMsukeiPWN79rxwuYikmlF0wecpeGgtgo6YUWxlC59Z/js7w726@vger.kernel.org
-X-Gm-Message-State: AB4q+uH/+tF8qnopxfH+frG0PqJCshvI6Shj9/+OPqyUn6ve1BSBVtLc
-	NV6KuZ59CNHO1IkdyOJMg+It91A8VOZijtwMsvREDqgnkjRabXedgEUpq3gHO0O6LD0FtUHOXyx
-	ar8haukx7aLlKOz1Hd+jl30Y7pQPVF18=
-X-Gm-Gg: AZFdTZecCT7xcVhH5YLfAdceOx89FH2s8OlxkKOLRFiTC8BCoVTfnrDkkcUVd/V4d3a
-	PS44p6VnEgYl08SEXsuT1HQova32hEKsKrqiBwCcb+uO6uTSCC6jzqz2KaCnjlCXzqqxxbsMQXG
-	iJWhwSWIzwY9qhJXtsVeQNaTDwId19gEI3BiKcQjFaYhiH9zzuuboHpeNJK63GFR2502+EMW0Mr
-	RUZjz31EVJAmIU4sqfHvBNjQri6WbzSNC1KsYSr6I2tDQMJlhBFAYnwhctQdCHkE3yDBX8v9Pj4
-	qfsNaRPBxeKrE/yRN+09Iw1yk6FwWDCRefty3IDbvpOlDbh7pOtE6Xw6yvtOc/MXLrAvddQZvdz
-	OjGJyL7NcR0Oi4ZT3dHo8/xMX0lIdLj3VeDsRDtV/WoxZUjhyH/jy68EGOXAjo9qNzPtn4YSumk
-	Zri6Jp6P0=
-X-Received: by 2002:a05:6102:3fa1:b0:7db:320c:8f3a with SMTP id
- ada2fe7eead31-7ddc003d907mr468544137.27.1797939959104; Tue, 22 Dec 2026
- 03:45:59 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id B92A41F000DB;
+	Tue, 22 Dec 2026 11:50:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797940207;
+	bh=Ct2zgAbNYtEVKwTQvLbM48l5n0jxlDcWQkhgtvSvMrg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=j4siJfrAgYudPtxoj/Itc0CmgCJbpJdWBFy3Ih3TUzIbSu9j2PVXckHMephpjw3S3
+	 89YRlhv35+mWNhOy7RcVOCljHSHWqAims4Cs7GkWWYwH72QsszmUIUldjooJDSzkup
+	 rbXz7zL5pZgnfdFJnFyY/PP7CeJgDD+1hmDhCFkEdr1xl70vnofAeEB7mESuDx8ci0
+	 NboPRy00/817wfndCcYSc+a1Sfz+bcFgU6+xu31PRn6Ur/6y3zWVGZb4ccWaQpZ0jT
+	 V/jNoBNeYiQSnf1/R8IuHK/DRm0kSkKCXab0ehJEqEkTjPSTxTVC4XdKHIMctxbTTN
+	 eSEGQXV/9KC6Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4AF5056754;
+	Tue, 22 Dec 2026 11:50:06 +0000 (UTC)
+From: Andrey Vyetchnost via B4 Relay <devnull+andrey.vyetchnost.gmail.com@kernel.org>
+Date: Tue, 22 Dec 2026 04:50:03 -0700
+Subject: [PATCH v2 1/2] ARM: dts: ti: omap: overo: use mmc-pwrseq-simple
+ for the WiFi nReset
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -105,86 +83,96 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221-overo-fixes-v1-0-7de627965441@gmail.com>
- <20261221-overo-fixes-v1-1-7de627965441@gmail.com> <20261222094753.57ece96e@kemnade.info>
-In-Reply-To: <20261222094753.57ece96e@kemnade.info>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261222-overo-fixes-v2-1-8543c7e5609c@gmail.com>
+References: <20261222-overo-fixes-v2-0-8543c7e5609c@gmail.com>
+In-Reply-To: <20261222-overo-fixes-v2-0-8543c7e5609c@gmail.com>
+To: Aaro Koskinen <aaro.koskinen@iki.fi>, 
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
+ Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-omap@vger.kernel.org, devicetree@vger.kernel.org, 
+ stable@vger.kernel.org, Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797940205; l=2609;
+ i=andrey.vyetchnost@gmail.com; s=20261221; h=from:subject:message-id;
+ bh=VRH88fG3PlIsdtRklPbfZJiOYE+GnDaQlbU9o3DlmlI=;
+ b=Yh+82SWlfRTVGFPkrJmTrHDkDfaUvKpryi+6MPNvd7ahsXSDUKRtvLlqvSubVtCTRvHSkQlF/
+ rAFsooeJYyADKPwfmWn2e8YHLyuIVPkXMkGMrnhrVhAX9luT+QzFGcU
+X-Developer-Key: i=andrey.vyetchnost@gmail.com; a=ed25519;
+ pk=BY/vTaNMJOYvKhLwato2Ci6YRKgX5gQp+diwUL2/zlM=
+X-Endpoint-Received: by B4 Relay for andrey.vyetchnost@gmail.com/20261221
+ with auth_id=1954
+X-Original-From: Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
+Reply-To: andrey.vyetchnost@gmail.com
+Content-Transfer-Encoding: 7bit
+
 From: Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
-Date: Tue, 22 Dec 2026 04:45:47 -0700
-X-Gm-Features: Aa3M54quMg0BWcBmNqPYyr_gGiWrAzWVEpvi8D5sJBX5yFyRGP8sYHoqrfzluy8
-Message-ID: <CAKs2nDffpopJnFXzw8-CGsbc7xvNR35rjOV6iTx2gfaaN0Oe3w@mail.gmail.com>
-Subject: Re: [PATCH 1/2] ARM: dts: ti: omap: overo: fix polarity of the WiFi
- nReset regulator
-To: Andreas Kemnade <andreas@kemnade.info>
-Cc: Andrey Vyetchnost via B4 Relay <devnull+andrey.vyetchnost.gmail.com@kernel.org>, 
-	Aaro Koskinen <aaro.koskinen@iki.fi>, Kevin Hilman <khilman@baylibre.com>, 
-	Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-omap@vger.kernel.org, 
-	devicetree@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 22, 2026 at 1:49=E2=80=AFAM Andreas Kemnade <andreas@kemnade.in=
-fo> wrote:
->
-> On Mon, 21 Dec 2026 15:41:33 -0700
-> Andrey Vyetchnost via B4 Relay <devnull+andrey.vyetchnost.gmail.com@kerne=
-l.org> wrote:
->
-> > From: Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
-> >
-> > The W3CBW003C WiFi module's nReset line (gpio_16) is dscribed as a
-> > fixed regulator, used as the vqmmc-supply of mmc2, but without the
-> > enable-active-high property. A fixed regulator without it is active
-> > low, so when the MMC core enables vqmmc to power up the card, it drives
-> > nReset low and holds the module in reset during initialisation:
-> >
-> >   mmc1: Failed to initialize a non-removable card
-> >
-> > Enabling the regulator has to release the module from reset, so the
-> > line must be driven high. Add enable-active-high, which also matches
-> > the GPIO_ACTIVE_HIGH flag already in the gpio property. With it, the
-> > SDIO card is detected, libertas_sdio loads its firmware and wlan0
-> > comes up.
-> >
-> > Tested on a Gumstix Overo FE (OMAP3530 ES3.1) on a Tobi with
-> > Linux 6.18.67.
-> >
-> > Fixes: 94647a30124e ("ARM: dts: omap3-overo: Enable WiFi/BT combo")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
-> > ---
-> >  arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi | 1 +
-> >  1 file changed, 1 insertion(+)
-> >
-> > diff --git a/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi b/arch/arm=
-/boot/dts/ti/omap/omap3-overo-base.dtsi
-> > index 2793821b2..dde53b9eb 100644
-> > --- a/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi
-> > +++ b/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi
-> > @@ -70,6 +70,7 @@ w3cbw003c_wifi_nreset: regulator-w3cbw003c-wifi-nrese=
-t {
->
-> so why it is a regulator in the first place? If you want to fix anything =
-about the reset line,
-> you should use mmc-pwrseq-simple.
->
-Good point. It has been a regulator since the WiFi/BT support was added
-in 2014. v2 replaces it with an mmc-pwrseq-simple node (reset-gpios =3D
-<&gpio1 16 GPIO_ACTIVE_LOW>, post-power-on-delay-ms =3D <10>) and drops
-the vqmmc-supply of mmc2.
->
-> And while you are on it, you might check whether whether you want a
-> wakeup irq (some extended-interrupts with &omap3_pmx_core)
->
-I tried that: interrupts-extended =3D <&intc 86 &omap3_pmx_core 0x12e>
-(sdmmc2_dat1). The wake IRQ is registered, but with the 4-bit bus it
-never fires: the SD8686 predates SDIO 3.0 and signals its interrupt on
-DAT1 only while the clock runs, so after runtime suspend the controller
-misses it and libertas times out ("command 0x0006 timed out"). With
-bus-width =3D <1> it does wake and works, but iperf3 drops from about 8.5
-to 5.5-6.5 Mbit/s, so I left it out of this series. Locally I keep mmc2
-out of runtime suspend instead. Happy to send the 1-bit variant as a
-separate patch if you think it is the better default.
+The W3CBW003C WiFi module's nReset line (gpio_16) is described as a
+fixed regulator, used as the vqmmc-supply of mmc2, without
+enable-active-high. A fixed regulator without that property is active
+low, so when the MMC core enables vqmmc to power up the card, it drives
+nReset low and holds the module in reset during initialisation:
 
-Thanks for the review,
-Andrey
+  mmc1: Failed to initialize a non-removable card
+
+nReset is a reset line, not a supply. Describe it as one: replace the
+regulator with an mmc-pwrseq-simple node whose reset-gpios is the line,
+active low, keeping its pinctrl and the 10 ms delay after power-on, and
+use it as the mmc-pwrseq of mmc2. The power-on line stays the vmmc-supply
+regulator. With this, the SDIO card is detected, libertas_sdio loads its
+firmware and wlan0 comes up.
+
+Tested on a Gumstix Overo FE (OMAP3530 ES3.1) on a Tobi with
+Linux 6.18.67.
+
+Fixes: 94647a30124e ("ARM: dts: omap3-overo: Enable WiFi/BT combo")
+Cc: stable@vger.kernel.org
+Suggested-by: Andreas Kemnade <andreas@kemnade.info>
+Signed-off-by: Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
+---
+ arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
+
+diff --git a/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi b/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi
+index 2793821b2..54b16e9be 100644
+--- a/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi
++++ b/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi
+@@ -61,16 +61,13 @@ w3cbw003c_npoweron: regulator-w3cbw003c-npoweron {
+ 		enable-active-high;
+ 	};
+ 
+-	/* Regulator to trigger the nReset signal of the Wifi module */
+-	w3cbw003c_wifi_nreset: regulator-w3cbw003c-wifi-nreset {
++	/* Holds the WiFi module in reset until it is powered */
++	w3cbw003c_wifi_pwrseq: wifi-pwrseq {
++		compatible = "mmc-pwrseq-simple";
+ 		pinctrl-names = "default";
+ 		pinctrl-0 = <&w3cbw003c_pins &w3cbw003c_2_pins>;
+-		compatible = "regulator-fixed";
+-		regulator-name = "regulator-w3cbw003c-wifi-nreset";
+-		regulator-min-microvolt = <3300000>;
+-		regulator-max-microvolt = <3300000>;
+-		gpio = <&gpio1 16 GPIO_ACTIVE_HIGH>;		/* gpio_16: WiFi nReset */
+-		startup-delay-us = <10000>;
++		reset-gpios = <&gpio1 16 GPIO_ACTIVE_LOW>;	/* gpio_16: WiFi nReset */
++		post-power-on-delay-ms = <10>;
+ 	};
+ };
+ 
+@@ -179,7 +176,7 @@ &mmc2 {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&mmc2_pins>;
+ 	vmmc-supply = <&w3cbw003c_npoweron>;
+-	vqmmc-supply = <&w3cbw003c_wifi_nreset>;
++	mmc-pwrseq = <&w3cbw003c_wifi_pwrseq>;
+ 	bus-width = <4>;
+ 	cap-sdio-irq;
+ 	non-removable;
+
+-- 
+Git-157)
+
+
