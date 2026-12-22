@@ -1,79 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797940207;
-	b=FrD34yKgv5VD4DIXpDppYk/n9WjbHo0UGCNewl7+emRygqy3yHyvSnA6Vlm4pgFnWhCf
-	 GI7ZNVyhbkcTWZWtZVzAuWZUoHwMGqpmCGxbWp6Vkz+hY7Kx1d1aynCdxB/TKrVKIGbl8
-	 XEMnN8bQ4BB8iaZrTy1J3bj7JQsK7OWiaAn75+m833JpgYv2TIhEOrhHsQvcP3Iayd3X5
-	 PY43ulxhbeoK8hQMT6OxX+Y2tHVIMTVYxksP+Lr1IifW+s73kVA/G3gl9CASEvCQ4klFD
-	 lqSLKBDGB7K2OvYhQVXG0WoDhoJy9Qv3snH/oBiS3o+Zh+eA4sLhoau5gVcPUIFOgFw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797940207;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ovxiPgFVd7I9+AEut6P7bxyWfpPWSwlTRyBV45LSZ+E=;
-	b=GnEiu2PaCr5jbquGRzb5gPl016dfh2zjDWeVSDkBsO0oHKkQRkNUEAFyx02sGYLz/RpT
-	 p+5LuXTHwoAnIZ2ZKj+4fAPgwTcwa9JiQhQdh8brMm+qe+52X7LXfMG5kVjTv3pYUq1T5
-	 h9WVeELi7h0JB66YAePj1PJzNv2+ZWvGK1Cxw5qUIPZjVQzQ28hDR1FrIoL3LvcNRznd3
-	 MCIj/TvDK2QnUxpLmKpusLxS6gDliNCAigldlZNXIW7cVX0b9qs5GLgoInSctWeoabDbe
-	 AnqMgsvegEedsUzK8U//4qKroxehnkwuYVjpIQ4zQ9H/fE/WTxcxoVt/oE5bZ6mc7SQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=omtR4tHp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797944259;
+	b=UjYkR+ovUSbZPcdLwUMMKFUXSv5Y3FLIhwka+7r5QFUAfBCNEkZMJpsgNDevrHKCOI1d
+	 ung8/hwDtL6gswzCVOeKKQhAOILxWxUIFuo5bxit9dVzzQIeRwZs9Azs4bWGbarkxGZhq
+	 LkRhAjjp8Yy8RICneR08Um5oPoP/vrfME0vp7nOVuv8MDUGu6BJoF5tK5GXVhVKb3lI1/
+	 Aenf3NX4IrGXHUgKlRF9gEC234RmVl+160EtmOFHojnLqAWyvHuAvfr27VmX7ZQRhYpi/
+	 mfasL6+kRhw1SwIqOwWipnO++/XBNsrq9rwChr+p90P+bREPb+8TKc3lFsKW3mh3gOQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797944259;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=DdhqGDLrzNup/CPx+A0+4QcAUXeguLhPAfWlL9WJB+M=;
+	b=fxt9/+/bCaRBuIKnNuePqc1x5w6OfJp1+nf3j5/rbVlqGi5yVOB0oN8cJ/7U9X2hmaHn
+	 rm0+VaAuzQ+pxPGqOhfE/fJ+Nvxh3482zCLRm1N4QMHJ+pThlFwfLWbbCdasp4SfBlz6J
+	 30bziXzLHFe7FE52Zh4WSqkMM/WC+Q8G+VyEZ3OM+yBr639CE6Y8ZCVvrgzxqFQi+Bv6A
+	 iouRkwTbW3wyNn/zIVYusVTSUT/D8T4d6vjf4JcTn49JT7+KIsFDHv6zmvh6hZ9jt9jyn
+	 g8s8va5hf7EFejS5Tdl3WSyDruqDiXf4LrnCTJ4CRu83+iu5MJ40C1v1IPxsMtEMvRQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=IWIfU3Pe;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A164C606A6BA;
-	Tue, 22 Dec 2026 11:50:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95D7A606A336;
+	Tue, 22 Dec 2026 12:57:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95D7A606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=omtR4tHp
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797940207;
-	b=RYpnAxzdKrIAJgw5E2hQmpo3wwe5/qDE3b4HQ8SFzf2UkrcpOO4B4MUD99afbLCdD0ol
-	 u4FWuaOdEhx8i070Pr7PctrQ4Q+OxYj3wP5VN+G+oJ0gIRcJX/7MX+8o/HPl3SVxHCGhH
-	 P1RdooiQbHP1l0C9omWOy4GVgWdqWJrtecS/0sxN+cxbS9Qzoxi2/ZvlL5T5jBwLm0X8m
-	 ka55Y/GM1pxbNVfdDkQNtZGL0lmvL/dqhoVvHLam+pPYlhpuVExWVUzbAUTpFiQcHor1J
-	 n9f5NWISf1ffrDZqs4+/eY2P2vIzyJrfwSp4jWx44/Ld0PYlPTvYjZ3jhytZccipLow==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797940207;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ovxiPgFVd7I9+AEut6P7bxyWfpPWSwlTRyBV45LSZ+E=;
-	b=U7Nnt/V8twOodTxMkCJMzc1kyOvpoNrcAg+l+x9zqUfHaG2g3r2GU7K+eqLiX/iorUln
-	 KOyIhfiyaKHc6Z5z/IAuqRBzts7OJ9E0VyaY9y5AMDf2wR6TqP0TKRlxO+HAL27+9mb/o
-	 OshY6z76ph8Fk8UYSc0Y0iOl1t8Gh8zuGEMj2uyR4T8sJr7BYgAeGCKLR91Aet4dsP3Al
-	 60FWIGqndvlBUpQOS//Hzq8q/k1jMy6x7sWqpl/7dOhEXZITbLAfkV4YKkJ6wee/a+CdA
-	 qGbE+j5wW1LkBs2Zn6D2xUroGm1WBga42H4zCqC1tfj6QazDKeXZ2LvpbPolLAHSBBA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 009DF1F000DC;
-	Tue, 22 Dec 2026 11:50:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797940207;
-	bh=ovxiPgFVd7I9+AEut6P7bxyWfpPWSwlTRyBV45LSZ+E=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=omtR4tHpRsR0SWnozLXdTf8nTTDxN7HQ12aTCoPxfEoY/LW1g64yrAu6bVina9Is1
-	 3yKU/xU/ZGLJPAvETIcg5vZoNUiXl1PXF91xbQKdrIOoG/GlTFZGeYtviS241GADLt
-	 r1Xv5pwSG1lfrEDaJinHtG+QFRya6d71mooGeHcz9hteRzEB+w7/rOStwRfjuyBv06
-	 A/SeUyHHKUWG3CJaNb6fyRGFjQgMC5YsJOwMaZDBhka3i5WTfpfU4sddDoZUay/PN3
-	 3mft57aAB1ArHrcw2623C7rpkWYCbG0JQsYrkWu0rCJLvEUCp0vfaAssdV86syTUJ+
-	 0dcFMl4/9cvIg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8563A56764;
-	Tue, 22 Dec 2026 11:50:06 +0000 (UTC)
-From: Andrey Vyetchnost via B4 Relay <devnull+andrey.vyetchnost.gmail.com@kernel.org>
-Date: Tue, 22 Dec 2026 04:50:04 -0700
-Subject: [PATCH v2 2/2] ARM: dts: ti: omap: overo: add the CPU supply for
- voltage scaling
+	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=IWIfU3Pe
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=DdhqGDLrzNup/CPx+A0+4QcAUXeguLhPAfWlL9WJB+M=; t=1797944258; x=1799153858; 
+	b=IWIfU3Pe7Zf/l9hnCPi8l89gfwJAd+f99yIjXbd7HShPkfZCxJnuJcxwc4L81gCLySU8YiPdO2p
+	Gek/MhFpewjND5LDcv4oQ0IpNaT3qftZeHZQYfxubMFyXp0+MJAkbWqK2BvIWIxeMqJND/5etdwsw
+	jJ4pTLQbSkOkuxYz5aESsHcPJoC/3eMxd15K20l523gJ0XKk4T5TBXT2b8C9//0dlrBLYWFBDHisF
+	K8Pw0hOQlkEubZwuuqBpiwpp3oek6X/Q4mfsaosrHGoqev1/2mDE5U/OFFV1L+xLcDLFzN/myGT8u
+	Xud81eyRa6igIIgXDVRSUFXCcn+nEeq+1GZA==;
+Date: Tue, 22 Dec 2026 13:57:19 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
+Cc: Andrey Vyetchnost via B4 Relay
+ <devnull+andrey.vyetchnost.gmail.com@kernel.org>, Aaro Koskinen
+ <aaro.koskinen@iki.fi>, Kevin Hilman <khilman@baylibre.com>, Roger Quadros
+ <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-omap@vger.kernel.org,
+ devicetree@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 1/2] ARM: dts: ti: omap: overo: fix polarity of the WiFi
+ nReset regulator
+Message-ID: <20261222135719.6a943ceb@kemnade.info>
+In-Reply-To: <CAKs2nDffpopJnFXzw8-CGsbc7xvNR35rjOV6iTx2gfaaN0Oe3w@mail.gmail.com>
+References: <20261221-overo-fixes-v1-0-7de627965441@gmail.com>
+	<20261221-overo-fixes-v1-1-7de627965441@gmail.com>
+	<20261222094753.57ece96e@kemnade.info>
+	<CAKs2nDffpopJnFXzw8-CGsbc7xvNR35rjOV6iTx2gfaaN0Oe3w@mail.gmail.com>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -83,72 +70,81 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-overo-fixes-v2-2-8543c7e5609c@gmail.com>
-References: <20261222-overo-fixes-v2-0-8543c7e5609c@gmail.com>
-In-Reply-To: <20261222-overo-fixes-v2-0-8543c7e5609c@gmail.com>
-To: Aaro Koskinen <aaro.koskinen@iki.fi>, 
- Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
- Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-omap@vger.kernel.org, devicetree@vger.kernel.org, 
- Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797940205; l=1407;
- i=andrey.vyetchnost@gmail.com; s=20261221; h=from:subject:message-id;
- bh=kBaFobS2/UaPQAXyECdF7lGBZzbhx56fX3gyu9RlYp4=;
- b=cD1kwzBIj+fK4z8K8WcvgfZzC8zn69C9doUkXnW5Lh47Ogz+MqB3R3k7tCGv5yiP0SrKPNtbY
- iDDEasDy+/oDHiM/8KToscC1zv7zSWXNQNEhevvZU5P/GtkU/ArG+zl
-X-Developer-Key: i=andrey.vyetchnost@gmail.com; a=ed25519;
- pk=BY/vTaNMJOYvKhLwato2Ci6YRKgX5gQp+diwUL2/zlM=
-X-Endpoint-Received: by B4 Relay for andrey.vyetchnost@gmail.com/20261221
- with auth_id=1954
-X-Original-From: Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
-Reply-To: andrey.vyetchnost@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
+On Tue, 22 Dec 2026 04:45:47 -0700
+Andrey Vyetchnost <andrey.vyetchnost@gmail.com> wrote:
 
-The Overo device tree gives cpu@0 no cpu0-supply, so cpufreq switches
-the MPU between the operating points of omap34xx.dtsi (125 to 600 MHz)
-without changing VDD1, which stays at the 1.2 V the TWL4030 starts
-with. That is the 500 MHz operating point: 550 and 600 MHz need 1.27 V
-and 1.35 V, so under load the CPU runs below its rated voltage.
+> On Tue, Dec 22, 2026 at 1:49=E2=80=AFAM Andreas Kemnade <andreas@kemnade.=
+info> wrote:
+> >
+> > On Mon, 21 Dec 2026 15:41:33 -0700
+> > Andrey Vyetchnost via B4 Relay <devnull+andrey.vyetchnost.gmail.com@ker=
+nel.org> wrote:
+> > =20
+> > > From: Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
+> > >
+> > > The W3CBW003C WiFi module's nReset line (gpio_16) is dscribed as a
+> > > fixed regulator, used as the vqmmc-supply of mmc2, but without the
+> > > enable-active-high property. A fixed regulator without it is active
+> > > low, so when the MMC core enables vqmmc to power up the card, it driv=
+es
+> > > nReset low and holds the module in reset during initialisation:
+> > >
+> > >   mmc1: Failed to initialize a non-removable card
+> > >
+> > > Enabling the regulator has to release the module from reset, so the
+> > > line must be driven high. Add enable-active-high, which also matches
+> > > the GPIO_ACTIVE_HIGH flag already in the gpio property. With it, the
+> > > SDIO card is detected, libertas_sdio loads its firmware and wlan0
+> > > comes up.
+> > >
+> > > Tested on a Gumstix Overo FE (OMAP3530 ES3.1) on a Tobi with
+> > > Linux 6.18.67.
+> > >
+> > > Fixes: 94647a30124e ("ARM: dts: omap3-overo: Enable WiFi/BT combo")
+> > > Cc: stable@vger.kernel.org
+> > > Signed-off-by: Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
+> > > ---
+> > >  arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi | 1 +
+> > >  1 file changed, 1 insertion(+)
+> > >
+> > > diff --git a/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi b/arch/a=
+rm/boot/dts/ti/omap/omap3-overo-base.dtsi
+> > > index 2793821b2..dde53b9eb 100644
+> > > --- a/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi
+> > > +++ b/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi
+> > > @@ -70,6 +70,7 @@ w3cbw003c_wifi_nreset: regulator-w3cbw003c-wifi-nre=
+set { =20
+> >
+> > so why it is a regulator in the first place? If you want to fix anythin=
+g about the reset line,
+> > you should use mmc-pwrseq-simple.
+> > =20
+> Good point. It has been a regulator since the WiFi/BT support was added
+> in 2014. v2 replaces it with an mmc-pwrseq-simple node (reset-gpios =3D
+> <&gpio1 16 GPIO_ACTIVE_LOW>, post-power-on-delay-ms =3D <10>) and drops
+> the vqmmc-supply of mmc2.
 
-Link the CPU to the TWL4030 VDD1 regulator, as other OMAP3 boards with
-a TWL4030 do (omap3-beagle, for example), so the voltages of the
-operating points are applied.
+At that time dt was handled less strict and OMAP was an early adaptor.
 
-Tested on a Gumstix Overo FE (OMAP3530 ES3.1) on a Tobi with
-Linux 6.18.67. VDD1_VSEL (TWL4030 0x4b, register 0xb9) read 0x30
-(1.2 V) at 600 MHz before this change; after it, it reads 0x3c
-(1.35 V) at 600 MHz and 0x36 (1.275 V) at 550 MHz, and the regulator
-summary lists cpu0 as a consumer of VDD1.
+> >
+> > And while you are on it, you might check whether whether you want a
+> > wakeup irq (some extended-interrupts with &omap3_pmx_core)
+> > =20
+> I tried that: interrupts-extended =3D <&intc 86 &omap3_pmx_core 0x12e>
+> (sdmmc2_dat1). The wake IRQ is registered, but with the 4-bit bus it
+> never fires: the SD8686 predates SDIO 3.0 and signals its interrupt on
+> DAT1 only while the clock runs, so after runtime suspend the controller
+> misses it and libertas times out ("command 0x0006 timed out"). With
+> bus-width =3D <1> it does wake and works, but iperf3 drops from about 8.5
+> to 5.5-6.5 Mbit/s, so I left it out of this series. Locally I keep mmc2
+> out of runtime suspend instead. Happy to send the 1-bit variant as a
+> separate patch if you think it is the better default.
+>=20
+ok, that needs some more careful thoughts. Now I remember I also had some
+fun with that chip, but now the explaination makes things more clear.
 
-Signed-off-by: Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
----
- arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi b/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi
-index 54b16e9be..c115d20f5 100644
---- a/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi
-+++ b/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi
-@@ -8,6 +8,11 @@
-  */
- 
- / {
-+	cpus {
-+		cpu@0 {
-+			cpu0-supply = <&vcc>;
-+		};
-+	};
- 
- 	memory@0 {
- 		device_type = "memory";
-
--- 
-Git-157)
-
-
+Regards,
+Andreas
