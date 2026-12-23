@@ -1,79 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798049742;
-	b=oy0PgE6xZtvdatjlsthwyaTI5kd4sTZ342jKffmcU4Hp/5lHFlk5odm9Sb7oAr2+/v36
-	 hn31TS1XwxTtb6xc/5mF2vjYS3AFy7ofRxQ19FRU0ZyqhrMBQsOcGRvt1Y1NE1OcLAtlW
-	 7cKzDaXfaXJOD5J3CbAEIhxHqtDc/wZMUNdOaGxPF7hafXe+Bgql48zEwsv4QEjodIvV7
-	 WTlYvxMU50O4VyJLowK5GPw34DRug+4GAz7dvZn5JrkI31dcnVi572yWhADW7eU94tJLi
-	 5OWkL4Kz4oY4ozb/xhS7aFwCyYTcylm5DHeyGOQrw2Bnr+pl5lCdDW7ha03Zo5lFWTA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798049742;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7KASeMqH7OzBLQX/0l12v6zYrz1P1VgaSBAat1OMzsU=;
-	b=Gqyqv3WvpZj8yyF8MCR/cMHYm5YlQ1gbutuejT9A9BGpSSY3G+ueGuESjqwl5V9OWrKP
-	 Pa5MRMdBCrFWB1KA4CDqU85gQomKq5++icRM2yK8BvcANV1gjTtxIhJq4xTgxEiMo9EIc
-	 MlUuckUhP+lzaqT7NibpJfgJowFZTBVgadwFv4QHuQpuEMxFBki5BDl4hkPC4wOl8xN4L
-	 ZQb/3RogcSwuW1mQd7ieWaauHF0IDsgb0NjFqVqQRdKuJkdsWbphDZDNCmmWCXHj/2tXq
-	 MiZA8Nqd7zdgEFZpfREJehYj1Ih/9a28zoYpcAQjBM/g/RKRmMa2cUWyCn1/MJp0ilA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PE0XAn6o;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798052171;
+	b=4b11WhT4/gAR78PZBPerhkUjPkKQmIIHaHiv98SOviyekwXq7TnZ4JNxUKPSSpRLp3dv
+	 NibenYSQav1HTGekceN3sU25y4h6HAz+Ip4zSl3BVX9N6VPldwRG1/hHfEAUJmKBV9wai
+	 Fa5/rk2N1PwLyKDJcGprsYRsHd2lnZUp+U/zrpEA/EMIrhFGCT8dzAn5iIdx1NfWHly7d
+	 Ykvu4yHn6KNNSWRbwvDlh0BU6XnHn8/Luh9s0s4Anok9EM5x3brz7NxAiEgXoXHSx7+4B
+	 pMKqm+knNicFaOebMCGh8eSjI0ohe3nW7ZT/xa8B5MVOHWkhYkmNUb4mdSTWLTaEBGA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798052171;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=yvJzMxD029Oy7313RwZVQ9FzVndNXX01cWiYNtU9SG4=;
+	b=cYz30uzIqLNoQwAsKFi1IsaUAbiN+DOZNfRhmlm2QKTZcob49/D7uqJdEgmQSJ5JQNFO
+	 TwdRfI8nCXUw6t9QuJMf1KDGhj5zjA8viVKIQAqtrp8KjCoC3w0F2n4LnBMCp4VjazBWa
+	 Yka5z3n8oMg9dX+Ei+bEkHlYc3/7ftbaq/f0ZnhfNF7epdtc6dQv7rsSrt8veMXAFvyC3
+	 HcVjGWRK7fVHvsQJK5T+Bvnwm5Ys09zd7sYkh3c0OC2gWnHakQF4cI708lFP4Izxf35bC
+	 TZnwE8p1nOY5BfFZ3f4ykyRQlhIcvEf7VVmWrE0EalLETJ4aSmHc1/DRMDK7l2jr/zg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=ORzOhUap;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4F5A606A338;
-	Wed, 23 Dec 2026 18:15:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D557606A31F;
+	Wed, 23 Dec 2026 18:56:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D557606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PE0XAn6o
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798049742;
-	b=KDs51NkVJn9b8JRcspLhrhvbG/DmJ6VjXFaADkJxi9wlcGQHrxREdvHKI8ptYO9ri+ad
-	 xk1tShgrA2fP4Bk3+xI+FDOyyTwj+KnE8j09skkMpTelZIhRCkeZowHPAGMU11DA1vjVz
-	 urqhNYaItL9mBbV/fHQ0gKeL5f2lcqqqJdMkv+M2B7bP1+OU8oEgVrLyG07jJsAhtpRmM
-	 9Zzb7KnsGPHCg8kgUiV9kKacbAWjbbGWSDKVRxy3XnRR7i3Tpiy2tjP/oA3zWB9JtEMeU
-	 Wb/qTsJsv+St8gB1mg0I9vL3XPtaxGAEj41VZ6swRi64MNXO4vlGA9BWS1RT9sskSsw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798049742;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7KASeMqH7OzBLQX/0l12v6zYrz1P1VgaSBAat1OMzsU=;
-	b=kdIlV8nqeS3Qfgx9y0ikCBu7A0FIQnoBw+WBfaW1fWnmrcffvXqZJBDIJcSvnV+VCo1O
-	 JC9IUPFrcvPUHD0ccGvCc+GNRc9Itvu8NmAgG6Z7kWLi6ZudOQKj33MmyJoSM93+/Oc5R
-	 PoiW94ZCJPwcd/xGWcXFWr3CI/7RsujRHYB/WncBzHnKQu0OxHI5cxqJREwNPY/kJDNX7
-	 PBZwY+pR9leBqmku8CDPm3mNCG1NzPWTJt7ETlbHJDA//O/zYnbe6+I1GzchlBBwITgmo
-	 bxh2D63SJJ+9U7zKXEYkk1UisfxikhYh+EWMhkeHZ9IVZn7ObokqbWjWZ8YZjGy750Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 05D371F000D9;
-	Wed, 23 Dec 2026 18:15:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798049742;
-	bh=7KASeMqH7OzBLQX/0l12v6zYrz1P1VgaSBAat1OMzsU=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=PE0XAn6oDQcf22MrUvOlDQZCB49iepwDydli7pbRQOOZ0Q3jm6R/gDEMLIn5hnMAS
-	 Mc7e04EjCHIcOSOY1RvX+qQyWMhXc3D6rz2D7btB+L9x8amKdq1m1f2RlG2BPdocTu
-	 +sxgs+IRJ30cNFZSE/cADqytCXh+dRnUBpwHkZV99c3zui0zb72yPdJAEc7kywu44X
-	 y7zN50jlxsMoS2LyylfaQWNH7EiYptaWwN1GrlflpikD+OLZJw9Qxd5xEBjryk6Fyd
-	 I/JrCCGOyjsWnYwVUoR0a6X4xrmdJc5F7v195rHBblH0aVyUjRjB8RSwZdrxX++G0x
-	 5fVgK/Ax269bA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 860C4570D9;
-	Wed, 23 Dec 2026 18:15:41 +0000 (UTC)
-From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
-Date: Wed, 23 Dec 2026 12:15:42 -0600
-Subject: [PATCH net] net: davinci_emac: do not return NETDEV_TX_BUSY after
- a failed pad
+	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=ORzOhUap
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=yvJzMxD029Oy7313RwZVQ9FzVndNXX01cWiYNtU9SG4=; t=1798052170; x=1799261770; 
+	b=ORzOhUapocfiaN2aEijqtI2djZ3Ru0EeQn2HLC2HpOALqc3MUyvMuHxkhaOh0ugyD4M3Q2ViAmX
+	yMnT71+azPomwHsajt+T5LZa/xy7dFNalJUNiel3+cJsmbn3YBMknQrRBm3M/Df7FYStc6l8CldNL
+	lbrTG0uUyfkiTAwt94svaaLrTPDq44vYqIJ7ODbYzmot1przdz0ro4vIavCGCTkzhcH9A0Nq8+9Md
+	HRNbQtdh9JR5O6StxoecOwLNQ79Xr/jw3t5etLKQaJcz+7QdGf//SPqFZ1rEJrhwLGyFPTVrp+MW5
+	WduhhAmg9qBX180bdJCCvxNAmopnU0/VazGA==;
+Date: Wed, 23 Dec 2026 19:55:39 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: Andrey Vyetchnost via B4 Relay
+ <devnull+andrey.vyetchnost.gmail.com@kernel.org>
+Cc: andrey.vyetchnost@gmail.com, Aaro Koskinen <aaro.koskinen@iki.fi>, Kevin
+ Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, Tony
+ Lindgren <tony@atomide.com>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ linux-omap@vger.kernel.org, devicetree@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] ARM: dts: ti: omap: overo: WiFi nReset and CPU
+ supply
+Message-ID: <20261223195539.34aa0052@kemnade.info>
+In-Reply-To: <20261222-overo-fixes-v2-0-8543c7e5609c@gmail.com>
+References: <20261222-overo-fixes-v2-0-8543c7e5609c@gmail.com>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -83,76 +67,36 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-kbug-l3935-v1-1-93078973a892@illinois.edu>
-X-B4-Tracking: v=1; b=H4sIAM0PLGsC/yWMTQqDMBQGryLfugFNrD+9irhI9KlPJUqipSDe3
- VSXMzBzwJNj8vhEBxx92fNiAySvCM2gbU+C28CQscwSKZWYzN6LWZXqLUqVat3lpi1yjRCsjjr
- +3bMKljbUj/S7GanZ/huc5wUcN+ZBcwAAAA==
-X-Change-ID: 20261223-kbug-l3935-934aaf7bd87a
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Siddharth Vadapalli <s-vadapalli@ti.com>, 
- Roger Quadros <rogerq@kernel.org>, linux-omap@vger.kernel.org, 
- netdev@vger.kernel.org, Weidong Wang <weidongw@illinois.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798049741; l=1584;
- i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
- bh=MDD9t+SJy4snFTQ5atrhkFDiXDuyHYqDcdZMhedvLl0=;
- b=P3C2iPCQUmqb49nGwzoNw+cSDWPixBP/1/dIE72CzwI8MQT4mbwgJXnNKcSJiRFwvucu73MYc
- KfZe9j43u9KAy3z5rGpXwTDUfeZVT19Gc3qMegopAF2Jqq5QK/SSZ8R
-X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
- pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
-X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
- auth_id=1449
-X-Original-From: Weidong Wang <weidongw@illinois.edu>
-Reply-To: weidongw@illinois.edu
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-From: Weidong Wang <weidongw@illinois.edu>
+On Tue, 22 Dec 2026 04:50:02 -0700
+Andrey Vyetchnost via B4 Relay <devnull+andrey.vyetchnost.gmail.com@kernel.org> wrote:
 
-When skb_put_padto() fails it has already freed the skb, but
-emac_dev_xmit() jumps to fail_tx and returns NETDEV_TX_BUSY, so the
-core requeues the freed skb: a use-after-free and later a double free.
-Count the drop and return NETDEV_TX_OK instead.
+> Two device tree fixes for the Gumstix Overo, found while bringing up an
+> Overo FE (OMAP3530 ES3.1) on a Tobi with Linux 6.18.
+> 
+> Patch 1 makes the on-board W3CBW003C WiFi work: its nReset line is
+> described as a fixed regulator without enable-active-high, used as the
+> vqmmc-supply of mmc2, so powering up the card holds the module in reset
+> and it never initialises. It now uses mmc-pwrseq-simple instead.
+> 
+> Patch 2 adds cpu0-supply, so cpufreq raises VDD1 for 550 and 600 MHz
+> instead of running them at the 1.2 V the TWL4030 starts with.
+> 
+> Both were tested on Linux 6.18.67; they apply unchanged to mainline.
+> 
+> Changes in v2:
+> - Patch 1: describe nReset with mmc-pwrseq-simple instead of adding
+>   enable-active-high to the regulator (Andreas Kemnade).
+> - Patch 2: unchanged.
+> 
+Reviewed-by: Andreas Kemnade <andreas@kemnade.info>
 
-Found by a static analysis tool.
+BTW: regarding bluetooth see
+https://lore.kernel.org/linux-bluetooth/20181110232034.17277-1-andreas@kemnade.info/
 
-Fixes: 3ef0fdb2342c ("net: davinci_emac: switch to new cpdma layer")
-Signed-off-by: Weidong Wang <weidongw@illinois.edu>
----
-The fix and the changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
+That is missing reset handling, but can be an interesting base anyways.
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/net/ethernet/ti/davinci_emac.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/net/ethernet/ti/davinci_emac.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/ethernet/ti/davinci_emac.c b/drivers/net/ethernet/ti/davinci_emac.c
-index 379f2ef98b0a..f4d7e0b0f28a 100644
---- a/drivers/net/ethernet/ti/davinci_emac.c
-+++ b/drivers/net/ethernet/ti/davinci_emac.c
-@@ -964,7 +964,8 @@ static netdev_tx_t emac_dev_xmit(struct sk_buff *skb, struct net_device *ndev)
- 	if (unlikely(ret_code < 0)) {
- 		if (netif_msg_tx_err(priv) && net_ratelimit())
- 			dev_err(emac_dev, "DaVinci EMAC: packet pad failed");
--		goto fail_tx;
-+		ndev->stats.tx_dropped++;
-+		return NETDEV_TX_OK;
- 	}
- 
- 	skb_tx_timestamp(skb);
-
----
-base-commit: c7e9456f54e0ca943a63b627386add955565b9fb
-change-id: 20261223-kbug-l3935-934aaf7bd87a
-
-Best regards,
---  
-Weidong Wang <weidongw@illinois.edu>
-
-
+Regards,
+Andreas
