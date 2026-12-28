@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798456283;
-	b=bltvrP1YmVWVMgDC0YDPCYD010iNO0L8pkeQekK4Bkt0N0PMdNO4GhmQaM9HEbMmY04j
-	 eqQ12g4L/TeMvTQZsKVqlaAIp87UY7H1EdEzzKGI+Qx4uv6ix5D4uUk+vmZAFcKxDlUby
-	 AgLUEC7fBDOptNvlfHc/KTkXwf73qwzQoH/NRDkemHB6r8y4wsDcVu4SgQImZqA7jkada
-	 7ZSpeELLrPspmjCTrJcKwiXV44J7OOJYBNHD+pbVNfMRWMjgeeL3S5gknmh036crknvrm
-	 bmq4/CwdndiXW0GLApeelFg9o8sHs/bnlWykjwHifXHFAjoWWrYIt8zMt2cPFxxgDDg==
+	t=1798456284;
+	b=1F/MorNRjXpmu/w+F6kPbyyhNW69+Nd6EinFIHlODV7kYrSg05NpG7ezVOl3fwcuJ9gw
+	 HmGiwYQ0Zgxy9+QKYx8wddVEZwoGtjFZBUhHx2RGuDyQvOeqMGfArq0M5ybgo+0a+kt/M
+	 /+JJhqnhtXEdGOvyToyo8SLI/7A7DNsnw97GqLrcjzMJYYrZGiELl3IsocVgAQo+gTpzU
+	 D5xdDw4/WtGjU83ZpmjLqwwUwV/NSmXg+iSX1D4NOTMOr8hE+ELJzGYGZZudfGU3Rx6Od
+	 JC5cyhILaiea/XwnMidKpTc47t8qtttGjSLndGq1SqrHmUuH6cUQ8iA0qcvJVsdeZ4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798456283;
-	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ZSJ5NIlZnKM0ylDnvAd/QmAm+hOPHg9AO3EH3ULyaKE=;
-	b=3t9IvySwzvdf6FVQ/3G0iJwk8DWemOCM8K9wUtAmqGYjdexFjrTRKmRQbAq0vlM2ug49
-	 sR9dMJlijL92thLSdd7CBR7lFDsgcf/YprCFgXLgiF0zk/mopjpfSQBnlhCpQW6AnZsQZ
-	 zXSTNLv1aVz9HSmFbUzPZWnNJaq8a94jCF/rYOpaP0+055QkTbps5sF+AgmpWLJihB1rj
-	 F6pxP9ECk7KQUJ/CxzXyysuxLLEzW+1U8QcQU4/NWDJD1P0oUllFHGwiciP+tY+L3KWMT
-	 XulfAn9j5xwNTamxaedicw6Fjy8GBQl9k+xyBT+OiOBElf/IMXxhWvfWxgVe3hAsEeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798456284;
+	h=DMARC-Filter:DKIM-Signature:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=r/KcDl+iNTAc98RKcekUfNcs4NAzp/np2dzgL8isEZ4=;
+	b=D7exy7zZxmI4xKxp/9IIqoDPbnoqDvafoYHH4PQkUbhiGJ1XJQAJWh3X9wA+oF574DPo
+	 1IYAUG2nnTHZCwE7RYAoe+FIDxXkvrDPHFZtY0e+JML4gur4KLnmbzLDsYiCrlRqQqU3n
+	 e+wCLgEqqfxTcjDuliJQTfAzdCgcjTIdeLUOLDiFU6zbPBK2NLu89B/0sYI67T6o7mk6C
+	 1ePnxIN/Qe1rHuYRjy+5zuHimPC4tm2mWEoZYLPFhG7nvwyHl/tI3LQShpSMMfNl4DSKI
+	 JPcwf6/5j950d+M2TtWi2KeXPEcvGElpPUtH9UglaU5nL0Kft5uOUFmUq3UlQUcyKAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kemnade.info;
 	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=gxvdDWOk;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=iFrQIZek;
 	arc=none smtp.remote-ip=178.238.236.174
 Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65E8F606A69A;
-	Mon, 28 Dec 2026 11:11:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65E8F606A69A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2563C606A699;
+	Mon, 28 Dec 2026 11:11:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2563C606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=gxvdDWOk
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=iFrQIZek
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=ZSJ5NIlZnKM0ylDnvAd/QmAm+hOPHg9AO3EH3ULyaKE=; t=1798456283; x=1799665883; 
-	b=gxvdDWOkTWWHBj8ZZcYk427AyWt503UOr8PouVMNE3BOsivRa1q+BksX4NMNDzrsEmqwCkNI1Ej
-	FUGW+eWG/cXErgTEWKQGdtjqT1uVM9dETwMc4+h5z9tvcNFanL7zOWFtCzw3BnOsJjeMaIHzkZzzW
-	/TLXezAKjGt7N+jmZ33fM3AogVhCcwg8L45M2hb9m8QkhkHOMwjUhE4SroKgfpUXKaYQI1VJbzlEK
-	vQenjOvqdr0f2yoDrzlXl00bDvVVOjBe9yAkUgIEYxWog0JpvV94Ha+CHsit0WWOJEetukAJZCAl4
-	RsV8Pk8DP9FkZHH/ChafJ4JXRYAvRxNqby9g==;
+	d=kemnade.info; s=20220719; h=Cc:To:Subject:From:Reply-To:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=r/KcDl+iNTAc98RKcekUfNcs4NAzp/np2dzgL8isEZ4=; t=1798456281; x=1799665881; 
+	b=iFrQIZek1myWVudMFpHl8AhcIKbSnUQohXNSCfGBC6VA2Cj4oqB4Tx+rGWWpXRXBXUeuoCODv8B
+	AraWyWl/yHztNeMfsJbsP9z4h9fUYhQa/FEp1cuHuOH9i5GqdH3GeBn+JHBkh7VIXUOBpYHGKFlGz
+	fV7l82Jx1qBwFh17Rwx2wZtUghYwyfuFwgxJoL3FFTOwg3uaB5Xr5KEQb0NfAEF6TF7L+UpyKwxCY
+	E8xICXyFy2z+Z1xbKLIdKeLv9Va2L4OFFS4u8Eq+h3JN9lDM+1wl2CTx/n9I2Vm19KO74Z8foo7wR
+	d+h5xsrb1OYVUUkJyAea1wIY5+EX0NXWj4mw==;
 From: Andreas Kemnade <andreas@kemnade.info>
-Date: Mon, 28 Dec 2026 12:09:58 +0100
-Subject: [PATCH v2 05/11] drm/bridge: tc358762: add SPI master support to
- control panels
+Subject: [PATCH v2 00/11] drm: panel: Add support for Epson Moverio BT 200
+ display
+Date: Mon, 28 Dec 2026 12:09:53 +0100
+Message-Id: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -57,9 +58,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-b2-panel-via-bridge-v2-5-d33db8c0c0b5@kemnade.info>
-References: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
-In-Reply-To: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
+X-B4-Tracking: v=1; b=H4sIAIJDMmsC/22Oyw6CMBBFf4V0bQ0dag2u/A/DooWpjo+CLTQaw
+ r9bUOPG5Z2ce8+MLKAnDGyXjcxjpECtSwFWGatP2h2RU5MygxxUXoLgBninHV55JM2NpyYhRks
+ ot9IoAZalZufR0mNZPVTvHAZzxrqfpz6Ex/uQdP0PO1HoW/9cfolivn618FcbBc+53FhbKFMoW
+ dv9BW9ON7gmZ1tWTdP0AnyusFbgAAAA
+X-Change-ID: 20260921-b2-panel-via-bridge-ba42974b612f
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
  Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
  Simona Vetter <simona@ffwll.ch>, 
@@ -79,184 +82,88 @@ Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, 
  Andreas Kemnade <andreas@kemnade.info>
 X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4718; i=andreas@kemnade.info;
- h=from:subject:message-id; bh=cXVH+DGex5/JqICFudQnng8lrIu7rWBRHwerU3yBkc4=;
- b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrMkOfwPgGu1kyhCjtVVVVr5XdgimdP2ew48L3F
- HiflE3x4P+JAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCazJDnwAKCRCEYUX6QCjc
- 8XjhD/4wc42F6N2aVlbhIxJnpJdH6QQxB/lT2kyEuaAwyx4q5h14XEnileHNN+OnPSBJC8uk/g5
- 41DEhECKXNkfLiJ61YZOrjoU0kw0bVW9rGFADATYR6/OXpUtpR7Ei86AsKNhyWRZoNSEapRj9xx
- cwEtD/wWHeBBfTa2NFraD1vRcDII22rCHNi2Fa1Qxswpud9F2ug3yJLR1Q/oCwumHK5BQ+D7r5c
- /AliISR1CeQor6/whvvP1DLXNjr6V1CHqRAlfTSC27+VxIeAKde0MAbWEfmWB1sPPMUCIzi/qiy
- kBA331vmxNWtf33c889VJBX16RYvqp6PcITWqrx+obZpAWJsvVx5eIfI2u2JTW7D+puHYomN6w3
- 5aaLFuEgSynr2P+jXb9Cpbw8msbNZbG8kMnnj624ndI7l66V2xluAwFui8389vK3BHTO63Gxpnz
- 4V3cZ1p8yMY0iTDr5arxk2hPqaWzcrlKU1EQVpapuAaNJThcgKCJMDtpbTXtgrfOrh1ELDsTBzo
- r83kKoQuVV9SLywg/qs8nbXtHKhZtzQ9CJH7xeePnDpyw/jCwHGN+T9LBEsO2zfZT/dc+54ddg+
- w11l18am8wutPevEHztbrlJIwmr0eQLZjGd2qf1UDiu2Xhm2rtJP4jHzQerq3ztg0LbgkQt8n24
- Wc3DSi5GXYjkwlg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3229; i=andreas@kemnade.info;
+ h=from:subject:message-id; bh=YB4TFXWuASELPqV6OfnM6S8dMdnWcS/Pcb4p+qPCl/Y=;
+ b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrMkOOCI5uetLaEVEb5yicIM81VpM3XtHOTOwYC
+ vxLtbnfQXCJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCazJDjgAKCRCEYUX6QCjc
+ 8eHcD/9dzHLymu5VZ73Mzd8WudcVT70IytHwUk+C8xyOVL4sa+SFpdYvAV2lSn17LVv5OWfipqI
+ CuD2wfMfw5Tv3EOYayHlvUpKf2PmOMe3WMavba4HlHEpnPkZ9BwBu7IfQLXHQmmSWYQe7NqqvxQ
+ JU748eUu4eTMw5q4+lzOWVBu9N8/zLIxMXlRsa0/zTapCSfr+bpnUFJzCRZlVO2SavB5J7KA7fK
+ u2FtvV9TtPReQlSXcpPThm3DQK7lFOkbmVe1y9zp4AvvccqO+9ORsjJ9N8lw9TdSe1FFiDha49O
+ hgrhkVH5H428WlKUD9lbPnJ2X2vXoGBV+ARlfgm3FdlTmFpCYng4K7fUmGaL4ZVpp3IG4Bj7da3
+ ncNfr0Er07KltsDpoouheGEbKfsl8G3ge6P4LmJHgQCrEfy2Quaj456NDnmfz8ZFwOohfz8Rsfy
+ B9NTD8cKJXuNOs5nzNNsSHksREliTvI+WVxy19EgU9N1Xx9B8QciyLXSWPZpdgQOrnVbdPcF1rw
+ hyH2yahfi3bbIk+cpTVoZbFrRrtBOEB2t1V0oy75BnwSkC5lUgWfaJpMuEOcVhTszFgTo/cYmBF
+ J7c7c2GAReDc+Fj7jvpiIv+nSaT/NNePkWFeHSEfRQ7861ZTR8hNTPVhvjqSnb17fOkEovAhhU3
+ BDHxAnu6hEBTZpA==
 X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
  fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 
-To allow to use panels with their SPI port connected to the bridge, add
-SPI master support. Due to lack of a complete datasheet, mode and speed
-are not configurable. It is also unclear how CS behaves.
+The Epson Moverio BT200 AR glasses have two displays. Each is behind a
+TC358762. As disassembly of that unit is not feasible, not much can be
+found out about the display chip itself, so no good compatible name for
+the panel can be found. Also I do not have access to a full datasheet
+for the bridge, so my knowledge there is limited
+As the panel needs to be configured via SPI, add support in the bridge
+for that, also the initialisation needs to be moved to pre_enable()
+to be able to use SPI in the panel driver alse in prepare(). To be able
+to properly narrow down any issues, add some read checks. Since two
+lanes are in use, the intenal PLL needs to be configured to derive
+proper clocks. Check for success there.
+Input clock is set to a plausible value derived from vendor
+PLL configuration.
+
+Issues / Limitations:
+- SPI only works if bridge is pre-enabled, probably does not matter
+  as the main use case is to control the display behind it and
+  SPI transactions are properly rejected if the bridge is not ready.
+- error messages on first read in reinitialisation without reset,
+  no practical problems seem to be connected to this.
+  As in most cases, a reset will be there, it matters even less.
 
 Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
 ---
- drivers/gpu/drm/bridge/tc358762.c | 80 ++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 79 insertions(+), 1 deletion(-)
+Changes in v2:
+- proper PLL configuration with input clock
+- NVMEM usage for intialisation if available
+- display initialisation split up 
+- style cleanup
+- error message on backlight init failure (Uwe)
+- description for lptxtimecnt
+- do not move LCDCTRL setup
+- wire up backlight
+- no mod_devicetable.h include (Uwe)
+- Link to v1: https://patch.msgid.link/20260922-b2-panel-via-bridge-v1-0-45ff36b364cf@kemnade.info
 
-diff --git a/drivers/gpu/drm/bridge/tc358762.c b/drivers/gpu/drm/bridge/tc358762.c
-index 58f798b2bc024..c5ddfce549bfb 100644
---- a/drivers/gpu/drm/bridge/tc358762.c
-+++ b/drivers/gpu/drm/bridge/tc358762.c
-@@ -14,8 +14,12 @@
- #include <linux/delay.h>
- #include <linux/gpio/consumer.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/of_graph.h>
- #include <linux/regulator/consumer.h>
-+#include <linux/spi/spi.h>
-+
-+#include <linux/unaligned.h>
- 
- #include <video/mipi_display.h>
- #include <video/videomode.h>
-@@ -72,7 +76,11 @@
- 
- /* SPI Master Registers */
- #define SPICMR			0x0450
--#define SPITCR			0x0454
-+#define SPI_SEL_CS0		0x0002
-+
-+#define SPITCR1			0x0454
-+
-+#define WCMDQUE			0x0500
- 
- /* System Controller Registers */
- #define SYSCTRL			0x0464
-@@ -98,6 +106,8 @@ struct tc358762 {
- 	struct regulator *regulator;
- 	struct drm_bridge *panel_bridge;
- 	struct gpio_desc *reset_gpio;
-+	struct mutex spi_lock; /* serialize SPI writes and pre_enabled */
-+	struct spi_controller *spi;
- 	bool pre_enabled;
- 	int error;
- 	u32 lcdctrl;
-@@ -151,6 +161,7 @@ static void tc358762_post_disable(struct drm_bridge *bridge,
- 	if (!ctx->pre_enabled)
- 		return;
- 
-+	guard(mutex)(&ctx->spi_lock);
- 	ctx->pre_enabled = false;
- 
- 	/* Turn off the DPI output */
-@@ -253,15 +264,30 @@ static void tc358762_pre_enable(struct drm_bridge *bridge,
- 	if (bridge_state->output_bus_cfg.flags & DRM_BUS_FLAG_DE_LOW)
- 		ctx->lcdctrl |= LCDCTRL_DE_POL;
- 
-+	/*
-+	 * value just copied from vendor driver, no idea which settings
-+	 * are configured
-+	 */
-+	if (ctx->spi)
-+		tc358762_write(ctx, SPITCR1, 0x00000122);
-+
- 	tc358762_write(ctx, PPI_STARTPPI, PPI_STARTPPI_STARTPPI);
- 	tc358762_write(ctx, DSI_STARTDSI, DSI_STARTDSI_STARTDSI);
- 
- 	msleep(100);
- 
-+	/*
-+	 * no idea when CS is actually asserted, maybe once per handling of
-+	 * one packet written to WCMDQUE? Maybe just after setting SPI_SEL_CS0
-+	 */
-+	if (ctx->spi)
-+		tc358762_write(ctx, SPICMR, SPI_SEL_CS0);
-+
- 	ret = tc358762_clear_error(ctx);
- 	if (ret < 0)
- 		dev_err(ctx->dev, "error initializing bridge (%d)\n", ret);
- 
-+	guard(mutex)(&ctx->spi_lock);
- 	ctx->pre_enabled = true;
- }
- 
-@@ -317,6 +343,41 @@ static int tc358762_parse_dt(struct tc358762 *ctx)
- 	return 0;
- }
- 
-+static int tc358762_spi_transfer_one(struct spi_controller *ctlr,
-+				     struct spi_device *spi,
-+				     struct spi_transfer *t)
-+{
-+	struct tc358762 *ctx = spi_controller_get_devdata(ctlr);
-+	struct mipi_dsi_device *dsi = to_mipi_dsi_device(ctx->dev);
-+	/*
-+	 * limits to be determined, just define something which is
-+	 * enough for current use case.
-+	 */
-+	u8 data[8];
-+
-+	guard(mutex)(&ctx->spi_lock);
-+	if (!ctx->pre_enabled)
-+		return -ENODEV;
-+
-+	if (t->len > sizeof(data) - 2)
-+		return -EOVERFLOW;
-+
-+	/*
-+	 * Half duplex is supported by the bridge, but due to lack of testing
-+	 * possibilities, support only simplex write.
-+	 */
-+	if (t->rx_buf)
-+		return -EINVAL;
-+
-+	if (!t->tx_buf)
-+		return -EINVAL;
-+
-+	put_unaligned_le16(WCMDQUE, data);
-+	memcpy(data + 2, t->tx_buf, t->len);
-+
-+	return mipi_dsi_generic_write(dsi, data, t->len + 2);
-+}
-+
- static int tc358762_configure_regulators(struct tc358762 *ctx)
- {
- 	ctx->regulator = devm_regulator_get(ctx->dev, "vddc");
-@@ -330,6 +391,7 @@ static int tc358762_probe(struct mipi_dsi_device *dsi)
- {
- 	struct device *dev = &dsi->dev;
- 	struct tc358762 *ctx;
-+	struct device_node *spi_node;
- 	int ret;
- 
- 	ctx = devm_drm_bridge_alloc(dev, struct tc358762, bridge,
-@@ -341,6 +403,22 @@ static int tc358762_probe(struct mipi_dsi_device *dsi)
- 
- 	ctx->dev = dev;
- 	ctx->pre_enabled = false;
-+	mutex_init(&ctx->spi_lock);
-+
-+	if (IS_ENABLED(CONFIG_SPI)) {
-+		spi_node = of_get_child_by_name(dev->of_node, "spi");
-+		if (spi_node) {
-+			ctx->spi = devm_spi_alloc_host(dev, 0);
-+			spi_controller_set_devdata(ctx->spi, ctx);
-+			ctx->spi->transfer_one = tc358762_spi_transfer_one;
-+			ctx->spi->dev.of_node = spi_node;
-+			ret = devm_spi_register_controller(dev, ctx->spi);
-+			if (ret < 0) {
-+				of_node_put(spi_node);
-+				return dev_err_probe(dev, ret, "register spi controller  failed\n");
-+			}
-+		}
-+	}
- 
- 	/* Always use VTG */
- 	ctx->use_vtg = true;
+---
+Andreas Kemnade (11):
+      dt-bindings: display: panel: Add panel for Epson Moverio BT-200
+      drm: panel: Add panel for Epson Moverio BT200
+      dt-bindings: display: bridge: tc358762: Add some missing properties
+      drm/bridge: tc358762: Move initialisation to pre_enable
+      drm/bridge: tc358762: add SPI master support to control panels
+      drm/bridge: tc358762: make LPTXTIMECNT configurable
+      drm/bridge: tc358762: read back ID register
+      drm/bridge: tc358762: Basic support for 2 lanes
+      ARM: OMAP2+: enable shared gpios
+      ARM: dts: ti/omap: embt2: add eeprom
+      ARM: dts: ti/omap: omap4-embt2ws: Add displays
 
--- 
-2.47.3
+ .../bindings/display/bridge/toshiba,tc358762.yaml  |  16 +
+ .../bindings/display/panel/epson,panel-bt200.yaml  |  52 +++
+ arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts  | 178 +++++++++-
+ arch/arm/mach-omap2/Kconfig                        |   1 +
+ drivers/gpu/drm/bridge/tc358762.c                  | 333 +++++++++++++++++--
+ drivers/gpu/drm/panel/Kconfig                      |  10 +
+ drivers/gpu/drm/panel/Makefile                     |   1 +
+ drivers/gpu/drm/panel/panel-epson-bt200.c          | 367 +++++++++++++++++++++
+ 8 files changed, 918 insertions(+), 40 deletions(-)
+---
+base-commit: 9ca8ec2d657977718af097b914509fa4fe7e482a
+base-tree: https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
+change-id: 20260921-b2-panel-via-bridge-ba42974b612f
+
+Best regards,
+--  
+Andreas Kemnade <andreas@kemnade.info>
 
