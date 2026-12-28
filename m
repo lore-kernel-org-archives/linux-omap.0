@@ -1,50 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798457052;
-	b=tgAog26/GzFtRH6dePh73XkJP+3Wjhe6dWdOJPrqU/FSULzcienWapPHo9nt/QUOtNbj
-	 mwIW/ng/fouQt8w+yIju6KAThD6zsTsQmywcnR/POLhFRrTXSL0O5GkNYRifL0pFMZxI+
-	 jw7u8Q1F1vwHAJIWLhIAzTvvG+0o3l0jO7C22I5jzTL3pAlIUtjiqHAfF41zZ8bCtxM/1
-	 giiFnyCqwsy4ctfFLR9U8Vk0Zo9E1aFM7Xn9ww+3aQmROkkidhUeZzu9NYhSz7mLP/UMf
-	 8WiCSGYkYVvazO9m7tZlA6TmRggcKnh9vyEzBmFpzBU3zmX/Shu26926zMzppvda96Q==
+	t=1798474652;
+	b=ZW8eywOCmO6bd8dvonv3prFLSdMSoGQ9JOB4mlzmnsYSbhDD8zyj7J0fHIHmFXWjmwK1
+	 3hfPPVgjj6+aKI4+5ny2PaD1Bmw2LsEhQ8t+IjPnRQbKCJs7NEmCItTpzoipD4yrYkwjP
+	 mBQT4kwHNzgd5esjEDmr1iYubtiaVZIpx71DWoM8vjsjf0RTFBq8ITbWnN2+0JChvlJUr
+	 8OlXzngVm2gg9y8EdrugZrckG/If0DkIBptKUgY09qp7N7pqzKEn2PlYeAbmfCnq7Diy1
+	 sky5tvhF08ElfwdLPWv8efixVKFNBr7U4Y4ysnjJ4vJ8RcHllYHDM4QSVmvRuyT5vvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798457052;
-	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=sEpUtm5QW8LSB7kOrbQJa91NAETtac5ar2Njj+N2iOw=;
-	b=2yRRdoiRHbdyU1LiyRaK+5Nmp3YPgpcJxRTUPg77pm2MN7ZzCVdm521Rz4tQEmub2cui
-	 /+sXfza1WcOfZFgWYaAzd4wf1dXNWQJn6nXyp6cEOOMBCsyGwiivwTPPnnXLI4sfW2Dgl
-	 3huVscxrcUDBdhq6ytWoM2mIDm1+Y2H/y5KdCXzOVXr+FFG39HpohXwqUhuLWpoTbFan6
-	 Mze5u8Yjz5cpsh5/KZ/bHlWktGERcV/V5R6ByjUl5y60D5Dw4es8c3oSNBYEz6MJcVuTS
-	 bVyaH4jtrAvtDYxWzEWKgt6upL2thxMiSFXYDwHFD52avyavIcdMA0nym//Yls7hzYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798474652;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=v/8s8SVxPLbBOr0ZrGzlqmhnU/eg/0SbrM330M9WzAM=;
+	b=QknZbaA/g1+fh13w66VgNbnQl8odeZ+DsM/dDDUSFNSl7eHUf2hxM+BVefby8tSZ4FCg
+	 1XvdBDi1od0IlU5fLSOQt1jL2OvS9m/d6fRm5cj6bAS4DRciTy+hIfC80NfiNsFvg+wOy
+	 iRFabZP21a7ZFrx3Kx+RMCbvs8i1Oi6qOOrr+ZlG+BeZZAHORZcDpLPxSVCWXJQ/3Z0L2
+	 oYKY6EF1SXSI1DpcNS+qCkeIofWuz0w1ehuLOO4LkTvffrDDhEYLW/95PZUsyuXhRk6n6
+	 qsgC8VhyH73eo+aZut8k9KuFsuKttjcjZJ4B9JyX4IxQqQIJX0bIDAvISJhnBOPFmNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=Uyhija3Z;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A+BmcRHR;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3346606A683;
-	Mon, 28 Dec 2026 11:24:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3346606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D96EF606A31F;
+	Mon, 28 Dec 2026 16:17:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D96EF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=Uyhija3Z
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=sEpUtm5QW8LSB7kOrbQJa91NAETtac5ar2Njj+N2iOw=; t=1798457051; x=1799666651; 
-	b=Uyhija3Zh2hi+lPHa8k+zInucC7oCus7QkNbOaJ1a4H+s7kPfN4HzFwaPR4jpGtcyCnJh6++lxC
-	cdnp+81rSU+wLwiV9FOLsIEbrmLGCsmwZ8lQpjrH9MrhPVVhotKNR8sDEKI6IPWuhseLQcoM0F3+e
-	L2Ijtbh1nDlWO1TuwErtAEnwA9nedTeryq5YQzCjYdSK0CkAAxjIKtaS7A2dGiNJzQ42bitGvGMKW
-	Ac9XaOpvRLLM/c39bifn5vFKbkciuPYEldnNTrXiyzRrZeD9AYLR/N/imXmIyUVPXm3YW3vRj3QTQ
-	az9LNp/Bue0We4ewKDbEsq8s9oGFnTsTQ/cw==;
-From: Andreas Kemnade <andreas@kemnade.info>
-Date: Mon, 28 Dec 2026 12:10:04 +0100
-Subject: [PATCH v2 11/11] ARM: dts: ti/omap: omap4-embt2ws: Add displays
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A+BmcRHR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798474652; x=1830010652;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=v/8s8SVxPLbBOr0ZrGzlqmhnU/eg/0SbrM330M9WzAM=;
+  b=A+BmcRHR/hfEpmCQVQiZn7PDNPsCoTke62iYWR45W11KBXQfA/Otbt3Y
+   V1bdMSOKWZoGxAbEhKflffGH9+AdFgwyO1R25rOkPbdX5uHYGHrbkf5rc
+   g5NDlIpuVx2qhpwoh9pHrqNLv4Xq50yaR/6S1jFcjrd21hrKLNr4Cql2y
+   A0AePEd9qqXD8LQduwTDETkOxxZE2evU4d6L7/4VBjsJ3LVXBLDgxp6Zt
+   tq2qi8qY5bpip4wq4SGrIiW18d6FrJD/6g2BUVw5/0ZPXFjofct9ZvlXr
+   lWjWilbuMjVohSMPcLQSG1SEggPf9jaZkzam2dclBFt4MaNF3Rdrv6ZYr
+   g==;
+X-CSE-ConnectionGUID: jiGjdtRkQDC8Zndca6O4Jw==
+X-CSE-MsgGUID: akKbsG3gTQ+bo8Vre4LjXw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7268366"
+X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
+   d="scan'208";a="7268366"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 08:17:31 -0800
+X-CSE-ConnectionGUID: VMF2RwbCTVKQh7VLsgEfLQ==
+X-CSE-MsgGUID: ZY76bT8AT+2t4DaNxbU/VQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
+   d="scan'208";a="17446591"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa001.fm.intel.com with ESMTP; 28 Dec 2026 08:17:25 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xiDPX-000000003lv-3ELe;
+	Mon, 28 Dec 2026 16:17:23 +0000
+Date: Mon, 28 Dec 2026 17:16:24 +0100
+From: kernel test robot <lkp@intel.com>
+To: Andreas Kemnade <andreas@kemnade.info>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	Robert Foss <rfoss@kernel.org>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Marek Vasut <marex@denx.de>, Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
+	hns@goldelico.com
+Cc: oe-kbuild-all@lists.linux.dev, dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	Andreas Kemnade <andreas@kemnade.info>
+Subject: Re: [PATCH v2 07/11] drm/bridge: tc358762: read back ID register
+Message-ID: <20261228170825.fPkDKrrX-lkp@intel.com>
+References: <20261228-b2-panel-via-bridge-v2-7-d33db8c0c0b5@kemnade.info>
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -54,241 +103,70 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-b2-panel-via-bridge-v2-11-d33db8c0c0b5@kemnade.info>
-References: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
-In-Reply-To: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Andrzej Hajda <andrzej.hajda@intel.com>, 
- Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, Marek Vasut <marex@denx.de>, 
- Aaro Koskinen <aaro.koskinen@iki.fi>, Kevin Hilman <khilman@baylibre.com>, 
- Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
- hns@goldelico.com
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-omap@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, 
- Andreas Kemnade <andreas@kemnade.info>
-X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4488; i=andreas@kemnade.info;
- h=from:subject:message-id; bh=237RuaqeyCY8qTRikZ7xoROzOdIhaz9THb+dUQWRLW0=;
- b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrMkOzVoQ1G6hyU5cVCNfH3hrFQyKoPVnNh+Yyn
- 042UnAym52JAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCazJDswAKCRCEYUX6QCjc
- 8YxMD/9UL5n+fu6OHJlrVmUL8J4QMJ2elHBSOQqJDnojs4Irt01klRp+dPcf0Fc3gtbGiaRdG+K
- RX3VAkIE0O4r7jXZ6Ijo4u3MfWnbU8qxGx0GvpzGaA8+JLpplAViQS20QlAdq4ww9phC+45/Asw
- 1UtQaMisUDiBRhaC9rcHYDaGc2OSoXecQ1Jf7FQz/knj5r7GWU9k+jy9tkKFZUoKlNsoh6aJWXZ
- Jr45RUQ9fdfH+x1nz/xsNoebKmSm3ruhIn4BVCNSx2yvRoTJnsslKG1AkEcZyKmWKisdW+L40zY
- 6tmN93qbw/OKOp9feFD58c8CnjsDw3mqPFXa3HyfGx1Yc/xfNUElttPb+NGkTv8ttCKwuvM6M1y
- UAUWII0FgbESI5S1CiEto08bYhts3L+1YMIqelmHZuAzfMLYoNe27rJIoYajGYJ1grStAy9+dTo
- 7kWaYZtM+baz9b5Wn2WK1dLm40BgzRC3H95k1zDDZsorrAEMRG2SLdG/MWbCVGGYbKYaPD7f6SL
- BBZpSHJoOQhdNb8332hx24CBNEVk564OuWgiPHmEvOQgY08Smuosz5JjRoai34IepShRjLHrdBK
- k1Mhk4RNWFaipoU9sav8C8gPChit0YcbSW+qU4PE9gg1VEUIbMwVimMvuATtJR+qaudB6qbuXSj
- pq3d1+lO27rjnLQ==
-X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
- fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228-b2-panel-via-bridge-v2-7-d33db8c0c0b5@kemnade.info>
 
-Add the displays. They are behind a DSI to DPI bridge. Specifying the
-required clock needs some more thought to find a sane rate, so leave it
-out for now. Also do not enable the shared reset line yet, to have some
-more recovery chances in case of possible display initialisation problems.
-There were situations in development where displays suddenly work in a
-sane way after several resets.
+Hi Andreas,
 
-Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
----
- arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts | 144 +++++++++++++++++++++-
- 1 file changed, 140 insertions(+), 4 deletions(-)
+kernel test robot noticed the following build warnings:
 
-diff --git a/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts b/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts
-index 8137792dfdf41..ca9cf716be761 100644
---- a/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts
-+++ b/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts
-@@ -35,13 +35,13 @@ battery: battery {
- 		charge-term-current-microamp = <200000>;
- 	};
- 
--	backlight-left {
-+	bl_left: backlight-left {
- 		compatible = "pwm-backlight";
- 		pwms = <&twl_pwm 1 7812500>;
- 		power-supply = <&lb_v50>;
- 	};
- 
--	backlight-right {
-+	bl_right: backlight-right {
- 		compatible = "pwm-backlight";
- 		pwms = <&twl_pwm 0 7812500>;
- 		power-supply = <&lb_v50>;
-@@ -120,6 +120,23 @@ lb_v50: regulator-lb-v50 {
- 		enable-active-high;
- 	};
- 
-+	tc358762_refclk: clock-tc358762ref {
-+		compatible = "fixed-clock";
-+		#clock-cells = <0>;
-+		/*
-+		 * No documentation for this value but it seems to fit the
-+		 * maths.
-+		 */
-+		clock-frequency = <19200000>;
-+		clock-output-names = "tc358762_refclk";
-+	};
-+
-+	unknown_reg: regulator-unknown {
-+		compatible = "regulator-fixed";
-+		regulator-name = "unknown";
-+		regulator-always-on;
-+	};
-+
- 	wl12xx_pwrseq: wl12xx-pwrseq {
- 		compatible = "mmc-pwrseq-simple";
- 		clocks = <&twl 1>;
-@@ -140,6 +157,126 @@ wl12xx_vmmc: wl12xx-vmmc {
- 	};
- };
- 
-+&dss {
-+	status = "okay";
-+};
-+
-+&dsi1 {
-+	status = "okay";
-+
-+	bridge@0 {
-+		compatible = "toshiba,tc358762";
-+		reg = <0>;
-+		vddc-supply = <&unknown_reg>;
-+		reset-gpios = <&gpio1 15 GPIO_ACTIVE_LOW>;
-+		clocks = <&tc358762_refclk>;
-+		dsi-lanes = <2>;
-+		toshiba,lptxtimecnt = <7>;
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@0 {
-+				reg = <0>;
-+				bridge_in_right: endpoint {
-+					remote-endpoint = <&dsi_out_right>;
-+				};
-+			};
-+
-+			port@1 {
-+				reg = <1>;
-+				bridge_out_right: endpoint {
-+					remote-endpoint = <&panel_in_right>;
-+				};
-+			};
-+		};
-+
-+		spi {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			display@0 {
-+				compatible = "epson,panel-bt200";
-+				reg = <0>;
-+				backlight = <&bl_right>;
-+				nvmem-cells = <&panel_right_config>;
-+
-+				port {
-+					panel_in_right: endpoint {
-+						remote-endpoint = <&bridge_out_right>;
-+					};
-+				};
-+			};
-+		};
-+	};
-+
-+	port {
-+		dsi_out_right: endpoint {
-+			remote-endpoint = <&bridge_in_right>;
-+			lanes = <2 3 4 5 0 1>;
-+		};
-+	};
-+};
-+
-+&dsi2 {
-+	status = "okay";
-+
-+	bridge@0 {
-+		compatible = "toshiba,tc358762";
-+		reg = <0>;
-+		vddc-supply = <&unknown_reg>;
-+		reset-gpios = <&gpio1 15 GPIO_ACTIVE_LOW>;
-+		clocks = <&tc358762_refclk>;
-+		dsi-lanes = <2>;
-+		toshiba,lptxtimecnt = <7>;
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@0 {
-+				reg = <0>;
-+				bridge_in_left: endpoint {
-+					remote-endpoint = <&dsi_out_left>;
-+				};
-+			};
-+
-+			port@1 {
-+				reg = <1>;
-+				bridge_out_left: endpoint {
-+					remote-endpoint = <&panel_in_left>;
-+				};
-+			};
-+		};
-+
-+		spi {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			display@0 {
-+				compatible = "epson,panel-bt200";
-+				reg = <0>;
-+				backlight = <&bl_left>;
-+				nvmem-cells = <&panel_left_config>;
-+
-+				port {
-+					panel_in_left: endpoint {
-+						remote-endpoint = <&bridge_out_left>;
-+					};
-+				};
-+			};
-+		};
-+	};
-+
-+	port {
-+		dsi_out_left: endpoint {
-+			remote-endpoint = <&bridge_in_left>;
-+			lanes = <2 3 0 1 4 5>;
-+		};
-+	};
-+};
-+
- &gpio1 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&gpio1_hog_pins &gpio1wk_hog_pins>;
-@@ -189,8 +326,7 @@ blc-l-hog {
- 
- 	high-hog {
- 		gpio-hog;
--		gpios = <15 GPIO_ACTIVE_HIGH /* maybe dsi to dpi chip reset? */
--			 21 GPIO_ACTIVE_HIGH
-+		gpios = <21 GPIO_ACTIVE_HIGH
- 			 26 GPIO_ACTIVE_HIGH>;
- 		output-high;
- 		line-name = "unknown-high";
+[auto build test WARNING on 9ca8ec2d657977718af097b914509fa4fe7e482a]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Andreas-Kemnade/dt-bindings-display-panel-Add-panel-for-Epson-Moverio-BT-200/20261228-120954
+base:   9ca8ec2d657977718af097b914509fa4fe7e482a
+patch link:    https://lore.kernel.org/r/20261228-b2-panel-via-bridge-v2-7-d33db8c0c0b5%40kemnade.info
+patch subject: [PATCH v2 07/11] drm/bridge: tc358762: read back ID register
+config: powerpc64-randconfig-2200-20261228 (https://download.01.org/0day-ci/archive/20261228/20261228170825.fPkDKrrX-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
+smatch: v0.5.0-9187-g5189e3fb
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261228/20261228170825.fPkDKrrX-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261228170825.fPkDKrrX-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+>> drivers/gpu/drm/bridge/tc358762.c:140:46: warning: format specifies type 'int' but the argument has type 'ssize_t' (aka 'long') [-Wformat]
+     140 |                 dev_err(ctx->dev, "gen read failed: %d\n", ret);
+         |                                                     ~~     ^~~
+         |                                                     %zd
+   include/linux/dev_printk.h:154:65: note: expanded from macro 'dev_err'
+     154 |         dev_printk_index_wrap(_dev_err, KERN_ERR, dev, dev_fmt(fmt), ##__VA_ARGS__)
+         |                                                                ~~~     ^~~~~~~~~~~
+   include/linux/dev_printk.h:110:23: note: expanded from macro 'dev_printk_index_wrap'
+     110 |                 _p_func(dev, fmt, ##__VA_ARGS__);                       \
+         |                              ~~~    ^~~~~~~~~~~
+   1 warning generated.
+
+
+vim +140 drivers/gpu/drm/bridge/tc358762.c
+
+   128	
+   129	static int tc358762_read(struct tc358762 *ctx, u16 addr, u32 *val)
+   130	{
+   131		struct mipi_dsi_device *dsi = to_mipi_dsi_device(ctx->dev);
+   132		ssize_t ret;
+   133		u8 addr_buf[2];
+   134		u8 buf[4];
+   135	
+   136		put_unaligned_le16(addr, addr_buf);
+   137	
+   138		ret = mipi_dsi_generic_read(dsi, addr_buf, 2, buf, sizeof(buf));
+   139		if (ret < 0) {
+ > 140			dev_err(ctx->dev, "gen read failed: %d\n", ret);
+   141			return ret;
+   142		}
+   143		dev_dbg(ctx->dev, "read return %02x %02x %02x %02x\n",
+   144			buf[0], buf[1], buf[2], buf[3]);
+   145	
+   146		*val = get_unaligned_le32(buf);
+   147		return ret;
+   148	}
+   149	
 
 -- 
-2.47.3
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
