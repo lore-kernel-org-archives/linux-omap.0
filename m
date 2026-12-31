@@ -1,75 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798731695;
-	b=fyp3kGEfLfgJm2blOag3ReKAJ1YO7gFBT5L9RdsfBNTOQUk6dpAeUuDxgPlo2ijyIr7H
-	 AJEL5THwJnbOLguOaAnlVZo5SlIv2AU+Y4L1Gj1eGnSII8BN49rpZDjbIEnVjPhi8NrfC
-	 Ilc5ZWnxedg2zQBDMxGvWYMap+7Hi3m/4V/XO6aFlCBFYapf3nXsNVrWy1Ty0C/sc7T/R
-	 U0gZgPuUkYIUfAVgBLp9lYeks8P6ZE1Ofog+ujXUZNdn3M0waW+aSKyLbqZx44tmmFBzU
-	 fOP3UfN4s1zAKr9U2vuCxxw30m4FHuB/RxICa/p+4Aei7qPQoFMrOdlKvHiGAYj2RNA==
+	t=1798736976;
+	b=Z8V2Fs0q3hZ4NYlnv7jHB2DmykxEgzfq9/qmM4UkI8jJ7+CJ8/h3tsdRaaDKQ6v0Nalk
+	 7e4WzslIoK1oKb2dRMgbU/fpuQvE5zO53xEwYRZ2zZuYvMgpI7CIY6oGU1NQT9uV2beBj
+	 NZFdajt+VQbXG2rGN9XS1ML47AoHeZm9QgrrKVu9r6R3rOv9n7g41UzvtBa2Kh/IJNdoT
+	 tNj3fsQfR4dxlVgUgl8on4Xuh155VqJTCzwTVfg/ekXt7/j62cwCBlIxAhQtD4xF4FFdX
+	 NhWX4Jfac9aZHN/ij5dl4i9oadIgizpTuyf7XwnoSsnfjVK2SCccRYN637tEQihBSww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798731695;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798736976;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=k2c1mL9l7nRRrjIgRnQeGBaIG70UyLBqCpnOz27hsJE=;
-	b=VbgwjLOdm9Ub1g8NktFo1wGZAQzc5C6F0aUL2i7rnlEU3GqbPvsFgh4REzC1+TLUjsUd
-	 DdOQucpSDv61nuGUHdtqnWbLzXKsI3fx47mhrGO5RpHN8MDZ/cZoq1zW7aVtri7Sc3Jxy
-	 hifSqYc09CWxLbAENCC2why8+Ni1+6BwA9gmCXfrvlphhenbazasZS+P5evA//gZoPSj6
-	 K/ARsUmrjvij99z40TlpzbMVnajtKHXQcHSf6O2WetYU2y8vEH/9VhobcGBH229UW1Xer
-	 ZZ7VF3VOEHEezJnUwLM++gljuGHxe24K7517RQGOyyAGm77MHESjM1wV1ouuKaabveA==
+	bh=F6N1W2L5H/yRdqY+YZjSL1mP8kdHyxMRBAt6kvwvqWM=;
+	b=lZu+QK3tzfmYv3R7j6M0HGmNc640vbt3SAOsv7Y2hDegO89ji5WQcG61TlF43L3SIZgC
+	 snFR9HzHfKb/MJei7nFLOtkaW9BvMIYhLoOXtv1shWxWoNcueHuTfG2V2RM/cq4MERVgL
+	 XC5XrU5gS2bGtZl00P8rWPP3pAS8vjHY4Oj3eNsXw2wlemjChxoTgsOjuVk7E2MaRcza7
+	 O1oBOaKYjss3WugF0KzougMOdMwM7exUy16tZi3ee328s4gTfBiVTqqGa/wK8VZeSdhIQ
+	 Djx7uMtwUUPwVYXEsvsEBIQ3ocnX6fWIWnG5LyxUz3VaxHNh2PrRkiOzqq4euUvuLBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=yTiqJHM4;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohodDFtd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B013606A31F;
-	Thu, 31 Dec 2026 15:41:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B013606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADF74606A31F;
+	Thu, 31 Dec 2026 17:09:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=yTiqJHM4
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=k2c1mL9l7nRRrjIgRnQeGBaIG70UyLBqCpnOz27hsJE=; t=1798731694; x=1799941294; 
-	b=yTiqJHM4NC44EeNvaUBwjP7ZH7frzR2XDgJHtoh0m+YXHag1w//ev/wL65KYKzsyNb4T4HrMXs/
-	pdn8PR6nyILpKmidkDTb+WEr4tpDL4PWmlB+Dec+t5I75uAioLUoajctUD0DgWO5w+aoF9RpMgg9e
-	9UpUns3FM0c8MYcGHylEmcJgNOeqQzXtDpAQfW6YjPf0cEP0MsRWHF1Ei3n8JsuwIgZGUt59g6O8N
-	MEmWoCCNzte6KSKqp56m/t+mCkkCZZoKYlcJ8v4jHGO4TIbnbzNLzAS+TP9hDiEZGxJslGvDeEnd7
-	tEIDIneF+/ZgcJLVRiPNLZ98e2sv09lcnVbg==;
-Date: Thu, 31 Dec 2026 16:41:06 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, Jessica Zhang
- <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, Simona Vetter
- <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann
- <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Andrzej Hajda
- <andrzej.hajda@intel.com>, Robert Foss <rfoss@kernel.org>, Laurent Pinchart
- <Laurent.pinchart@ideasonboard.com>, Jonas Karlman <jonas@kwiboo.se>,
- Jernej Skrabec <jernej.skrabec@gmail.com>, Luca Ceresoli
- <luca.ceresoli@bootlin.com>, Marek Vasut <marex@denx.de>, Aaro Koskinen
- <aaro.koskinen@iki.fi>, Kevin Hilman <khilman@baylibre.com>, Roger Quadros
- <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, hns@goldelico.com,
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-omap@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2 01/11] dt-bindings: display: panel: Add panel for
- Epson Moverio BT-200
-Message-ID: <20261231164106.3834a9ca@kemnade.info>
-In-Reply-To: <39d05f3b-1954-4a32-beda-38bf04841e67@kernel.org>
-References: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
-	<20261228-b2-panel-via-bridge-v2-1-d33db8c0c0b5@kemnade.info>
-	<20261229-hairy-blue-seagull-af8556@quoll>
-	<20261229104013.1f715b7b@kemnade.info>
-	<39d05f3b-1954-4a32-beda-38bf04841e67@kernel.org>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohodDFtd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4578F1F000CA;
+	Thu, 31 Dec 2026 17:09:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798736976;
+	bh=F6N1W2L5H/yRdqY+YZjSL1mP8kdHyxMRBAt6kvwvqWM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ohodDFtdB1qEVCP0Wyh5TPbfWNZgKMSAShKmZfK4ef7+NyLGt/cZ7GQr7GmSFr5DA
+	 j29WFTBrzLxpL2XbeXeSMOC/4aD4ZBoMy8iNMMzJSpYhKimlLhm+EJ6PxVrhNSzxes
+	 GkpZupQSCrxQT+1ZfOCtJWjLF6omyvEbkMrDHYoKQoAtqBzL/bM1B6Q5OEibqUD2fF
+	 DTkx0JnK8QxU0Z+gZJ4cXS4tgZLNX0PhpCEN7DZTi7LlrnfBkambCfOIIPpdr6s2I+
+	 DS4J2j+CoBzn4/H27059g0Wdvt4ihEPGu6m7bNRwGp4QDFYvEkiagpZ1cp/NBDG0IP
+	 HfkifzKpcGzkw==
+Date: Thu, 31 Dec 2026 17:09:27 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Carson White <carsonwhite060@gmail.com>
+Cc: andreas@kemnade.info, khilman@baylibre.com, aaro.koskinen@iki.fi,
+ andy@kernel.org, bavishimithil@gmail.com, conor+dt@kernel.org,
+ devicetree@vger.kernel.org, dlechner@baylibre.com, krzk+dt@kernel.org,
+ linux-iio@vger.kernel.org, linux-omap@vger.kernel.org, nuno.sa@analog.com,
+ robh@kernel.org, rogerq@kernel.org, tony@atomide.com
+Subject: Re: [RFC PATCH 0/3] iio: adc: twl6030-gpadc: Provide voltage for
+ the Galaxy Tab 2 ALS
+Message-ID: <20261231170927.4795a1c0@jic23-hlaptop>
+In-Reply-To: <CAMrKeeGofNgistm-QXtPBEhigW2LwZ-RKMo9G4r9zK4rHb4UfQ@mail.gmail.com>
+References: <20261231031457.56-1-carsonwhite060@gmail.com>
+	<20261231122428.697126dd@jic23-hlaptop>
+	<CAMrKeeGofNgistm-QXtPBEhigW2LwZ-RKMo9G4r9zK4rHb4UfQ@mail.gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -82,45 +68,53 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Tue, 29 Dec 2026 14:01:00 +0100
-Krzysztof Kozlowski <krzk@kernel.org> wrote:
+On Thu, 31 Dec 2026 22:20:33 +0900
+Carson White <carsonwhite060@gmail.com> wrote:
 
-> On 29/12/2026 10:40, Andreas Kemnade wrote:
-> > On Tue, 29 Dec 2026 09:23:38 +0100
-> > Krzysztof Kozlowski <krzk@kernel.org> wrote:
-> >   
-> >> On Mon, Dec 28, 2026 at 12:09:54PM +0100, Andreas Kemnade wrote:  
-> >>> The Epson Moverio BT200 has two DPI panels with SPI control
-> >>> input in its glasses. The chip is unknown and not feasible to
-> >>> non-destructively find out more, so just add a more generic
-> >>> compatible.
-> >>>
-> >>> Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
-> >>> ---
-> >>>  .../bindings/display/panel/epson,panel-bt200.yaml  | 52 ++++++++++++++++++++++
-> >>>  1 file changed, 52 insertions(+)
-> >>>     
-> >>
-> >> Feedback from Sashiko looks reasonable and I do not see it being
-> >> responded to. Dropping from DT Patchwork.
-> >>  
-> > What do you expect? A new patch series within hours? A mail "I will change it"
-> > within hours? I will send mails if I think something is questionable. and
-> > include changes done in the cover letter?  
+> Hi Jonathan and Andreas,
 > 
-> Sorry, it was just a template answer, of which indeed the "do not see
-> ... " is not applicable. Goal was just to let you know the status in DT
-> patchwork.
+> > I'm curious to how the old route gave anything at all. Would have
+> > expected an error return.  
 > 
-Looking at MAINTAINERS, I see you are not only DT Maintainer, but also
-for reset-gpio: So regarding shared gpio usage here, my plan was to defer
-that problem (drop patch 9( and after
-https://lore.kernel.org/lkml/eb0dd38d-b3b4-4131-bf40-7045c8b447c2@gmail.com/
-is in, make reset-gpio use gpiolb of quirks (not needed for my usecase but
-for backwards compatible with broken DT, see
-4d6d0a4639a335df10598e6a4373299bc3f167c0) and convert the bridge driver to
-use a reset controller rather than direct GPIO to avoid any side effects
-of enabling HAVE_SHARED_GPIOS. Do you agree with that idea?
+> You're right. I read the ADC directly with iio_read_channel_raw()
+> before setting up the shunt. With a simulated ADC code of 2048 and
+> zero trim, that read returned 2048. rescale_configure_channel() then
+> returned -EINVAL as expected. The old path never produced a lux
+> reading. Sorry for the ambiguity in the cover letter.
+> 
+> > Is there any temperature specific
+> > circuitry or is the assumption that it is wired to an external temperature
+> > sensor?  
+> 
+> By "dual use" I meant the external wiring. The TWL6032 calibration
+> table describes input 4 as external temperature / general purpose.
+> It uses the same trim as input 5 and the driver does no conversion
+> to degrees. TI's public block diagram [1] shows GPADC_IN4, but I
+> don't have the full data sheet (SWCS057) to check for a bias circuit.
+> 
+> The only in-tree TWL6032 input 4 consumer I found was the ALS shunt
+> in omap4-samsung-espresso-common.dtsi. I agree that a board using an
+> external thermistor should describe that separately in DT.
+> 
+> I tried changing just the TWL6032 channel 4 entry to IIO_VOLTAGE
+> with IIO_CHAN_INFO_PROCESSED. Changing the type alone would still
+> leave the shunt without a scale, offset or processed value. With
+> selector 4 unchanged, the shunt configured successfully in QEMU on
+> x86_64 and the same code gave 624 mV, 26 mA and 398 lux. I haven't
+> tested this on a tablet.
+> 
+> I'd drop selector 15 and the binding and DTS changes. My remaining
+> concern is that this would replace in_temp4_raw with
+> in_voltage4_input. Does anyone know of userspace relying on the old
+> attribute?
 
-Regards,
-Andreas
+Impossible to know.  Given it seems to be incorrect ABI as it stands
+we generally just fix it and see if anyone shouts regression.
+
+Jonathan
+
+> 
+> [1] https://www.ti.com/lit/ds/symlink/twl6032.pdf#page=3
+> 
+> Thanks,
+> Carson White
