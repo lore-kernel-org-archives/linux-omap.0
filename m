@@ -1,59 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798719879;
-	b=r4TmnjXOol8DfkWbmcZ6k+6GHWFfyQtcm/YP/5jzQqtNsOhtJxpUQxuIvWBgWk3WI4Wk
-	 aeL4y/lAy/GMFGjI41u2X0DpAgjqF100jNK5/8HHOp5xw2I3pmjp6vJRkEvtwiZJB0t4v
-	 l0KVlsW1d/IHqAqdr15h2nFv+NcRHeDZbhQbxWvdm32Sq4I8iagDzK9KXps0AlM99kez0
-	 RkvSfgL0tVoXBm7IqmPKN9eLr6HYGdq9TaKrTO7bbrgQ652NFfQLgb2f+QwBvRvTQIJJH
-	 do+aDRV41hnMIyIPwFJFvw2cBU3KoqZ7x+eY+aiO5VxPhgqwgrO5Ym3aIeBChulDJmg==
+	t=1798722146;
+	b=Fm6sLVt1Y0omXtXMmNkklBJAXtzV64VyxwgwtCeXMRT506h0M5ifjGVAj9D2ZJiB9yCe
+	 qGFi7sQsv5fvmkTJZTcrJ5JCACTCOXL3priZGmKjYKiAr59KF7RCydvmr1qiu9wbRivmy
+	 KFyviX5yDsiXHh3x633S7EVZisqxVliwTCZZav8zE33zFsZOVmtT0Iu0+tgfUNhmToUhD
+	 tjYY4OasnTpSJ7KkdCJ/vJUSv8ki4YtQyXRKgOxqMYNqsKlrO2YGQfvwABKw0JRaN5fgi
+	 R98qX+QflSFl/g4GlBpxgK+ouMnsbIrJv2dpoJvXj7Vg+KBh0iOswxhOTgt23+Z90TQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798719879;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798722146;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=qZEqjez8eRmDXY0cxGsjo9n2XF1e0p9zaDTCGSa4jS4=;
-	b=Y47KACdDvbmHdSZLxTPCol+L7udEaGccNlaCetFTN31HToEenIelQ51NfT+HLsGU0FxM
-	 6SuVcPpQOBt73UxD0bxVIfiulMkKS86Fs5BFNOSA87mL+Q3Uif7A/0eqKKxRU2v3ienzQ
-	 +QFSwH0Nv+p16NzIYhghyq19NUUxv5dzBy5I6o7kw7gxcobi/9bM2EZhp5q/jvFb61tKX
-	 l3z8EC3oDRsOxzRrt2GluaZ8Vu4U9tkuDExKc22tpDpsj/9tLQsqsEVlmQ/DY0O2ycUrr
-	 9bbAVv1HwNugLkt4FDQh6vA+ZluBNH2AV8JDBXREr2M911bFy1pbsSFawI1IjjIaI9A==
+	bh=1qe9UEyZ/rntCoBHPBq8R2xtGDxqCWM0sAwAVaMGPQE=;
+	b=bDOkOJzOJp5VHL6yn+Qc5QUVZOprMoGIGlCTs47rPT3YC22yut5kg877Ni9n2MRxYQKQ
+	 MljbarRr6vuXhSdh3YSf8B5ny06gWVMzV+V4xBVBp3RKfBzKRiWO+znymmXabR/5jd6Av
+	 9ZNIcicxhHucQU5dCCNEjVlp3fsmit3Q9oql+bPIA/ANI+QNelG7DsHzkoYuV8NIWVZQR
+	 dDaRO0uW9ug1goqYv8dUev4Jo9tccYtzohEz6t2mU+VXd3l9mSbqTvvrZdaZGZlh4+uXw
+	 fhRoYZ0vXY1xS0u9GkwMRsR/gTqstKMzHFN2tVfGaVCeXeimAh5d6/fr6PvT8qMY79A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJYE4Ylh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=GpOfjQAx;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E574A606A31F;
-	Thu, 31 Dec 2026 12:24:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92629606A31F;
+	Thu, 31 Dec 2026 13:02:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92629606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJYE4Ylh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C61DB1F000DB;
-	Thu, 31 Dec 2026 12:24:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798719878;
-	bh=qZEqjez8eRmDXY0cxGsjo9n2XF1e0p9zaDTCGSa4jS4=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=RJYE4YlhRih/tvT+rDk+czID9wcWqwzmDRNTxKrt9IQWPcBKuO6QKJtam9mVj0iNA
-	 YROhNj0p7z7ifLTTERA93juwIwS/VspifPyC5FEAAD4uHzFtRUEkojaRg9h2FDhF/6
-	 TT2U2E2JlYQIH0Vh2SUmstS5+uVqoqPwzP8K3frUNOlrFM3/vo8v9Ew9CaDop8VXne
-	 ALV55yX2k3pIfeHmJbGHSuuIOx9FG9x2wSjh0KW8F21XCZPOJATWOaFBconv3SpUHV
-	 C9jOml24U3RMPE0UdekyR9J6XbHIn4UiLFU7G6SQx5e/B0nQXsekFp29nAXosELEIy
-	 A6+UcqasEpFOA==
-Date: Thu, 31 Dec 2026 12:24:28 +0000
-From: Jonathan Cameron <jic23@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=GpOfjQAx
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=1qe9UEyZ/rntCoBHPBq8R2xtGDxqCWM0sAwAVaMGPQE=; t=1798722145; x=1799931745; 
+	b=GpOfjQAx8IVMWp7iMAUsGm5nowQI9iT3sGog3dSdtQs2IkuebRnNH8g0sX7Zn+bHxWRbB7jkQeJ
+	gGyt2dAlitD/9RnSn3Bu6YL5EevXjqu0Q0kUCrk01d3Zc/ukcg7MgyKAKpMY2v962cKu4m51Oljs9
+	bkiCPbT1wwAVzDop0YsCW8+KkPsVCMbVfYkpEiq9hr1aWd6587zQTc/b4wWToy3OSDIqk2olsu1od
+	LG27PZBl2IrH6xiEA6KipwM1xBx/0FWCU6Q9MMW3QS7qrVZrqifQczQQY3Z/ftc6Eo0/WPfLvBIPZ
+	XZUN/ye9a+Z43HqCOix3/+np6LF4Iq8msLqA==;
+Date: Thu, 31 Dec 2026 14:02:08 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
 To: Carson White <carsonwhite060@gmail.com>
-Cc: andreas@kemnade.info, khilman@baylibre.com, aaro.koskinen@iki.fi,
+Cc: jic23@kernel.org, khilman@baylibre.com, aaro.koskinen@iki.fi,
  andy@kernel.org, bavishimithil@gmail.com, conor+dt@kernel.org,
  devicetree@vger.kernel.org, dlechner@baylibre.com, krzk+dt@kernel.org,
  linux-iio@vger.kernel.org, linux-omap@vger.kernel.org, nuno.sa@analog.com,
  robh@kernel.org, rogerq@kernel.org, tony@atomide.com
 Subject: Re: [RFC PATCH 0/3] iio: adc: twl6030-gpadc: Provide voltage for
  the Galaxy Tab 2 ALS
-Message-ID: <20261231122428.697126dd@jic23-hlaptop>
+Message-ID: <20261231140208.3bf6b426@kemnade.info>
 In-Reply-To: <20261231031457.56-1-carsonwhite060@gmail.com>
 References: <20261231031457.56-1-carsonwhite060@gmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -80,50 +82,12 @@ Carson White <carsonwhite060@gmail.com> wrote:
 > while keeping selector 4 and in_temp4_raw intact. Both select the
 > same physical input. Is this preferable to describing the pin mode
 > in the firmware?
-
-In what senses is is dual use? Is there any temperature specific
-circuitry or is the assumption that it is wired to an external temperature
-sensor?
-
-If it's an external temperature sensor that should be defined for
-other dt and the channel should always be voltage.
-
-So my immediate assumption would be this is a simple bug and we should
-just change the channel type, but perhaps I'm missing something.
-
-
-
-
-
 > 
-> Patch 1 documents the selector, patch 2 adds it to the ADC driver
-> and patch 3 switches the two tablets. Please take the driver before
-> the DTS change. Old firmware retains the original raw-only route.
-> An old driver cannot resolve the new selector.
-> 
-> I have no tablet for hardware testing. I traced the firmware and
-> driver paths with Coevon. In a separate QEMU test on x86_64 and
-> i386 I used the actual ADC conversion, rescale and lux routines,
-> with simulated register reads, trim data and completion. The new
-> route converted code 2048 to 624 mV, 26 mA and 398 lux. The old
-> raw reading remained 2048. These are software test values.
-I'm curious to how the old route gave anything at all. Would have
-expected an error return.
+My opinion here: Drop the temperature conversion from the driver for
+that channel. The temperature conversion can be described externally
+just the same as your shunt current reading is. It seems not to be a
+channel somehow explicitely tailored to temperature measurement.
+I see little risk of breaking things.
 
-Ah well, mysterious.
-
-Jonathan
-
-> 
-> Both board trees compiled. The binding passed dt-doc-validate and
-> the two DTBs passed the targeted dt-validate check. Codex assisted
-> with the changes, harness, test runs and patch descriptions.
-> 
-> Carson White (3):
->   dt-bindings: iio: adc: ti,twl6030-gpadc: Describe input 4 voltage
->   iio: adc: twl6030-gpadc: Expose TWL6032 input 4 voltage
->   ARM: dts: ti: omap: espresso-common: Use voltage for ALSOUT
-> 
-> base-commit: a999f037d999464714494a93d3c784a0b8014c43
-> 
-
+Regards,
+Andreas
