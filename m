@@ -1,61 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798736976;
-	b=Z8V2Fs0q3hZ4NYlnv7jHB2DmykxEgzfq9/qmM4UkI8jJ7+CJ8/h3tsdRaaDKQ6v0Nalk
-	 7e4WzslIoK1oKb2dRMgbU/fpuQvE5zO53xEwYRZ2zZuYvMgpI7CIY6oGU1NQT9uV2beBj
-	 NZFdajt+VQbXG2rGN9XS1ML47AoHeZm9QgrrKVu9r6R3rOv9n7g41UzvtBa2Kh/IJNdoT
-	 tNj3fsQfR4dxlVgUgl8on4Xuh155VqJTCzwTVfg/ekXt7/j62cwCBlIxAhQtD4xF4FFdX
-	 NhWX4Jfac9aZHN/ij5dl4i9oadIgizpTuyf7XwnoSsnfjVK2SCccRYN637tEQihBSww==
+	t=1798790303;
+	b=nQFtQ7j8ZGrBUyoryg00B7vp+KAGxH+1chekH+QWFu4KSIEidLLAKmBkyPr3si60TNLd
+	 j5Auv3iysX2r/W9SDZ2Z290wQIvATC8naKBRcSx6tWBaPXD2DuXpSasV96wVbAXXDUh2/
+	 6sSM4uhYIi/NDeFnWMlAnyuImj4WJKQ7jSW0BqRSYyFt4FwhAECAbr7B6tDbd/TKHh0PQ
+	 nYBke2ph7mvbQOspxA9fpUDOD6ScaGOffnY5tXRLp2NY0GLWOJ+UW/vX6OLyWxwaQw+7Z
+	 ITHMqCagi/xtN4SLsQp9bX0rx98UomW9s31zqgutohuFr1HYxuQA57mRSrVIjAuGa6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798736976;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798790303;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=F6N1W2L5H/yRdqY+YZjSL1mP8kdHyxMRBAt6kvwvqWM=;
-	b=lZu+QK3tzfmYv3R7j6M0HGmNc640vbt3SAOsv7Y2hDegO89ji5WQcG61TlF43L3SIZgC
-	 snFR9HzHfKb/MJei7nFLOtkaW9BvMIYhLoOXtv1shWxWoNcueHuTfG2V2RM/cq4MERVgL
-	 XC5XrU5gS2bGtZl00P8rWPP3pAS8vjHY4Oj3eNsXw2wlemjChxoTgsOjuVk7E2MaRcza7
-	 O1oBOaKYjss3WugF0KzougMOdMwM7exUy16tZi3ee328s4gTfBiVTqqGa/wK8VZeSdhIQ
-	 Djx7uMtwUUPwVYXEsvsEBIQ3ocnX6fWIWnG5LyxUz3VaxHNh2PrRkiOzqq4euUvuLBA==
+	bh=DXicSdA6Jee0weQnAYRsDj3XQ2IvbxyxVYdDHb5PNrM=;
+	b=URP3mSerf2H/4UfBxfytXeSyJF6eAfjxGNGcMjd74fidclVAa7LskTjYJSe5AWUrpT0T
+	 Rs1AQNM31BCvVAbUfnFh5ad6e6R8nXZ5UrJ73x8IcMWN1DDUjzalJ0tnXyJPJ1IPQEnD9
+	 FVEaksLlDkUaNGUj9cheZ8vvW7OWKTrjd1174wUXgy2y3/3u5ZFF8ejMGtoN5yHwQmyht
+	 1mOxKDA738Vg5aQimE6ed/dtYIs39Faljo3sEqXcWB4aTraryhnePDgnPK0MQIHYfH/Rk
+	 An1FWC/2UoRYgCoGwQknJQX/t1G02cdYCJrpF1Nqz6167FTBidrRZkjzcfDidWBJrig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohodDFtd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Iu6ACGn4;
+	arc=none smtp.remote-ip=209.85.208.178
+Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com [209.85.208.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADF74606A31F;
-	Thu, 31 Dec 2026 17:09:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A1AA606A684
+	for <linux-omap@vger.kernel.org>; Fri,  1 Jan 2027 07:58:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A1AA606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohodDFtd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4578F1F000CA;
-	Thu, 31 Dec 2026 17:09:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798736976;
-	bh=F6N1W2L5H/yRdqY+YZjSL1mP8kdHyxMRBAt6kvwvqWM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ohodDFtdB1qEVCP0Wyh5TPbfWNZgKMSAShKmZfK4ef7+NyLGt/cZ7GQr7GmSFr5DA
-	 j29WFTBrzLxpL2XbeXeSMOC/4aD4ZBoMy8iNMMzJSpYhKimlLhm+EJ6PxVrhNSzxes
-	 GkpZupQSCrxQT+1ZfOCtJWjLF6omyvEbkMrDHYoKQoAtqBzL/bM1B6Q5OEibqUD2fF
-	 DTkx0JnK8QxU0Z+gZJ4cXS4tgZLNX0PhpCEN7DZTi7LlrnfBkambCfOIIPpdr6s2I+
-	 DS4J2j+CoBzn4/H27059g0Wdvt4ihEPGu6m7bNRwGp4QDFYvEkiagpZ1cp/NBDG0IP
-	 HfkifzKpcGzkw==
-Date: Thu, 31 Dec 2026 17:09:27 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Carson White <carsonwhite060@gmail.com>
-Cc: andreas@kemnade.info, khilman@baylibre.com, aaro.koskinen@iki.fi,
- andy@kernel.org, bavishimithil@gmail.com, conor+dt@kernel.org,
- devicetree@vger.kernel.org, dlechner@baylibre.com, krzk+dt@kernel.org,
- linux-iio@vger.kernel.org, linux-omap@vger.kernel.org, nuno.sa@analog.com,
- robh@kernel.org, rogerq@kernel.org, tony@atomide.com
-Subject: Re: [RFC PATCH 0/3] iio: adc: twl6030-gpadc: Provide voltage for
- the Galaxy Tab 2 ALS
-Message-ID: <20261231170927.4795a1c0@jic23-hlaptop>
-In-Reply-To: <CAMrKeeGofNgistm-QXtPBEhigW2LwZ-RKMo9G4r9zK4rHb4UfQ@mail.gmail.com>
-References: <20261231031457.56-1-carsonwhite060@gmail.com>
-	<20261231122428.697126dd@jic23-hlaptop>
-	<CAMrKeeGofNgistm-QXtPBEhigW2LwZ-RKMo9G4r9zK4rHb4UfQ@mail.gmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Iu6ACGn4
+Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3c3c5694da5so64543441fa.1
+        for <linux-omap@vger.kernel.org>; Thu, 31 Dec 2026 23:58:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798790302; x=1799395102; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DXicSdA6Jee0weQnAYRsDj3XQ2IvbxyxVYdDHb5PNrM=;
+        b=Iu6ACGn4Cj+sI2wr5KbLsZVrvSdzmvsCdXRrs5mSYqmFHHcariigbU+NrgUFdCHSxy
+         tol+PR1S8Pgm5flY69SfYI0r0noFVgu0pBvF7ZvYWOnh4m3duVG730Of0XAif7seWe4p
+         27feVUwOnsbqcOG3TigDKMwXBE9xubv8ueb/y5rDvFaHMTVQqNofL+asO2tXO/JGuRa0
+         NsYocg1G/X8qLZPKpyd6ezqhIqY/x0/gWX6eyfy67+K6IbdV/ki2Eaii725Q7SeKM25+
+         /D2MO1hBKFAtD+NKbNzS42RNapeJcx+LfEm9RNe2ZjDM6lpLul2gVwsxEpROdJil70mv
+         SlOQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798790302; x=1799395102;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=DXicSdA6Jee0weQnAYRsDj3XQ2IvbxyxVYdDHb5PNrM=;
+        b=XiQKr0ltXTksuaeCJx/VuCfw0CQVOEPKv4aphkCP3FDPYp9Qr/Ip4uGUHNsmlHjFPr
+         PTenoSc40nVnyxtiFukoP5CVt6is+8l+TogBN5SBIr0Wush1Rdc9GmMBjnCkY9NLJx3P
+         U5DDjXNoyKT6ACR1WHwyfB1D0Qn1OecTU2I7juwoxRSswQsA+P5Si4fSOHZE9qlsEhcV
+         aZNhqX+GGOA+qc8SJnr4yGai3+p0H+FqxzPP/SRn9yvQNg6Koyuz6sCq7NZqOyK8RtCP
+         Eyjr+kq3BU/z/ll2fjNsX6HkRoUbxo+6WLbqJqF+RUCqhdNmrUcPU0jC2V1Hilen2v5N
+         lLSQ==
+X-Forwarded-Encrypted: i=1; AL+hErEr5W+mMeW/sb+9dRGw/PptleoZblnl0Q7rJ2V4Dz7WjVAElafnZE+JcoKBlW/NTe2CA5C76zq1ekeP@vger.kernel.org
+X-Gm-Message-State: AB4q+uHDfYMhlhY5C9PbXWPsxH7KiYvJqmv2Y32ZO17zXL9kvjGj2Uaw
+	GNFzHfPAb027kcdOyyIkO3kOpEhSuvavXbbKHFJHo4wZJ5d4MiDnIcH88hBE1mOloPML3A==
+X-Gm-Gg: AZFdTZexshLaEO6WjCeCrLc030fmCRDSOijwmAlwF3RvbXM0O7iFLcyNPsWqoaiR44j
+	ZqWOOiO7/RxxQ6H22j94XlyaUpHaaSvFZoTeHwacCkhBy8mU3JrIW5ncrsQT0ytH3riKWi4XWMN
+	5iXYnHGDLw79E+9ZuC2PonNDe67ZvoDYQtdLmftZJJuMIqwtIC/VPuldyZvCnO0ubTLUSyorILC
+	VTDRizK/Lko40KP4i/4VL5cCoD65aLYHDb9scwgH7/GJgEL4ogVmO+zLeU3i5iFVwz9NvfPq0tP
+	FCtVAe+LKr6vxKvgIVwHigvTffHl8XKQ+jmmMvKfL1tethOJ/9QBJnBzQZiB/lelQATueIpbhAi
+	uJpJBVZBFv8BZvIddm3piPqZI6TcV87JxMiF6GZQ+dlni3zAfoNfTl3BLXtmSeRZ1ddqVaNiCwL
+	nOmYTNGrHSTGJDdYA3Bk5K67DT7+oaNYSipSmlL0r1usvDgpMvCaoPPclqUmxKI2w6i3+9bi6Te
+	leqfALyWLTGyipGoAztjO/M/H4hOPSvrPy+3j+a24J+hwDSc+2MP6ZTqqBiglrJZVl4MpGx1qYX
+	r8APPuwnSYRJH0fqUmUHB0IowDkXpzKvEXLcyq56T4iVTZrF8tLJN+2zxdY+iH5zuPgatdc/
+X-Received: by 2002:a05:651c:a0c2:20b0:3b0:3707:1035 with SMTP id 38308e7fff4ca-3c254233829mr43244751fa.19.1798790301606;
+        Thu, 31 Dec 2026 23:58:21 -0800 (PST)
+Received: from [127.0.1.1] ([5.195.0.145])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.58.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 23:58:21 -0800 (PST)
+From: Jiawen Liu <liu1298662399@gmail.com>
+To: Daniel Lezcano <daniel.lezcano@kernel.org>
+Cc: "Rafael J . Wysocki" <rafael@kernel.org>,
+	Eduardo Valentin <edubezval@gmail.com>,
+	Keerthy <j-keerthy@ti.com>,
+	linux-pm@vger.kernel.org,
+	linux-omap@vger.kernel.org
+Subject: [PATCH] thermal: ti-soc-thermal: Fail probe when TSHUT IRQ setup fails
+Date: Fri,  1 Jan 2027 11:45:56 +0400
+Message-Id: <20270101074556.226-1-liu1298662399@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-omap@vger.kernel.org
 List-Id: <linux-omap.vger.kernel.org>
 List-Post: <mailto:linux-omap@vger.kernel.org>
@@ -65,56 +98,53 @@ List-Unsubscribe: <mailto:linux-omap+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-omap+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, 31 Dec 2026 22:20:33 +0900
-Carson White <carsonwhite060@gmail.com> wrote:
+ti_bandgap_tshut_init() logs a failed TSHUT IRQ request but returns
+success, leaving an OMAP4460 bandgap sensor without its shutdown
+interrupt. A failed GPIO-to-IRQ mapping is also passed to request_irq()
+instead of being returned to probe.
 
-> Hi Jonathan and Andreas,
-> 
-> > I'm curious to how the old route gave anything at all. Would have
-> > expected an error return.  
-> 
-> You're right. I read the ADC directly with iio_read_channel_raw()
-> before setting up the shunt. With a simulated ADC code of 2048 and
-> zero trim, that read returned 2048. rescale_configure_channel() then
-> returned -EINVAL as expected. The old path never produced a lux
-> reading. Sorry for the ambiguity in the cover letter.
-> 
-> > Is there any temperature specific
-> > circuitry or is the assumption that it is wired to an external temperature
-> > sensor?  
-> 
-> By "dual use" I meant the external wiring. The TWL6032 calibration
-> table describes input 4 as external temperature / general purpose.
-> It uses the same trim as input 5 and the driver does no conversion
-> to degrees. TI's public block diagram [1] shows GPADC_IN4, but I
-> don't have the full data sheet (SWCS057) to check for a bias circuit.
-> 
-> The only in-tree TWL6032 input 4 consumer I found was the ALS shunt
-> in omap4-samsung-espresso-common.dtsi. I agree that a board using an
-> external thermistor should describe that separately in DT.
-> 
-> I tried changing just the TWL6032 channel 4 entry to IIO_VOLTAGE
-> with IIO_CHAN_INFO_PROCESSED. Changing the type alone would still
-> leave the shunt without a scale, offset or processed value. With
-> selector 4 unchanged, the shunt configured successfully in QEMU on
-> x86_64 and the same code gave 624 mV, 26 mA and 398 lux. I haven't
-> tested this on a tablet.
-> 
-> I'd drop selector 15 and the binding and DTS changes. My remaining
-> concern is that this would replace in_temp4_raw with
-> in_voltage4_input. Does anyone know of userspace relying on the old
-> attribute?
+Return either error through the existing probe failure path. The
+OMAP4460 PandaBoard-ES supplies the TSHUT GPIO and enables this path.
 
-Impossible to know.  Given it seems to be incorrect ABI as it stands
-we generally just fix it and see if anyone shouts regression.
+AI helped review and draft the changes. QEMU/KUnit exercised the helper
+with an IRQ-core collision and a synthetic mapping error.
 
-Jonathan
+Fixes: 8feaf0ce1a04 ("staging: OMAP4+: thermal: introduce bandgap temperature sensor")
+Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
+---
+Validation: ARM32 omap2plus_defconfig object and PandaBoard-ES DTB;
+QEMU/KUnit IRQ-core collision and synthetic GPIO mapping. No OMAP4 board
+test.
 
-> 
-> [1] https://www.ti.com/lit/ds/symlink/twl6032.pdf#page=3
-> 
-> Thanks,
-> Carson White
+diff --git a/drivers/thermal/ti-soc-thermal/ti-bandgap.c b/drivers/thermal/ti-soc-thermal/ti-bandgap.c
+index 13b00bcc7472..3872d8c54e6b 100644
+--- a/drivers/thermal/ti-soc-thermal/ti-bandgap.c
++++ b/drivers/thermal/ti-soc-thermal/ti-bandgap.c
+@@ -759,15 +759,20 @@ int ti_bandgap_get_trend(struct ti_bandgap *bgp, int id, int *trend)
+ static int ti_bandgap_tshut_init(struct ti_bandgap *bgp,
+ 				 struct platform_device *pdev)
+ {
+-	int status;
++	int irq, status;
+ 
+-	status = request_irq(gpiod_to_irq(bgp->tshut_gpiod),
++	irq = gpiod_to_irq(bgp->tshut_gpiod);
++	if (irq < 0)
++		return dev_err_probe(bgp->dev, irq,
++				     "failed to map TSHUT GPIO to IRQ\n");
++
++	status = request_irq(irq,
+ 			     ti_bandgap_tshut_irq_handler,
+ 			     IRQF_TRIGGER_RISING, "tshut", NULL);
+ 	if (status)
+ 		dev_err(bgp->dev, "request irq failed for TSHUT");
+ 
+-	return 0;
++	return status;
+ }
+ 
+ /**
+
